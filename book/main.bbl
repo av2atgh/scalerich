@@ -1,4 +1,4 @@
-\begin{thebibliography}{29}
+\begin{thebibliography}{32}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -76,11 +76,28 @@ Richard Cowan and Christoph Th{\"a}le.
 \newblock \emph{Image Analysis \& Stereology}, 33:\penalty0 39--54, 2014.
 \newblock \doi{10.5566/ias.v33.p39-54}.
 
+\bibitem[Devroye(1986)]{devroye1986}
+Luc Devroye.
+\newblock A note on the height of binary search trees.
+\newblock \emph{Journal of the ACM}, 33\penalty0 (3):\penalty0 489--498, 1986.
+
+\bibitem[Errera(1888)]{errera1888}
+L{\'e}o Errera.
+\newblock {\"U}ber {Z}ellformen und {S}eifenblasen.
+\newblock \emph{Botanisches Centralblatt}, 34:\penalty0 395--398, 1888.
+
 \bibitem[Gilbert(1967)]{gilbert1967}
 E.~N. Gilbert.
 \newblock Random plane networks and needle-shaped crystals.
 \newblock In B.~Noble, editor, \emph{Applications of Undergraduate Mathematics
   in Engineering}. Macmillan, New York, 1967.
+
+\bibitem[Gr{\"u}nbaum(1960)]{grunbaum1960}
+B.~Gr{\"u}nbaum.
+\newblock Partitions of mass-distributions and of convex bodies by hyperplanes.
+\newblock \emph{Pacific Journal of Mathematics}, 10\penalty0 (4):\penalty0
+  1257--1261, 1960.
+\newblock \doi{10.2140/pjm.1960.10.1257}.
 
 \bibitem[Kakutani(1976)]{kakutani1976}
 Shizuo Kakutani.

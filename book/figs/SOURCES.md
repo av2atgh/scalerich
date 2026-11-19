@@ -1,0 +1,5 @@
+# Figure provenance (copied; to be redrawn at book measure)
+- rules_six.pdf      <- beyond/manuscript/fig1.pdf (P2 Fig. 1; beyond/manuscript/figs.py fig1)
+- bst_sr.pdf         <- figs/fig2.pdf (P1 Fig. 2; figures.py)
+- rules_split.pdf    <- classes/manuscript/figS1.pdf (C supp. Fig. S1; supp_fig.py)
+- classes_ovals.pdf  <- classes/manuscript/figS2.pdf (C supp. Fig. S2; supp_fig2.py)

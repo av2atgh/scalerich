@@ -298,3 +298,5 @@ reading, the depth law and the host-age law are the book's additions; credit the
 - 2026-11-19: skeleton built (`main.tex`, `macros.tex`, `front/`, `chapters/ch01–ch20`, `appA–C`,
   merged `references.bib`, `build.sh`); 6.14 × 9.21 in, newtx, author–year natbib, index. Ch. 1 drafted.
   Preface states the two senses of *cell* (Cowan's region, prevailing; the plant cell, Part IV).
+- 2026-11-19: Chs. 2 (rule space) and 3 (areas and the cell tree, with proofs) drafted; figures copied
+  from P1, P2 and C (book/figs/SOURCES.md), to be redrawn at the book measure.

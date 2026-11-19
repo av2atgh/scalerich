@@ -1,22 +1,218 @@
 % Chapter: Rule space
-% Sources: P2 Sec. II.A; C 'Rules'; B 'Partitioning rules'; P1 Sec. II; Cowan 2010 Secs. 2-3
+% Sources: P2 Sec. II.A; C 'Rules'; B 'Partitioning rules'; P1 Secs. II, VII; Cowan 2010 Secs. 2-3
 \chapter{Rule space}\label{ch:rules}
 
+Chapter~\ref{ch:process} defined recursive division by a selection rule and a division rule.
+This chapter breaks the two rules into four independent choices and collects, in one place,
+the rules used in the rest of the book. The set of all such choices is \emph{rule
+space}\index{rule space}. One rule is a point in it.
+
 \section{Selection, position, angle and split law}
-\pending{Selection, position, angle and split law.}
+
+One step of recursive division cuts one cell by one chord. Four choices fix the step
+(Fig.~\ref{fig:rules-six}a).
+\begin{enumerate}
+\item \emph{Selection}: which cell is cut. The cell may be chosen with probability
+  proportional to its area, or to a power $A^q$ of it, uniformly among the cells, or
+  deterministically as the largest cell.
+\item \emph{Position}: where the cut passes. The chord may pass through a uniform point of
+  the cell, through its centroid, or at a prescribed fraction of its length.
+\item \emph{Angle}: the direction of the chord. The direction may be uniform on $[0,\pi)$,
+  taken from a finite set such as the two axes, perpendicular to the long axis of the cell,
+  or drawn from an orientation field that depends on position.
+\item \emph{Split law}: the fraction of the mother's area given to one daughter. For most
+  rules this fraction follows from the position and the angle. For deterministic rules it is
+  set directly, as a fixed ratio~$r$.
+\end{enumerate}
+The four choices are not fully independent. A chord through a uniform point fixes the split
+law to be uniform, whatever the angle (Chapter~\ref{ch:areas}). A chord through the centroid
+bounds it. A chord at a fixed fraction of the cell length sets it. The \emph{split
+fraction}\index{split fraction} $U$ is the area of one daughter divided by the area of the
+mother, with the daughter chosen by a fair coin. We write $f=\min(U,1-U)$ for the fraction of
+the smaller daughter.
+
+Two further choices do not change the division itself but are part of every material built on
+it. The first is the \emph{window}: a square in most of this book, sometimes a triangle or a
+cube. The second is the \emph{thickness} of the walls, which is treated in
+Section~\ref{sec:thickness}.
 
 \section{Cowan's rule families}
-\pending{Cowan's rule families.}
+
+\citet{cowan2010} organized his examples by selection rule and division rule
+(Section~\ref{sec:cowan}). In the language of the four choices:
+\begin{itemize}
+\item area-, perimeter-, corner-weighted and equally likely selection are four
+  \emph{selection} laws;
+\item the chord through a uniform point at a random angle fixes \emph{position} and
+  \emph{angle}, and with them a uniform \emph{split law};
+\item the uniformly random line of integral geometry~\citep{santalo1976} is a joint law for
+  position and angle. It weights long chords more and does not give a uniform split;
+\item the chord from a boundary point to a corner is a rule for triangles. With a triangular
+  window it keeps every cell a triangle;
+\item axis-parallel chords that keep cells rectangular restrict the \emph{angle} to two
+  values.
+\end{itemize}
+The STIT tessellation is the limit of perimeter-weighted selection with uniformly random
+lines~\citep{nagel2005,cowan2010}. Scale-rich metamaterials use area-weighted selection with a
+chord through a uniform point at a uniform angle~\citep{both2026}.
 
 \section{Six rules}
-\pending{Six rules.}
+
+Six rules recur throughout the book. They change one choice at a time, starting from the SR
+rule, so that the effect of each choice can be isolated~\citep{vazquez2026div}. Their
+definitions are collected in Table~\ref{tab:six}, and Fig.~\ref{fig:rules-six}b shows a
+realization of each after $\Tcuts=400$ cuts.
+
+\begin{table}[t]
+\centering\small
+\caption{Six rules of recursive division. Each changes one or two choices relative to
+SR~\citep{vazquez2026div}.}
+\label{tab:six}
+\begin{tabular}{@{}llll@{}}
+\toprule
+rule & selection & position & angle\\
+\midrule
+SR & $\propto$ area & uniform point & uniform\\
+uniform & equally likely & uniform point & uniform\\
+rect & $\propto$ area & uniform point & axis-parallel\\
+centroid & $\propto$ area & centroid & uniform\\
+balanced & $\propto$ area & centroid & $\perp$ long axis\\
+regular & largest first & centroid & $\perp$ long axis\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/rules_six.pdf}
+\caption{Rule space. (a) One step: a cell is picked (shaded), the cut passes through a uniform
+point $x$ or the centroid $c$, and its angle is uniform, axis-parallel or perpendicular to the
+long axis of the cell. The cut ends on two sides of the cell, where it forms two T junctions.
+Dashed: an SR cut. Solid: a balanced cut. (b) The six rules of Table~\ref{tab:six} after
+$\Tcuts=400$ cuts, with line width decreasing with birth time. From
+\citet{vazquez2026div}.}
+\label{fig:rules-six}
+\end{figure}
+
+The \emph{long axis}\index{long axis} of a cell is the major axis of its second-moment tensor.
+A cut perpendicular to it divides the cell across its longest direction, as a crack divides a
+domain across its long axis~\citep{bohn2005,bohn2005b}. The angle choice interpolates
+continuously between \emph{balanced} and \emph{centroid}. With the chord through the centroid
+at the angle
+\begin{equation}
+\phi=\phi_\perp+\kappa\pi\left(u-\tfrac12\right),\qquad u\sim\Unif(0,1),
+\label{eq:kappa}
+\end{equation}
+where $\phi_\perp$ is perpendicular to the long axis, $\kappa=0$ gives \emph{balanced} and
+$\kappa=1$ gives \emph{centroid}. Chapter~\ref{ch:six} uses this family to tune the physics
+continuously.
+
+Each of the six rules isolates a choice. \emph{uniform} differs from SR only in selection.
+\emph{rect} differs only in angle, and its cells are all rectangles. \emph{centroid} differs
+only in position. \emph{balanced} changes position and angle together. \emph{regular} adds a
+deterministic selection to \emph{balanced}, so that cells are divided generation by
+generation.
 
 \section{Split-law and side rules}
-\pending{Split-law and side rules.}
+
+A second family keeps the cells rectangular and makes the division deterministic. At each step
+the cell of largest area is cut, with ties broken by birth order. The cut is perpendicular to
+the long side of the cell, vertical for a square. It lies at a fixed fraction $r_0$ of the cell
+length from one of its two ends, so the daughter on that end receives the area fraction $r_0$
+and the other receives $1-r_0$. A \emph{side rule}\index{side rule} chooses the end from which
+$r_0$ is measured (Fig.~\ref{fig:rules-split}):
+\begin{itemize}
+\item \emph{aligned}: always the low end, left or bottom;
+\item \emph{random}: a fair coin;
+\item \emph{anti-aligned}: the end whose cut forms fewer X-crossings. An X-crossing is a cut
+  end that lands on a junction already present on the other side of the host, so that two
+  cuts continue each other across it. Ties go to the low end, which makes the rule
+  deterministic.
+\end{itemize}
+For $r_0=1/2$ the two ends coincide, and the division is the periodic grid. The \emph{uniform
+split}, in which a new fraction $r\sim\Unif(0,1)$ is drawn for every cut, is the random
+reference. It is the split law that the SR rule induces (Chapter~\ref{ch:areas}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/rules_split.pdf}
+\caption{Split-law rules. (a) Golden split $r_0=\tau^{-2}$: the largest cell is cut
+perpendicular to its long side at a fraction $r_0$ of its length. Red: the newest cut; dashed:
+the other candidate position. Top: aligned rule. Bottom: anti-aligned rule, which takes the
+other position whenever that avoids continuing a cut across a host. (b) The SR rule for
+comparison. From the classes study.}
+\label{fig:rules-split}
+\end{figure}
+
+These rules are Kakutani's splitting of the interval~\citep{kakutani1976}, carried to the
+plane. The ratio $r_0$ decides the order of the pattern (Chapter~\ref{ch:order}). The side
+rule decides whether walls line up into straight lines that cross the whole window
+(Chapter~\ref{ch:alignment}).
 
 \section{Errera-like rules}
-\pending{Errera-like rules.}
 
-\section{Thickness as decoration}
-\pending{Thickness as decoration.}
+Plant cells divide along walls that are close to the shortest wall through the cell
+center~\citep{errera1888,besson2011}. As a member of rule space, \emph{Errera division} chooses
+the position (the centroid) and the angle (the direction of the shortest chord through it).
+For the selection it takes a probability that increases steeply with area, which mimics the
+growth of cells to a size threshold before they divide. In the plant model of
+Chapter~\ref{ch:plants}, a cell is selected with probability $\propto A^4$. The cut passes
+through the centroid along the shortest of 36 directions whose ends lie at least $0.15$ wall
+lengths from existing vertices. A chord through the centroid across the long axis is close to
+the shortest chord, so \emph{balanced} is the Errera-like member of the six rules.
 
+Errera division has a topological consequence. The shortest chord through the center never
+joins two adjacent sides of a convex cell, so it never cuts a corner. Chapters~\ref
+{ch:topology} and~\ref{ch:clustering} show that corner cuts set the three-sided cells and the
+clustering of the induced network, so this single property of the rule is measurable in
+tissue.
+
+\section{Other variations}
+
+The following variations are used in Part~\ref{part:network} to test which choices move the
+network~\citep{vazquez2026sr}:
+\begin{itemize}
+\item \emph{angle sets}: directions restricted to $\{0,\pi/2\}$, which gives rectangles and
+  the rectangular fragmentation of \citet{krapivsky1994}, or to $\{0,\pi/3,2\pi/3\}$;
+\item \emph{selection powers}: selection $\propto A^q$ with $q=0$ (equally likely), $1/2$
+  or~$2$;
+\item \emph{global alignment}: directions drawn from a von Mises distribution about one axis;
+\item \emph{orientation fields}: directions set by a field that varies in space;
+\item \emph{density gradients}: nucleation points drawn with a density that varies across
+  the window.
+\end{itemize}
+A last variation removes the sequential order itself. Walls nucleate in parallel and grow at a
+finite speed, as in the Gilbert tessellation. Chapter~\ref{ch:parallel} treats it as a
+continuous deformation of rule space.
+
+\section{Thickness as decoration}\label{sec:thickness}
+
+A material built on a division gives its walls a thickness. In scale-rich metamaterials the
+wall born at step $t$ has thickness
+\begin{equation}
+\lambda_t=\lambda_0\,t^{-\alpha},
+\label{eq:thick}
+\end{equation}
+so older walls are thicker~\citep{both2026}. With zero thickness the cut ends on the walls
+of the cell. With finite thickness it ends on their surfaces, and walls take up area that later
+cuts can no longer use. When the thickness decays slowly, $\alpha\le1/2$, the free area runs
+out after a finite number of cuts, and the structure \emph{jams}~\citep{both2026,
+vazquez2026sr}.
+
+Thickness is a decoration. It paints the walls without changing the rule by which cells are
+split. Before jamming, a thick division has the same network statistics as the thin one with the
+same selection, position and angle~\citep{vazquez2026sr}. Jamming stops the process at a finite
+$\Tcuts$, but it does not reshape what has been built (Chapter~\ref{ch:paths}). Parts~\ref
+{part:math} and~\ref{part:network} therefore treat zero-thickness divisions. Thickness returns
+in Part~\ref{part:physics}, where it sets the stiffness of each wall.
+
+\section{A map of rule space}
+
+Rule space has no natural metric, but the rules of this chapter fall into regions by what they
+share. Selection by area, together with a uniformly apportioning cut, gives an exactly solvable
+law of areas (Chapter~\ref{ch:areas}). Every rule whose walls end at T junctions has four sides
+per cell on average (Chapter~\ref{ch:topology}). The same rules give the same degree law in the
+induced network (Chapter~\ref{ch:rate}). The choices that remain free, the position, the angle
+and the deterministic split, separate rules by cell shape, order and alignment. Those are the
+properties that decide the physics. The rest of Part~\ref{part:math} goes through them in
+order.
