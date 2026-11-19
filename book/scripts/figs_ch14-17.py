@@ -383,7 +383,7 @@ def ch15_kappa():
     """the cut-angle family: balanced (kappa = 0) to centroid (kappa = 1), T = 300"""
     import divisions
     ks = [0.0, 0.25, 0.5, 0.75, 1.0]
-    fig, axs = plt.subplots(1, 5, figsize=(W, 1.2), layout='constrained')
+    fig, axs = rows(5, 3, 3.3)
     for ax, k in zip(axs, ks):
         g = divisions.run(300, 3, ('area', 'centroid', ('perpmix', k)))
         draw_division(ax, g['A'], g['B'], w0=1.2, w1=0.12)

@@ -90,8 +90,210 @@ def walls(ax, segs, widths=None, color=INK, w0=1.6, w1=0.35, z=2):
     return lc
 
 
-def save(fig, name):
+def _content_width(fig):
+    """Width (in) of the union of all drawn axes, labels and texts."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    boxes = [a.get_tightbbox(r) for a in fig.axes if a.get_visible()]
+    boxes += [t.get_window_extent(r) for t in fig.texts]
+    boxes = [b for b in boxes if b is not None and b.width > 0]
+    if not boxes:
+        return W
+    x0 = min(b.x0 for b in boxes); x1 = max(b.x1 for b in boxes)
+    return (x1 - x0) / fig.dpi
+
+
+def _aspect_fill(fig):
+    """Smallest ratio (box width / slot width) over the equal-aspect 2D axes."""
+    fig.canvas.draw()
+    r = 1.0
+    for ax in fig.axes:
+        if ax.name == '3d' or ax.get_aspect() in ('auto', None):
+            continue
+        slot = ax.get_position(original=True); box = ax.get_position()
+        if slot.width > 0:
+            r = min(r, box.width / slot.width)
+    return r
+
+
+def tighten_drawings(fig, margin=0.03):
+    """For drawing panels (axis off, 2D), fit the view to what is drawn so it fills the box."""
+    import numpy as np
+    for ax in fig.axes:
+        if ax.name == '3d' or ax.axison:
+            continue
+        dl = ax.dataLim
+        if not np.all(np.isfinite([dl.x0, dl.x1, dl.y0, dl.y1])) or dl.width <= 0 or dl.height <= 0:
+            continue
+        m = margin * max(dl.width, dl.height)
+        x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
+        # only shrink the view to the drawing; never widen a view the author set
+        ax.set_xlim(max(min(x0, x1), dl.x0 - m), min(max(x0, x1), dl.x1 + m))
+        ax.set_ylim(max(min(y0, y1), dl.y0 - m), min(max(y0, y1), dl.y1 + m))
+
+
+def fill_width(fig, target=0.98, hmax=6.5):
+    """Grow the height until every equal-aspect panel fills the width of its own slot.
+    Stops when the panels fill (ratio >= target), when growth no longer helps, or at hmax."""
+    prev = None
+    for _ in range(10):
+        ra = _aspect_fill(fig)
+        if ra >= target or (prev is not None and ra <= prev + 0.003):
+            break
+        w, h = fig.get_size_inches()
+        nh = min(hmax, h * min(1.6, target / ra + 0.01))
+        if nh <= h * 1.002:
+            break
+        prev = ra
+        fig.set_size_inches(W, nh)
+
+
+def _data_points(ax):
+    """Display coordinates of everything drawn in ax (lines densified, markers, scatter)."""
+    import numpy as np
+    pts = []
+    for ln in ax.get_lines():
+        if not ln.get_visible():
+            continue
+        xy = ln.get_xydata()
+        if len(xy) == 0:
+            continue
+        d = ax.transData.transform(xy)
+        d = d[np.isfinite(d).all(1)]
+        if len(d) > 1:       # densify segments so a line through the box is detected
+            seg = np.diff(d, axis=0)
+            n = np.clip((np.hypot(*seg.T) / 2).astype(int), 1, 200)
+            dense = [d[i] + np.outer(np.linspace(0, 1, n[i], endpoint=False), seg[i]) for i in range(len(seg))]
+            d = np.vstack(dense + [d[-1:]])
+        pts.append(d)
+    for c in ax.collections:
+        try:
+            off = c.get_offsets()
+            if len(off):
+                pts.append(c.get_offset_transform().transform(off))
+        except Exception:
+            pass
+    return np.vstack(pts) if pts else np.zeros((0, 2))
+
+
+def _overlap(leg, pts, r):
+    bb = leg.get_window_extent(r).expanded(1.04, 1.08)
+    if len(pts) == 0:
+        return 0
+    return int(((pts[:, 0] > bb.x0) & (pts[:, 0] < bb.x1) & (pts[:, 1] > bb.y0) & (pts[:, 1] < bb.y1)).sum())
+
+
+def declutter_legends(fig):
+    """Move every legend that covers data to the location with the least overlap."""
+    locs = ['upper right', 'upper left', 'lower left', 'lower right', 'center right',
+            'center left', 'lower center', 'upper center', 'center']
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        leg = ax.get_legend()
+        if leg is None:
+            continue
+        lb = leg.get_window_extent(r); ab = ax.get_window_extent(r)
+        if lb.x0 >= ab.x1 - 1 or lb.x1 <= ab.x0 + 1 or lb.y1 <= ab.y0 + 1 or lb.y0 >= ab.y1 - 1:
+            continue          # already outside the axes
+        pts = _data_points(ax)
+        best = (_overlap(leg, pts, r), None)
+        if best[0] == 0:
+            continue
+        for loc in locs:
+            leg.set_loc(loc)
+            fig.canvas.draw()
+            o = _overlap(leg, pts, r)
+            if o < best[0]:
+                best = (o, loc)
+            if o == 0:
+                break
+        if best[0] > 0:       # no clear corner: move the legend below the axes
+            handles, labels = ax.get_legend_handles_labels()
+            n = len(labels)
+            leg.remove()
+            xb = ax.xaxis.get_tightbbox(r)
+            yb = ax.transAxes.inverted().transform((0, xb.y0))[1] - 0.03 if xb is not None else -0.25
+            ax.legend(handles, labels, loc='upper center', bbox_to_anchor=(0.5, yb),
+                      ncol=min(3, n), frameon=False, fontsize=7, borderaxespad=0.0,
+                      columnspacing=1.2, handlelength=1.8)
+            best = (0, 'below')
+        elif best[1] is not None:
+            leg.set_loc(best[1])
+        print(f'  legend moved in {ax.get_title() or "panel"} -> {best[1]} (overlap {best[0]})')
+
+
+def _is_panel_letter(t):
+    s = t.get_text().strip()
+    return len(s) == 1 and s.isupper() and str(t.get_fontweight()) in ('bold', '700')
+
+
+def align_panels(fig, dx=0.30, dy=0.05):
+    """Panel letters as figure-level text, placed from the final panel positions: each letter
+    sits dx in left of and dy in above the top-left corner of its axes box; letters in one
+    column share x and letters in one row share y. Equal-aspect 2D panels are anchored to the
+    left of their slot so that they line up with the panels below them."""
+    for ax in fig.axes:
+        if ax.name != '3d' and ax.get_aspect() not in ('auto', None):
+            ax.set_anchor('W')
+    items = []
+    for ax in fig.axes:
+        for t in list(ax.texts):
+            if _is_panel_letter(t):
+                items.append([t.get_text(), ax, t.get_fontsize()])
+                t.remove()                       # letters must not take part in the layout
+    if not items:
+        return
+    fig.canvas.draw()                            # final layout without the letters
+    r = fig.canvas.get_renderer()
+    H = fig.get_size_inches()[1]
+    for it in items:
+        p = it[1].get_position()
+        off = dx if it[1].axison else 0.13      # drawings have no y labels to clear
+        top = p.y1 * H
+        tb = it[1].get_tightbbox(r)              # titles and top tick labels sit above the box
+        if tb is not None:
+            top = max(top, tb.y1 / fig.dpi - dy + 0.01)
+        it += [p.x0 * W - off + dx, top]
+    tol = 0.18
+    for it in items:
+        it.append(min(j[3] for j in items if abs(j[3] - it[3]) < tol))
+        it.append(max(j[4] for j in items if abs(j[4] - it[4]) < tol))
+    for txt, ax, fs, x0, y1, xc, yr in items:
+        fig.text(max(0.01, xc - dx) / W, min(H - 0.14, yr + dy) / H, txt, fontweight='bold',
+                 fontsize=fs, ha='left', va='bottom')
+    try:
+        fig.set_layout_engine('none')            # freeze the layout with the letters placed
+    except Exception:
+        pass
+
+
+def save(fig, name, fill=True):
+    """Save at exactly the text width; by default grow the height so panels fill the width."""
+    if fill:
+        tighten_drawings(fig)
+        fill_width(fig)
+    declutter_legends(fig)          # may move a legend below its axes ...
+    if fill:
+        fill_width(fig)             # ... so lay out again before the letters are placed
+    align_panels(fig)
     path = os.path.join(FIGS, name + '.pdf')
     fig.savefig(path)
     plt.close(fig)
     return path
+
+
+def rows(n, ncols=3, h=None, row_h=1.55):
+    """n panels in rows of ncols at full width; a short last row is centred.
+    Returns (fig, list_of_axes) so callers can index axs[k] or zip over it."""
+    nr = -(-n // ncols)
+    h = h if h is not None else row_h * nr
+    fig = plt.figure(figsize=(W, h), layout='constrained')
+    gs = fig.add_gridspec(nr, 2 * ncols)
+    axs = []
+    for k in range(n):
+        r, c = divmod(k, ncols)
+        left = n - r * ncols
+        off = (ncols - left) if (r == nr - 1 and left < ncols) else 0
+        axs.append(fig.add_subplot(gs[r, 2 * c + off:2 * c + off + 2]))
+    return fig, axs

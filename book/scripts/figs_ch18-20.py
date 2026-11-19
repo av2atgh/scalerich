@@ -170,7 +170,7 @@ def ch18_platestep():
     """Schematic: a plant cell divides by one step of Cowan's process (cell plate growth)."""
     P = _convex_cell(); c = _centroid(P); L, phi, a, b = _shortest(P, c)
     A, B = a[2], b[2]
-    fig, ax = figure(1, 4, 1.45)
+    fig, ax = rows(4, 2, 4.6)
     titles = ['mother cell', 'cell plate grows', 'plate fuses: two T', 'junctions relax: Y']
     for k, axk in enumerate(ax):
         schematic(axk)
@@ -676,7 +676,7 @@ def ch20_gallery():
     """Four designs drawn from their recipes: crack-like, plant-like, scale-rich, anti-aligned golden."""
     import divisions, qdiv
     from plantdiv import Tissue
-    fig, ax = figure(1, 4, 1.95)
+    fig, ax = rows(4, 2, 5.0)
     # crack-like: balanced
     segs, _ = div_segments('balanced', 120, seed=3)
     a = ax[0]; schematic(a); draw_square(a, 1.2); walls(a, segs, widths=width_by_birth(len(segs), 1.3, 0.3, 0.45))

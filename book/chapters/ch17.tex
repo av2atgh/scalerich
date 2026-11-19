@@ -199,6 +199,27 @@ Fig.~\ref{fig:classes-ovals} (\texttt{classes/spinwave.py}, \texttt{classes/spin
   does not depend on frequency.
 \end{itemize}
 
+\paragraph{What a mode looks like.} Figure~\ref{fig:modes} draws one mode on each of three networks with
+$\Tcuts=1000$ cuts. For each network the $60$ modes nearest $\omega_0=5.5$ were computed, and the figure shows the
+one with the median participation fraction, the statistic of Fig.~\ref{fig:spinwave}A. The mode was therefore not
+chosen to make a point. On the aligned golden split the mode runs along the spanning lines and occupies $11.5\%$ of
+the network. On the anti-aligned golden split it forms a compact cluster of $1.4\%$, and on the SR division it is
+confined to a few short walls, $0.4\%$ of the network. The median, the largest and the drawn participation
+fractions are recorded with the figure (\texttt{book/scripts/figs\_extra.py}, \texttt{figs\_extra\_modes.json}).
+The picture is the alignment class made visible. Straight lines carry the in-plane precession across junctions,
+and where lines end the mode ends.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch17_modes.pdf}
+\caption{One spin-wave mode on each of three wire networks, $\Tcuts=1000$, minimal model of
+Eq.~\eqref{eq:spinE}. Grey: the network. Colour and width: the energy density of the mode, relative to its
+largest values. In each network the drawn mode is the one with the median participation fraction $p$ among the
+$60$ modes nearest $\omega_0=5.5$. (A) Golden split, aligned: the mode follows the spanning lines. (B) Golden
+split, anti-aligned. (C) SR division (\texttt{book/scripts/figs\_extra.py}, \texttt{ch17\_modes}).}
+\label{fig:modes}
+\end{figure}
+
 \paragraph{Gaps are fragile.} Along a single quasiperiodic line, the gap-labelling theorem places every gap at a
 value of the integrated density of states drawn from the module of the Bragg peaks~\citep{bellissard1992}. A
 planar network, however, contains many lines in two orientations, each with a different stretch of the sequence,
@@ -218,6 +239,21 @@ A recursive division of the cube cuts convex polyhedra by planes, so the materia
 plates~\citep{both2026}. Its edges form an open-cell network of struts. The network of plates has a contact
 exponent $\gamma=5/2$ for the SR rule (Chapter~\ref{ch:rate}), and the host-age law becomes $h/t\to U^3$
 (Eq.~\eqref{eq:hostage3}).
+
+Figure~\ref{fig:snapshot3d} shows what such a division looks like. Plates cut the cube in every direction, each
+ending on older plates along a line, and a planar section through the cube is itself a recursive-looking
+tessellation of T junctions whose walls are the traces of the plates. Under the balanced rule the plates line
+up across the long axes of the cells, and the cells stay compact.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch17_snapshot3d.pdf}
+\caption{Recursive division of the cube by plates. (A) SR rule and (B) balanced rule, $\Tcuts=40$ plates,
+coloured by birth time. (C) The traces of an SR division with $\Tcuts=1500$ plates on the mid-plane $z=1/2$, with
+line width and colour by birth time (\texttt{beyond/d3/div3d.py}; \texttt{book/scripts/figs\_extra.py},
+\texttt{ch17\_snapshot3d}).}
+\label{fig:snapshot3d}
+\end{figure}
 
 \paragraph{Model.} The same rules are used with isotropic, axis-parallel or long-axis normals, and $\Tcuts=300$
 plates per cell~\citep{vazquez2026div}. Plates are meshed with triangles that conform across the T-junction

@@ -127,3 +127,7 @@ Run: ~/av2atg/scalerich/bio/.venv/bin/python book/scripts/figs_ch18-20.py [name 
 - ch20_recipe.pdf      diagram of Table 20.1
 - ch20_gallery.pdf     beyond/divisions.py (balanced 120 cuts seed 3; SR 220 cuts seed 5), bio/model/plantdiv.py (errera, t0 0.7, tau ln2, 90 cells, seed 4), classes/qdiv.py (largest, ('avoid', tau^-2, 'low'), 144 cuts)
 Replaced and deleted: p4_wallmap.pdf, p4_angles_pn.pdf, p4_venation.pdf, p4_actin.png.
+
+# figs_extra.py
+- ch17_snapshot3d: beyond/d3/div3d.py runs (SR, balanced T=40 seed 4; SR T=1500 seed 5 mid-plane section)
+- ch17_modes: classes/spinwave.py minimal model, T=1000, 60 modes nearest omega0=5.5, median-participation mode; values in scripts/figs_extra_modes.json

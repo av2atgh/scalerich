@@ -151,7 +151,7 @@ def ch05_spans():
     """A-C: one old SR wall cut into spans as the division proceeds (T = 30, 120, 600).
     D: complementary distribution of span lengths for the six rules (T = 2000, 4 seeds)."""
     fig = plt.figure(figsize=(W, 3.6), layout='constrained')
-    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.15])
+    gs = fig.add_gridspec(2, 3, height_ratios=[1.35, 1])
     r = DIV.run(600, seed=7, rule='SR')
     L0 = lengths(r)[:5]
     j = int(np.argmax(L0 * (np.abs(0.5 * (r['A'][:5] + r['B'][:5]) - 0.5).max(1) < 0.3)))  # long and central

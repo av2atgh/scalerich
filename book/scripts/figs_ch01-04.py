@@ -196,9 +196,9 @@ def big_runs():
 def ch01_snapshots():
     r = DV.run(256, 7, 'SR')
     Ts = [1, 2, 4, 8, 32, 256]
-    fig, axs = figure(1, 6, 1.02)
-    for ax, T in zip(axs, Ts):
-        draw_div(ax, r, T, alpha=0.5, wmax=1.6, wmin=0.3)
+    fig, axs = figure(2, 3, 3.2)
+    for ax, T in zip(axs.ravel(), Ts):
+        draw_div(ax, r, T, alpha=0.5, wmax=2.4, wmin=0.35)
         ax.set_title(rf'$T={T}$', pad=2)
     return save(fig, 'ch01_snapshots')
 
@@ -212,7 +212,7 @@ def ch01_anatomy():
             break
     poly = r['cell'][t]; p = r['point'][t]; P, Q = r['A'][t], r['B'][t]
     d = (Q - P) / np.linalg.norm(Q - P)
-    fig, axs = figure(1, 4, 1.45)
+    fig, axs = rows(4, 2, 4.5)
     titles = ['1  select a cell', '2  point and angle', '3  cut to the first walls', '4  two daughters']
     for k, ax in enumerate(axs):
         walls(ax, segs_of(r, t), widths=[0.9] * t, color=INK)
@@ -328,7 +328,7 @@ def _stit(T, seed):
 
 def ch01_reference():
     rng = np.random.default_rng(3)
-    fig, axs = figure(1, 5, 1.25)
+    fig, axs = rows(5, 3, 3.3)
     pl, X = _poisson_lines(8, rng)
     vs, Y = _voronoi(40, np.random.default_rng(4))
     gs, Tg = _gilbert(40, 5)
@@ -405,7 +405,7 @@ def ch02_gallery():
 
 def ch02_kappa():
     ks = [0, 0.25, 0.5, 0.75, 1.0]
-    fig, axs = figure(1, 5, 1.25)
+    fig, axs = rows(5, 3, 3.3)
     for ax, k in zip(axs, ks):
         r = DV.run(300, 4, ('area', 'centroid', ('perpmix', k)))
         draw_div(ax, r, alpha=0.5, wmax=1.3, wmin=0.2)
@@ -419,11 +419,11 @@ def ch02_split():
     r0 = 1 / TAU ** 2
     Ts = [1, 2, 3, 4, 5, 6, 7, 8]
     rules = [('aligned', ('largest', r0, 'perp')), ('anti-aligned', ('largest', ('avoid', r0, 'low'), 'perp'))]
-    fig, axs = figure(2, 8, 1.55)
+    fig, axs = figure(4, 4, 4.9)
     for row, (nm, rule) in enumerate(rules):
         r = QD.run(max(Ts), rule)
         for k, T in enumerate(Ts):
-            ax = axs[row, k]
+            ax = axs[2 * row + k // 4, k % 4]
             walls(ax, segs_of(r, T - 1), widths=[0.8] * (T - 1)); frame(ax, lw=0.6)
             A, B = r['A'][T - 1], r['B'][T - 1]
             ax.plot([A[0], B[0]], [A[1], B[1]], color=C[1], lw=1.3, zorder=5)
@@ -433,9 +433,7 @@ def ch02_split():
                 xa = x0 + alt * w; ax.plot([xa, xa], [y0, y0 + h], ls=(0, (2, 1.5)), color=MUTED, lw=0.7, zorder=4)
             else:
                 ya = y0 + alt * h; ax.plot([x0, x0 + w], [ya, ya], ls=(0, (2, 1.5)), color=MUTED, lw=0.7, zorder=4)
-            if row == 0:
-                ax.set_title(rf'$T={T}$', pad=2, fontsize=7)
-        axs[row, 0].text(-0.25, 0.5, nm, transform=axs[row, 0].transAxes, rotation=90, va='center', ha='center', fontsize=7)
+            ax.set_title(rf'{nm}, $T={T}$', pad=2, fontsize=7)
     return save(fig, 'ch02_split')
 
 
