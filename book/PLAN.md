@@ -132,7 +132,11 @@ it induces, Part III is the physics of structures built on it, and Part IV is bi
 - Thickness painting as a decoration that leaves the topology unchanged.
 - Sources: [P2 §2.1, C "Rules", B "Partitioning rules", P1 §2]
 
-**Ch. 3. Areas and the cell tree.**
+**Ch. 3. Areas and the cell tree.** *Attribution:* Cowan 2010 already proves geometry-independent
+apportionment (his Thm 4: (P, θ) cut gives U ~ Unif(0,1) for any mother shape), exponential typical
+cell area under volume-weighted selection (Thm 3, by the one-dimensional linkage), degeneracy of
+equally likely selection (Thms 1–2) and largest-first selection (Sec. 8.1, Conjecture 1). The BST
+reading, the depth law and the host-age law are the book's additions; credit the rest to Cowan.
 - Uniform split fractions for any convex cell and any angle law, in any dimension.
 - Area-weighted choice gives a random binary search tree: Dirichlet areas, depth 2 ln t,
   no multiscaling.
@@ -288,3 +292,9 @@ it induces, Part III is the physics of structures built on it, and Part IV is bi
 - **Notation.** One symbol set across the four texts. For example, T is the number of cuts in
   P1, P2 and C, while B uses n for the number of walls; α is the thickness exponent in P1 and
   P2 but the aspect ratio in C supp.
+
+## Progress
+
+- 2026-11-19: skeleton built (`main.tex`, `macros.tex`, `front/`, `chapters/ch01–ch20`, `appA–C`,
+  merged `references.bib`, `build.sh`); 6.14 × 9.21 in, newtx, author–year natbib, index. Ch. 1 drafted.
+  Preface states the two senses of *cell* (Cowan's region, prevailing; the plant cell, Part IV).
