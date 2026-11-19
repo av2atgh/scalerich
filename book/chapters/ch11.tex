@@ -1,16 +1,161 @@
 % Chapter: Corner cuts, triangles and clustering
-% Sources: P1 Sec. IV; B 'Partitioning rules'; C 'Network description'
+% Sources: P1 Sec. IV (triangle closure, closures through a link off the face, clustering spectrum,
+% k_nn, local-rule reading), Sec. VII (angle sets, selection powers), Sec. VIII (3D clustering);
+% P2 Table I (C by rule); B S1 Appendix Table A (bio/model/percell.py, results/percell.txt);
+% lng/NOTES.md Sec. 1; Vazquez 2003; Dorogovtsev, Mendes & Samukhin 2001; random Apollonian networks
 \chapter{Corner cuts, triangles and clustering}\label{ch:clustering}
 
+Chapter~\ref{ch:rate} showed that the degree law of the contact network is fixed by the mean number of
+sides of a cell, and so is the same for every rule with T junctions. Clustering is different. It is set
+by one geometric event, the corner cut of Section~\ref{sec:cornercut}, whose probability depends on the
+position and angle of the cut. This chapter derives the clustering spectrum from that event and shows
+that clustering is the network property that separates rules.
+
 \section{Triangle closure}
-\pending{Triangle closure.}
+
+A new node closes a triangle in the contact network when its two hosts are already linked. The two
+hosts carry two sides of the chosen cell. They are linked when one rests on the other, which is the case
+when the two sides meet at a corner of the cell: the corner is a T junction, and the junction is a link.
+A new wall therefore closes a triangle whenever it \emph{cuts a corner} of its cell, joining two adjacent
+sides~\citep{vazquez2026sr}.
+
+For the SR rule the probability of a corner cut has the integral-geometry form of
+Eq.~\eqref{eq:pcorner}. Its area-weighted average over the cells is $0.447$--$0.449$, equal to the
+frequency of corner cuts measured during growth (\texttt{lng/exp\_cornercut.py}). The fraction of new
+nodes that close a triangle is $0.496$, not exactly this value and not $1/2$~\citep{vazquez2026sr}.
+
+\paragraph{Closures through a link off the face.} Corner cuts account for $0.448$ of new nodes. The other
+$0.048$ that close a triangle join two non-adjacent sides of their cell whose walls already meet outside
+it. These steps are as local as the corner cuts. Both targets lie on the chosen face and are already
+linked, so the new node closes a triangle on an existing link. Only that link is not a side of the face.
+
+\paragraph{Squares.} The remaining $0.50$ of new nodes join two walls at distance two or more around the
+cell. Distance two closes a square, the typical outcome when a chord crosses a quadrilateral cell from
+one side to the opposite side. In cells with $n\ge6$ the two sides can be three steps apart around the
+face. Chapter~\ref{ch:paths} shows that the squares, not the triangles, carry the redundancy of
+fewest-turn paths.
 
 \section{The clustering spectrum}
-\pending{The clustering spectrum.}
 
-\section{Closures through a link off the face}
-\pending{Closures through a link off the face.}
+Links between existing nodes are never added: every link is made by a newcomer at its birth. A node
+therefore acquires triangles in two ways only. It acquires them at birth, with probability $p_0$, when
+its own cut closes a triangle. And it acquires them when it is hit and the other end of the new wall
+lands on one of its neighbours, with probability $p$ per hit. With constant $p$, the number of triangles
+at node $i$ is $e_i=p_0+p(k_i-2)$, and the clustering coefficient
+$C_i=2e_i/[k_i(k_i-1)]$ becomes
+\begin{equation}
+C(k)=\frac{2[p_0+p(k-2)]}{k(k-1)}\;\simeq\;\frac{2p}{k}.
+\label{eq:ck}
+\end{equation}
+This is the hierarchical form produced by triadic closure in local growth
+rules~\citep{vazquez2003,ravasz2003,holme2002}. A newcomer that links to a node and to one of its
+neighbours adds one triangle to that node per hit, while the number of possible triangles grows as~$k^2$.
+
+\paragraph{The per-hit probability.} Counting the per-hit triangle events directly shows that $p$ is not
+constant~\citep{vazquez2026sr}. It is $0.41$ when the hit node has degree two, $0.48$ for degrees three
+and four, $0.53$ for five to nine, and $0.56$--$0.58$ for degrees ten and above (two realizations,
+$\Tcuts=10^5$). Hits on hubs are more likely to land next to a neighbour, because hubs are long walls that
+carry many short stems, and a chord near a long wall often ends on one of those stems. With $p_0=0.494$
+and a single fitted $p=0.53$, Eq.~\eqref{eq:ck} is within $2\%$ of the data for $k\ge15$
+(Fig.~\ref{fig:degree}c). The product $kC(k)$ tends to $1.06$--$1.1$. A theory of $p$ would need the joint
+law of the shapes of the cells next to long walls, which is not known.
+
+\paragraph{Mean clustering and degree correlations.} The mean clustering is $\avg C=0.38$. At $k=2$ the
+measured $C=0.536$ exceeds $p_0$, because walls born by a corner cut are short and rarely hit again, so
+they keep their birth triangle. The degree assortativity is $r\simeq-0.02$. The mean degree of the
+neighbours of a node, $k_{nn}(k)$, falls from $19.5$ at $k=2$ to a plateau of $11.1$--$11.5$ for hubs
+(Fig.~\ref{fig:degree}d). For a linear kernel with $b=1/2$ and birth degree two, the plateau is
+expected at $\ln\Tcuts$, which is $11.5$ at $\Tcuts=10^5$~\citep{vazquez2026sr}.
+
+\section{Local rules with the same exponent}
+
+In the language of local rules, the SR step mixes two moves, both confined to one
+face~\citep{vazquez2026sr}.
+\begin{itemize}
+\item With probability $\simeq0.50$ the new node attaches to both ends of a link. In $0.45$ of steps the
+  link is a corner of the face, and in $0.05$ it joins two of its sides outside it. This is the
+  edge-attachment model of Dorogovtsev, Mendes and Samukhin~\citep{dorogovtsev2001}, except that the
+  link is selected through the area of a cell rather than uniformly.
+\item With probability $\simeq0.50$ the new node attaches to two nodes at distance two or more around a
+  face, mostly closing a square.
+\end{itemize}
+The edge-attachment model has $\gamma=3$ and clustering
+$0.74$~\citep{dorogovtsev2001,dorogovtsevgoltsev2002}. The SR contact network has the same $\gamma$ and
+half the clustering. The other half of the closures went into squares.
+
+The contact network is also the two-dimensional relative of the random Apollonian
+network~\citep{andrade2005,zhou2005}. There, faces of a triangulation are selected and split, and the
+degree of a node is proportional to the number of faces it bounds. In recursive division the faces are
+cells, the degree of a wall is the number of cells it bounds (Chapter~\ref{ch:graphs}), and the
+same counting gives the same kernel.
 
 \section{Clustering across rule space}
-\pending{Clustering across rule space.}
 
+Corner cuts depend on the position and the angle of the cut, so clustering changes across rule space
+while the degree law does not. Table~\ref{tab:clustering} collects the values.
+
+\begin{table}[t]
+\centering\small
+\caption{Mean clustering of the contact network across rule space, with the degree exponent where it was
+measured. Sources: the six rules at $\Tcuts=2\times10^4$~\citep{vazquez2026div}; four sequential rules at
+$\Tcuts=2\times10^4$ (\texttt{bio/model/percell.py}); variations of the SR rule at
+$\Tcuts=3\times10^4$~\citep{vazquez2026sr}.}
+\label{tab:clustering}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+rule & $\avg C$ & $\gamma$\\
+\midrule
+SR (area, uniform point, uniform angle) & 0.38 & 2.90\\
+uniform (equally likely selection) & 0.45 & 2.89\\
+centroid, uniform angle & 0.28 & 2.90\\
+balanced (centroid, $\perp$ long axis) & 0.06 & 3.06\\
+regular & 0.05 & --\\
+rect (axis-parallel) & 0 & 2.87\\
+angle set $\{0,\pi/3,2\pi/3\}$ & 0.17 & --\\
+selection $\propto A^2$ & 0.35 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three choices move clustering.
+\begin{itemize}
+\item \emph{Angle.} Axis-parallel cuts of rectangles never cut a corner, so $C=0$ exactly for
+  \emph{rect} and for every rectangle rule of Chapters~\ref{ch:order} and~\ref{ch:alignment}. The angle set
+  $\{0,\pi/3,2\pi/3\}$ gives $0.17$, and uniform angles give $0.38$.
+\item \emph{Position.} A cut through the centroid crosses the middle of the cell and cuts corners less
+  often than a cut through a uniform point. With uniform angles clustering falls from $0.38$ to $0.28$.
+  Perpendicular to the long axis, the cut crosses the short direction of the cell, far from its corners,
+  and clustering falls to $0.06$.
+\item \emph{Selection.} Equally likely selection raises clustering to $0.45$, and selection
+  $\propto A^2$ lowers it to $0.35$. A plausible reading, not tested separately, is that equally likely
+  selection divides small cells, many of them triangles, as often as large ones, and a triangle is
+  always cut at a corner.
+\end{itemize}
+Across these rules the exponent stays between $2.87$ and $3.06$ (Chapter~\ref{ch:paths} discusses the
+estimator). The angle set and the selection weight tune clustering from $0$ to $0.45$ at fixed~$\gamma$.
+
+\paragraph{Thickness and jamming.} Clustering does not respond to the decorations of
+Section~\ref{sec:thickness}. In the tunable-density phase of the SR rule, $C=0.376$--$0.378$, and in the
+jammed phase, $0.35$--$0.37$~\citep{vazquez2026sr}.
+
+\paragraph{Three dimensions.} Plates cluster more. A new plate's section polygon is a cycle of plates
+already in contact, so each newcomer closes $4.39$ triangles along its polygon and $2.52$ more through
+contacts outside its cell. Each received link brings $q=3.26$ triangles. The analogue of
+Eq.~\eqref{eq:ck}, with $e_0$ triangles at birth and $o$ links at birth, is
+$C(k)=2[e_0+q(k-o)]/[k(k-1)]\to6.5/k$, within $1\%$ of the data for $k\ge16$, and $\avg C=0.72$. The
+three-dimensional random Apollonian network has the same $\gamma$, $C(k)=6/k$ and $\avg
+C=0.82$~\citep{vazquez2026sr}. With three orthogonal orientations every cell is a box, and these boxes
+cluster ($C=0.55$), whereas rectangles in two dimensions do not.
+
+\section{Summary}
+
+\begin{itemize}
+\item A new wall closes a triangle when it cuts a corner of its cell, or, in $5\%$ of steps, when it joins
+  two sides whose walls meet outside the cell.
+\item Triangles form only at birth and when a hit lands next to a neighbour, which gives
+  $C(k)\simeq2p/k$, the clustering spectrum of local growth rules.
+\item The SR contact network mixes edge attachment and square closure in equal parts. It has the degree
+  law of the edge-attachment model and half its clustering.
+\item Clustering ranges from $0$ to $0.45$ across rule space at fixed $\gamma$. It is the network
+  property that records the position and angle of the cut.
+\end{itemize}

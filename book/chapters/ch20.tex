@@ -1,16 +1,147 @@
 % Chapter: A recipe for design
-% Sources: conclusions of P1, P2, C, B
+% Sources: conclusions of P1 (root manuscript.tex), P2 (beyond/manuscript), C (classes Letter),
+% B (bio/manuscript.tex); Chapters 1-19 of this book
 \chapter{A recipe for design}\label{ch:recipe}
 
+A division rule fixes four choices: which cell is cut, where the cut passes, at what angle, and
+with what split of the area. The preceding chapters followed these choices through the mathematics
+of the tessellation, the network of walls, the mechanics and waves of frameworks, and the walls of
+plant tissue. This chapter collects the results into one table. It reads natural patterns as
+recipes and shows how human designs can be written as recipes. It ends with the problems that
+remain open.
+
 \section{Which choices set which properties}
-\pending{Which choices set which properties.}
+
+Some properties are fixed for whole regions of rule space and cannot be designed. Others follow one
+choice closely and can be designed by it. Table~\ref{tab:recipe} sorts the results of the book in
+this way.
+
+\begin{table}[t]
+\centering\small
+\caption{What the choices of a division rule set. ``Fixed'' properties are the same across the
+stated region of rule space.}
+\label{tab:recipe}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.56\textwidth}@{}}
+\toprule
+property & set by\\
+\midrule
+law of cell areas & selection and split law only; fixed (uniform spacings) for area selection with
+uniform-point cuts, in any dimension (Ch.~\ref{ch:areas})\\
+mean corner number $\avg n=4$ & fixed for every T-junction rule in the plane (Ch.~\ref{ch:topology})\\
+mean crossed faces $\bar m$ in 3D & the dynamics; not fixed by topology (Ch.~\ref{ch:topology})\\
+host-age law $h/t\to U^d$ & fixed across the rules tested (Ch.~\ref{ch:lengths})\\
+contact law $p_k\sim k^{-3}$ ($k^{-5/2}$ for plates) & fixed by the hit rate per unit length and
+the dimension (Chs.~\ref{ch:rate}, \ref{ch:indist})\\
+corner cuts, triangles, clustering & position and angle; zero for rectangles, rare for Errera division
+(Chs.~\ref{ch:topology}, \ref{ch:clustering})\\
+tree balance and slivers & position: a centroid cut bounds the split in $[4/9,5/9]$
+(Ch.~\ref{ch:areas})\\
+long spans, elongation & angle: random angles elongate cells, cuts across the long axis keep them
+compact (Ch.~\ref{ch:lengths})\\
+order class & split ratio: Pisot ratios give Bragg peaks (Ch.~\ref{ch:order})\\
+alignment class & side rule: aligned gives $m\propto\Tcuts^{1/2}$, anti-aligned $m=1$
+(Ch.~\ref{ch:alignment})\\
+index and bandwidth & the long-span moment $\ell_*$ and density (Ch.~\ref{ch:six})\\
+stretching or bending & alignment class (Ch.~\ref{ch:stiffness})\\
+scalar waves on wires & order class; spin waves: order and alignment (Ch.~\ref{ch:waves})\\
+clustering of plant walls & junction mechanics after division (Ch.~\ref{ch:plants})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three lessons follow from the table.
+
+\paragraph{The network of walls is a weak witness.} The contact law, the mean degree and the
+host-age law are shared by every rule tested. They identify a pattern as a recursive division but
+say almost nothing about which one. Clustering is the exception. It records the corner cuts, and
+through them the position and angle choices.
+
+\paragraph{The physics follows the geometry, not the network.} The index of a framework follows the
+tail of long spans, which the angle sets through the cell shapes. Its stretching follows the
+straight lines that the side rule creates. Neither is recorded by the network of walls. The design
+variables of a framework are therefore choices of the rule that act on the geometry: the angle, the
+position and the side rule.
+
+\paragraph{Mechanics after division adds to the rule.} In plant tissue the division rule is Errera's,
+and by itself it would give almost no clustering. The junctions relax after division, and the relaxation
+creates the clustering that is measured. A pattern is a recipe followed by everything that happens to
+it afterwards.
 
 \section{Natural designs read as recipes}
-\pending{Natural designs read as recipes.}
+
+\paragraph{Crack patterns.} A drying layer divides its domains one at a time, across their long axis
+and close to their middle~\citep{bohn2005,bohn2005b}. In rule space this is a balanced rule:
+selection close to largest first, a cut near the centroid, perpendicular to the long axis. The
+domains have four sides on average, as every T-junction rule requires~\citep{bohn2005prl}. The recipe
+predicts compact domains, few corner cuts and little clustering in the network of cracks.
+
+\paragraph{Plant tissues.} A meristem follows an Errera-like rule with selection that rises steeply
+with cell size (Chapter~\ref{ch:plants}). Two measurements specify the recipe: the absence of corner
+cuts and the maturation of the tension of new walls. Without any parameter adjusted to flower
+meristems, the recipe gives the fraction of new walls that land on two walls already in contact.
+
+\paragraph{Leaf veins.} Veins keep the thickness hierarchy of recursive division and its nested loops
+(Chapter~\ref{ch:veins}). The available samples cannot identify the contact law, so the recipe is
+known only in part.
+
+\paragraph{The cytoskeleton.} The ventral actin network of cultured cells is a crossing mesh, not a
+recursive division. Chapter~\ref{ch:parallel} states what a cytoskeleton would need in order to follow
+the recipe: nucleation slow compared with growth across a cell, and stabilization of highly connected
+bundles.
 
 \section{Human designs written as recipes}
-\pending{Human designs written as recipes.}
+
+\paragraph{Index per density.} Scale-rich metamaterials use the SR rule~\citep{both2026}. Their
+random angles make elongated cells and long spans, which give a high refractive index at a given
+density, at the cost of a narrow band (Chapter~\ref{ch:six}).
+
+\paragraph{Bandwidth at a given index.} A balanced rule keeps the cells compact. It reaches the same
+index at a lower density with a wider band and more isotropic cells. The cut-angle family of
+Eq.~\eqref{eq:kappa} interpolates between the two, with the most isotropic cells in between.
+
+\paragraph{Order without stiffness.} A golden split with the anti-aligned side rule gives a
+quasicrystal with three cell shapes and Bragg peaks. In slender frameworks it is bending dominated,
+like a random foam (Chapter~\ref{ch:stiffness}). The same split with the aligned rule is stretch
+dominated. The compliance of a random foam is therefore available in an ordered, reproducible
+architecture, and the choice of side rule decides between compliance and stiffness.
+
+\paragraph{Three dimensions.} Plate and strut divisions are stretching dominated for every rule. The
+compact cells of balanced divisions keep the higher resonances (Chapter~\ref{ch:waves}).
+
+In each case the design reduces to a few discrete choices of the rule, plus a thickness law. The
+recipe is short, and it is reproducible from a seed.
 
 \section{Open problems}
-\pending{Open problems.}
 
+The four research texts behind this book end with open problems. The main ones are collected here.
+
+\begin{itemize}
+\item \emph{Beyond mean field.} Old walls receive a few per cent more hits than the mean-field rate per
+  unit length predicts. This sets the amplitude of the tail of the contact law, and it has no theory.
+\item \emph{Cell shapes.} The per-hit triangle probability rises from $0.41$ to $0.57$ with the degree,
+  and a fraction $0.048$ of closures goes through a link off the face. Both require the joint law of
+  cell shapes next to long walls. In three dimensions, $\bar m=4.577$ has no closed form for the same
+  reason.
+\item \emph{Orientation fields.} Coherent orientation fields give $\gamma\simeq2.4$--$2.5$. The
+  direction of the change follows from the length scalings, but not its value.
+\item \emph{Beams.} If a rod of radius $\lambda_t/2$ stops at first contact, self-consistency suggests
+  $\gamma=(3+\alpha)/(1+\alpha)$, so that thickness would tune the exponent. This is a conjecture.
+\item \emph{Paths.} The growth of the excess of fewest-turn paths with $\Tcuts$ is consistent with
+  both a log-quadratic law and a weak power law over the range studied.
+\item \emph{Alignment.} No proof yet shows that the anti-aligned rule never completes a spanning line.
+\item \emph{Rotational order.} Divisions with more than two cut directions are the route to rotational
+  order of the pinwheel type~\citep{radin1994}.
+\item \emph{Waves.} Elastic waves at wavelengths of the cell size, and band gaps above the band
+  edge~\citep{liu2000}, are a separate design problem, in which the broad span spectrum of a
+  scale-rich division may be an asset.
+\item \emph{Largest-first selection.} Cowan's conjecture that uniform splits of the largest interval
+  give scaled lengths uniform on $[0,2]$ is open~\citep{cowan2010}.
+\item \emph{Tissues.} The contact law of plant walls is predicted ($\gamma\simeq3$) but not observed,
+  because current films span about four cell cycles. The equal-tension relaxation that fits the
+  junction angles makes cells too regular, which points to a missing ingredient such as wall-specific
+  tensions or anisotropic growth.
+\end{itemize}
+
+Each of these problems is a question about one choice of the recipe. That is the use of the
+recipe view. It turns a pattern into a short list of choices, and it says which measurement tests
+each choice.

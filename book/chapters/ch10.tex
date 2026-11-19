@@ -1,22 +1,254 @@
 % Chapter: Local growth and the rate equation
-% Sources: P1 Secs. III, VIII; Krapivsky, Redner & Leyvraz 2000; LNG book distance.tex
+% Sources: P1 Sec. III (face-local rule, incidences, two counts, rate equation, sum rule, kernel test,
+% beyond mean field), Sec. VIII (3D counts, Eq. bd), Conclusions; lng/exp_kernel.py and
+% lng/results/kernel.txt; d3/NOTES.md Sec. 3; LNG book distance.tex (rate-equation calculation);
+% Krapivsky, Redner & Leyvraz 2000; Vazquez 2003; Kolossvary et al. 2016
+% Framing: preferential attachment is the mean-field outcome of local sampling, not a mechanism.
 \chapter{Local growth and the rate equation}\label{ch:rate}
 
+The contact network of the SR rule has a heavy-tailed degree law, $p_k\sim k^{-3}$. Heavy tails in
+growing networks are often explained by preferential attachment: new links are assumed to favour
+nodes that already have many. This chapter derives the degree law without that assumption. Each step
+of recursive division is a local rule, in which a new node joins two nodes on the boundary of one face.
+Counting how that rule samples the existing network gives an attachment rate that is linear in the
+degree, with a slope fixed by the mean number of sides of a cell. The rate equation then gives
+$p_k=12/[k(k+1)(k+2)]$ with no free parameter. Preferential attachment appears, but as the mean-field
+outcome of local sampling.
+
 \section{The face-local step}
-\pending{The face-local step.}
+
+In the contact network, one step of the SR rule reads as follows. Choose a face, a cell, with
+probability equal to its area. Choose the two sides of that face that the chord meets. Join the new
+node to the two walls that carry those sides (Fig.~\ref{fig:dual}c). The new node never links to a node
+outside the chosen face.
+
+This is a \emph{local rule}\index{local rule} in the sense of local network
+growth~\citep{vazquez2003,vazquezbook}. In a local rule a newcomer enters at one place in the network
+and links only to nodes near it. Here the faces of the division play the role of neighbourhoods. The
+rule is local in the network and local in space, and the two notions coincide because a face is both a
+cycle of the network and a region of the plane.
 
 \section{The attachment kernel}
-\pending{The attachment kernel.}
+
+Let $r_k$ be the rate at which a node of degree $k$ receives a link. In the scaling regime, $t\,r_k$
+depends on $k$ only, and we call it the \emph{attachment kernel}\index{attachment kernel}
+$\kappa(k)=t\,r_k$. The kernel follows from the rule by counting how a wall is reached.
+
+\paragraph{Incidences equal degree.} A wall with two interior ends borders exactly $k$ cells, one per
+link (Chapter~\ref{ch:lengths}). Each step creates two links and four incidences, so the total number of
+incidences is $4t$, in agreement with $\avg n=4$. This identity is exact.
+
+\paragraph{Count by incidences.} A uniform point selects a cell, and the chord ends on two of its sides.
+A wall is therefore reached through the cells it borders. If these are typical cells, each selected with
+probability $1/t$ on average, and each of the $\avg n$ sides of a cell receives one of the two ends with
+equal probability, then a wall of degree $k$ is hit at the rate
+\begin{equation}
+r_k=k\cdot\frac1t\cdot\frac{2}{\avg n}=\frac{k}{2t}.
+\label{eq:countinc}
+\end{equation}
+The more cells a wall borders, the more often a random point reaches it, and it borders one cell per
+link. The cells next to hubs are indeed typical: in units of the mean, their mean area is $1.04$ for
+walls with two contacts and $1.15$--$1.17$ for walls with $10\le k<160$ (\texttt{lng/exp\_void\_degree.py},
+$\Tcuts=10^5$, three realizations). Hubs border many typical cells, not large ones.
+
+\paragraph{Count by length.} A chord end lands on the structure at a point that is, in mean field,
+uniform per unit length. Two ends land per step on the total length $L(t)=c_L\sqrt t$
+(Eq.~\eqref{eq:Lt}), so wall $i$ is hit at the rate $2\ell_i/L(t)$. Integrating from its birth,
+\begin{equation}
+k_i-2=\frac{4\ell_i}{c_L}\left(\sqrt t-\sqrt i\right)=2x_i\left(\sqrt{t/i}-1\right),
+\label{eq:kl}
+\end{equation}
+where $x_i=\ell_i/\avg{\ell_i}$ is the birth length relative to its cohort mean and $4c_\ell/c_L=2$.
+This is the ``more opportunities to be hit'' argument of \citet{both2026}, made quantitative.
+Differentiating and eliminating $\sqrt{t/i}$ gives $\dd k_i/\dd t=(k_i-2+2x_i)/2t$. In mean field,
+$x_i\to1$, this is $k_i/2t$ again. The walls that have collected many links are the long ones.
+
+\paragraph{The kernel.} Both counts give an attachment rate linear in the degree,
+\begin{equation}
+\kappa(k)=a+bk,\qquad b=\frac{2}{\avg n}=\frac12,\qquad a=0,
+\label{eq:kernel}
+\end{equation}
+exact within mean field because $\avg n=4$ is exact (Proposition~\ref{prop:n4}). Preferential
+attachment is thus the mean-field outcome of local sampling~\citep{vazquez2003,vazquezbook}. A rule
+that samples the network through faces reaches a node in proportion to the number of faces it bounds,
+which is its degree. The spatial preferential attachment of \citet{both2026} is the count by length.
+Neither count assumes that degree attracts links. Degree is how the structure is sampled.
 
 \section{The rate equation and its solution}
-\pending{The rate equation and its solution.}
 
-\section{Dimension d}
-\pending{Dimension d.}
+The rate equation approach~\citep{krapivsky2000} turns a kernel into a degree law. Let $n_k(t)$ be the
+expected number of nodes of degree $k$ after $t$ steps, and $q_k$ the probability that the newcomer
+makes $k$ links at birth. In two dimensions $q_k=\delta_{k,2}$. One step changes $n_k$ by the nodes
+that enter degree $k$ from $k-1$, the nodes that leave it for $k+1$, and the newcomer:
+\begin{equation}
+n_k(t+1)=n_k(t)+\frac{a+b(k-1)}{t}\,n_{k-1}(t)-\frac{a+bk}{t}\,n_k(t)+q_k .
+\label{eq:rate}
+\end{equation}
+This is mean field: the expectation after a step is computed from the expectations before it. In the
+stationary regime the shape of the distribution is fixed and only its size grows, $n_k(t)=t\,p_k$.
+Substituting and cancelling one power of $t$ gives a recursion in $k$ alone,
+\begin{equation}
+p_k=\frac{[a+b(k-1)]\,p_{k-1}+q_k}{1+a+bk}.
+\label{eq:rec}
+\end{equation}
+For a single birth degree $o$, $q_k=\delta_{k,o}$, the recursion unrolls into a ratio of Gamma functions,
+\begin{equation}
+p_k=\frac1b\,\frac{\Gamma(o+\nu)}{\Gamma(o+\eta)}\,\frac{\Gamma(k+\eta)}{\Gamma(k+1+\nu)},
+\qquad\eta=\frac ab,\quad\nu=\frac{1+a}{b},
+\label{eq:gammaratio}
+\end{equation}
+which can be checked by induction. For $k\gg\max(\eta,\nu)$ the ratio behaves as $k^{\eta-\nu-1}$, a
+power law with
+\begin{equation}
+\gamma=1+\frac1b .
+\label{eq:gammab}
+\end{equation}
+Only the slope $b$ sets the exponent.
 
-\section{Preferential attachment as a mean-field outcome}
-\pending{Preferential attachment as a mean-field outcome.}
+\paragraph{The sum rule.} The constants are not independent. Every hit adds one link, so the rates
+summed over all nodes equal the mean number $\avg o$ of links made per step. With $\avg k=2\avg o$,
+$\sum_k(a+bk)p_k=a+b\avg k=\avg o$, that is,
+\begin{equation}
+a=\avg o\,(1-2b).
+\label{eq:sumrule}
+\end{equation}
+In two dimensions $\avg o=2$ and $b=1/2$, so the sum rule gives $a=0$, the value of
+Eq.~\eqref{eq:kernel}. With $o=2$, $\eta=0$ and $\nu=2$, Eq.~\eqref{eq:gammaratio} becomes
+\begin{equation}
+p_k=\frac{12}{k(k+1)(k+2)},\qquad\Prob(k'\ge k)=\frac{6}{k(k+1)},
+\label{eq:pk}
+\end{equation}
+and $\gamma=3$. The distribution has no free parameter. The amplitude of the tail,
+$K^2\Prob(k\ge K)\to6$, is fixed along with the exponent.
+
+\paragraph{Test against the growth history.} The kernel can be measured directly. With $H_k$ the number
+of hits on nodes of degree $k$ during $t\in[\Tcuts/10,\Tcuts]$ and $n_k(t)$ tracked at every step, the
+estimator $\kappa(k)=H_k/\sum_tn_k(t)/t$ gives $t\,r_k$. At $\Tcuts=10^6$, three realizations, a linear
+fit for $k\le200$ gives
+\begin{equation}
+\kappa(k)=-0.006+0.502\,k,
+\end{equation}
+with intercepts from $-0.002$ to $-0.008$ over realizations (Fig.~\ref{fig:degree}a; results in
+\texttt{lng/results/kernel.txt}). The stationary solution of Eq.~\eqref{eq:rec}
+with the deduced constants matches the simulated distribution with no fitted parameter
+(Fig.~\ref{fig:degree}b). The ratio of the simulated to the predicted complementary distribution is
+$1.014$ at $K=8$, $0.998$ at $K=32$ and $0.960$ at $K=256$. The mean degree of the cohort born at $i$
+falls as $i^{-\beta}$ with $\beta=0.50$--$0.51$, as $k_i\propto(t/i)^b$ requires.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/p2_degree.pdf}
+\caption{Degrees and clustering of the SR contact network. (A) Attachment kernel measured from the
+growth history, $\kappa(k)/k$, in two dimensions ($\Tcuts=10^6$) and for plates in three dimensions
+($\Tcuts=2\times10^6$). Lines: deduced kernels, $\kappa=k/2$ and $\kappa=-\avg o/3+2k/3$. (B) Degree
+distributions (symbols) and the stationary solution of the rate equation with the deduced constants
+(lines); no parameter is fitted. (C) Clustering spectrum, $\Tcuts=10^5$, with Eq.~\eqref{eq:ck}.
+(D) Mean neighbour degree; the dashed line is $\ln\Tcuts$. From \citet{vazquez2026sr}.}
+\label{fig:degree}
+\end{figure}
 
 \section{Length as a birth attribute}
-\pending{Length as a birth attribute.}
 
+The rate equation describes the population. The count by length also describes the individual wall. A
+wall is hit at a rate set by its birth length, $x_i/\sqrt{it}$, and not by the links it has accumulated.
+Being hit cuts a side in two but adds no length. If the count by length is right, the degree of a wall is
+a Poisson count of hits whose mean is set by its length and age, Eq.~\eqref{eq:kl}, with no memory of
+earlier hits. Three tests confirm this~\citep{vazquez2026sr}.
+
+\begin{enumerate}
+\item \emph{Prediction per wall.} Equation~\eqref{eq:kl} predicts the degree of each wall with mean
+  ratio $1.006$ and correlation $0.95$.
+\item \emph{Dispersion.} In bins of the predicted mean $\mu_i$ that double from $[2,4)$ to $[64,128)$, the
+  dispersion $D=\avg{(k_i-2-\mu_i)^2}/\avg{\mu_i}$ lies between $0.92$ and $1.38$, close to the Poisson
+  value~$1$ ($\Tcuts=10^5$, three realizations).
+\item \emph{No reinforcement.} Hits received during $[i,2i)$ and during $[2i,\Tcuts)$, each taken
+  relative to Eq.~\eqref{eq:kl}, are uncorrelated, overall ($r=-0.027$ to $0.045$) and for the oldest
+  walls with $\mu_i>16$ ($r=-0.017$ to $0.094$).
+\end{enumerate}
+
+A topological surrogate makes the contrast explicit (Chapter~\ref{ch:paths}). It selects the sides of a
+face uniformly and has the same kernel, $b=1/2$, by construction. There, each hit adds an incidence and
+raises the future rate of the node. The same tests give a variance $10$ to $91$ times the mean at fixed
+age and an early--late correlation of $0.46$--$0.50$. The geometry thus realizes the mean-field kernel
+without reinforcement. Length plays the role of a fitness fixed at birth~\citep{bianconi2001}, but only
+for the degree. The targets are still confined to one face, which is what produces the clustering of
+Chapter~\ref{ch:clustering}. A fitness rule with targets drawn from the whole network would not.
+
+\paragraph{The amplitude of the tail.} The length weighting leaves $b$ and $\gamma$ unchanged but sets
+the amplitude. At $\Tcuts=10^6$, five realizations, $K^2\Prob(k\ge K)=5.78\pm0.02$, $5.75\pm0.03$ and
+$5.75\pm0.06$ at $K=32$, $64$ and $128$, about $3\%$ below the values $6K/(K+1)$ of Eq.~\eqref{eq:pk}.
+Drawing each degree as $2$ plus a Poisson variable with the mean of Eq.~\eqref{eq:kl}, multiplied by the
+measured ratio of received to predicted hits, reproduces this ($5.70$--$5.78$). Old walls receive about
+$2\%$ more hits than the mean-field rate $2/L(t)$ per unit length. There is no theory of this
+correction.
+
+\section{Dimension \texorpdfstring{$d$}{d}}
+
+With plates in three dimensions, the two counts no longer agree, and the measured kernel decides between
+them~\citep{vazquez2026sr}. A new plate meets $m$ existing plates, and away from the walls of the cube
+the mean number of links made at birth is $\avg o=\bar m$. Including plates that meet the walls,
+$\avg o=4.538$ (\texttt{lng/results/kernel.txt}).
+
+\paragraph{Count by incidences.} A new plate creates $2+\avg o$ incidences and hands out $\avg o$ links.
+If every incidence were equally likely to be hit, then $b=\avg o/(2+\avg o)=0.694$ and
+$\gamma=2+2/\avg o=2.44$.
+
+\paragraph{Count by area.} A plate is hit at a rate proportional to its area, which is fixed at birth,
+$S_i=c_Sx_ii^{-2/3}$ with $c_S=1.23$ (Proposition~\ref{prop:sizelaw}). With a rate per unit area
+$\avg o/2A(t)$ on each side and total area $A(t)=3c_St^{1/3}$,
+\begin{equation}
+k_i=o_i+\frac{\avg o}{2}\,x_i\Big[\Big(\frac ti\Big)^{2/3}-1\Big].
+\label{eq:k3d}
+\end{equation}
+Differentiating gives $\dd k_i/\dd t=\tfrac23(k_i-\avg o/2)/t$ in mean field. The rate is linear in $k$
+with $b=2/3$ and a negative constant $a=-\avg o/3$, which satisfies the sum rule~\eqref{eq:sumrule}.
+The rate equation applies unchanged, with $q_k$ the distribution of the number of plates met at birth,
+and gives $\gamma=5/2$.
+
+\begin{proposition}\label{prop:bd}
+In $d$ dimensions, with cells selected by volume and sizes fixed at birth, the count by measure gives
+\begin{equation}
+b=\frac{d-1}{d},\qquad a=-\frac{d-2}{d}\,\avg o,\qquad\gamma=\frac{2d-1}{d-1}.
+\label{eq:bd}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The wall born at $i$ has $(d-1)$-dimensional measure $\propto i^{-(d-1)/d}$, because cell volumes scale
+as $1/t$. The total measure grows as $t^{1/d}$, so the hits received from $i$ to $t$ grow as
+$(t/i)^{(d-1)/d}$, which gives $b=(d-1)/d$. The sum rule then fixes $a$, and $\gamma=1+1/b$.
+\end{proof}
+
+These are the exponents of random Apollonian networks in $d$ dimensions~\citep{kolossvary2016}. The
+slope $b$ is exact within mean field. The constant $a$ carries the one number that cannot be deduced, the
+mean $\avg o$. The two counts agree in two dimensions only because $m/(2+m)=(d-1)/d$ when $m=2$.
+
+\paragraph{The measured kernel selects the count by area.} At $\Tcuts=2\times10^6$, three realizations,
+a linear fit for $k\le200$ gives $\kappa(k)=-1.477+0.660\,k$. The deduced kernel with $\avg o=4.538$ is
+$-1.513+0.667\,k$ (\texttt{lng/results/kernel.txt}; Fig.~\ref{fig:degree}a). The stationary solution with
+these constants and the measured $q_k$ matches the simulated distribution. The count by incidences fails
+because the faces of a plate are not typical. An old plate is tiled by faces of linear size $t^{-1/3}$,
+so its number of faces grows as $t^{2/3}$, more slowly than the $t^{0.694}$ that uniform hitting per
+incidence requires. The faces of a fixed old plate grow as $t^{0.663\text{--}0.668}$
+(\texttt{d3/exp\_degree.py}).
+
+Beyond mean field the picture is the same as in two dimensions. Equation~\eqref{eq:k3d} predicts the
+hits received by each plate with ratio $1.015$ and correlation $0.99$. At fixed age the hits scale with
+birth area with elasticity $0.94$--$0.95$. Hits in $(i,2i]$ barely predict hits in $(2i,\Tcuts]$ at fixed
+area, with a log--log slope of $0.025$--$0.030$ against $0.55$ in the incidence surrogate
+(\texttt{d3/exp\_mechanism.py}). The maximum-likelihood exponent of all plates is $2.48$--$2.51$ for
+$k_{\min}=80$--$640$. Three-dimensional SR divisions therefore have $\gamma=5/2$.
+
+\section{Summary}
+
+\begin{itemize}
+\item One step of recursive division is a face-local rule: the new node joins two nodes on the boundary
+  of one face.
+\item A wall borders as many cells as it has contacts, so face-local sampling gives the kernel
+  $\kappa=a+bk$ with $b=2/\avg n=1/2$, and the sum rule gives $a=0$.
+\item The rate equation gives $p_k=12/[k(k+1)(k+2)]$ with no free parameter, and the measured kernel is
+  $-0.006+0.502\,k$.
+\item Preferential attachment is the mean-field outcome of this local sampling. Beyond mean field the
+  degree is a Poisson count of hits set by birth length and age, without reinforcement.
+\item In $d$ dimensions $b=(d-1)/d$, and plates in three dimensions have $\gamma=5/2$.
+\end{itemize}

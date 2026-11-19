@@ -305,3 +305,8 @@ reading, the depth law and the host-age law are the book's additions; credit the
 - 2026-11-19: Chs. 6 (order) and 7 (alignment) drafted from C Letter + supplement; Meyer-set
   argument given as a proof sketch (Prop. 6.2); anti-aligned m = 1 stated as observation.
 - 2026-11-19: Ch. 8 (parallel, continuous time, turnover) drafted; Part I complete.
+- 2026-11-19: Parts II–IV (Chs. 9–19), Ch. 20 and Apps. A–C drafted (Parts II–IV and appendices by parallel
+  agents, merged and checked); full draft 203 pp, no undefined references. Errera section label sec:errera;
+  Ch. 4 notes that tissue side counts are neighbour counts (mean ≈ 6). Open: redraw copied figures at the
+  book measure; numbers in Parts II–IV taken from paper texts, spot-check against results/ files; check
+  van Lieshout, Møller–Stoyan, Voss et al. bib details; index entries are sparse.

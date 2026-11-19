@@ -1,13 +1,147 @@
 % Chapter: What the network cannot tell apart
-% Sources: P2 Sec. IV; P1 Sec. IX; B 'Contact law and clustering'
+% Sources: P2 Sec. IV (properties shared by all rules, measured kernels per rule, h/t moments, Fig. 2,
+% Table I); P1 Sec. IX (energy law identifiability); C "Network description"; B "Contact law and
+% clustering", "Partitioning rules", S1 Appendix Table A
 \chapter{What the network cannot tell apart}\label{ch:indist}
 
+Part~\ref{part:network} has derived the laws of the contact network for the SR rule. This chapter collects
+them across rule space and sorts them into two groups. The first group holds for every rule with T
+junctions: the mean degree, the attachment kernel and its exponent, and the host-age law. These cannot
+distinguish one division from another. The second group changes from rule to rule, and clustering is the
+clearest member. The chapter ends with what a network can and cannot reveal about the rule that grew it.
+
 \section{Properties shared by all rules}
-\pending{Properties shared by all rules.}
+
+Several properties follow from the T-junction geometry alone and are the same for every rule. They were
+derived for the SR rule in Chapters~\ref{ch:topology} to~\ref{ch:rate}. For the other five rules of
+Table~\ref{tab:six} they have been checked numerically~\citep{vazquez2026div}.
+
+\paragraph{Mean corner number and mean degree.} A T junction is a straight angle for the cell across the
+bar, so the corner number of a cell is fixed at birth and $\avg n=4$ for every rule
+(Proposition~\ref{prop:n4}). Each wall has two ends, so the mean degree tends to four. The measured values
+are $3.91$--$3.95$, the deficit coming from ends on the frame of the window.
+
+\paragraph{The kernel and the exponent.} A new wall ends on two sides of the cell it cuts, and the hit rate
+of a wall is proportional to the number of cell sides it carries, which equals its degree. This gives the
+linear kernel $\kappa(k)=a+bk$ with $b=1/2$ (Chapter~\ref{ch:rate}). The measured kernel, $t$ times the hit
+rate of a wall of degree $k$ for steps $t>2000$ and $2\le k\le20$, has
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & SR & uniform & rect & centroid & balanced\\
+\midrule
+$b$ & 0.48 & 0.48 & 0.50 & 0.49 & 0.47\\
+\bottomrule
+\end{tabular}
+\end{center}
+with $|a|\le0.16$ in every case. For \emph{balanced} the kernel is flat up to $k=4$, because a cut across
+the long axis avoids the short sides of a cell. The \emph{regular} rule cuts its cells generation by
+generation, and its kernel is not stationary in time.
+
+What is shared is the exponent, not the whole distribution. In every case $K^2\Prob(k\ge K)$ is flat between
+$K=8$ and $128$, so $\gamma=3$, with an amplitude of $3.2$--$6.1$ against $6$ for the SR law
+(Fig.~\ref{fig:mappings}b). The \emph{balanced} rule lies lowest, near $4$. The split-law rules of
+Chapter~\ref{ch:order} follow the same law for every side rule: $K^2\Prob(k\ge K)$ varies by less than a
+factor of $2.5$ over $K=4$--$96$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figs/p2_mappings.pdf}
+\caption{Network mappings of the six rules, $\Tcuts=2\times10^4$, four realizations. (A) Area fraction $f$ of
+the smaller daughter at each split; dotted line, $f=4/9$. (B) Degree law, $K^2\Prob(k\ge K)$; dotted line, the
+asymptote $6$ of $p_k=12/[k(k+1)(k+2)]$. (C) Distribution of the cell elongation $e$. From
+\citet{vazquez2026div}.}
+\label{fig:mappings}
+\end{figure}
+
+\paragraph{The host-age law.} The birth index $h$ of the wall hit by the new wall $t$ follows $h/t\to U^2$
+(Proposition~\ref{prop:hostage}). The moments $\avg{(h/t)^a}$ for $a=1/4$, $1/2$ and $1$ lie within $0.06$
+of $2/3$, $1/2$ and $1/3$ for every rule.
+
+\paragraph{Distances.} Mean fewest-turn distances are $7.1$--$8.3$ for all six rules at
+$\Tcuts=2\times10^4$.
+
+These properties are shared, so they cannot explain why the materials built on different rules behave
+differently (Part~\ref{part:physics}).
 
 \section{Clustering separates rules}
-\pending{Clustering separates rules.}
+
+Clustering is the network property that changes across rule space (Table~\ref{tab:clustering}). It ranges
+from $0$ for rectangle rules to $0.45$ for equally likely selection, while the exponent stays between
+$2.87$ and $3.06$. The four sequential rules compared in the plant-tissue study make the point in
+Table~\ref{tab:fourrules}. All four have the same exponent within the bias of the estimator. Their clustering
+differs by almost an order of magnitude, because a balanced cut through the center rarely joins two
+adjacent sides.
+
+\begin{table}[t]
+\centering\small
+\caption{Contact networks of four sequential rules, $\Tcuts=2\times10^4$ (\texttt{bio/model/percell.py},
+\texttt{bio/results/percell.txt}). $\gamma$: maximum-likelihood exponent for $k\ge10$; $\Prob(k\ge16)$:
+complementary distribution; $\mathrm{sd}(\ln\ell)$: standard deviation of log wall length.}
+\label{tab:fourrules}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+rule & $\gamma$ & $k_{\max}$ & $\Prob(k\ge16)$ & $\avg C$ & $\mathrm{sd}(\ln\ell)$\\
+\midrule
+area, random cut & 2.90 & 257 & 0.022 & 0.380 & 0.86\\
+uniform, random cut & 2.89 & 184 & 0.021 & 0.448 & 3.33\\
+centroid, random angle & 2.90 & 279 & 0.021 & 0.280 & 0.69\\
+centroid, $\perp$ long axis & 3.06 & 263 & 0.018 & 0.055 & 0.59\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Clustering has a direct geometric reading. A new wall closes a triangle when it cuts a corner, and the
+mean clustering and the spectrum $C(k)\simeq2p/k$ measure how often that happens
+(Chapter~\ref{ch:clustering}). A measurement of clustering is therefore a measurement of the corner-cut
+probability of the rule. Part~\ref{part:biology} uses exactly this reading. In plant tissue, the division
+rule is observed as an absence of corner cuts, and the clustering of the contact network then records what
+happens to the walls after division (Chapter~\ref{ch:plants}).
+
+\section{What the network does not record}
+
+Some differences between rules are invisible in the contact network.
+
+\paragraph{Alignment.} A wall that continues another across a host and a wall that ends on the host without
+meeting a stem from the other side make the same two links. The contact network therefore does not record
+X-crossings, and it does not see the alignment classes of Chapter~\ref{ch:alignment}. Aligned and anti-aligned
+golden divisions have the same degree law and the same zero clustering, although one is threaded by
+$m\propto\Tcuts^{1/2}$ spanning lines and the other by one.
+
+\paragraph{The cell tree.} The area hierarchy of the cell tree differs strongly between rules. The mean
+smaller-daughter fraction is $0.25$ for SR, \emph{uniform} and \emph{rect} and $0.47$--$0.49$ for the centroid
+rules, and the leaf-depth variance falls from $15$--$16$ to $0.2$--$0.9$ (Chapter~\ref{ch:areas};
+Fig.~\ref{fig:mappings}a). None of this changes the degree law.
+
+\paragraph{Cell shapes and spans.} The elongation of the cells and the tail of long spans differ by orders of
+magnitude across the six rules (Table~\ref{tab:spans}; Fig.~\ref{fig:mappings}c). They are properties of the
+frame graph, not of the contact network.
+
+\paragraph{Degree, length and age.} Within one rule, the degree of a wall is slaved to its length and its age
+(Eq.~\eqref{eq:kl}). In scale-rich metamaterials the thickness is a function of birth order,
+$\lambda_t=\lambda_0t^{-\alpha}$, so degree, length and thickness are all statistically fixed by age. A
+per-wall law written in degree can be rewritten in length with equal accuracy. The energy law reported for
+scale-rich metamaterials is an example, and Chapter~\ref{ch:frameworks} shows that cohort scaling alone
+cannot separate degree from length or age~\citep{vazquez2026sr}. The network adds information beyond age
+only where the rule breaks the proportionality between hit rate and length, as orientation fields do
+(Chapter~\ref{ch:paths}), or where the dimension changes $b$ (Proposition~\ref{prop:bd}).
 
 \section{Reading a rule from a network}
-\pending{Reading a rule from a network.}
 
+These results give a short procedure for reading a division rule from its contact network, and they mark its
+limits.
+\begin{enumerate}
+\item \emph{Check the class.} A degree law with $\gamma\simeq3$ in two dimensions, or $5/2$ for plates in three,
+  a linear kernel with $b=(d-1)/d$, and the host-age law $h/t\to U^d$ are consistent with recursive division.
+  They do not identify the rule. Parallel growth, turnover and orientation fields leave signatures in the tail
+  (Chapters~\ref{ch:parallel} and~\ref{ch:paths}).
+\item \emph{Measure clustering.} The mean clustering and $C(k)$ estimate the corner-cut probability, which
+  records the position and angle of the cut. Clustering near zero points to rectangle rules or to cuts across
+  the long axis; clustering near $0.4$ points to random cuts.
+\item \emph{Use geometry for the rest.} The selection and split laws are read from the cell tree, the cell
+  shapes and span tails from the frame graph, and alignment from the straight lines of walls. Each requires the
+  geometry, not only the network.
+\end{enumerate}
+The contact network records how new walls sample old ones. That sampling is the same across rule space up to
+one event, the corner cut. Everything else that distinguishes rules lives in the geometry, and
+Part~\ref{part:physics} shows that the geometry is what decides the physics.

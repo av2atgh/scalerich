@@ -1,9 +1,34 @@
-\begin{thebibliography}{42}
+\begin{thebibliography}{109}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aguzzi et~al.(2022)Aguzzi, Kanellopoulos, Wiltshaw, Craster, Chatzi,
+  and Colombi]{aguzzi2022}
+Giulia Aguzzi, Constantinos Kanellopoulos, Richard Wiltshaw, Richard~V.
+  Craster, Eleni~N. Chatzi, and Andrea Colombi.
+\newblock Octet lattice-based plate for elastic wave control.
+\newblock \emph{Scientific Reports}, 12:\penalty0 624, 2022.
+\newblock \doi{10.1038/s41598-022-04900-0}.
+
+\bibitem[Alexander(1983)]{alexander1983}
+S.~Alexander.
+\newblock Superconductivity of networks. {A} percolation approach to the
+  effects of disorder.
+\newblock \emph{Phys. Rev. B}, 27:\penalty0 1541--1557, 1983.
+\newblock \doi{10.1103/PhysRevB.27.1541}.
+
+\bibitem[Andrade et~al.(2005)Andrade, Herrmann, Andrade, and
+  da~Silva]{andrade2005}
+Jos{\'e}~S. Andrade, Hans~J. Herrmann, Roberto F.~S. Andrade, and Luciano~R.
+  da~Silva.
+\newblock Apollonian networks: Simultaneously scale-free, small world,
+  euclidean, space filling, and with matching graphs.
+\newblock \emph{Physical Review Letters}, 94\penalty0 (1):\penalty0 018702,
+  2005.
+\newblock \doi{10.1103/PhysRevLett.94.018702}.
 
 \bibitem[Andresen et~al.(2013)Andresen, Hansen, Le~Goc, Davy, and
   Hope]{andresen2013}
@@ -13,11 +38,38 @@ Christian~Andr{\'e} Andresen, Alex Hansen, Romain Le~Goc, Philippe Davy, and
 \newblock \emph{Frontiers in Physics}, 1:\penalty0 7, 2013.
 \newblock \doi{10.3389/fphy.2013.00007}.
 
+\bibitem[Auld(1973)]{auld1973}
+B.~A. Auld.
+\newblock \emph{Acoustic Fields and Waves in Solids}.
+\newblock Wiley, New York, 1973.
+
 \bibitem[Baake and Grimm(2013)]{baake2013}
 Michael Baake and Uwe Grimm.
 \newblock \emph{Aperiodic Order, Vol. 1: A Mathematical Invitation}.
 \newblock Cambridge University Press, Cambridge, 2013.
 \newblock \doi{10.1017/CBO9781139025256}.
+
+\bibitem[Behrooz et~al.(1986)Behrooz, Burns, Deckman, Levine, Whitehead, and
+  Chaikin]{behrooz1986}
+A.~Behrooz, M.~J. Burns, H.~Deckman, D.~Levine, B.~Whitehead, and P.~M.
+  Chaikin.
+\newblock Flux quantization on quasicrystalline networks.
+\newblock \emph{Phys. Rev. Lett.}, 57:\penalty0 368--371, 1986.
+\newblock \doi{10.1103/PhysRevLett.57.368}.
+
+\bibitem[Bellissard et~al.(1992)Bellissard, Bovier, and Ghez]{bellissard1992}
+J.~Bellissard, A.~Bovier, and J.-M. Ghez.
+\newblock Gap labelling theorems for one dimensional discrete {S}chr{\"o}dinger
+  operators.
+\newblock \emph{Rev. Math. Phys.}, 4:\penalty0 1--37, 1992.
+\newblock \doi{10.1142/S0129055X92000029}.
+
+\bibitem[Berger et~al.(2017)Berger, Wadley, and McMeeking]{berger2017}
+J.~B. Berger, H.~N.~G. Wadley, and R.~M. McMeeking.
+\newblock Mechanical metamaterials at the theoretical limit of isotropic
+  elastic stiffness.
+\newblock \emph{Nature}, 543:\penalty0 533--537, 2017.
+\newblock \doi{10.1038/nature21075}.
 
 \bibitem[Besson and Dumais(2011)]{besson2011}
 S{\'e}bastien Besson and Jacques Dumais.
@@ -25,6 +77,31 @@ S{\'e}bastien Besson and Jacques Dumais.
 \newblock \emph{Proceedings of the National Academy of Sciences USA},
   108:\penalty0 6294--6299, 2011.
 \newblock \doi{10.1073/pnas.1011866108}.
+
+\bibitem[Bianconi and Barab{\'a}si(2001)]{bianconi2001}
+G.~Bianconi and A.-L. Barab{\'a}si.
+\newblock Competition and multiscaling in evolving networks.
+\newblock \emph{Europhysics Letters}, 54\penalty0 (4):\penalty0 436--442, 2001.
+\newblock \doi{10.1209/epl/i2001-00260-6}.
+
+\bibitem[Blonder et~al.(2020)Blonder, Both, Jodra, Xu, Fricker, Matos, Majalap,
+  Burslem, Teh, and Malhi]{blonder2020}
+Benjamin Blonder, Sabine Both, Miguel Jodra, Hao Xu, Mark Fricker, Ilaine~S.
+  Matos, Noreen Majalap, David F. R.~P. Burslem, Yit~Arn Teh, and Yadvinder
+  Malhi.
+\newblock Linking functional traits to multiscale statistics of leaf venation
+  networks.
+\newblock \emph{New Phytologist}, 228:\penalty0 1796--1810, 2020.
+\newblock \doi{10.1111/nph.16830}.
+
+\bibitem[Bohn et~al.(2002)Bohn, Andreotti, Douady, Munzinger, and
+  Couder]{bohn2002}
+Steffen Bohn, Bruno Andreotti, St{\'e}phane Douady, Jerome Munzinger, and Yves
+  Couder.
+\newblock Constitutive property of the local organization of leaf venation
+  networks.
+\newblock \emph{Physical Review E}, 65:\penalty0 061914, 2002.
+\newblock \doi{10.1103/PhysRevE.65.061914}.
 
 \bibitem[Bohn et~al.(2005{\natexlab{a}})Bohn, Douady, and Couder]{bohn2005prl}
 Steffen Bohn, St{\'e}phane Douady, and Yves Couder.
@@ -51,6 +128,12 @@ Steffen Bohn, Jonathan Platkiewicz, Bruno Andreotti, Mokhtar Adda-Bedia, and
   2005{\natexlab{c}}.
 \newblock \doi{10.1103/PhysRevE.71.046215}.
 
+\bibitem[Bolker and Crapo(1979)]{bolker1979}
+Ethan~D. Bolker and Henry Crapo.
+\newblock Bracing rectangular frameworks. {I}.
+\newblock \emph{SIAM J. Appl. Math.}, 36:\penalty0 473, 1979.
+\newblock \doi{10.1137/0136036}.
+
 \bibitem[Bombieri and Taylor(1986)]{bombieri1986}
 E.~Bombieri and J.~E. Taylor.
 \newblock Which distributions of matter diffract? {A}n initial investigation.
@@ -64,6 +147,33 @@ Csaba Both, Andrew Yen-Jong Chen, Ting-Ting Gao, Niek Mooij, Mohammad Charara,
 \newblock Scale-rich network-based metamaterials.
 \newblock \emph{Nature}, 659:\penalty0 345, 2026.
 \newblock \doi{10.1038/s41586-026-11191-2}.
+
+\bibitem[Broedersz and MacKintosh(2014)]{broedersz2014}
+Chase~P. Broedersz and Fred~C. MacKintosh.
+\newblock Modeling semiflexible polymer networks.
+\newblock \emph{Reviews of Modern Physics}, 86:\penalty0 995--1036, 2014.
+\newblock \doi{10.1103/RevModPhys.86.995}.
+
+\bibitem[Clauset et~al.(2009)Clauset, Shalizi, and Newman]{clauset2009}
+Aaron Clauset, Cosma~Rohilla Shalizi, and M.~E.~J. Newman.
+\newblock Power-law distributions in empirical data.
+\newblock \emph{SIAM Review}, 51\penalty0 (4):\penalty0 661--703, 2009.
+\newblock \doi{10.1137/070710111}.
+
+\bibitem[Connelly(1993)]{connelly1993}
+Robert Connelly.
+\newblock Rigidity.
+\newblock In P.~M. Gruber and J.~M. Wills, editors, \emph{Handbook of Convex
+  Geometry}, volume~A, pages 223--271. North-Holland, Amsterdam, 1993.
+\newblock \doi{10.1016/B978-0-444-89596-7.50012-2}.
+
+\bibitem[Couder et~al.(2002)Couder, Pauchard, Allain, Adda-Bedia, and
+  Douady]{couder2002}
+Yves Couder, Ludovic Pauchard, Catherine Allain, Mokhtar Adda-Bedia, and
+  St{\'e}phane Douady.
+\newblock The leaf venation as formed in a tensorial field.
+\newblock \emph{European Physical Journal B}, 28:\penalty0 135--138, 2002.
+\newblock \doi{10.1140/epjb/e2002-00211-1}.
 
 \bibitem[Cowan(2010)]{cowan2010}
 Richard Cowan.
@@ -88,15 +198,68 @@ Richard Cowan and Christoph Th{\"a}le.
 \newblock \emph{Image Analysis \& Stereology}, 33:\penalty0 39--54, 2014.
 \newblock \doi{10.5566/ias.v33.p39-54}.
 
+\bibitem[de~Gennes(1981)]{degennes1981}
+P.~G. de~Gennes.
+\newblock Champ critique d'une boucle supraconductrice ramifi{\'e}e.
+\newblock \emph{C. R. Acad. Sci. Paris, S{\'e}r. II}, 292:\penalty0 279, 1981.
+
+\bibitem[Deshpande et~al.(2001)Deshpande, Ashby, and Fleck]{deshpande2001}
+V.~S. Deshpande, M.~F. Ashby, and N.~A. Fleck.
+\newblock Foam topology: bending versus stretching dominated architectures.
+\newblock \emph{Acta Materialia}, 49:\penalty0 1035--1040, 2001.
+\newblock \doi{10.1016/S1359-6454(00)00379-7}.
+
 \bibitem[Devroye(1986)]{devroye1986}
 Luc Devroye.
 \newblock A note on the height of binary search trees.
 \newblock \emph{Journal of the ACM}, 33\penalty0 (3):\penalty0 489--498, 1986.
 
+\bibitem[Dorogovtsev et~al.(2001)Dorogovtsev, Mendes, and
+  Samukhin]{dorogovtsev2001}
+S.~N. Dorogovtsev, J.~F.~F. Mendes, and A.~N. Samukhin.
+\newblock Size-dependent degree distribution of a scale-free growing network.
+\newblock \emph{Physical Review E}, 63\penalty0 (6):\penalty0 062101, 2001.
+\newblock \doi{10.1103/PhysRevE.63.062101}.
+
+\bibitem[Dorogovtsev et~al.(2002)Dorogovtsev, Goltsev, and
+  Mendes]{dorogovtsevgoltsev2002}
+S.~N. Dorogovtsev, A.~V. Goltsev, and J.~F.~F. Mendes.
+\newblock Pseudofractal scale-free web.
+\newblock \emph{Physical Review E}, 65\penalty0 (6):\penalty0 066122, 2002.
+\newblock \doi{10.1103/PhysRevE.65.066122}.
+
 \bibitem[Errera(1888)]{errera1888}
 L{\'e}o Errera.
 \newblock {\"U}ber {Z}ellformen und {S}eifenblasen.
 \newblock \emph{Botanisches Centralblatt}, 34:\penalty0 395--398, 1888.
+
+\bibitem[Evans et~al.(2001)Evans, Hutchinson, Fleck, Ashby, and
+  Wadley]{evans2001}
+A.~G. Evans, J.~W. Hutchinson, N.~A. Fleck, M.~F. Ashby, and H.~N.~G. Wadley.
+\newblock The topological design of multifunctional cellular metals.
+\newblock \emph{Progress in Materials Science}, 46:\penalty0 309--327, 2001.
+
+\bibitem[Even-Dar~Mandel and Lifshitz(2006)]{evendar2006}
+S.~Even-Dar~Mandel and R.~Lifshitz.
+\newblock Electronic energy spectra and wave functions on the square
+  {Fibonacci} tiling.
+\newblock \emph{Philos. Mag.}, 86:\penalty0 759--764, 2006.
+\newblock \doi{10.1080/14786430500313846}.
+
+\bibitem[Farhadifar et~al.(2007)Farhadifar, R{\"o}per, Aigouy, Eaton, and
+  J{\"u}licher]{farhadifar2007}
+Reza Farhadifar, Jens-Christian R{\"o}per, Benoit Aigouy, Suzanne Eaton, and
+  Frank J{\"u}licher.
+\newblock The influence of cell mechanics, cell-cell interactions, and
+  proliferation on epithelial packing.
+\newblock \emph{Current Biology}, 17:\penalty0 2095--2104, 2007.
+\newblock \doi{10.1016/j.cub.2007.11.049}.
+
+\bibitem[Gaididei et~al.(2014)Gaididei, Kravchuk, and Sheka]{gaididei2014}
+Yuri Gaididei, Volodymyr~P. Kravchuk, and Denis~D. Sheka.
+\newblock Curvature effects in thin magnetic shells.
+\newblock \emph{Phys. Rev. Lett.}, 112:\penalty0 257203, 2014.
+\newblock \doi{10.1103/PhysRevLett.112.257203}.
 
 \bibitem[Gibson et~al.(2006)Gibson, Patel, Nagpal, and Perrimon]{gibson2006}
 Matthew~C. Gibson, Ankit~B. Patel, Radhika Nagpal, and Norbert Perrimon.
@@ -121,12 +284,58 @@ Vadim Gorin.
 \newblock \emph{Lectures on Random Lozenge Tilings}.
 \newblock Cambridge University Press, Cambridge, 2021.
 
+\bibitem[Grinspun et~al.(2003)Grinspun, Hirani, Desbrun, and
+  Schr{\"o}der]{grinspun2003}
+Eitan Grinspun, Anil~N. Hirani, Mathieu Desbrun, and Peter Schr{\"o}der.
+\newblock Discrete shells.
+\newblock In \emph{Proceedings of the 2003 ACM SIGGRAPH/Eurographics Symposium
+  on Computer Animation}, pages 62--67, 2003.
+
 \bibitem[Gr{\"u}nbaum(1960)]{grunbaum1960}
 B.~Gr{\"u}nbaum.
 \newblock Partitions of mass-distributions and of convex bodies by hyperplanes.
 \newblock \emph{Pacific Journal of Mathematics}, 10\penalty0 (4):\penalty0
   1257--1261, 1960.
 \newblock \doi{10.2140/pjm.1960.10.1257}.
+
+\bibitem[Head et~al.(2003)Head, Levine, and MacKintosh]{head2003}
+David~A. Head, Alex~J. Levine, and F.~C. MacKintosh.
+\newblock Deformation of cross-linked semiflexible polymer networks.
+\newblock \emph{Physical Review Letters}, 91:\penalty0 108102, 2003.
+\newblock \doi{10.1103/PhysRevLett.91.108102}.
+
+\bibitem[Heussinger and Frey(2006)]{heussinger2006}
+Claus Heussinger and Erwin Frey.
+\newblock Floppy modes and nonaffine deformations in random fiber networks.
+\newblock \emph{Physical Review Letters}, 97:\penalty0 105501, 2006.
+\newblock \doi{10.1103/PhysRevLett.97.105501}.
+
+\bibitem[Hill(1952)]{hill1952}
+R.~Hill.
+\newblock The elastic behaviour of a crystalline aggregate.
+\newblock \emph{Proceedings of the Physical Society A}, 65:\penalty0 349--354,
+  1952.
+\newblock \doi{10.1088/0370-1298/65/5/307}.
+
+\bibitem[Hofstadter(1976)]{hofstadter1976}
+Douglas~R. Hofstadter.
+\newblock Energy levels and wave functions of {B}loch electrons in rational and
+  irrational magnetic fields.
+\newblock \emph{Phys. Rev. B}, 14:\penalty0 2239--2249, 1976.
+\newblock \doi{10.1103/PhysRevB.14.2239}.
+
+\bibitem[Holme and Kim(2002)]{holme2002}
+Petter Holme and Beom~Jun Kim.
+\newblock Growing scale-free networks with tunable clustering.
+\newblock \emph{Physical Review E}, 65\penalty0 (2):\penalty0 026107, 2002.
+\newblock \doi{10.1103/PhysRevE.65.026107}.
+
+\bibitem[Ishii(1973)]{ishii1973}
+Kazushige Ishii.
+\newblock Localization of eigenstates and transport phenomena in the
+  one-dimensional disordered system.
+\newblock \emph{Prog. Theor. Phys. Suppl.}, 53:\penalty0 77--138, 1973.
+\newblock \doi{10.1143/PTPS.53.77}.
 
 \bibitem[Kakutani(1976)]{kakutani1976}
 Shizuo Kakutani.
@@ -135,16 +344,83 @@ Shizuo Kakutani.
   Notes Math.}, page 369. Springer, Berlin, 1976.
 \newblock \doi{10.1007/BFb0081068}.
 
+\bibitem[Kalapala et~al.(2006)Kalapala, Sanwalani, Clauset, and
+  Moore]{kalapala2006}
+Vamsi Kalapala, Vishal Sanwalani, Aaron Clauset, and Cristopher Moore.
+\newblock Scale invariance in road networks.
+\newblock \emph{Physical Review E}, 73\penalty0 (2):\penalty0 026130, 2006.
+\newblock \doi{10.1103/PhysRevE.73.026130}.
+
+\bibitem[Katifori and Magnasco(2012)]{katifori2012}
+Eleni Katifori and Marcelo~O. Magnasco.
+\newblock Quantifying loopy network architectures.
+\newblock \emph{PLoS ONE}, 7:\penalty0 e37994, 2012.
+\newblock \doi{10.1371/journal.pone.0037994}.
+
+\bibitem[Kohmoto et~al.(1983)Kohmoto, Kadanoff, and Tang]{kohmoto1983}
+Mahito Kohmoto, Leo~P. Kadanoff, and Chao Tang.
+\newblock Localization problem in one dimension: Mapping and escape.
+\newblock \emph{Phys. Rev. Lett.}, 50:\penalty0 1870--1872, 1983.
+\newblock \doi{10.1103/PhysRevLett.50.1870}.
+
+\bibitem[Kolossv{\'a}ry et~al.(2016)Kolossv{\'a}ry, Komj{\'a}thy, and
+  V{\'a}g{\'o}]{kolossvary2016}
+Istv{\'a}n Kolossv{\'a}ry, J{\'u}lia Komj{\'a}thy, and Lajos V{\'a}g{\'o}.
+\newblock Degrees and distances in random and evolving {A}pollonian networks.
+\newblock \emph{Advances in Applied Probability}, 48\penalty0 (3):\penalty0
+  865--902, 2016.
+\newblock \doi{10.1017/apr.2016.32}.
+
+\bibitem[Kottos and Smilansky(1997)]{kottos1997}
+Tsampikos Kottos and Uzy Smilansky.
+\newblock Quantum chaos on graphs.
+\newblock \emph{Phys. Rev. Lett.}, 79:\penalty0 4794--4797, 1997.
+\newblock \doi{10.1103/PhysRevLett.79.4794}.
+
 \bibitem[Krapivsky and Ben-Naim(1994)]{krapivsky1994}
 P.~L. Krapivsky and E.~Ben-Naim.
 \newblock Scaling and multiscaling in models of fragmentation.
 \newblock \emph{Physical Review E}, 50\penalty0 (5):\penalty0 3502--3507, 1994.
 \newblock \doi{10.1103/PhysRevE.50.3502}.
 
+\bibitem[Krapivsky et~al.(2000)Krapivsky, Redner, and Leyvraz]{krapivsky2000}
+P.~L. Krapivsky, S.~Redner, and F.~Leyvraz.
+\newblock Connectivity of growing random networks.
+\newblock \emph{Physical Review Letters}, 85\penalty0 (21):\penalty0
+  4629--4632, 2000.
+\newblock \doi{10.1103/PhysRevLett.85.4629}.
+
+\bibitem[Lefebvre et~al.(2015)Lefebvre, Dubois, Beauvais, Achaoui, Ing,
+  Guenneau, and Sebbah]{lefebvre2015}
+Gautier Lefebvre, Marc Dubois, Romain Beauvais, Younes Achaoui, Ros~Kiri Ing,
+  S{\'e}bastien Guenneau, and Patrick Sebbah.
+\newblock Experiments on {Maxwell's} fish-eye dynamics in elastic plates.
+\newblock \emph{Applied Physics Letters}, 106:\penalty0 024101, 2015.
+\newblock \doi{10.1063/1.4905730}.
+
+\bibitem[Liu et~al.(2000)Liu, Zhang, Mao, Zhu, Yang, Chan, and Sheng]{liu2000}
+Zhengyou Liu, Xixiang Zhang, Yiwei Mao, Y.~Y. Zhu, Zhiyu Yang, C.~T. Chan, and
+  Ping Sheng.
+\newblock Locally resonant sonic materials.
+\newblock \emph{Science}, 289:\penalty0 1734--1736, 2000.
+\newblock \doi{10.1126/science.289.5485.1734}.
+
+\bibitem[L{\"u}ck et~al.(2010)L{\"u}ck, Sailer, Schmidt, and Walther]{luck2010}
+Sebastian L{\"u}ck, Michaela Sailer, Volker Schmidt, and Paul Walther.
+\newblock Three-dimensional analysis of intermediate filament networks using
+  {SEM} tomography.
+\newblock \emph{Journal of Microscopy}, 239:\penalty0 1--16, 2010.
+\newblock \doi{10.1111/j.1365-2818.2009.03348.x}.
+
 \bibitem[Matzutt(2007)]{matzutt2007}
 Kai Matzutt.
 \newblock Random cluster tessellations.
 \newblock arXiv:0712.1684, 2007.
+
+\bibitem[Maxwell(1864)]{maxwell1864}
+J.~Clerk Maxwell.
+\newblock On the calculation of the equilibrium and stiffness of frames.
+\newblock \emph{Philosophical Magazine}, 27:\penalty0 294--299, 1864.
 
 \bibitem[M{\o}ller and Stoyan(2007)]{moller2007}
 Jesper M{\o}ller and Dietrich Stoyan.
@@ -164,11 +440,44 @@ Werner Nagel and Viola Wei{\ss}.
 \newblock \emph{Advances in Applied Probability}, 37\penalty0 (4):\penalty0
   859--883, 2005.
 
+\bibitem[Pannetier et~al.(1984)Pannetier, Chaussy, Rammal, and
+  Villegier]{pannetier1984}
+B.~Pannetier, J.~Chaussy, R.~Rammal, and J.~C. Villegier.
+\newblock Experimental fine tuning of frustration: Two-dimensional
+  superconducting network in a magnetic field.
+\newblock \emph{Phys. Rev. Lett.}, 53:\penalty0 1845--1848, 1984.
+\newblock \doi{10.1103/PhysRevLett.53.1845}.
+
+\bibitem[Qiao et~al.(2021)Qiao, Li, Guo, Liu, Jiang, Dai, and Li]{qiao2021}
+Chang Qiao, Di~Li, Yuting Guo, Chong Liu, Tao Jiang, Qionghai Dai, and Dong Li.
+\newblock Evaluation and development of deep neural networks for image
+  super-resolution in optical microscopy.
+\newblock \emph{Nature Methods}, 18:\penalty0 194--202, 2021.
+\newblock \doi{10.1038/s41592-020-01048-5}.
+
 \bibitem[Radin(1994)]{radin1994}
 Charles Radin.
 \newblock The pinwheel tilings of the plane.
 \newblock \emph{Ann. Math.}, 139:\penalty0 661, 1994.
 \newblock \doi{10.2307/2118575}.
+
+\bibitem[Rammal et~al.(1983)Rammal, Lubensky, and Toulouse]{rammal1983}
+R.~Rammal, T.~C. Lubensky, and G.~Toulouse.
+\newblock Superconducting networks in a magnetic field.
+\newblock \emph{Phys. Rev. B}, 27:\penalty0 2820--2829, 1983.
+\newblock \doi{10.1103/PhysRevB.27.2820}.
+
+\bibitem[Rao(2018)]{rao2018}
+Singiresu~S. Rao.
+\newblock \emph{Mechanical Vibrations}.
+\newblock Pearson Education, Harlow, 6th (si units) edition, 2018.
+\newblock Sec.~8.5.
+
+\bibitem[Ravasz and Barab{\'a}si(2003)]{ravasz2003}
+Erzs{\'e}bet Ravasz and Albert-L{\'a}szl{\'o} Barab{\'a}si.
+\newblock Hierarchical organization in complex networks.
+\newblock \emph{Physical Review E}, 67\penalty0 (2):\penalty0 026112, 2003.
+\newblock \doi{10.1103/PhysRevE.67.026112}.
 
 \bibitem[Redenbach and Jung(2025)]{redenbach2025}
 Claudia Redenbach and Christian Jung.
@@ -180,11 +489,49 @@ Claudia Redenbach and Christian Jung.
 \newblock URL
   \url{https://www.springerprofessional.de/en/random-tessellations-an-overview-of-models/51414442}.
 
+\bibitem[Refahi et~al.(2021)Refahi, Zardilis, Michelin, Wightman, Leggio,
+  Legrand, Faure, Vachez, Armezzani, Risson, Zhao, Das, Prunet, Meyerowitz,
+  Godin, Malandain, J{\"o}nsson, and Traas]{refahi2021}
+Yassin Refahi, Argyris Zardilis, Ga{\"e}l Michelin, Raymond Wightman, Bruno
+  Leggio, Jonathan Legrand, Emmanuel Faure, Laetitia Vachez, Alessia Armezzani,
+  Anne-Evodie Risson, Feng Zhao, Pradeep Das, Nathana{\"e}l Prunet, Elliot~M.
+  Meyerowitz, Christophe Godin, Gr{\'e}goire Malandain, Henrik J{\"o}nsson, and
+  Jan Traas.
+\newblock A multiscale analysis of early flower development in
+  \textit{Arabidopsis} provides an integrated view of molecular regulation and
+  growth control.
+\newblock \emph{Developmental Cell}, 56:\penalty0 540--556, 2021.
+\newblock \doi{10.1016/j.devcel.2021.01.019}.
+
 \bibitem[Richard et~al.(1998)Richard, H{\"o}ffe, Hermisson, and
   Baake]{richard1998}
 Christoph Richard, Moritz H{\"o}ffe, Joachim Hermisson, and Michael Baake.
 \newblock Random tilings: concepts and examples.
 \newblock \emph{Journal of Physics A}, 31:\penalty0 6385--6408, 1998.
+
+\bibitem[Rosvall et~al.(2005)Rosvall, Trusina, Minnhagen, and
+  Sneppen]{rosvall2005}
+M.~Rosvall, A.~Trusina, P.~Minnhagen, and K.~Sneppen.
+\newblock Networks and cities: An information perspective.
+\newblock \emph{Physical Review Letters}, 94\penalty0 (2):\penalty0 028701,
+  2005.
+\newblock \doi{10.1103/PhysRevLett.94.028701}.
+
+\bibitem[Sadegh et~al.(2017)Sadegh, Higgins, Mannion, Tamkun, and
+  Krapf]{sadegh2017}
+Sanaz Sadegh, Jenny~L. Higgins, Patrick~C. Mannion, Michael~M. Tamkun, and
+  Diego Krapf.
+\newblock Plasma membrane is compartmentalized by a self-similar cortical actin
+  meshwork.
+\newblock \emph{Physical Review X}, 7:\penalty0 011031, 2017.
+\newblock \doi{10.1103/PhysRevX.7.011031}.
+
+\bibitem[Sahlin and J{\"o}nsson(2010)]{sahlin2010}
+Patrik Sahlin and Henrik J{\"o}nsson.
+\newblock A modeling study on how cell division affects properties of
+  epithelial tissues under isotropic growth.
+\newblock \emph{PLoS ONE}, 5:\penalty0 e11750, 2010.
+\newblock \doi{10.1371/journal.pone.0011750}.
 
 \bibitem[Santal{\'o}(1976)]{santalo1976}
 L.~A. Santal{\'o}.
@@ -199,11 +546,35 @@ D.~Shechtman, I.~Blech, D.~Gratias, and J.~W. Cahn.
 \newblock \emph{Phys. Rev. Lett.}, 53:\penalty0 1951, 1984.
 \newblock \doi{10.1103/PhysRevLett.53.1951}.
 
+\bibitem[Sheka et~al.(2015)Sheka, Kravchuk, and Gaididei]{sheka2015}
+Denis~D. Sheka, Volodymyr~P. Kravchuk, and Yuri Gaididei.
+\newblock Curvature effects in statics and dynamics of low dimensional magnets.
+\newblock \emph{J. Phys. A: Math. Theor.}, 48:\penalty0 125202, 2015.
+\newblock \doi{10.1088/1751-8113/48/12/125202}.
+
+\bibitem[Shewchuk(1996)]{shewchuk1996}
+Jonathan~Richard Shewchuk.
+\newblock Triangle: Engineering a {2D} quality mesh generator and {Delaunay}
+  triangulator.
+\newblock In Ming~C. Lin and Dinesh Manocha, editors, \emph{Applied
+  Computational Geometry: Towards Geometric Engineering (WACG 1996)}, volume
+  1148 of \emph{Lecture Notes in Computer Science}, pages 203--222. Springer,
+  Berlin, Heidelberg, 1996.
+\newblock \doi{10.1007/BFb0014497}.
+
 \bibitem[Siegel(1944)]{siegel1944}
 Carl~Ludwig Siegel.
 \newblock Algebraic integers whose conjugates lie in the unit circle.
 \newblock \emph{Duke Math. J.}, 11:\penalty0 597, 1944.
 \newblock \doi{10.1215/S0012-7094-44-01152-X}.
+
+\bibitem[Silva et~al.(1995)Silva, Hayes, and Gibson]{silva1995}
+M.~J. Silva, W.~C. Hayes, and L.~J. Gibson.
+\newblock The effects of non-periodic microstructure on the elastic properties
+  of two-dimensional cellular solids.
+\newblock \emph{International Journal of Mechanical Sciences}, 37\penalty0
+  (11):\penalty0 1161--1177, 1995.
+\newblock \doi{10.1016/0020-7403(94)00018-F}.
 
 \bibitem[Smilansky(2021)]{smilansky2021}
 Yotam Smilansky.
@@ -223,11 +594,26 @@ Boris Solomyak.
 \newblock \emph{Ergod. Theory Dyn. Syst.}, 17:\penalty0 695, 1997.
 \newblock \doi{10.1017/S0143385797084988}.
 
+\bibitem[Stenull and Lubensky(2014)]{stenull2014}
+Olaf Stenull and T.~C. Lubensky.
+\newblock Penrose tilings as jammed solids.
+\newblock \emph{Phys. Rev. Lett.}, 113:\penalty0 158301, 2014.
+\newblock \doi{10.1103/PhysRevLett.113.158301}.
+
 \bibitem[Strungaru(2005)]{strungaru2005}
 Nicolae Strungaru.
 \newblock Almost periodic measures and long-range order in {M}eyer sets.
 \newblock \emph{Discrete Comput. Geom.}, 33:\penalty0 483, 2005.
 \newblock \doi{10.1007/s00454-004-1156-9}.
+
+\bibitem[Tancogne-Dejean et~al.(2018)Tancogne-Dejean, Diamantopoulou, Gorji,
+  Bonatti, and Mohr]{tancogne2018}
+Thomas Tancogne-Dejean, Marianna Diamantopoulou, Maysam~B. Gorji, Colin
+  Bonatti, and Dirk Mohr.
+\newblock {3D} plate-lattices: An emerging class of low-density metamaterial
+  exhibiting optimal isotropic stiffness.
+\newblock \emph{Advanced Materials}, 30:\penalty0 1803334, 2018.
+\newblock \doi{10.1002/adma.201803334}.
 
 \bibitem[Tarasevich et~al.(2026)Tarasevich, Eserkepov, and
   Burmistrov]{tarasevich2026}
@@ -245,11 +631,26 @@ Sari Tojkander, Gergana Gateva, Amjad Husain, Ramaswamy Krishnan, and Pekka
 \newblock \emph{eLife}, 4:\penalty0 e06126, 2015.
 \newblock \doi{10.7554/eLife.06126}.
 
+\bibitem[Tol et~al.(2017)Tol, Degertekin, and Erturk]{tol2017}
+S.~Tol, F.~L. Degertekin, and A.~Erturk.
+\newblock Phononic crystal {Luneburg} lens for omnidirectional elastic wave
+  focusing and energy harvesting.
+\newblock \emph{Applied Physics Letters}, 111\penalty0 (1):\penalty0 013503,
+  2017.
+\newblock \doi{10.1063/1.4991684}.
+
 \bibitem[van Lieshout(2012)]{vanlieshout}
 M.~N.~M. van Lieshout.
 \newblock An introduction to planar random tessellation models.
 \newblock CWI, Amsterdam (preprint), 2012.
 \newblock Bibliographic details to check.
+
+\bibitem[Vazquez(2003)]{vazquez2003}
+Alexei Vazquez.
+\newblock Growing network with local rules: Preferential attachment, clustering
+  hierarchy, and degree correlations.
+\newblock \emph{Physical Review E}, 67\penalty0 (5):\penalty0 056104, 2003.
+\newblock \doi{10.1103/PhysRevE.67.056104}.
 
 \bibitem[Vazquez(2026{\natexlab{a}})]{vazquez2026div}
 Alexei Vazquez.
@@ -261,14 +662,92 @@ Alexei Vazquez.
 \newblock Scale-rich network metamaterials grow by local rules on a recursive
   cell division, 2026{\natexlab{b}}.
 
+\bibitem[Vazquez(2026{\natexlab{c}})]{vazquezbook}
+Alexei Vazquez.
+\newblock \emph{Local network growth: How simple rules drive network
+  complexity}.
+\newblock Independently published, 2026{\natexlab{c}}.
+
+\bibitem[Vazquez(2026{\natexlab{d}})]{vazquezclasses}
+Alexei Vazquez.
+\newblock Classes of metamaterials generated by recursive cell division,
+  2026{\natexlab{d}}.
+\newblock In review.
+
+\bibitem[Vazquez(2026{\natexlab{e}})]{vazquezpaths2026}
+Alexei Vazquez.
+\newblock Local network evolution rules driving shortest path multiplicity.
+\newblock \emph{Physical Review E}, 2026{\natexlab{e}}.
+\newblock \doi{10.1103/t1sg-qhhf}.
+
+\bibitem[Vignaud et~al.(2021)Vignaud, Copos, Leterrier, Toro-Nahuelpan, Tseng,
+  Mahamid, Blanchoin, Mogilner, Th{\'e}ry, and Kurzawa]{vignaud2021}
+Timoth{\'e}e Vignaud, Calina Copos, Christophe Leterrier, Mauricio
+  Toro-Nahuelpan, Qingzong Tseng, Julia Mahamid, Laurent Blanchoin, Alex
+  Mogilner, Manuel Th{\'e}ry, and Laetitia Kurzawa.
+\newblock Stress fibres are embedded in a contractile cortical network.
+\newblock \emph{Nature Materials}, 20:\penalty0 410--420, 2021.
+\newblock \doi{10.1038/s41563-020-00825-z}.
+
 \bibitem[Weiss and Cowan(2011)]{weiss2011}
 Viola Weiss and Richard Cowan.
 \newblock Topological relationships in spatial tessellations.
 \newblock \emph{Advances in Applied Probability}, 43:\penalty0 963--984, 2011.
 
+\bibitem[Wilhelm and Frey(2003)]{wilhelm2003}
+Jan Wilhelm and Erwin Frey.
+\newblock Elasticity of stiff polymer networks.
+\newblock \emph{Physical Review Letters}, 91:\penalty0 108103, 2003.
+\newblock \doi{10.1103/PhysRevLett.91.108103}.
+
+\bibitem[Willis et~al.(2016)Willis, Refahi, Wightman, Landrein, Teles, Huang,
+  Meyerowitz, and J{\"o}nsson]{willis2016}
+Lisa Willis, Yassin Refahi, Raymond Wightman, Beno{\^\i}t Landrein, Jos{\'e}
+  Teles, Kerwyn~Casey Huang, Elliot~M. Meyerowitz, and Henrik J{\"o}nsson.
+\newblock Cell size and growth regulation in the \textit{Arabidopsis thaliana}
+  apical stem cell niche.
+\newblock \emph{Proceedings of the National Academy of Sciences USA},
+  113:\penalty0 E8238--E8246, 2016.
+\newblock \doi{10.1073/pnas.1616768113}.
+
 \bibitem[Wolfram(1984)]{wolfram1984}
 Stephen Wolfram.
 \newblock Universality and complexity in cellular automata.
 \newblock \emph{Physica D}, 10:\penalty0 1--35, 1984.
+
+\bibitem[Xu et~al.(2021)Xu, Blonder, Jodra, Malhi, and Fricker]{xu2021}
+Hao Xu, Benjamin Blonder, Miguel Jodra, Yadvinder Malhi, and Mark Fricker.
+\newblock Automated and accurate segmentation of leaf venation networks via
+  deep learning.
+\newblock \emph{New Phytologist}, 229:\penalty0 631--648, 2021.
+\newblock \doi{10.1111/nph.16923}.
+
+\bibitem[Xu et~al.(2015)Xu, Vavylonis, Tsai, Koenderink, Nie, Yusuf, Lee, Wu,
+  and Huang]{xu2015soax}
+Ting Xu, Dimitrios Vavylonis, Feng-Ching Tsai, Gijsje~H. Koenderink, Wei Nie,
+  Eddy Yusuf, I-Ju Lee, Jian-Qiu Wu, and Xiaolei Huang.
+\newblock {SOAX}: a software for quantification of {3D} biopolymer networks.
+\newblock \emph{Scientific Reports}, 5:\penalty0 9081, 2015.
+\newblock \doi{10.1038/srep09081}.
+
+\bibitem[Zhou et~al.(2019)Zhou, Zhang, and Mao]{zhou2019}
+Di~Zhou, Leyou Zhang, and Xiaoming Mao.
+\newblock Topological boundary floppy modes in quasicrystals.
+\newblock \emph{Phys. Rev. X}, 9:\penalty0 021054, 2019.
+\newblock \doi{10.1103/PhysRevX.9.021054}.
+
+\bibitem[Zhou et~al.(2005)Zhou, Yan, and Wang]{zhou2005}
+Tao Zhou, Gang Yan, and Bing-Hong Wang.
+\newblock Maximal planar networks with large clustering coefficient and
+  power-law degree distribution.
+\newblock \emph{Physical Review E}, 71\penalty0 (4):\penalty0 046141, 2005.
+\newblock \doi{10.1103/PhysRevE.71.046141}.
+
+\bibitem[Zhu et~al.(2000)Zhu, Hobdell, and Windle]{zhu2000}
+H.~X. Zhu, J.~R. Hobdell, and A.~H. Windle.
+\newblock Effects of cell irregularity on the elastic properties of open-cell
+  foams.
+\newblock \emph{Acta Materialia}, 48\penalty0 (20):\penalty0 4893--4900, 2000.
+\newblock \doi{10.1016/S1359-6454(00)00282-2}.
 
 \end{thebibliography}

@@ -10,9 +10,9 @@ resolution inside each time step; the step only bounds the candidate search.
 
 Pi = R L^3 / v (L = 1) = nucleations per domain-crossing time.
 Pi -> 0 : one segment at a time = SR (Cowan 2010, cell picked prop. to area).
-Pi >> N^2: everything nucleates before anything stops = Gilbert tessellation.
-Local crossover expected at n* ~ Pi^2 segments (cell size n^-1/2 crossed in
-time n^-1/2 while R n^-1/2 = Pi n^-1/2 nucleations occur).
+Pi >> N^(3/2): everything nucleates before anything stops = Gilbert tessellation.
+Local crossover at n* ~ Pi^(2/3) segments: a cell of size l = n^-1/2 is crossed in
+time l/v, during which R l^3/v = Pi n^-3/2 walls nucleate inside it (book Ch. 8).
 
 Turnover (delta > 0): each segment is removed at rate delta; tips that had
 stopped on it resume growth from their stop point (the obstacle is gone).

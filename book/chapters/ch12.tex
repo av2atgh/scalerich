@@ -1,19 +1,196 @@
 % Chapter: Paths, surrogates and the exponent
-% Sources: P1 Secs. V-VII; B 'Parallel partitioning', 'Turnover'
+% Sources: P1 Sec. V (topological surrogate), Sec. VI (fewest-turn paths, multiplicity, Fig. 5),
+% Sec. VII (estimator controls, design rules, orientation fields, Fig. 4), Conclusions (open points);
+% Vazquez 2026 PRE on shortest-path multiplicity; Clauset et al. 2009; Ch. 8 for parallel growth
 \chapter{Paths, surrogates and the exponent}\label{ch:paths}
 
+Chapters~\ref{ch:rate} and~\ref{ch:clustering} derived the degree law and the clustering spectrum from the
+face-local step. This chapter asks how much of the network the step fixes without geometry, and what the
+geometry adds. A purely topological surrogate reproduces the degree law, the clustering and the degree
+correlations, but not the distances. Distances and the number of fewest-turn paths depend on which sides
+are hit, and they are where geometry enters. The chapter then lists which variations of the rule move the
+degree exponent and which do not.
+
 \section{What topology alone reproduces}
-\pending{What topology alone reproduces.}
+
+The \emph{topological surrogate}\index{topological surrogate} uses no lengths or
+positions~\citep{vazquez2026sr}. Each face is stored as a cyclic list of the nodes that carry its sides.
+At each step a face is chosen. If it is a triangle, two of its sides are joined. Otherwise two adjacent
+sides are joined with probability $p_4$, which cuts a corner, or two non-adjacent sides with probability
+$1-p_4$. The face is then split into two, with $n_1+n_2=n+4$ as in the tessellation
+(Proposition~\ref{prop:n4}).
+
+Every side of the chosen face is equally likely to be hit, so every incidence is equally likely to be hit.
+The surrogate therefore realizes the count by incidences of Chapter~\ref{ch:rate} exactly, with the same
+kernel, $b=1/2$. Every face-local variant tried reproduces Eq.~\eqref{eq:pk}: faces chosen uniformly, by
+number of sides, or by an area drawn from a random split. All give $\gamma_{\mathrm{MLE}}(k\ge10)=2.88$--$2.91$
+and the same tail amplitudes for $K\le32$. The single parameter $p_4=0.29$ also gives a mean clustering of
+$0.386$, against $0.377$ for SR, and places $C(k)$ and $k_{nn}(k)$ on the SR curves.
+
+The surrogate and the geometric rule reach the same kernel in different ways. The surrogate reaches it
+through reinforcement: each hit adds an incidence and raises the future rate of the node. The geometric
+rule reaches it through length, fixed at birth (Chapter~\ref{ch:rate}). Both are local rules with the same
+rate equation. The degree law, the clustering spectrum and the degree correlations are therefore fixed by
+face locality, not by how the sides of the face are sampled.
+
+The two differ in distances. At $\Tcuts=10^5$ the mean distance of the surrogate is $14.1$, against $8.69$
+for SR. Both grow logarithmically, with prefactors $1.40$ and $0.60$ (Fig.~\ref{fig:paths}a). In the
+geometric rule, chords hit long sides preferentially, and long sides belong to old, long walls, so new
+nodes attach close to the hubs. In the surrogate, sides are hit regardless of the age of the wall that
+carries them, and repeated cuts across faces can build long chains of squares. Geometry matters for the
+properties that depend on which particular sides are hit.
 
 \section{Fewest-turn paths and their multiplicity}
-\pending{Fewest-turn paths and their multiplicity.}
+
+A shortest path in the contact network is a route through the division that changes wall the fewest
+times. Between two walls there are usually several such routes. Their number, the
+\emph{multiplicity}\index{shortest-path multiplicity} $\mu$, measures the redundancy of fewest-turn
+routes. For a random graph with given degrees, the mean multiplicity between two nodes is
+\begin{equation}
+\avg\mu\simeq\frac{c_2}{e},\qquad c_2=\frac{\avg{k(k-1)}}{\avg k},
+\label{eq:mubase}
+\end{equation}
+and local growth rules depart from this baseline in a rule-dependent way~\citep{vazquezpaths2026}. For
+$\gamma=3$, $c_2$ grows as $\ln\Tcuts$.
+
+\paragraph{Comparison.} The SR contact network was compared with its degree-preserving randomization,
+written SR$^*$, and with the edge-attachment model of \citet{dorogovtsev2001}, written DM, averaging over
+six realizations and $100$ sources per realization for $\Tcuts=10^3$ to $10^5$~\citep{vazquez2026sr}. Over
+this range $c_2$ grows from $7.9$ to $14.1$, and the mean distance of the SR network from $5.78$ to $8.69$,
+against $4.48$ to $6.06$ for SR$^*$.
+\begin{itemize}
+\item The randomized network sits on the baseline: $\avg\mu/(c_2/e)=0.90$--$1.00$.
+\item The SR network exceeds it, by a factor that grows from $2.0\pm0.3$ at $\Tcuts=10^3$ to $6.4\pm0.9$ at
+  $\Tcuts=10^5$.
+\item The DM model stays within $0.87$--$1.20$ of the baseline.
+\end{itemize}
+Because $\mu$ has a heavy tail, $\avg\mu$ is dominated by rare pairs, and the mean logarithm is better
+determined. The excess $\Delta\avg{\ln\mu}=\avg{\ln\mu}_{\mathrm{SR}}-\avg{\ln\mu}_{\mathrm{SR}^*}$, taken at
+the same degree sequence, grows from $0.40$ to $1.03$ over the same range. The growth is consistent with
+both a log-quadratic law and a weak power law over the range studied.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/p2_paths.pdf}
+\caption{(A) Mean distance in the contact network against $\Tcuts$ for the SR rule (circles), its
+degree-preserving randomization (down triangles), the edge-attachment model (up triangles) and the
+topological surrogate with $p_4=0.29$ (squares). (B) Excess of the mean log-multiplicity over each
+network's degree-preserving randomization against the fraction of new nodes that close a triangle,
+$\Tcuts=3\times10^4$: SR rule variants (circles) and the surrogate with $p_4=0.1$, $0.29$, $0.6$ and $0.9$
+(squares). From \citet{vazquez2026sr}.}
+\label{fig:paths}
+\end{figure}
+
+\paragraph{Squares carry the redundancy.} To find where the excess comes from, the fraction of new nodes
+that close a triangle was varied at fixed construction, and $\Delta\avg{\ln\mu}$ was measured against each
+network's own randomization ($\Tcuts=3\times10^4$, six realizations; Fig.~\ref{fig:paths}b).
+\begin{itemize}
+\item In the surrogate, raising $p_4$ from $0.1$ to $0.9$ raises the triangle-closing fraction from $0.24$
+  to $0.97$ and lowers the excess monotonically, from $2.09\pm0.17$ to $0.19\pm0.03$.
+\item In the geometric rule, the angle set $\{0,\pi/2\}$ closes no triangles and gives an excess of
+  $2.87\pm0.13$. The set $\{0,\pi/3,2\pi/3\}$ closes $0.23$ and gives $2.43\pm0.32$. Uniform angles close
+  $0.49$ and give $0.83\pm0.07$.
+\item Equally likely selection raises the triangle fraction to $0.62$ but also raises the excess, to
+  $1.50\pm0.19$.
+\end{itemize}
+Square-closing splits are necessary for the redundancy, but their number alone does not set it. Their
+arrangement matters. Equally likely selection divides small cells as often as large ones and stacks
+squares locally, which area weighting avoids. The DM model, which closes only triangles, has no excess.
+The multiplicity of fewest-turn paths grows exponentially with distance, by a factor of about $0.45$--$0.6$
+in $\ln\mu$ per step. This is the signature of a square lattice, in which fewest-turn routes run through a
+grid of walls (\texttt{lng/exp\_paths.py}). For a material, redundant fewest-turn routes are redundant load
+paths, and Part~\ref{part:physics} returns to them.
 
 \section{What leaves the exponent unchanged}
-\pending{What leaves the exponent unchanged.}
+
+By Eq.~\eqref{eq:gammab}, a rule moves the exponent only if it moves $b$, the growth exponent of an old
+node, $k_i\propto t^b$. The count by length deduces $b$ from two scalings. If the hit rate of a wall is
+proportional to $\ell_i^\sigma$ and the birth length to $i^{-1/2}$, the total rate $\sum_j\ell_j^\sigma$
+grows as $t^{1-\sigma/2}$ for $\sigma<2$, so $k_i\propto(t/i)^{\sigma/2}$. This gives
+\begin{equation}
+b=\frac\sigma2,\qquad\gamma=1+\frac2\sigma .
+\label{eq:sigma}
+\end{equation}
+In two dimensions with uniform angles $\sigma=1$, so $\gamma=3$. Any rule that keeps the hit rate
+proportional to length, and the birth length proportional to the local cell size, leaves $\gamma$ at~$3$.
+
+\paragraph{The estimator.} Exponents are estimated with the discrete maximum-likelihood
+approximation~\citep{clauset2009},
+\begin{equation}
+\hat\gamma=1+n\Big[\sum_i\ln\frac{k_i}{k_{\min}-1/2}\Big]^{-1},
+\end{equation}
+over the $n$ nodes with $k\ge k_{\min}$, with standard error $(\hat\gamma-1)/\sqrt n$. For a distribution
+with the curvature of Eq.~\eqref{eq:pk}, this estimator is biased low at small $k_{\min}$. On $10^5$ samples
+drawn exactly from Eq.~\eqref{eq:pk}, it returns $2.77\pm0.02$, $2.87\pm0.03$, $2.91\pm0.05$ and
+$2.91\pm0.10$ for $k_{\min}=6$, $10$, $20$ and $40$. The SR rule at $\Tcuts=10^5$ gives $2.77$--$2.79$,
+$2.86$--$2.90$, $2.94$--$2.97$ and $2.90$--$3.03$. Statements that $\gamma=3$ therefore rest on comparison
+with these controls, not on the raw value of $\hat\gamma$~\citep{vazquez2026sr}.
+
+\paragraph{Design rules that leave $\gamma=3$.} The design rules of scale-rich
+metamaterials~\citep{both2026} were tested at $\Tcuts=3\times10^4$, two realizations each
+(Fig.~\ref{fig:gamma}a):
+\begin{itemize}
+\item Thickness in the tunable-density phase ($\alpha=0.5$--$1$, $\lambda_0=0.01$--$0.1$, density
+  $0.12$--$0.45$) gives $\gamma_{\mathrm{MLE}}=2.85$--$2.92$ and a cohort exponent of $0.50$--$0.52$.
+\item In the jammed phase ($\alpha=0$--$0.4$), growth stops when the free area is exhausted, at
+  $t\simeq2000$ for $\alpha=0$ and $\lambda_0=0.02$. Jamming truncates $\Tcuts$. It does not change
+  $\gamma$, which is $2.89$--$2.94$ wherever the statistics allow.
+\item Angle sets change clustering but not $\gamma$. With angles $\{0,\pi/2\}$, $\gamma=2.87$. This is the
+  rectangular fragmentation of \citet{krapivsky1994}.
+\item Global alignment (von Mises, concentration up to $16$), selection $\propto A^q$ ($q=0$, $0.5$, $2$)
+  and density gradients give $\gamma=2.86$--$2.96$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/p2_gamma.pdf}
+\caption{(A) Maximum-likelihood exponent ($k\ge10$) for the design rules of scale-rich metamaterials,
+$\Tcuts=3\times10^4$, two realizations; 3D plates at $\Tcuts=2\times10^6$. The number on the right is the
+mean clustering. Dashed line: $\gamma=3$; dotted line: $\gamma=2.5$. (B) Exponent against the fraction of
+walls whose angle follows a circular or a wave orientation field. From \citet{vazquez2026sr}.}
+\label{fig:gamma}
+\end{figure}
 
 \section{Polarized orientation fields}
-\pending{Polarized orientation fields.}
+
+One design rule does move the exponent. In the \emph{polarized} rule of \citet{both2026}, the angle of a new
+wall follows a prescribed field $\theta(x,y)$. This breaks the proportionality between hit rate and length.
+Locally parallel newcomers cannot hit each other. They end on the walls that are misaligned with the local
+field, and for straight walls in a curved field the misalignment grows with length. The degree then grows
+faster than length, and birth lengths decay more slowly than $i^{-1/2}$: $\avg{\ell_i}\propto i^{-0.35}$
+for a circular field and $i^{-0.39}$ for the shortest wave, against $i^{-0.50}$ with uniform angles.
+
+Fitting $\ln(k-2)$ against $\ln\ell$ for the oldest $5\%$ of walls with $k>4$ gives slopes
+$\sigma=1.43$--$1.63$, against $1.03$--$1.05$ for uniform angles~\citep{vazquez2026sr}. With $\sigma\simeq1.5$
+and $\ell_i\propto i^{-1/2}$, Eq.~\eqref{eq:sigma} predicts $\gamma\simeq2.3$. With the measured
+birth-length decay $i^{-\delta}$, the same argument gives $b=\sigma\delta\simeq0.53$--$0.6$ and
+$\gamma\simeq2.7$--$2.9$, on the other side of the measured values. Under fields the length at a fixed birth
+time is broadly distributed, and the exponent is set by the joint distribution of length and age rather
+than by the two mean scalings. There is no theory for it yet.
+
+The measured exponents are stable. For a circular field and for waves $\theta=\pi(x+y)/w$ with
+$w=0.125$--$1$, $\gamma\simeq2.44$--$2.51$, stable from $\Tcuts=10^4$ to $2\times10^5$. At $\Tcuts=10^6$ the
+maximum-likelihood exponent is $2.43$--$2.50$ for the circular field and $2.36$--$2.47$ for the shortest wave,
+while the uniform control gives $2.88$--$2.98$. The exponent decreases continuously as the fraction of
+walls that follow the field increases (Fig.~\ref{fig:gamma}b). Coherent orientation fields are the one
+variation of the planar rule found to move $\gamma$, and with it the connectivity of the material.
 
 \section{Parallel growth and turnover in the network}
-\pending{Parallel growth and turnover in the network.}
 
+The relaxations of Chapter~\ref{ch:parallel} act on the network in two ways. Parallel growth with nucleation
+number $\Pi$ leaves $\gamma$ and $\avg C$ at their sequential values up to $\Pi=10^3$ and changes only the
+first $n^*\simeq0.04\,\Pi^{2/3}$ walls. The Gilbert limit is reached only when $n^*$ approaches the number of
+walls. Uniform turnover truncates the degree law at $20$--$30$ contacts, and removal rates that decrease
+with degree restore it (Table~\ref{tab:turnover}). In both cases the change is a cutoff on the tail, not a
+change of the exponent below it.
+
+\section{Summary}
+
+\begin{itemize}
+\item A topological surrogate with one parameter, the corner-cut probability, reproduces the degree law,
+  the clustering spectrum and the degree correlations. These are fixed by face locality.
+\item Geometry sets distances and the multiplicity of fewest-turn paths. Square-closing splits make the SR
+  network more redundant than its randomization, by a factor that grows with $\Tcuts$.
+\item Thickness, jamming, angle sets, alignment, selection powers and gradients leave $\gamma=3$. Coherent
+  orientation fields lower it to about $2.4$--$2.5$.
+\end{itemize}

@@ -1,10 +1,146 @@
-% Chapter: Rate equations for growing networks
-% Sources: P1, P2, C, B methods and code
+% Appendix: Rate equations for growing networks
+% Sources: P1 Sec. III (rate equation, recursion, solution, sum rule), Sec. VIII (d dimensions);
+% LNG book distance.tex ("one rate equation for every model"); Krapivsky, Redner & Leyvraz 2000
 \chapter{Rate equations for growing networks}\label{app:rate}
 
+This appendix collects the rate-equation method used in Chapter~\ref{ch:rate}. The method
+follows \citet{krapivsky2000}, in the form used for local growth rules~\citep{vazquez2003,
+vazquezbook}. The kernel is not postulated. It is deduced from how the growth rule samples the
+existing structure, and the rate equation then gives the degree distribution with no free
+parameter.
+
 \section{Kernels and sum rules}
-\pending{Kernels and sum rules.}
+
+\paragraph{Setting.} A network grows by one node per step. After $t$ steps let $n_k(t)$ be the
+expected number of nodes of degree $k$. At birth a new node makes $o$ links with probability $q_k$
+for $o=k$, with mean $\avg o=\sum_kkq_k$. Each of these links lands on an existing node. Suppose that
+a node of degree $k$ is hit at the rate
+\begin{equation}
+r_k=\frac{a+bk}{t},
+\label{eq:A-kernel}
+\end{equation}
+a constant part $a$ and a part $b$ proportional to the degree. The product $\kappa(k)=t\,r_k=a+bk$ is
+the \emph{attachment kernel}\index{attachment kernel}. It can be measured from a growth history by
+counting the hits $H_k$ on nodes of degree $k$ over an interval of steps and dividing by
+$\sum_tn_k(t)/t$ over the same interval.
+
+\paragraph{Where the kernel comes from.} In recursive division the kernel follows from local
+sampling. A uniform point selects a cell, and the new wall ends on two sides of that cell. A wall
+with $k$ contacts borders $k$ cells (Chapter~\ref{ch:lengths}), each selected with probability about
+$1/t$, and each side of a cell receives one of the two ends with probability $2/\avg n$. Hence
+\begin{equation}
+b=\frac{2}{\avg n}=\frac12 ,
+\end{equation}
+exact within mean field because $\avg n=4$ is exact (Proposition~\ref{prop:n4}). Nothing in the rule
+refers to degree. The linear kernel is the mean-field outcome of sampling the structure through its
+faces.
+
+\paragraph{Sum rule.} Every hit adds one link to an existing node, and the new node brings $o$ links,
+so the total degree grows by $2o$ per step and $\avg k=2\avg o$. The rates over all nodes add up to
+the mean number of hits per step:
+\begin{equation}
+\sum_k r_k\,n_k=\frac{1}{t}\sum_k(a+bk)\,n_k=a+b\avg k=\avg o ,
+\end{equation}
+using $\sum_kn_k=t$ and $\sum_kkn_k=t\avg k$ at large $t$. Hence
+\begin{equation}
+a=\avg o\,(1-2b).
+\label{eq:A-sumrule}
+\end{equation}
+In the plane, $\avg o=2$ and $b=1/2$, which give $a=0$.
+
+\paragraph{The rate equation.} In mean field, the expectation after a step follows from the
+expectations before it:
+\begin{equation}
+n_k(t+1)=n_k(t)+\frac{a+b(k-1)}{t}\,n_{k-1}(t)-\frac{a+bk}{t}\,n_k(t)+q_k .
+\label{eq:A-rate}
+\end{equation}
+The first two terms move nodes into and out of degree $k$ when they are hit. The last term adds the
+new node with its birth degree.
 
 \section{Exact solutions}
-\pending{Exact solutions.}
 
+\paragraph{Stationary recursion.} Seek a state in which the shape of the distribution is fixed and only
+its size grows, $n_k(t)=t\,p_k$. Substituting into Eq.~\eqref{eq:A-rate} and cancelling one power of
+$t$ gives
+\begin{equation}
+p_k=\frac{[a+b(k-1)]\,p_{k-1}+q_k}{1+a+bk}.
+\label{eq:A-rec}
+\end{equation}
+With $\eta=a/b$ and $\nu=(1+a)/b$ this reads
+\begin{equation}
+p_k=\frac{k-1+\eta}{k+\nu}\,p_{k-1}+\frac{q_k}{b(k+\nu)} .
+\end{equation}
+
+\paragraph{Single birth degree.} When every node is born with $o$ links, $q_k=\delta_{k,o}$. Then
+$p_k=0$ for $k<o$, $p_o=1/[b(o+\nu)]$, and for $k>o$ the recursion unrolls into a product,
+\begin{equation}
+p_k=p_o\prod_{j=o+1}^{k}\frac{j-1+\eta}{j+\nu}
+=\frac{1}{b}\,\frac{\Gamma(o+\nu)}{\Gamma(o+\eta)}\,\frac{\Gamma(k+\eta)}{\Gamma(k+1+\nu)} .
+\label{eq:A-pk}
+\end{equation}
+The second form follows from $\prod_{j=o+1}^k(j-1+\eta)=\Gamma(k+\eta)/\Gamma(o+\eta)$ and
+$\prod_{j=o+1}^k(j+\nu)=\Gamma(k+1+\nu)/\Gamma(o+1+\nu)$, with $\Gamma(o+1+\nu)/(o+\nu)=\Gamma(o+\nu)$.
+Induction gives a check: Eq.~\eqref{eq:A-pk} holds at $k=o$, and substituting $p_{k-1}$ into the
+recursion returns $p_k$.
+
+\paragraph{Tail.} For $k\gg\max(\eta,\nu)$, $\Gamma(k+\eta)/\Gamma(k+1+\nu)\simeq k^{\eta-\nu-1}$. Since
+$\eta-\nu=-1/b$, the tail is a power law $p_k\sim k^{-\gamma}$ with
+\begin{equation}
+\gamma=1+\frac1b .
+\label{eq:A-gamma}
+\end{equation}
+The constant $a$ moves the body of the distribution but not the exponent.
+
+\begin{example}[recursive division in the plane]
+With $o=2$, $a=0$ and $b=1/2$: $\eta=0$ and $\nu=2$, so
+\begin{equation}
+p_k=\frac{2\,\Gamma(4)}{\Gamma(2)}\,\frac{\Gamma(k)}{\Gamma(k+3)}=\frac{12}{k(k+1)(k+2)},\qquad
+\Prob(k'\ge k)=\frac{6}{k(k+1)},
+\end{equation}
+and $\gamma=3$~\citep{vazquez2026sr}. The measured kernel at $\Tcuts=10^6$ is
+$\kappa=-0.006+0.502\,k$ (\texttt{lng/exp\_kernel.py}, \texttt{lng/results/kernel.txt}).
+\end{example}
+
+\paragraph{Distributed birth degree.} When $q_k$ has several values, as for plates in three dimensions,
+Eq.~\eqref{eq:A-rec} is iterated numerically from the smallest birth degree. The tail exponent is still
+Eq.~\eqref{eq:A-gamma}, because each birth degree contributes a solution of the form of
+Eq.~\eqref{eq:A-pk}.
+
+\section{The kernel in $d$ dimensions}
+
+A $(d-1)$-dimensional wall born at step $i$ has size $s_i\propto i^{-(d-1)/d}$, fixed at birth, and is hit
+at a rate proportional to its size. The total size grows as $t^{1/d}$, so with $\avg o$ hits per step a
+wall gains links as
+\begin{equation}
+k_i=o_i+\frac{\avg o}{2}\,x_i\left[\left(\frac ti\right)^{(d-1)/d}-1\right],
+\end{equation}
+with $x_i$ its size relative to the cohort mean~\citep{vazquez2026sr}. Differentiating and setting
+$o_i\to\avg o$, $x_i\to1$ gives the mean-field kernel
+\begin{equation}
+b=\frac{d-1}{d},\qquad a=-\frac{d-2}{d}\avg o,\qquad\gamma=\frac{2d-1}{d-1},
+\label{eq:A-bd}
+\end{equation}
+which satisfies the sum rule~\eqref{eq:A-sumrule}. In three dimensions $b=2/3$, $a=-\avg o/3$ and
+$\gamma=5/2$. Measured for plates at $\Tcuts=2\times10^6$, the kernel is $\kappa=-1.477+0.660\,k$,
+against the deduced $-1.513+0.667\,k$ with $\avg o=4.538$ (\texttt{lng/exp\_kernel.py},
+\texttt{d3/exp\_degree.py}). The two ways of counting hits, by incidences and by size, agree only in two
+dimensions, where $m/(2+m)=(d-1)/d$ with $m=2$.
+
+\section{Cohort growth}
+
+The same kernel describes one node. A node born at $i$ with degree $o$ gains links at the mean rate
+$\dd k_i/\dd t=(a+bk_i)/t$, so
+\begin{equation}
+k_i(t)+\frac ab=\left(o+\frac ab\right)\left(\frac ti\right)^{b}.
+\label{eq:A-cohort}
+\end{equation}
+The mean degree of the cohort born at $i$ therefore scales as $(t/i)^b$. In the plane $b=1/2$, and the
+measured cohort exponent is $0.50$--$0.51$~\citep{vazquez2026sr}. Equation~\eqref{eq:A-cohort} is a
+statement about means. The tail exponent follows from it because birth times are uniform:
+$\Prob(k_i>k)=\Prob\big(i<t\,(k/o)^{-1/b}\big)\propto k^{-1/b}$, which gives
+$\gamma=1+1/b$ again.
+
+The rate equation fixes the population of degrees, not the history of a node. Whether a node that has
+been hit is more likely to be hit again is a separate question, which the kernel cannot answer. In
+recursive division the answer is no. Walls are hit at a rate set by their length, which is fixed at
+birth, and the hits on a wall behave as independent rare events (Chapter~\ref{ch:rate}).

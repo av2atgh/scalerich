@@ -1,19 +1,244 @@
 % Chapter: Waves on wire networks, and three dimensions
-% Sources: C supp. Secs. 7-8; P2 Sec. VIII; P1 Sec. VIII
+% Sources: C supp. 'Beyond elasticity: properties set by both classes' and 'properties set by order'
+% (Eqs. qgraph, kirchhoff, bend, frenet, spinE; spin-wave figure); C Letter 'Beyond elasticity';
+% P2 Sec. VIII (Fig. 5); P1 Sec. VIII; beyond/NOTES.md '3D: plate divisions of the cube';
+% d3/NOTES.md Sec. 3
+% Attribution: wire-network results from the classes study; 3D results from P2 and beyond/ notes.
+% Status: finite-frequency elastic waves = prediction; scalar fields = argument (gauge deformation);
+% spin waves = computed in a minimal model.
 \chapter{Waves on wire networks, and three dimensions}\label{ch:waves}
 
+The long-wavelength stiffness of a rectangular division sees only its alignment class, and its
+diffraction pattern sees only its order class (Chapters~\ref{ch:order} and~\ref{ch:stiffness}). Waves that
+travel inside the network, at wavelengths comparable to the cell size, can see both. Whether they do depends
+on what the wave feels at a junction. This chapter treats three cases: elastic waves at finite frequency,
+scalar waves on wires, and spin waves in magnetic wire networks. It keeps apart what is computed, what is
+argued and what is predicted. The chapter ends with divisions of the cube, where plates and struts replace
+the planar frames, and the mechanics changes class.
+
+\section{What a wave feels at a junction}
+
+The two labels of a division have distinct geometric origins~\citep{vazquezclasses}. The order class comes from
+the arithmetic of the split ratio $r_0$. It fixes where the junctions lie and therefore the Bragg peaks. The
+alignment class comes from the side rule. It fixes which cuts continue each other across a host and how many
+straight lines span the sample. A property that probes only one of these features follows only one label.
+Diffraction sees only the order, and the long-wavelength stiffness only the alignment.
+
+A wave inside the network is scattered at the junctions, so the order class sets how strongly. The side rule
+can also set along which paths the wave travels, provided that the wave distinguishes a straight continuation
+from a turn at a junction. Waves that do not make this distinction are blind to alignment. The aligned and
+anti-aligned golden splits are the controlled pair for every test of this chapter: both are Meyer sets with
+Bragg peaks and three cell shapes, and they differ only in their straight lines.
+
 \section{Elastic waves at finite frequency}
-\pending{Elastic waves at finite frequency.}
+
+At wavelengths of the order of the cell size, Bragg scattering can open band gaps. Along a spanning line the
+junctions form a one-dimensional quasiperiodic sequence. The gap-labelling theorem places every gap at a value
+of the integrated density of states drawn from the module that also gives the Bragg
+peaks~\citep{bellissard1992}, the same module for both side rules. The theorem fixes where gaps can open, not
+which ones open or how wide they are. The peak intensities, which differ between the side rules
+(Fig.~\ref{fig:order-bragg}), suggest different widths, but that would require a calculation.
+
+Inside the bands the side rule takes over. In an aligned division, a longitudinal wave can run along a spanning
+line, a continuous beam loaded at its junctions, as in a one-dimensional quasiperiodic chain. In an
+anti-aligned division, every straight path ends at a T junction on a perpendicular beam, where the longitudinal
+wave is converted into flexural motion. The prediction is guided propagation for aligned divisions and
+scattered, possibly localized, propagation for anti-aligned ones. The gaps of a single line may be filled in the
+planar network, as the spin-wave results below show for a related problem. This is a prediction, not a result.
+The Bloch-wave calculation used for the six rules of Chapter~\ref{ch:six} gives the dispersion and the
+plane-wave content of each mode and can test it directly (\texttt{beyond/blochsweep.py}).
 
 \section{Scalar fields on wires}
-\pending{Scalar fields on wires.}
+
+Two classic wave problems on wire networks are blind to the alignment class by construction. The first is the
+order parameter $\psi$ of a superconducting wire network near its transition in a magnetic
+field~\citep{degennes1981,alexander1983,rammal1983}, whose transition temperature as a function of field has been
+measured on two-dimensional networks~\citep{pannetier1984} and is related to the spectrum of Bloch electrons in a
+field~\citep{hofstadter1976}. The second is the wavefunction of an electron in a network of single-mode quantum
+wires, a quantum graph~\citep{kottos1997}. Both are scalar waves on wires thinner than the wavelength, and both
+have been studied on quasicrystalline networks~\citep{behrooz1986,evendar2006}. On each wire, $\psi$ obeys
+\begin{equation}
+-D_s^2\psi=k^2\psi,\qquad D_s=\frac{\dd}{\dd s}-\frac{2\pi i}{\Phi_0}A_s,
+\label{eq:qgraph}
+\end{equation}
+with $s$ the arc length, $A_s$ the tangential vector potential and $\Phi_0$ the flux
+quantum~\citep{degennes1981,alexander1983}. At each junction $j$,
+\begin{equation}
+\psi_e(j)=\psi_{e'}(j),\qquad\sum_{e\ni j}D_{s_e}\psi_e\big|_j=0,
+\label{eq:kirchhoff}
+\end{equation}
+for all wires $e,e'$ that meet at $j$, with each $s_e$ measured away from $j$. The field is continuous and the
+current is conserved. No angle appears in Eqs.~\eqref{eq:qgraph} and~\eqref{eq:kirchhoff}.
+
+\begin{proposition}[gauge deformation]\label{prop:gauge}
+Deform a wire network by moving its junctions and bending its wires while keeping the length of every wire and
+the area of every cell. In a uniform field, the spectrum of Eqs.~\eqref{eq:qgraph}--\eqref{eq:kirchhoff} and the
+moduli $|\psi|^2$ of all eigenstates are unchanged.
+\end{proposition}
+
+\begin{proof}
+The arc length on each wire is unchanged, so the only change is $A_s\to A'_s$. Let
+\begin{equation}
+\chi(x)=\frac{2\pi}{\Phi_0}\int_{x_0}^{x}\left(A'_s-A_s\right)\dd s,
+\label{eq:bend}
+\end{equation}
+integrated along the wires from a reference point $x_0$. Around every cell the integral is the field times the
+change of the cell area, which vanishes, so $\chi$ is the same along every path and is single valued. Then
+$D'_s(e^{i\chi}\psi)=e^{i\chi}D_s\psi$, and $\psi'=e^{i\chi}\psi$ solves the deformed problem with the same
+$k^2$ and the same $|\psi|^2$.
+\end{proof}
+
+The spectrum, the field dependence of the transition temperature and the localization of every state are
+therefore functions of the wire lengths, the connectivity and the cell areas alone. The deformation can bend
+every straight line of the network, so the alignment class drops out. What survives are the lengths and areas,
+which the order class sets through $r_0$. In elasticity the same deformation is not allowed, because a bent bar
+carries load by bending rather than by stretching. The only trace of alignment left in
+Eqs.~\eqref{eq:qgraph}--\eqref{eq:kirchhoff} is local connectivity: where an aligned division has an X-crossing,
+an anti-aligned one has two T junctions close together. This can change prefactors but not the positions of
+features set by the cell areas, nor their scaling with $\Tcuts$. The statement is an argument from
+Proposition~\ref{prop:gauge}. The spectra themselves were not computed for the divisions.
 
 \section{Spin waves in magnetic wire networks}
-\pending{Spin waves in magnetic wire networks.}
 
-\section{Localization}
-\pending{Localization.}
+Spin waves are different, because the magnetization follows the wire. In thin ferromagnetic nanowires, shape
+anisotropy aligns the magnetization $\boldsymbol m$, with $|\boldsymbol m|=1$, with the wire tangent
+$\boldsymbol t$, and spin waves are small precessions of $\boldsymbol m$ about $\boldsymbol t$. In the frame of a
+planar wire, with normal $\boldsymbol n$, binormal $\boldsymbol b$ and curvature $\kappa$, write $\boldsymbol
+m=m_t\boldsymbol t+m_n\boldsymbol n+m_b\boldsymbol b$. The exchange energy $A\int|\partial_s\boldsymbol
+m|^2\dd s$ then contains
+\begin{equation}
+\partial_s\boldsymbol m=(\partial_sm_t-\kappa m_n)\,\boldsymbol t+(\partial_sm_n+\kappa m_t)\,\boldsymbol
+n+\partial_sm_b\,\boldsymbol b.
+\label{eq:frenet}
+\end{equation}
+The term $\kappa m_t$, with $m_t\simeq1$, acts on the precessing components as an effective field, so bending
+a wire changes its spin waves~\citep{gaididei2014,sheka2015}, and the deformation of
+Proposition~\ref{prop:gauge} is not a symmetry. A path that turns by an angle $\varphi$ at a junction carries a
+concentrated curvature, $\kappa=\varphi\,\delta(s)$. Along a straight continuation there is no geometric
+scattering. At a turn by $\pi/2$, the in-plane precession of one wire becomes the longitudinal component of the
+next, which carries no spin wave, so every T junction scatters strongly. Spanning lines are therefore channels
+for spin waves, as they are load paths in elasticity.
+
+\paragraph{A minimal model.} Write the precession as $\boldsymbol m-\boldsymbol t=u\,\boldsymbol n+w\,\boldsymbol
+b$ and require $\boldsymbol m$ to be continuous at every junction. The out-of-plane component $w$ takes one value
+at a junction, whatever the angles, and obeys a scalar problem of the type of Eq.~\eqref{eq:kirchhoff}, blind to
+alignment. The in-plane component $u$ passes a junction only along a straight continuation. At a crossing each
+line keeps its own $u$, and at a T junction the bar carries $u$ through while the stem ends freely. The $u$
+problem is therefore a set of independent wires, one per maximal straight line. Precession couples $u$ and $w$
+on every wire, so a mode extends only where both problems allow it. The energy is
+\begin{equation}
+E=\frac12\sum_{\mathrm{wires}}\int\left[u'^2+w'^2+a\,u^2+b\,w^2\right]\dd s,
+\label{eq:spinE}
+\end{equation}
+exchange plus shape anisotropy, with $b=4a$ and lengths in units of the mean cell side. Precession gives
+$K_uu=\omega Gw$ and $K_ww=\omega G^{\mathrm T}u$, with $K_u$ and $K_w$ the stiffness matrices of the two
+components and $G$ their overlap. The model is solved with linear finite elements along the wires, with the
+frame removed so that cuts end freely at the sample edge. The \emph{participation fraction} $p$ of a mode is the
+fraction of the total wire length that it occupies.
+
+\paragraph{Localization along a line.} Along one straight line, each junction scatters the mode through $w$, and
+the line is a one-dimensional chain of scatterers. With random spacings the chain localizes the mode within a
+length $\xi$ that does not grow with the sample~\citep{ishii1973}. With periodic or quasiperiodic spacings the
+states are extended or critical~\citep{kohmoto1983}. The extent of a mode is then set by the shorter of the line
+length, fixed by the alignment class, and $\xi$, fixed by the order class. The largest extent requires both long
+lines and ordered spacings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/p3_spinwave.pdf}
+\caption{Spin waves on magnetic wire networks drawn on the divisions, minimal model of Eq.~\eqref{eq:spinE}.
+(a) Participation fraction $p$ of the modes against the number of cuts $\Tcuts$: median over the $60$ modes
+nearest each of eight frequencies $4\le\omega\le8$, geometric mean over the frequencies. The dotted line has
+slope $-1$, a mode of fixed length. (b) $p$ at each frequency for $\Tcuts=16000$. From the classes study.}
+\label{fig:spinwave}
+\end{figure}
+
+\paragraph{Results.} Figure~\ref{fig:spinwave}a separates the four corners of the classification of
+Fig.~\ref{fig:classes-ovals} (\texttt{classes/spinwave.py}, \texttt{classes/spinwave\_avg.py}).
+\begin{itemize}
+\item In the three non-aligned divisions, $p\propto\Tcuts^{-1}$: the modes have a fixed length and are
+  localized.
+\item In the aligned divisions $p$ decays far more slowly, and in the periodic grid not at all.
+\item Within each alignment class, the order class sets the extent. The anti-aligned golden split has modes two
+  to three times longer than the uniform split and SR at the same $\Tcuts$. Among the aligned divisions, the
+  split with $r_0=0.3$ decays steadily, as expected once the sample exceeds $\xi$, whereas the aligned golden
+  split stops decaying beyond $\Tcuts\approx4000$.
+\item In the aligned golden split, $p$ varies by an order of magnitude between nearby frequencies
+  (Fig.~\ref{fig:spinwave}b), as the critical states of a quasiperiodic chain do. In the random divisions it
+  does not depend on frequency.
+\end{itemize}
+
+\paragraph{Gaps are fragile.} Along a single quasiperiodic line, the gap-labelling theorem places every gap at a
+value of the integrated density of states drawn from the module of the Bragg peaks~\citep{bellissard1992}. A
+planar network, however, contains many lines in two orientations, each with a different stretch of the sequence,
+and $w$ couples them. Their bands overlap and can fill the gaps of the single line. In the model, no spectral gap
+persists as $\Tcuts$ grows: the widest gap of the aligned golden split at $\Tcuts=1000$ is filled at
+$\Tcuts=2000$.
+
+The model reduces the dipolar interaction between wires to shape anisotropy and treats each junction as a point
+where $\boldsymbol m$ is continuous. Within it, both labels set how far spin waves travel. The same turns at
+junctions pin the domain walls that reverse the magnetization. Reversal could then run along the spanning lines
+of an aligned network, whereas in an anti-aligned network it would be bounded by the lengths of the straight
+segments. This last statement is argued, not computed.
 
 \section{Plates and struts in three dimensions}
-\pending{Plates and struts in three dimensions.}
 
+A recursive division of the cube cuts convex polyhedra by planes, so the material is a closed-cell network of
+plates~\citep{both2026}. Its edges form an open-cell network of struts. The network of plates has a contact
+exponent $\gamma=5/2$ for the SR rule (Chapter~\ref{ch:rate}), and the host-age law becomes $h/t\to U^3$
+(Eq.~\eqref{eq:hostage3}).
+
+\paragraph{Model.} The same rules are used with isotropic, axis-parallel or long-axis normals, and $\Tcuts=300$
+plates per cell~\citep{vazquez2026div}. Plates are meshed with triangles that conform across the T-junction
+lines~\citep{shewchuk1996} and modelled by constant-strain membranes and discrete hinges~\citep{grinspun2003}, with
+Poisson ratio $0.3$. Struts are three-dimensional Euler--Bernoulli beams. The moduli converge to $1$--$2\%$ under
+mesh refinement, change by less than $1\%$ from $\Tcuts=300$ to $600$, and agree within $1$--$3\%$ between affine
+and periodic boundaries. The \emph{uniform} rule is excluded, because its plates are thicker than they are wide.
+
+\paragraph{Plates are stretching dominated.} In three dimensions the ceiling of Eq.~\eqref{eq:ceiling} is low
+(Fig.~\ref{fig:3d}). A closed convex polyhedron with rigid faces is rigid, by Cauchy's
+theorem~\citep{connelly1993}. As in periodic plate lattices~\citep{berger2017,tancogne2018}, the membranes alone
+carry the load, and the plates are stretching dominated. With bending switched off, SR plates give
+$n_{\max}=1.73$ and balanced plates $1.58$. The full model gives $1.71$ and $1.54$ at $\bar\rho=0.05$. Over the
+scan, $\alpha\in\{0,1/2,1\}$ and $\bar\rho\in\{0.05,0.1,0.2\}$, every rule stays within $1.32\le\avg n\le1.84$.
+The affine index of isotropic plates is $1.30$--$1.32$, so the plates are close to affine for every rule
+(\texttt{beyond/d3/sweep3d.py}).
+
+\paragraph{Struts.} The open-cell struts give $2.3\le\avg n\le3.7$ for every rule, nearly independent of density,
+the signature of a stretching-dominated response with a low ceiling. Their pinned index was not computed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figs/p3_3d.pdf}
+\caption{Three dimensions, divisions of the cube, $\Tcuts=300$. Solid lines: plates; dotted lines: struts.
+(a) Direction-averaged index against density, $\alpha=0$. (b) Lowest local resonance $\omega_1$ against $\avg
+n$, $\alpha\in\{0,1/2,1\}$; the plates lie at $\avg n<2$ and the struts above. From \citet{vazquez2026div}.}
+\label{fig:3d}
+\end{figure}
+
+\paragraph{The spans still set the band.} With the index confined to a narrow window, the network matters through
+the spans alone. At equal index, the balanced divisions, with their compact cells, have the higher lowest
+resonance: $\omega_1=1.30$ against $0.20$ for SR plates at $\avg n\simeq1.5$, and $0.22$ against $0.06$ for struts at
+$\avg n\simeq3.6$. They are also more isotropic. Among $27$ plate cells per rule, an isotropy $\eta_n\ge0.8$ is
+reached by none of the SR cells, $2$ centroid cells, $9$ balanced cells and $15$ regular cells. Bloch band edges
+were not computed in three dimensions.
+
+The two-dimensional recipe of Chapter~\ref{ch:six} therefore survives only in part. In the plane, the cut angle
+controls the index through the long spans. In three dimensions the index is nearly fixed by the stretching of the
+plates, and the rule controls only the band and the isotropy, both of which favour compact cells.
+
+\section{Summary}
+
+\begin{itemize}
+\item Elastic waves at finite frequency are predicted to be guided along spanning lines in aligned divisions and
+  scattered in anti-aligned ones. This has not yet been computed.
+\item Scalar waves on wires, such as the superconducting order parameter, see only lengths, connectivity and cell
+  areas, by a gauge deformation (Proposition~\ref{prop:gauge}). They follow the order class alone.
+\item Spin waves in a minimal model are localized in non-aligned divisions and extended in aligned ones, with the
+  order class setting the extent within each class. Gaps do not survive in the planar network.
+\item Divisions of the cube are stretching dominated for every rule. The index stays low, and compact cells keep
+  the higher resonances and the better isotropy.
+\end{itemize}
+Part~\ref{part:physics} has built materials on recursive divisions and found that their physics follows the cell
+shapes, the long spans and the spanning lines, not the network of walls. Part~\ref{part:biology} asks whether
+living tissues are recursive divisions, and which of these properties they record.

@@ -1,16 +1,207 @@
-% Chapter: Algorithms
-% Sources: P1, P2, C, B methods and code
+% Appendix: Algorithms
+% Sources: code headers and key functions of common/sr_probe.py, beyond/divisions.py,
+% classes/qdiv.py, d3/sr3d.c, bio/model/pargrow.py, bio/model/turnover.py, bio/model/plantdiv.py,
+% bio/images/{planar,pipeline,meristem,refahi,venation,run_biosr,validate}.py, rg/frame.py,
+% beyond/{waves,periodic,blochsweep,blochsweep2}.py, classes/{mech,mech3,spinwave,supercond,
+% localisation}.py
 \chapter{Algorithms}\label{app:algorithms}
+\sloppy
 
-\section{Exact division engines in two and three dimensions}
-\pending{Exact division engines in two and three dimensions.}
+This appendix describes the algorithms behind the numbers of the book, as implemented in the
+repository \url{https://github.com/av2atgh/scalerich}. All engines are single threaded. Paths are
+relative to the repository root.
+
+\section{Exact division engines in two dimensions}
+
+\paragraph{Cells as polygons.} The general engine \texttt{beyond/divisions.py} stores each cell as a
+convex polygon, a list of vertices in counter-clockwise order, together with the label of the wall
+that carries each side. The four sides of the unit square have negative labels. A rule is a triple
+(pick, where, angle), with pick $\in\{$area, uniform, largest$\}$, where $\in\{$point, centroid$\}$ and
+angle $\in\{$uniform, rect, perp$\}$, plus the interpolating family \texttt{perpmix} with parameter
+$\kappa$ of Eq.~\eqref{eq:kappa}. One step is:
+\begin{enumerate}
+\item \emph{Pick.} For area-weighted selection, draw a uniform point of the window and locate the cell
+  that contains it by descending the tree of past cuts: at each internal node the sign of
+  $(x-q)\cdot\nu$, with $q$ a point of the cut and $\nu$ its normal, chooses the child. The descent costs
+  the depth of the cell, of order $\ln t$ (Chapter~\ref{ch:areas}). For uniform selection, draw a leaf
+  from an array with constant-time removal. For largest-first selection, pop a heap keyed by area.
+\item \emph{Position and angle.} For a cut through a point, sample a uniform point of the polygon by
+  fan triangulation. For the centroid and for the long axis, compute the area, centroid and
+  second-moment tensor by fan triangulation. The long axis is the eigenvector of the larger eigenvalue,
+  and a perpendicular cut adds Gaussian angular noise of standard deviation $0.02$ to break ties.
+\item \emph{Clip.} Intersect the line with every side of the polygon and keep the two crossing points
+  nearest to the point on either side. These are the ends of the new wall, and the labels of the
+  sides they lie on are its hosts.
+\item \emph{Split.} Build the two daughter polygons from the two ends and the vertices of the mother
+  between them, assign the label $t$ to the new sides, and record the host pair, the split fraction, the
+  depth and the corner number of the mother.
+\end{enumerate}
+Each step is exact up to floating-point rounding. The cost per step is the depth of the picked cell
+plus the corner number of its polygon. Zero-width walls are assumed throughout. A finite-width variant
+nucleates only in free area and stops tips at the surfaces of walls (\texttt{lng/srcells.py}).
+
+\paragraph{The probe.} \texttt{common/sr\_probe.py} is the first, minimal SR engine. It stores walls as
+segments only, with no cells. A new segment grows from a uniform point at a uniform angle, and its two
+ends are found by intersecting the line with all earlier segments and with the boundary, keeping the
+nearest hit on each side. Since every point of the square lies in exactly one cell, the nearest hits
+are the sides of the cell that contains the point, so the probe reproduces area-weighted selection
+without storing cells. Its cost is $O(t)$ per step.
+
+\paragraph{Split-law rules.} \texttt{classes/qdiv.py} keeps all cells rectangles. A rule is (pick, split,
+angle): largest first, with ties by birth order, or area weighted; the split is a fixed $r$ on the low
+side, on a random side, on the side that forms fewer X-crossings (with ties at random or to the low
+side), or a uniform $r$; the cut is perpendicular to the long side. Since all coordinates are sums of
+products of $r$ and $1-r$, X-crossings are detected by comparing the cut ends with the junctions already
+on the host. The output keys are those of \texttt{beyond/divisions.py}, so the same network analysis
+applies.
+
+\section{The three-dimensional engine}
+
+\texttt{d3/sr3d.c} divides convex polyhedra. A cell is a list of faces, each a polygon with outward
+orientation and the label of the plate it lies on; the faces of the cube carry labels $-1$ to $-6$.
+One step:
+\begin{enumerate}
+\item pick a cell with probability proportional to its volume;
+\item draw a uniform point in it and a normal, isotropic or along one of the three axes;
+\item clip every face by the plane. Because faces are oriented, each crossed face contributes exactly
+  one exit point, and the $m$ exit points are the vertices of the section polygon, which is the new
+  plate. The plate ends on the $m$ crossed faces, which are its contacts;
+\item build the two daughters from the clipped faces and the section. With thickness
+  $\lambda_t=\lambda_0t^{-\alpha}$, the daughters are the mother clipped by the two planes offset by
+  $\pm\lambda_t/2$, and empty daughters are dropped.
+\end{enumerate}
+Random numbers come from the xoshiro256** generator, seeded by splitmix64. Each step writes the depth,
+the number of faces of the parent, $m$, the plate area and perimeter, the parent volume and the volume
+fraction of the daughter on the $+\nu$ side. Contacts and final cells are written to binary files.
+$2\times10^6$ plates take about seven seconds and 1.7~GB of memory.
 
 \section{Event-driven parallel growth}
-\pending{Event-driven parallel growth.}
+
+\texttt{bio/model/pargrow.py} simulates the parallel model of Chapter~\ref{ch:parallel} in the unit
+square with growth speed $v=1$. Segments nucleate as a Poisson process of rate $R$ per unit area, at
+uniform points with uniform angles or with a von Mises law on the doubled angle. Each segment grows in
+both directions. A tip stops where it first meets a segment that is already there, static or still
+growing, or the boundary. When two growing tips cross, the later arrival stops.
+
+Time advances in steps bounded by the typical cell size. Within a step, all events are resolved
+exactly in time order: the arrival of each tip at the first obstacle on its path, computed from the
+crossing distances of the two lines, and the nucleation events of the step. A uniform grid of linked
+lists, traversed along each ray, restricts the candidate obstacles of a tip to the grid cells it
+crosses. The step length affects only the cost of the search, not the result. Critical loops are
+compiled with Numba.
+
+\paragraph{Turnover.} With $\delta>0$ each segment receives an exponential removal time with rate
+$\delta$, or $\delta(2/\max(k,2))^s$ for load-dependent stability. Removal times are drawn exactly,
+including while no tip is growing. When a segment is removed, the tips that had stopped on it resume
+growth from their stop points. \texttt{bio/model/turnover.py} runs the model for about six lifetimes and
+records statistics on the segments present at the end.
+
+\section{The plant vertex model}
+
+\texttt{bio/model/plantdiv.py} represents a tissue as a planar partition of the unit square into
+polygons with shared vertices and straight walls. Each wall piece carries the identity of its wall
+line, the line formed by one division, so the contact network is exact. One division is:
+\begin{enumerate}
+\item choose a cell with probability $\propto A$ or $\propto A^\beta$, with $\beta=4$ for plants;
+\item under the Errera rule, try $36$ directions through the centroid and keep the shortest chord whose
+  two cut walls are not adjacent around the cell, which forbids corner cuts, and whose ends lie at least
+  $0.15$ wall lengths from existing vertices, which forbids four-way junctions. The variant
+  \texttt{errera\_cc} allows corner cuts, and the variant \texttt{sr} uses a random point and angle with
+  no constraint;
+\item insert the two new vertices and the new wall, record the hosts, and advance time by $1/N$ for
+  $N$ cells, so that one time unit is $T_{cc}/\ln2$;
+\item relax the vertices quasi-statically toward a minimum of the energy of Chapter~\ref{ch:plants},
+  with tensions $T(a)=1-(1-t_0)e^{-a/\tau}$ for new walls and $1$ for the boundary, and area elasticity
+  $K$.
+\end{enumerate}
+The relaxation is explicit gradient descent, $30$ steps per division. Each step moves every vertex
+by $\eta F$, with $F$ the force from tensions and area pressures, $\eta=0.02\,\bar\ell$ and
+$\bar\ell=N^{-1/2}$ the mean cell size. Each displacement is capped at $0.1\,\bar\ell$. Boundary
+vertices slide along the boundary.
 
 \section{From images to networks}
-\pending{From images to networks.}
 
-\section{Beam and Bloch solvers}
-\pending{Beam and Bloch solvers.}
+\paragraph{Label images.} For meristems (\texttt{bio/images/meristem.py}, \texttt{refahi.py}), the L1
+layer is the outermost tissue voxel along the optical axis, and cells on regions of slope above $0.7$ are
+excluded. \texttt{bio/images/planar.py} turns a label image into a planar graph. Vertices are the
+$2\times2$ pixel windows in which three or more labels meet, merged within two pixels. Walls are the
+pixels between two labels, joining two vertices. Wall identity through time comes from the lineage. The
+piece between cells $a$ and $b$ at time $t+1$ belongs to the line of the wall between their mothers at
+time $t$, or is a new division wall when the two mothers coincide. For each division the hosts are the
+lines of the mother's walls on which the new wall ends, and a corner cut means that the two hosts are
+sides of the mother meeting at one of its vertices. Junction angles are measured from wall pixels $2$ to
+$8$ pixels from the vertex. For the flower films, intervals are variable, mothers with two or more
+daughters are allowed, and corner cuts are scored only on two-daughter divisions.
 
+\paragraph{Fluorescence images.} For actin (\texttt{bio/images/pipeline.py}, \texttt{run\_biosr.py}),
+the pipeline is a ridge filter, a threshold and a skeleton. Terminal branches shorter than a minimum
+length are pruned, twice. Junction clusters joined by branches shorter than $8$ pixels are merged. Arm
+directions are fitted $6$ to $18$ pixels from the junction. A three-arm junction is a T when two arms are
+collinear within $25^\circ$ and a Y otherwise. A four-arm junction with two collinear pairs is a crossing.
+Fibres are branches merged along collinear pairs, and the contact network joins each stem fibre to the
+fibre that runs through.
+
+\paragraph{Vein graphs.} For leaves (\texttt{bio/images/venation.py}), the vein graphs and widths of the
+LeafVeinCNN release are used directly. Lines are built by continuing the two widest arms through each
+junction, and the hierarchical loop decomposition of the release gives the merger tree of loops.
+
+\paragraph{Validation.} \texttt{bio/images/validate.py} renders model networks with known contact
+networks, with Gaussian blur and noise, and runs the fluorescence pipeline on them.
+\texttt{validate\_tissue.py} rasterizes model partitions and runs the label-image pipeline. The
+results are reported in Part~\ref{part:biology}.
+
+\section{Frames, homogenization and waves}
+
+\paragraph{Beam frames.} \texttt{rg/frame.py} assembles Euler--Bernoulli frame elements with rigid joints
+on the spans of a division, with $E=1$, unit depth, axial stiffness $EA=\lambda$ and bending stiffness
+$EI=\lambda^3/12$, where $\lambda$ is the thickness of the owning wall. Element stiffness matrices are
+$6\times6$ and vectorized. A span shorter than its thickness is given the effective length
+$\max(\ell,\lambda)$. The energy of each span is split into its axial and bending parts. Pin-jointed
+references multiply the bending stiffness by a small factor, $10^{-9}$, and are checked between
+$10^{-7}$ and $10^{-11}$.
+
+\paragraph{Effective stiffness and index.} \texttt{beyond/waves.py} computes the in-plane stiffness tensor
+$C$ of a single cell from three affine boundary tests: every boundary node gets $u=\varepsilon\cdot
+(x-x_c)$, with free rotations, and $C_{ij}=u_i^{\mathsf T}Ku_j$ from one factorization. Kinematic
+boundary conditions bound the periodic $C$ from above. \texttt{beyond/periodic.py} gives the periodic
+version. The $2\times2$ mirror image of a cell is exactly periodic with period $2$, and $C$ follows from
+$u=\varepsilon x+w$ with $w$ periodic and one node pinned. The Christoffel equation gives the
+quasi-longitudinal velocity $v(\theta)$ from $C$ and the mean density, and the index is
+$n(\theta)=c_0/v(\theta)$ with $c_0=1$.
+
+\paragraph{Resonances and Bloch waves.} The lowest local resonance $\omega_1$ is the lowest eigenvalue of
+the frame with all boundary nodes clamped, with lumped masses $\lambda\ell$ per element and rotary inertia
+$\lambda\ell^3/24$ per end. Bloch waves along an axis impose $u_{\mathrm{slave}}=u_{\mathrm{master}}
+e^{ik(x_s-x_m)}$ on the periodic supercell (\texttt{beyond/blochsweep.py}). For each $k$ the modes near a
+guessed frequency are computed, and the longitudinal one is selected by its projection on a plane wave.
+The homogenization edge $\omega_h$ is the last frequency before the projection drops below $0.3$ or the
+index departs by more than $10\%$ from its static value. \texttt{beyond/blochsweep2.py} uses $24$
+wavenumbers up to $k_{\max}=\min(2\pi,3n_0\omega_1)$.
+
+\paragraph{Split-law frames.} \texttt{classes/mech.py} builds the framed mirror-periodic tiling of the
+rectangle divisions, merges coincident junctions (X-crossings) into one rigid joint, drops zero-length
+spans, and counts the maximal straight lines that span the square. \texttt{classes/mech3.py} splits the
+rigid-joint stiffness into its axial part, $C_a=UK_aU^{\mathsf T}/A$ with the bending stiffness set to
+zero, and gives the stretching share $s=(C_{a,11}+C_{a,22})/(C_{11}+C_{22})$. It also checks Timoshenko
+elements, with shear parameter $12EI/(\kappa GAL^2)$, $\nu=0.3$ and $\kappa=5/6$.
+
+\section{Fields on wire networks}
+
+\paragraph{Spin waves.} \texttt{classes/spinwave.py} treats each wire as magnetized along its tangent
+$\mathbf t$, with deviation $u\,\mathbf n+w\,\hat{\mathbf z}$, $\mathbf n=\hat{\mathbf z}\times\mathbf t$.
+The energy is $\frac12\sum\int[(u'^2+w'^2)+au^2+bw^2]\,\dd s$, exchange plus shape anisotropy with $b>a$,
+in units of the mean cell side. At a junction the deviation vector is continuous. The out-of-plane
+component takes one value, a scalar Kirchhoff condition. The in-plane component is the projection of a
+junction vector $V$ on each wire normal, $u=V\cdot\mathbf n$, so collinear wires are joined and
+perpendicular ones are not. Precession gives $K_uu=\omega Gw$ and $K_ww=\omega G^{\mathsf T}u$, solved with
+linear finite elements along every wire, either for all modes or by shift-invert near a target frequency.
+The participation fraction of each mode measures its extent.
+
+\paragraph{Superconducting and quantum wires.} \texttt{classes/supercond.py} solves the linearized
+Ginzburg--Landau equation on the network in the de Gennes--Alexander form, with linear elements along each
+wire and Peierls phases in the Landau gauge. The lowest generalized eigenvalue $k^2$ of $K\psi=k^2M\psi$
+gives $(T_{c0}-T_c(B))/T_{c0}=\xi_0^2k^2$. \texttt{classes/localisation.py} solves the Schr\"odinger
+equation on a quantum graph with Kirchhoff--Neumann junctions at zero field. For eigenstates near a target
+energy, it reports the relative participation $1/(N\sum|\psi_i|^4)$ and the level-spacing ratio,
+$0.531$ for the Gaussian orthogonal ensemble and $0.386$ for Poisson statistics.
+\fussy

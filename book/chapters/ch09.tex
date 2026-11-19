@@ -1,16 +1,148 @@
 % Chapter: Three graphs of one division
-% Sources: P2 Sec. II.B; P1 Sec. I; B Fig. 1
+% Sources: P2 Sec. II.B (mappings); P1 Secs. I-II (dual graph, boundary convention, Fig. 1);
+% B Fig. 1; Rosvall et al. 2005; Kalapala et al. 2006; Andresen et al. 2013
+% Attribution: the definitions follow P1 and P2; Proposition 9.1 (hosts are ancestors) and the
+% junction/span bookkeeping of Sec. 9.4 are the book's restatements.
 \chapter{Three graphs of one division}\label{ch:graphs}
 
+Part~\ref{part:math} described a recursive division through its cells, its corners and its walls.
+Part~\ref{part:network} describes it through graphs. A division defines three of them. The
+\emph{cell tree} records the history of the cells. The \emph{contact network} records which wall
+rests on which. The \emph{frame graph} records how the walls are cut into spans between junctions.
+This chapter defines the three graphs, shows how they map onto one another, and fixes the conventions
+used in the rest of the book. The next four chapters study the contact network, which is the graph in
+which the laws of Part~\ref{part:math} become network laws.
+
 \section{The cell tree}
-\pending{The cell tree.}
+
+The \emph{cell tree}\index{cell tree} is the binary tree of cells
+(Section~\ref{sec:bst}). The window is the root. Each cut makes the cell it divides an internal node
+with two children, and the cells present after $\Tcuts$ cuts are the $\Tcuts+1$ leaves. Each internal
+node carries one wall, the chord that divided it, so internal nodes and walls are in one-to-one
+correspondence.
+
+The observables of the cell tree are those of Chapters~\ref{ch:areas} and~\ref{ch:topology}: the area
+fraction $f$ of the smaller daughter at each split, the depth of each leaf, the area $A$ of each cell,
+its corner number $n$ and its elongation $e$~\citep{vazquez2026div}. For the SR rule the tree is a
+random binary search tree (Theorem~\ref{thm:bst}). Rules that cut through the centroid give nearly
+complete trees (Section~\ref{sec:bounded}).
 
 \section{The contact network}
-\pending{The contact network.}
+
+The \emph{contact network}\index{contact network} has the walls as nodes. A link joins each wall to
+each of the two walls on which its ends rest, its hosts. The wall that arrives at a T junction is the
+\emph{stem}, and the wall on which it ends is the \emph{host}, so every junction is one link from a
+stem to a host (Fig.~\ref{fig:dual}). We write $k_i$ for the number of links of wall $i$, its
+\emph{degree} or number of contacts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/p2_dual.pdf}
+\caption{(A) An SR division with $\Tcuts=60$ walls; line width increases with the thickness
+$\lambda_t=\lambda_0t^{-1/2}$. (B) Its contact network: each wall is a node, placed at its midpoint
+with a size that grows with its degree, and each junction is a link. (C) A new wall (orange) splits
+one cell. The nodes of the sides of the cell are shown in blue, and dotted lines join sides that meet
+at a corner. A wall that cuts off a corner joins two adjacent sides and closes a triangle; otherwise it
+typically joins two sides at distance two and closes a square. From \citet{vazquez2026sr}.}
+\label{fig:dual}
+\end{figure}
+
+The network is a directed graph in a natural way. A wall points to its two hosts when it is born, and
+it receives links from the stems that later end on it. Every wall with two interior ends therefore has
+out-degree two, and its degree is
+\begin{equation}
+k_i=2+(\text{number of stems that end on }i).
+\label{eq:kdef}
+\end{equation}
+The undirected network is used throughout, except where the direction of a link carries information,
+as in the host-age law of Proposition~\ref{prop:hostage}.
+
+\paragraph{The boundary.} The frame of the window is not a node. An end of a wall that rests on the
+frame makes no link, so walls near the frame have fewer contacts. In SR divisions of the square,
+$0.55\%$ of wall ends lie on the frame~\citep{vazquez2026sr}. Network statistics are therefore close
+to those of an infinite division, but the mean degree falls a little short of its limit of four
+(Chapter~\ref{ch:indist}).
+
+\paragraph{A road-network convention.} The contact network follows the convention used for road
+networks, in which each street is a node and each intersection a
+link~\citep{rosvall2005,kalapala2006}. In that representation the long streets of a city become hubs.
+The same convention applied to rock fractures, with each fracture a node joined to the fractures it
+abuts, gives broad and disassortative degree distributions~\citep{andresen2013}. The scale-rich
+metamaterials of \citet{both2026} were described in this way, and the contact network is the
+\emph{dual graph} of \citet{vazquez2026sr}. This book uses the name contact network, which says what
+the links are.
 
 \section{The frame graph}
-\pending{The frame graph.}
+
+The \emph{frame graph}\index{frame graph} has the junctions as nodes and the spans between consecutive
+junctions along a wall as links (Section~\ref{sec:spans}). It is the elastic structure of
+Part~\ref{part:physics}: each span is a beam, and each junction is a joint where a stem meets a host
+that runs straight through it.
+
+The observables of the frame graph are the span lengths $\ell_s$, the long-span moment $\ell_*$ of
+Eq.~\eqref{eq:lstar}, the orientation fabric $a_4$ and the angle between stem and host at each
+junction~\citep{vazquez2026div}. In the zero-thickness divisions of Part~\ref{part:math} the junction
+angle is set by the cut angle. In plant tissue it relaxes after division (Chapter~\ref{ch:plants}).
 
 \section{Mappings between them}
-\pending{Mappings between them.}
 
+The three graphs describe the same object and are tied by exact relations.
+
+\paragraph{Hosts are ancestors.} The first relation ties the contact network to the cell tree.
+
+\begin{proposition}\label{prop:ancestors}
+Every side of a cell lies on the wall of one of its ancestors in the cell tree, or on the frame. The
+hosts of a wall are therefore walls carried by ancestors of the cell it divides.
+\end{proposition}
+
+\begin{proof}
+The sides of the window lie on the frame. When a cell is cut, its daughters receive pieces of its
+sides and the new chord as a side. Cuts of neighbouring cells place T junctions on the sides of a cell
+but create no new side, because a T junction is a straight angle for the cell on the side of the bar
+(Chapter~\ref{ch:topology}). By induction, every side of a cell lies on the chord of an ancestor or on
+the frame. A new wall ends on two sides of the cell it divides, so its hosts are among these walls.
+\end{proof}
+
+The contact network is therefore a subgraph of the ancestor relation of the cell tree. A link always
+joins a wall to an older wall that divided one of its ancestors. How far up the tree the host lies is
+the content of the host-age law (Proposition~\ref{prop:hostage}). The degree of a wall,
+Eq.~\eqref{eq:kdef}, counts how many of its descendants' walls end on it.
+
+\paragraph{Junctions and spans.} The second relation ties the contact network to the frame graph.
+Every link of the contact network is one junction, and every junction is one node of the frame graph.
+A wall with $k$ contacts has two ends and $k-2$ stems resting on it, so its interior carries $k-2$
+junctions and it is cut into $k-1$ spans. Ignoring the frame, a division with $\Tcuts$ walls therefore
+has
+\begin{equation}
+V_{\mathrm{frame}}=2\Tcuts,\qquad
+E_{\mathrm{frame}}=\sum_i(k_i-1)=\Big(\avg{k}-1\Big)\Tcuts=3\Tcuts,
+\label{eq:frame}
+\end{equation}
+using $\avg k=4$. Each junction is a node of degree three in the frame graph, a stem and the two halves
+of a host, and $3V_{\mathrm{frame}}/2=E_{\mathrm{frame}}$ checks the count. The mean number of spans per
+wall is three.
+
+\paragraph{Incidences.} The third relation ties the contact network to the cells. A wall with two
+interior ends borders exactly $k$ cells (Chapter~\ref{ch:lengths}). The degree of a wall is
+therefore also the number of cells it bounds, and the four sides per cell of
+Proposition~\ref{prop:n4} are the four incidences per cut. This identity is the starting point of the
+rate equation of Chapter~\ref{ch:rate}.
+
+\section{Observables and conventions}
+
+Each graph carries its own observables, and each observable answers a different question about the
+rule.
+\begin{itemize}
+\item The \emph{cell tree} records the selection and split laws: the area hierarchy, the depth and the
+  balance of the tree.
+\item The \emph{contact network} records how new walls sample the old ones: the degree law, the
+  clustering, the degree correlations and the fewest-turn paths.
+\item The \emph{frame graph} records the geometry that remains after cutting: the span lengths, their
+  orientation and the junction angles.
+\end{itemize}
+A shortest path in the contact network is a route through the division that changes wall the fewest
+times, a \emph{fewest-turn path}\index{fewest-turn path}. Unless stated otherwise, network statistics
+are computed at $\Tcuts=2\times10^4$ with four realizations for the six rules of
+Table~\ref{tab:six}~\citep{vazquez2026div}, and up to $\Tcuts=10^6$ for the SR
+rule~\citep{vazquez2026sr}. Walls have zero thickness. Section~\ref{sec:thickness} showed that
+thickness leaves the network statistics unchanged until the structure jams.

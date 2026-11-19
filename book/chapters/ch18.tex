@@ -1,25 +1,373 @@
 % Chapter: Plant walls
-% Sources: B 'Plant cell walls'; S1 Appendix Tables C-E; Errera 1888; Besson & Dumais 2011; Willis et al. 2016; Refahi et al. 2021; Farhadifar et al. 2007
+% Sources: B 'Plant cell walls' (Wall lines from lineage; No corner cuts; Junctions relax; A plant
+% division model; Flower meristems), Table 1, Figs. 3-4, Methods; S1 Appendix 'Shoot meristems',
+% 'Plant division model' (Tables C-D), 'Flower meristems' (Table E); bio/NOTES.md (detector check);
+% Errera 1888; Besson & Dumais 2011; Willis et al. 2016; Refahi et al. 2021; Farhadifar et al. 2007;
+% Gibson et al. 2006; Sahlin & Jonsson 2010
+% Attribution: B is unpublished; its results are presented here as the book's own. Errera's rule is
+% said to cut corners rarely (not never); the plant model itself has no corner cuts.
 \chapter{Plant walls}\label{ch:plants}
 
 \section{The cell in both senses}
-\pending{The cell in both senses.}
+
+The word \emph{cell} has served this book in its mathematical sense, a convex region of a partition.
+In this part it takes on its biological sense as well. A plant cell divides by building a new wall,
+the cell plate, which grows from the division site outwards until it fuses with the walls of the
+mother cell~\citep{besson2011}. The new wall is a chord of the mother cell, and its two ends rest on
+two existing walls. A dividing plant cell therefore performs exactly one step of Cowan's process
+(Definition~\ref{def:cowan}). Plant walls are bonded to their neighbours, so cells do not slide past
+one another and do not exchange neighbours. Every T junction formed at a division stays in the
+tissue.
+
+The title of the book uses the word in its mathematical sense. This chapter asks how far the identity
+of names becomes an identity of mechanism. A plant tissue meets two conditions of the model exactly:
+walls do not slide, and lineage gives the birth time of every wall. It departs from the model in three
+respects. Many cells divide at once, the division plane follows a specific rule, and wall tension
+moves the junctions after division. Chapter~\ref{ch:parallel} showed that parallel division changes
+only the largest scales. This chapter measures the other two departures in lineage-tracked images of
+\textit{Arabidopsis} meristems and builds them into a division model. The model is then tested on
+independent data, with no parameter adjusted to them.
 
 \section{Wall lines from lineage}
-\pending{Wall lines from lineage.}
+
+\citet{willis2016} imaged six \textit{Arabidopsis} shoot apical meristems every $4$~h for
+$76$--$84$~h. They segmented and tracked every cell of the outer cell layer, the L1. From these data
+we built networks of walls in three steps.
+
+\paragraph{Projection.} At each time point the L1 layer is projected to a planar label image. The
+label of a pixel is that of the outermost tissue voxel along the optical axis. Cells on surface
+regions with slope above $0.7$ are excluded, so that the projection distorts the geometry little.
+
+\paragraph{Walls and junctions.} Vertices are the $2\times2$ pixel windows in which three or more
+labels meet, merged within two pixels. Walls are the pixels that separate two labels between two
+vertices. On rasterized model divisions this route recovers the contact distribution, the clustering
+and the mean of four corners per cell of the true division (\texttt{images/validate\_tissue.py}).
+
+\paragraph{Wall lines.} Lineage gives each wall an identity through time. The wall between cells $a$
+and $b$ belongs to the same \emph{wall line}\index{wall line} as the wall between their mothers,
+unless $a$ and $b$ are sisters, in which case it is a new division wall. A wall line is thus the wall
+formed at one division, followed through time as divisions of neighbouring cells cut it into pieces.
+It is the tissue counterpart of a wall of Part~\ref{part:math}, and its pieces are the spans of
+Section~\ref{sec:spans}. The \emph{hosts} of a new wall line are the lines of the mother's walls on
+which its ends lie, and the network of walls links each new line to its two hosts.
+
+Figure~\ref{fig:wallmap} shows the lines born during one film. New walls form across the whole dome,
+and each ends on older walls. Of the 1266 walls present at the last time point of this plant, 573 were
+born during the film. The others were present at the start or have an incomplete lineage.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{figs/p4_wallmap.pdf}
+\caption{Wall lines in a shoot apical meristem (L1 layer, data of \citet{willis2016}; plant~1, 523
+cells) at the last time point, $76$~h. The 573 walls born during the film are coloured by birth time.
+Grey walls were present at the start or have an incomplete lineage.}
+\label{fig:wallmap}
+\end{figure}
 
 \section{No corner cuts}
-\pending{No corner cuts.}
+
+Under Errera's rule the new wall follows the shortest path through the cell
+center~\citep{errera1888,besson2011}. Section~\ref{sec:errera} placed this rule in rule space: the
+cut passes through the centroid, along the direction of the shortest chord. Such a chord crosses the
+cell along its narrowest direction and cuts a corner only rarely (Section~\ref{sec:cornercut}).
+Corner cuts are therefore the measurable signature of the rule.
+
+\paragraph{Definition and measurement.} A new wall cuts a corner when its two hosts are sides of the
+mother that meet at one of its vertices. The definition is topological and uses only the order of the
+neighbours around the mother. As a check of the detector, $44\%$ of the neighbour pairs of a cell are
+adjacent around it. This is close to the value $2/(n-1)$ expected for a cell with $n$ neighbours
+(\texttt{images/corner\_detector\_check.py}).
+
+Of $1117$ divisions in low-slope regions of the six plants, $672$ have both hosts identified. None of
+them cuts a corner. The $95\%$ upper bound on the corner-cut fraction is $0.45\%$. Random cuts through a
+uniform point, scored by the same definition on model divisions, cut a corner in $21\%$ of divisions
+(\texttt{images/meristem.py}, \texttt{model/plantdiv.py}).
+
+\paragraph{Two topological consequences.} Plant cells do not exchange neighbours, so the division of a
+cell with $n$ sides gives daughters with $n_1+n_2=n+4$ sides (Eq.~\eqref{eq:n4sum}). Without corner
+cuts no cell has three sides (Eq.~\eqref{eq:f3}). Both hold. Three-sided cells make up $0.3\%$ of
+$12\,182$ observations of interior low-slope cells. The difference $n_1+n_2-n$ has its mode at $4$ in
+every plant. The values $5$ and $6$ occur when a neighbour divides in the same imaging interval and adds
+a vertex to a daughter (\texttt{images/meristem\_topo.py}).
+
+The side distribution of the shoot meristems is narrow and centred above four. For $n=3,\dots,9$ the
+fractions are $0.003$, $0.041$, $0.267$, $0.408$, $0.230$, $0.046$ and $0.003$
+(Fig.~\ref{fig:angles}b). The count of sides here treats every three-way junction on the boundary of a
+cell as a vertex, including the junctions formed by its neighbours, which become corners once the
+walls bend at them. It is the count of a side-to-side tessellation (Chapter~\ref{ch:topology}), and
+it is why the mean lies near six rather than four.
 
 \section{Junctions relax}
-\pending{Junctions relax.}
+
+At a new junction the angle $\theta$ between the two pieces of the host wall is $180^\circ$ for a
+straight T. A symmetric Y has $\theta=120^\circ$. Junction angles are measured from the wall pixels
+lying $2$ to $8$ pixels from the vertex.
+
+At the first observation after division, at an age of $0$--$4$~h, $\theta$ has median $143^\circ$, with
+quartiles $135^\circ$ and $151^\circ$. Only $3.6\%$ of the angles exceed $165^\circ$. The angle then
+decreases to $128^\circ$ at $36$--$40$~h, in all six plants (Fig.~\ref{fig:angles}a). The new wall is
+already off the T when it is first seen, and it keeps bending.
+
+The fraction $f$ of cells dividing per $4$~h interval sets the cell cycle,
+$T_{cc}=4~\mathrm{h}\times\ln2/\ln(1+f)$. It ranges from $6.4\%$ to $12.2\%$ between plants, which gives
+$T_{cc}=24$--$45$~h with median $36$~h. Wall lines therefore bend at their junctions into Y shapes
+within about one cell cycle. The bending is the second departure from Cowan's process, after the
+division rule, and its time course is the second measurement on which the model below rests.
+
+\paragraph{The contact law is not measurable in these films.} In $80$~h a cell divides about twice. The
+largest observed number of contacts of a line is $6$, and the degree law of Chapter~\ref{ch:rate}
+cannot be tested. Only four divisions have both hosts born during the film, too few to measure
+clustering.
 
 \section{A plant division model}
-\pending{A plant division model.}
+
+Division models with Errera's rule have been used to study the side distribution of plant and
+epithelial tissues~\citep{gibson2006,sahlin2010}. Here such a model is extended with tension
+maturation and analysed through its network of walls.
+
+\paragraph{Geometry.} Cells are polygons with shared vertices in a square. A cell divides with
+probability $\propto A^4$, which strongly favours large cells, as growth to a size threshold
+before division would. The new wall passes through the centroid
+along the shortest of 36 directions whose ends lie at least $0.15$ wall lengths from existing vertices.
+This is the Errera-like rule of Section~\ref{sec:errera}. Each wall keeps the identity of the division
+that formed it, so the network of walls of the model is known exactly.
+
+\paragraph{Mechanics.} Vertices relax quasi-statically to minima of the vertex-model
+energy~\citep{farhadifar2007}
+\begin{equation}
+E=\sum_eT_e\,\ell_e+\sum_c\frac{K}{2}\,\frac{(A_c-A_c^0)^2}{(A_c^0)^{3/2}},
+\label{eq:vertexE}
+\end{equation}
+where $\ell_e$ is the length of wall piece $e$, $T_e$ its tension, $A_c$ the area of cell $c$ and
+$A_c^0$ its area at birth. The area stiffness is $K=20$, and the mature tension is~$1$. A new wall
+starts at a fraction $t_0$ of the mature tension and matures over a time $\tau$:
+\begin{equation}
+T(a)=1-(1-t_0)\,e^{-a/\tau},
+\label{eq:tension}
+\end{equation}
+at age $a$. Force balance at a new junction, with two pieces of host wall at tension $1$ and a new wall
+at tension $t_0$, gives
+\begin{equation}
+\theta=2\arccos\left(\frac{t_0}{2}\right).
+\label{eq:theta0}
+\end{equation}
+A new wall at full tension would give the equal-tension Y, $\theta=120^\circ$. A new wall with no
+tension would leave a straight T. Time advances by $1/N$ per division with $N$ cells, so one unit of
+time is $T_{cc}/\ln2$.
+
+\paragraph{Fit to the shoot meristems.} The two parameters $(t_0,\tau)$ were fitted on a $4\times4$ grid
+against the shoot-meristem medians of the angle against age, from $0$ to $40$~h (Table~\ref{tab:plantfit}).
+The root-mean-square deviation has a shallow valley from $(t_0,\tau)=(0.6,24~\mathrm{h})$ to
+$(0.75,48~\mathrm{h})$, below $2^\circ$ along it. A new wall starts at about two thirds of the mature
+tension and matures over about one cell cycle. The rest of the chapter uses $t_0=0.7$ and
+$\tau=36$~h, in the valley.
+
+\begin{table}[t]
+\centering\small
+\caption{Root-mean-square deviation (degrees) between the model and the shoot-meristem medians of the
+junction angle against age ($0$--$40$~h), for initial tension $t_0$ and maturation time $\tau$; two
+realizations of 600 cells (\texttt{model/fit\_tension.py}).}
+\label{tab:plantfit}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $\tau=8$~h & $24$~h & $48$~h & $96$~h\\
+\midrule
+$t_0=0.30$ & 6.2 & 8.9 & 12.7 & 13.7\\
+$t_0=0.45$ & 5.1 & 5.3 & 8.1 & 8.2\\
+$t_0=0.60$ & 5.6 & 1.9 & 3.1 & 3.4\\
+$t_0=0.75$ & 6.9 & 3.4 & 1.7 & 2.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Three consequences.} Table~\ref{tab:plantsummary} compares the model with the meristems and
+with two references, Errera division without relaxation and random cuts.
+\begin{enumerate}
+\item Corner cuts and three-sided cells are absent in the model, as observed.
+\item The contact law is that of recursive division, with $\gamma=2.8$--$3.0$ in every variant, as
+  Chapter~\ref{ch:rate} predicts for any rule with area-dependent selection.
+\item Clustering depends on mechanics. Without junction relaxation, $\avg C=0.001$: with straight lines,
+  a new wall almost never reaches two lines that touch. With relaxation, $\avg C=0.20$--$0.23$ and
+  $C(k)\sim1/k$. Lines bend at their junctions, so the two sides cut by a new wall can belong to lines
+  that already meet elsewhere.
+\end{enumerate}
+Clustering therefore distinguishes a tissue whose junctions relax from one whose junctions stay
+straight, even when both follow the same division rule. In Chapter~\ref{ch:clustering} clustering
+records corner cuts, which are a property of the rule. Here it records a process that acts after the
+division.
+
+\begin{table}[t]
+\centering\small
+\caption{Plant meristem walls against division models. Errera division with and without tension
+maturation ($t_0=0.7$, $\tau=36$~h), and random cuts; model networks of 2000 cells, two realizations.
+The linked-host fraction $\phi$ is computed under the flower-meristem observation conditions. Dashes:
+not measurable or not applicable.}
+\label{tab:plantsummary}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & meristems & \multicolumn{2}{c}{Errera} & random\\
+ & & relaxed & unrelaxed & cuts\\
+\midrule
+corner cuts, shoot / flower & $0/672$ / $4/252$ & $0$ & $0$ & $0.21$\\
+three-sided cells & $0.003$ & $0$ & $0$ & $0.09$\\
+$P(n)$, distance from data & -- & $0.11$ & $0.03$ & $0.37$\\
+angle at birth & $143^\circ$ & $139^\circ$ & $180^\circ$ & $180^\circ$\\
+linked-host fraction $\phi$ & $0.19\pm0.06$ & $0.19$ & $0.002$ & --\\
+contact exponent $\gamma$ & -- & $2.8$--$2.9$ & $3.0$ & $2.9$\\
+clustering $\avg C$ & -- & $0.20$--$0.23$ & $0.001$ & $0.36$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cell shape.} The side distribution follows from the division geometry alone. Errera division
+without relaxation lies at a total-variation distance of $0.03$ from the shoot-meristem $P(n)$
+(Fig.~\ref{fig:angles}b). The equal-tension relaxation that fits the angles makes the cells too
+hexagonal, at a distance of $0.11$. Random cuts lie at $0.37$ (\texttt{model/pn\_distance.py}). The model
+reproduces the relaxation of the junctions but not every aspect of cell shape.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/p4_angles_pn.pdf}
+\caption{Meristem walls against the plant division model. (A) Junction angle $\theta$ of new walls
+against wall age. Shoot meristems: medians (dots) and quartiles (band) over six plants. Flower
+meristems: medians over six films (diamonds). Lines: model with the tension maturation $(t_0,\tau)$
+fitted on the shoot meristems ($T_{cc}=36$~h), and the same model at $t_0=0.7$, $\tau=36$~h with the
+flower cell cycle $T_{cc}=31$~h (dotted). (B) Fraction of cells with $n$ sides: shoot meristems
+(12\,182 cell observations), Errera division without relaxation, Errera division with tension
+maturation, and random cuts.}
+\label{fig:angles}
+\end{figure}
+
+\paragraph{Model networks in detail.} For Errera division with tension maturation and selection
+$\propto A^4$, model networks of 2000 cells give $\gamma=2.84$ for $k\ge6$ and $\avg C=0.23$. Over degree
+bins starting at $k=2$, $3$, $5$, $8$, $13$ and $21$, the clustering falls as $0.34$, $0.16$, $0.10$,
+$0.07$, $0.05$ and $0.03$, close to $1/k$. With selection $\propto A$ instead, $\gamma=2.94$ and
+$\avg C=0.20$. Without relaxation, $\gamma=3.01$ and $\avg C=0.0008$. Random cuts give $\gamma=2.86$ and
+$\avg C=0.36$ (\texttt{model/predict\_plant.py}).
 
 \section{Flower meristems: a test without free parameters}
-\pending{Flower meristems: a test without free parameters.}
 
-\section{The division rule as a genome}
-\pending{The division rule as a genome.}
+The shoot films are too short to date the hosts of most new walls. \citet{refahi2021} tracked all cells
+of wild-type flower meristems for up to $157$~h. The same wall-line reconstruction was applied to the L1
+layer of six films: FM1 ($0$--$132$~h), FM5 ($16$--$173$~h) and four shorter films of $55$--$69$~h, with
+imaging intervals of $4$--$13$~h. This gives $3008$ new walls with identified hosts. The flower cell
+cycle is the summed interval length over the summed $\log_2$ of the numbers of daughters, which gives
+$T_{cc}=31$~h. An interval of $4$--$13$~h can contain several divisions of one mother, so corner cuts are
+scored only on divisions with two daughters (\texttt{images/refahi.py}).
 
+\paragraph{The test statistic.} The \emph{linked-host fraction}\index{linked-host fraction} $\phi$ is the
+fraction of new walls whose two hosts already touch in the network of walls. It is the fraction of
+divisions that close a triangle, the quantity that sets the clustering (Chapter~\ref{ch:clustering}).
+Deciding whether two hosts touch requires that both were born during the film, before the new wall,
+and that their own hosts are known. Of the $47$ divisions that meet these conditions, $9$ have linked
+hosts, so
+\begin{equation}
+\phi=0.19\pm0.06,
+\end{equation}
+with a binomial standard error.
+
+\paragraph{The prediction.} The model was run with the tension maturation fitted on the shoot meristems,
+$t_0=0.7$ and $\tau=36$~h, with the flower cell cycle $T_{cc}=31$~h over a window of $150$~h. Its $\phi$
+was evaluated under the same observation conditions as the data. The model gives $\phi=0.19$. Without
+junction relaxation it gives $\phi=0.002$ (\texttt{model/refahi\_model.py}). Under the relaxed value,
+$9$ or fewer linked hosts in $47$ divisions has probability $0.60$. Under the unrelaxed value, $9$ or
+more has probability $7\times10^{-16}$ (\texttt{images/refahi\_stats.py}). No parameter is adjusted to the
+flower data. A model built from the division rule and the junction mechanics of one organ thus gives the
+clustering of the network of walls of another.
+
+\paragraph{The other flower observables.} Corner cuts occur in $4$ of $252$ decidable divisions, or
+$1.6\%$. The junction angle decreases from $136^\circ$ in the first $8$~h to $125^\circ$ after two days,
+within $4^\circ$ of the model up to $48$~h. Later the data level off near $125^\circ$, while the model
+approaches the equal-tension value of $120^\circ$ (Fig.~\ref{fig:angles}a and Table~\ref{tab:flower}).
+The mean number of contacts of a line increases with its age as in the model up to $70$~h. Beyond that
+age the lines in the data are censored: walls that later abut them belong to cells outside the tracked
+L1 region. The largest observed number of contacts is $12$, so the contact law remains unmeasured in
+flowers as well.
+
+\begin{table}[t]
+\centering\small
+\caption{Flower meristems against the plant model ($K=20$). Angle: median junction angle at new
+junctions. Contacts: mean number of contacts of film-born lines with known hosts; the last model bin is
+$110$--$150$~h.}
+\label{tab:flower}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+age (h) & $0$--$8$ & $8$--$16$ & $16$--$24$ & $24$--$36$ & $36$--$48$ & $48$--$72$ & $72$--$120$\\
+\midrule
+angle, data & $135.7^\circ$ & $131.4^\circ$ & $129.9^\circ$ & $126.9^\circ$ & $125.3^\circ$ & $126.0^\circ$ & $124.3^\circ$\\
+angle, model & $139.3^\circ$ & $135.0^\circ$ & $131.8^\circ$ & $128.5^\circ$ & $125.8^\circ$ & $123.2^\circ$ & $121.2^\circ$\\
+\midrule
+age (h) & $0$--$20$ & $20$--$40$ & $40$--$70$ & $70$--$110$ & $110$--$200$ & & \\
+\midrule
+contacts, data & $2.38$ & $3.07$ & $3.84$ & $3.14$ & $2.84$ & & \\
+contacts, model & $2.04$ & $2.69$ & $3.50$ & $5.0$ & $8.2$ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Area stiffness.} The prediction does not depend on the area stiffness. Raising $K$ from $20$ to
+$100$ gives $\phi=0.187$ under the flower conditions, against $0.190$. Table~\ref{tab:plantstiff} shows the
+other observables over a wider range of $K$. Larger $K$ brings the side distribution closer to the data
+up to $K=100$, but it worsens the fit of the angles, which degrades rapidly above $K=100$
+(\texttt{model/stiff.py}).
+
+\begin{table}[t]
+\centering\small
+\caption{Area stiffness $K$ at $t_0=0.7$, $\tau=36$~h, 1000 cells (\texttt{model/stiff.py}). The
+linked-host fraction here is computed over all divisions, without the observation conditions of the
+flower films.}
+\label{tab:plantstiff}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$K$ & $P(n)$ distance & angle rms & linked-host fraction\\
+\midrule
+20 & 0.095 & $2.1^\circ$ & 0.31\\
+100 & 0.054 & $3.9^\circ$ & 0.27\\
+500 & 0.075 & $11.2^\circ$ & 0.41\\
+2000 & 0.135 & $35.2^\circ$ & 0.45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the test shows.} Errera division without relaxation produces a network of walls with
+almost no triangles. With the measured relaxation it gives the linked-host fraction of the flowers. The
+clustering of plant wall networks is therefore formed after division, by the tension that bends wall
+lines at their junctions, and not by the division rule. This connects two aspects of plant tissue that
+are usually studied separately, the geometry of division planes and the mechanics of cell walls. It
+also identifies a quantity, measurable from lineage alone, that records the mechanical history of a
+tissue.
+
+\section{Limitations}
+
+Three limits remain.
+\begin{itemize}
+\item The contact law of plant walls is predicted, $\gamma\simeq3$, but not observed. Current films span
+  about four cell cycles. Films that follow walls over more generations, or clonal reconstructions of
+  older organs, would test it.
+\item The equal-tension relaxation that fits the angles makes cells too regular. A missing ingredient
+  bends junctions without regularizing cells. Wall-specific tensions and anisotropic growth are
+  candidates.
+\item The analysis uses a planar projection of a curved surface, restricted to regions of low slope.
+\end{itemize}
+
+\section{The division rule as a genome}\label{sec:genome}
+
+In the rest of this book a division rule is a point in rule space, a choice of selection, position,
+angle and split law. In a plant it is also a programme that each cell carries and executes. In this
+sense, and only here, the rule can be read as the \emph{genome} of the division.
+
+The chapter has measured two components of that genome. The first is the division rule proper. The new
+wall passes close to the shortest chord through the center, and it cuts no corner, so it is an
+Errera-like point of rule space (Section~\ref{sec:errera}). The second acts after the division. A new
+wall starts at about two thirds of the mature tension, $t_0\simeq0.7$, and matures over about one cell
+cycle, $\tau\simeq T_{cc}$. Part~\ref{part:math} has no counterpart for this second component, because
+the bare process never moves a wall once it is drawn. It belongs to the plant, not to Cowan's process.
+
+The two components leave separate records in the tissue. The division rule is recorded in the
+corner cuts and in the side distribution. The maturation of tension is recorded in the junction angles
+and in the clustering of the network of walls. The same lineage data measure both, and the flower test
+shows that the two together predict a property of a second organ. More generally, for any partition with
+lineage, the network of walls separates the rule that sets the position of new walls from the mechanics
+that reshapes them afterwards. The mechanics adds clustering beyond that set by the rule.

@@ -1,19 +1,218 @@
 % Chapter: Order, alignment and stiffness
-% Sources: C Letter; C supp. Secs. 4-6; Stenull & Lubensky 2014; Zhou, Zhang & Mao 2019
+% Sources: C Letter ('Exact pinned stiffness', 'Stretching share', 'Finite thickness', Fig. 3);
+% C supp. Secs. 4-6 (beam model, stretching share, Tables S1-S5), Fig. S2 text;
+% Bolker & Crapo 1979; Deshpande, Ashby & Fleck 2001; Stenull & Lubensky 2014; Zhou, Zhang & Mao 2019
+% Attribution: Eqs. (16.1)-(16.4) and all numbers are from the classes study (vazquezclasses).
 \chapter{Order, alignment and stiffness}\label{ch:stiffness}
 
+Part~\ref{part:math} found two independent classifications of the rectangular divisions: an order class,
+set by the split ratio, and an alignment class, set by the side rule (Chapters~\ref{ch:order}
+and~\ref{ch:alignment}). This chapter asks which of them decides the mechanics. The answer is
+alignment. The pinned stiffness of a rectangular division is exactly the number of its spanning lines,
+and the share of the stiffness carried by stretching vanishes as the division is refined, unless lines
+span the sample. Two quasicrystals with the same Bragg peaks are therefore opposite materials. All results
+are those of the classes study~\citep{vazquezclasses}.
+
 \section{Exact pinned stiffness}
-\pending{Exact pinned stiffness.}
+
+Treat the ligaments of a rectangular division as elastic bars of thickness $\lambda$ and Young's
+modulus $E$, the frame of the square included, and tile the division periodically. With pinned joints
+the bars resist only stretching. As in the bracing problem of Section~\ref{sec:bracing}, a horizontal
+bar constrains only the horizontal displacements of its two ends, and a vertical bar only the vertical
+ones~\citep{bolker1979}.
+
+\begin{proposition}[pinned stiffness]\label{prop:Cpin}
+For a periodically tiled rectangular division with pinned joints, the stiffness per unit area is
+\begin{equation}
+C^{\mathrm{pin}}_{11}=E\lambda\,(m_h+1),\qquad C^{\mathrm{pin}}_{22}=E\lambda\,(m_v+1),\qquad
+C^{\mathrm{pin}}_{66}=0,
+\label{eq:Cpin}
+\end{equation}
+where $m_h$ and $m_v$ count the horizontal and vertical spanning lines, and the $1$ is the frame.
+\end{proposition}
+
+\begin{proof}[Argument]
+Under a horizontal strain $\varepsilon_{xx}$, a horizontal straight line of bars that ends on vertical bars
+can translate rigidly at no cost, because vertical bars do not resist horizontal motion. Only a line that
+spans the period must stretch, and it does so uniformly, contributing $E\lambda$ per unit width however
+many bars it is made of. Vertical bars carry no load under $\varepsilon_{xx}$. Shear moves horizontal and
+vertical lines independently and costs nothing.
+\end{proof}
+
+Nothing else enters, neither the number of bars nor their lengths. The count of spanning lines is the
+pinned stiffness. Equation~\eqref{eq:Cpin} agrees to machine precision with finite-element calculations of
+the beam model of Section~\ref{sec:beammodel}, with $E I=0$, for aligned, random-side and anti-aligned
+divisions (\texttt{classes/mech.py}).
+
+\section{The ceiling by alignment class}
+
+The index along $x$ is $n_x=c_0/c_x$, with $c_x$ the speed of long-wavelength longitudinal sound. With the
+areal density of solid $\bar\rho=\lambda L_{\mathrm{tot}}$, where $L_{\mathrm{tot}}\propto\Tcuts^{1/2}$ is
+the total ligament length, Eq.~\eqref{eq:Cpin} gives the largest possible index,
+\begin{equation}
+n_{\max,x}^2=\frac{E\bar\rho}{C^{\mathrm{pin}}_{11}}=\frac{L_{\mathrm{tot}}}{m_h+1}\;\propto\;
+\Tcuts^{1/2-\mu},
+\label{eq:nmax}
+\end{equation}
+at any density, with $\mu$ the alignment exponent of Eq.~\eqref{eq:mu}. Rigid joints only add stiffness,
+so they lower $n$ below this ceiling. Equation~\eqref{eq:nmax} ties the elasticity to the alignment class
+alone. The aligned class, $\mu=1/2$, has a ceiling that does not grow with $\Tcuts$. The non-aligned class,
+$\mu=0$, has a ceiling that grows as $\Tcuts^{1/4}$, for anti-aligned quasicrystals and random divisions
+alike (Fig.~\ref{fig:classes-mech}b). This is the exact form, for rectangles, of the general ceiling of
+Eq.~\eqref{eq:nmaxT}.
 
 \section{The stretching share}
-\pending{The stretching share.}
+
+Rigid joints add a bending term to the stretching term, $C\simeq C^{\mathrm{pin}}+C^{\mathrm b}$. The
+\emph{stretching share}\index{stretching share}
+\begin{equation}
+s=\frac{\mathrm{tr}\,C^{\mathrm{pin}}}{\mathrm{tr}\,C}
+\end{equation}
+is the fraction of the stiffness that survives when the joints are pinned. It tends to one in a
+stretching-dominated framework and to zero in a bending-dominated one, which is the criterion of
+\citet{deshpande2001} expressed as a number. Its size dependence follows from scaling.
+
+\begin{proposition}[scaling of the stretching share]\label{prop:share}
+For a fixed-ratio division with $m=1$, at fixed density,
+\begin{equation}
+\frac{s}{1-s}=\frac{C^{\mathrm{pin}}}{C^{\mathrm b}}\;\propto\;\frac{1}{\bar\rho^2L_{\mathrm{tot}}}\;
+\propto\;\frac{1}{\bar\rho^2\,\Tcuts^{1/2}} .
+\label{eq:share}
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Argument]
+The cells of a fixed-ratio division stay in a fixed size window (Lemmas~\ref{lem:window}
+and~\ref{lem:aspect}), so ligament segments have length $\ell\propto\Tcuts^{-1/2}$ and thickness
+$\lambda=\bar\rho/L_{\mathrm{tot}}\propto\bar\rho\,\Tcuts^{-1/2}$. Their bending gives $C^{\mathrm
+b}\propto E(\lambda/\ell)^3\propto E\bar\rho^3$, independent of $\Tcuts$. Equation~\eqref{eq:Cpin} gives
+$C^{\mathrm{pin}}\propto E\lambda(m+1)=E\bar\rho(m+1)/L_{\mathrm{tot}}$. For $m=1$ the ratio is
+Eq.~\eqref{eq:share}.
+\end{proof}
+
+For aligned divisions $m+1\propto L_{\mathrm{tot}}$, so $C^{\mathrm{pin}}\propto E\bar\rho$ does not
+vanish with $\Tcuts$, and $s$ stays close to one. The excess $C-C^{\mathrm{pin}}$ is then not
+$\propto\bar\rho^3$, because the incomplete parts of the grid lines, which hold $5$--$33\%$ of the
+ligament length, also carry axial load through the rigid joints. Proposition~\ref{prop:share} applies only
+to $m=1$.
+
+\paragraph{Tests.} Figure~\ref{fig:classes-mech}c tests Eq.~\eqref{eq:share} with the rigid-joint beam
+model. Aligned divisions keep $s>0.9$ at every size: their index sits at its ceiling, and they are
+stretching dominated. For the three anti-aligned Pisot splits and for the uniform split, $s/(1-s)$
+follows $x^{-1}$ with $x=\bar\rho^2\Tcuts^{1/2}$ approximately.
+\begin{itemize}
+\item The dependence on $\Tcuts$ matches Eq.~\eqref{eq:share}. Fits over $\Tcuts=300$--$10^4$ give
+  $s/(1-s)\propto\Tcuts^{-\beta}$ with $\beta=0.50$--$0.53$ for the golden and $(3,2)$ anti-aligned splits,
+  $0.57$--$0.63$ for $(5,1)$, and $0.37$--$0.44$ for the uniform split, at $\bar\rho=0.05$--$0.2$.
+\item The dependence on density is weaker than $\bar\rho^{-2}$. At $\Tcuts=10^4$, $s/(1-s)\propto
+  \bar\rho^{-1.56}$ to $\bar\rho^{-1.60}$ for the four non-aligned divisions. The departure is probably
+  the axial load carried through the rigid joints, measured by the axial share $s_E$ of the strain energy,
+  which stays between $0.3$ and $0.5$. The members of a rigid-jointed rectangular framework stretch as well
+  as bend when a T-junction host deflects.
+\end{itemize}
+The collapse is therefore approximate in $\bar\rho$ and holds in $\Tcuts$ (\texttt{classes/mech2.py},
+\texttt{classes/mech3.py}).
+
+\begin{table}[t]
+\centering\small
+\caption{Rigid-joint beam model at $\bar\rho=0.1$~\citep{vazquezclasses}. $\avg n$: direction-averaged
+index; $n_{\max,x}$: pinned ceiling, Eq.~\eqref{eq:nmax}; $s$: stretching share.}
+\label{tab:share}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$\Tcuts=300$} & \multicolumn{3}{c}{$\Tcuts=10^4$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+rule & $\avg n$ & $n_{\max,x}$ & $s$ & $\avg n$ & $n_{\max,x}$ & $s$\\
+\midrule
+golden, aligned & 1.78 & 1.65 & 0.952 & 1.82 & 1.87 & 0.936\\
+golden, anti-aligned & 3.96 & 5.96 & 0.497 & 5.09 & 14.37 & 0.143\\
+$(5,1)$, anti-aligned & 4.46 & 6.10 & 0.621 & 5.59 & 14.65 & 0.170\\
+$(3,2)$, anti-aligned & 3.75 & 5.93 & 0.465 & 4.66 & 14.28 & 0.125\\
+uniform split & 4.49 & 6.28 & 0.605 & 7.12 & 15.04 & 0.267\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The index grows more slowly than its ceiling.} The rigid-joint index of the non-aligned divisions
+grows far more slowly than the pinned ceiling, which grows as $\Tcuts^{1/4}$ (Table~\ref{tab:share}). Fits
+give $\avg n\propto\Tcuts^{0.06-0.07}$ for the anti-aligned splits and $\Tcuts^{0.13}$ for the uniform split.
+Both are consistent with Eq.~\eqref{eq:share}, since $C\to C^{\mathrm b}$, independent of $\Tcuts$, as
+$s\to0$.
+
+\paragraph{Two golden materials.} At $\bar\rho=0.1$ and $\Tcuts=10^4$, stretching carries $14\%$ of the
+stiffness of the golden anti-aligned division and $94\%$ of the aligned one. The two divisions have the same
+split ratio, the same Bragg peaks and the same three cell shapes (Chapter~\ref{ch:alignment}). Their indices
+differ by a factor of almost three. The non-aligned class is bending dominated whether the division is
+quasiperiodic or random, and the aligned class is stretching dominated whether it is periodic, quasiperiodic
+or multiscale. The conclusion does not rest on the frame of the square: thinning the frame a thousandfold
+changes the indices of the non-aligned divisions by less than $20\%$.
+
+Within the non-aligned class, the anti-aligned Pisot splits are less compliant than the random members. At
+$\Tcuts=10^3$ and $\bar\rho=0.1$, their rigid-joint index is $78$--$94\%$ of the SR value, and the ratio
+falls with density. They share the bending-dominated class with the random divisions, not the values of
+their elastic constants.
 
 \section{Slenderness and Timoshenko beams}
-\pending{Slenderness and Timoshenko beams.}
+
+Beam theory needs segments longer than they are thick. The anti-aligned rule moves cuts away from the cuts
+on the other side of the host, which creates short host segments. Measured in thicknesses, a length $\ell$
+equals $\ell L_{\mathrm{tot}}/\bar\rho$ thicknesses. For $\bar\rho\le0.1$, at most $2.4\%$ of the segments
+of any anti-aligned split are shorter than three thicknesses, and at $\bar\rho=0.2$ this remains true only
+for the golden split. Replacing Euler--Bernoulli by Timoshenko elements, with Poisson ratio $0.3$ and shear
+coefficient $5/6$, changes $\avg n$ by at most $3.1\%$ at $\bar\rho=0.2$ and $7.1\%$ at $\bar\rho=0.4$ for the
+anti-aligned splits, and by at most $0.4\%$ for the aligned golden split.
 
 \section{Finite thickness}
-\pending{Finite thickness.}
+
+Real ligaments have a thickness, which limits the separation of order and alignment in a second way. Two
+cuts that meet a host from opposite sides a small distance $\delta$ apart form a jogged line. When $\delta$
+is comparable to $\lambda$, a jogged line carries load like a straight one. For a Meyer set the difference
+set is uniformly discrete, so $\delta$ is bounded below in units of the smallest cell
+(Proposition~\ref{prop:meyer}). The bound is approached slowly for the plastic splits, whose minimum offset
+still decreases at $\Tcuts=10^5$.
+
+The finite-thickness test treats parallel ligaments whose centre lines are closer than $\lambda$ as one, and
+recounts the spanning lines. It leaves $m=1$ up to $\bar\rho=0.5$ for the golden split and up to
+$\bar\rho=0.25$ for the plastic splits, at every $\Tcuts$ up to $10^6$. At higher densities spanning lines
+reappear in numbers that grow with $\Tcuts$, and the division crosses over to the aligned class. Offsets and
+thickness both scale as $\Tcuts^{-1/2}$, so the threshold does not drift with $\Tcuts$ for the golden split.
+For $(5,1)$ it drifts slowly, from $0.30$ to $0.25$ between $\Tcuts=10^3$ and $10^6$.
+
+The separation of order and alignment therefore holds for slender frameworks: $\bar\rho\lesssim0.2$ for the
+golden split and $\bar\rho\lesssim0.1$ for the plastic ones. Both limits are densities nearly independent of
+$\Tcuts$, because all lengths scale as $\Tcuts^{-1/2}$.
 
 \section{Quasicrystals as jammed solids}
-\pending{Quasicrystals as jammed solids.}
 
+Quasicrystalline frameworks have been studied before as mechanical systems, from the side of rigidity
+rather than division. Penrose tilings, with bars along the tile edges and fivefold symmetry, have isotropic
+elasticity and an inhomogeneous coordination much like that of the force networks of jammed packings. Under
+periodic boundary conditions their mean coordination is exactly four, the isostatic value in the plane. Their
+rational approximants have of order $N$ zero modes and states of self-stress, and yet all their elastic moduli
+vanish. With randomized site positions they behave like particulate systems at jamming, with a nonzero bulk
+modulus, a vanishing shear modulus and a flat density of states~\citep{stenull2014}. Topological boundary
+floppy modes, first found in periodic Maxwell lattices, also arise in quasicrystalline parallelogram tilings
+after a small geometric perturbation. A topological polarization can then be defined as a bulk invariant, with
+orientational symmetries not allowed in periodic lattices~\citep{zhou2019}.
+
+The rectangular divisions of this book differ from these tilings in their junctions. Their coordination is
+three, below the isostatic value, so they are not marginal but floppy, and their pinned stiffness is carried
+by the few lines that cross the sample. Order enters the Penrose results through the coordination and the
+geometry of the tiles. In the divisions it enters only through where the junctions sit, which the pinned
+stiffness of Eq.~\eqref{eq:Cpin} does not see. What decides their mechanics is which cuts continue each other
+across a host. Recursive division separates that property from order by construction, through the side rule.
+
+\section{Summary}
+
+\begin{itemize}
+\item The pinned stiffness of a rectangular division counts its spanning lines exactly
+  (Proposition~\ref{prop:Cpin}). The index ceiling grows as $\Tcuts^{(1/2-\mu)/2}$
+  (Eq.~\eqref{eq:nmax}).
+\item For non-aligned divisions the stretching share vanishes as $\Tcuts^{-1/2}$ at fixed density
+  (Proposition~\ref{prop:share}). They are bending dominated, quasiperiodic or random.
+\item Aligned divisions keep $s>0.9$ and are stretching dominated, periodic or quasiperiodic.
+\item The separation of order and alignment holds for slender frameworks, up to densities of about $0.1$ to
+  $0.2$ depending on the split.
+\end{itemize}
+The long-wavelength stiffness sees only the alignment class, and diffraction sees only the order class. The
+next chapter turns to waves inside the network, which can see both.

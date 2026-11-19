@@ -1,22 +1,259 @@
 % Chapter: Frameworks: stretching and bending
-% Sources: Connelly 1993; Bolker & Crapo 1979; Heussinger & Frey 2006; Broedersz & MacKintosh 2014; Deshpande, Ashby & Fleck 2001; Silva, Hayes & Gibson 1995; Zhu et al. 2000; Evans et al. 2001; C supp. 'Beam model'; P2 Sec. II.C; P1 Secs. VIII-IX
+% Sources: Connelly 1993; Bolker & Crapo 1979; Heussinger & Frey 2006; Broedersz & MacKintosh 2014;
+% Deshpande, Ashby & Fleck 2001; Silva, Hayes & Gibson 1995; Zhu et al. 2000; Evans et al. 2001;
+% Maxwell 1864; Hill 1952; C supp. 'Beam model'; P2 Secs. II.C, III ('Two general laws');
+% P1 Sec. IX; lng/NOTES.md Sec. 3; rg/NOTES.md Sec. 5
+% Attribution: the index ceiling, the span-resonance law and the identifiability argument are
+% from P2 and P1; the background results are those of the cited authors.
 \chapter{Frameworks: stretching and bending}\label{ch:frameworks}
 
-\section{Maxwell counting and rigidity}
-\pending{Maxwell counting and rigidity.}
+Part~\ref{part:physics} builds materials from divisions. Each wall becomes a ligament of thickness
+$\lambda$, and the division becomes a planar framework of beams joined at T junctions. This chapter
+assembles the mechanics needed to read such a framework: the counting of constraints that decides
+whether a framework of bars is rigid, the two ways in which a framework can carry load, the beam
+model used throughout Part~\ref{part:physics}, and the two general laws that organize the results of
+the next chapters. The chapter ends with the per-ligament energy law of scale-rich metamaterials and
+the limit of what it can say.
 
-\section{Bracing rectangular frameworks}
-\pending{Bracing rectangular frameworks.}
+\section{Maxwell counting and rigidity}
+
+A \emph{framework}\index{framework} is a set of joints connected by bars. With pinned joints, the
+bars resist only changes of their length, and the framework is \emph{rigid} when every motion of
+the joints that preserves all bar lengths is a rigid motion of the whole. Rigidity has a long
+mathematical theory, with infinitesimal, static and global versions that agree for generic
+frameworks~\citep{connelly1993}. Its simplest tool is a count. In $d$ dimensions, $N$ joints have
+$dN$ degrees of freedom and $B$ bars impose at most $B$ constraints. A finite framework can be
+rigid only if
+\begin{equation}
+B\ge dN-\frac{d(d+1)}{2},
+\label{eq:maxwell}
+\end{equation}
+the condition of \citet{maxwell1864}. In terms of the mean coordination $z=2B/N$, a large
+framework needs $z\ge2d$. Below this value it has at least $(d-z/2)N$ \emph{floppy modes}\index
+{floppy mode}, motions that cost no stretching energy.
+
+\paragraph{T-junction frames are floppy.} In a recursive division every interior junction is a
+T: a stem ends on a host that runs straight through. Treated as a frame of spans, each junction
+joins three spans, so $z=3$, below the value $4$ required in the plane. A frame of $N$ junctions
+has $2N$ degrees of freedom and $3N/2$ spans, so it has $N/2$ floppy modes, half a mode per
+junction, for every rule~\citep{vazquez2026div}. The host is straight through the junction, and a
+straight pair of pinned spans gives the junction a free transverse motion. Pin-jointed divisions
+are therefore mechanisms. In a frame model of the SR rule, reducing the bending stiffness by a
+factor $10^8$ reduces the Young modulus by a factor of about $5\times10^6$
+(\texttt{rg/elastic.py}). All the stiffness of such a frame comes from bending, except for what
+the straight lines that cross the whole sample can carry by stretching
+(Chapter~\ref{ch:stiffness}).
+
+\paragraph{Stretching against bending.} \citet{deshpande2001} turned rigidity into a design
+criterion for cellular solids. A cellular solid whose pin-jointed framework is rigid deforms by
+stretching its walls and is \emph{stretching dominated}. One whose pin-jointed framework is a
+mechanism deforms by bending and is \emph{bending dominated}. Stretching-dominated solids are much
+more weight efficient. For a special class of lattice materials, the minimum node connectivity
+for stretching domination is $6$ in two dimensions and $12$ in three. The distinction has a
+scaling signature. A wall of thickness $\lambda$ and length $\ell$ has axial stiffness
+$\propto E\lambda/\ell$ and bending stiffness $\propto E\lambda^3/\ell^3$. With the relative
+density $\bar\rho\propto\lambda/\ell$ in the plane, a stretching-dominated solid has a modulus
+$\propto\bar\rho$ and a bending-dominated one a modulus $\propto\bar\rho^3$.
+
+\section{Bracing rectangular frameworks}\label{sec:bracing}
+
+Frameworks whose bars are all horizontal or vertical have a special structure. A horizontal bar
+constrains only the horizontal displacements of its two ends, and a vertical bar only the vertical
+ones. \citet{bolker1979} used this to decide which diagonal braces make a rectangular grid of
+squares rigid. The constraints split into two independent families, and the bracing problem
+becomes a problem on a bipartite graph whose vertices are the rows and the columns of the grid: a
+set of braces is a minimal rigidifying set when it forms a spanning tree of that graph.
+
+The same separation decides the stretching stiffness of the rectangular divisions of
+Chapters~\ref{ch:order} and~\ref{ch:alignment}. Under a horizontal strain, a horizontal line of bars
+that ends on vertical bars can translate rigidly at no cost, because vertical bars do not resist
+horizontal motion. Only a horizontal line that crosses the whole sample must stretch.
+Chapter~\ref{ch:stiffness} turns this observation into an exact formula: the pinned stiffness of a
+rectangular division counts its spanning lines.
 
 \section{Floppy modes and nonaffinity}
-\pending{Floppy modes and nonaffinity.}
+
+A bending-dominated framework does not deform affinely. Under a macroscopic strain, most of the
+deformation goes into the floppy modes of the pinned framework, which are then stabilized by the
+bending stiffness of the bars. \citet{heussinger2006} made this picture quantitative for random
+fiber networks. They related the nonaffine deformation field to the floppy modes of the network
+and computed the elastic moduli both in a scaling theory and in a self-consistent effective-medium
+theory. The modulus then follows from the distribution of segment lengths between crosslinks. The
+same ideas organize the elasticity of semiflexible polymer networks, where affine and nonaffine
+regimes are separated by the density and the bending rigidity of the
+filaments~\citep{wilhelm2003,head2003,broedersz2014}.
+
+Divisions differ from fiber networks in two respects. Their segments end at T junctions rather
+than crossing at X junctions, and their segment lengths are set by the division rule rather than
+by the random placement of fibers. Chapter~\ref{ch:six} shows that the second difference is what
+makes the physics rule dependent. One moment of the distribution of spans, the long-span moment
+$\ell_*$ of Eq.~\eqref{eq:lstar}, sets the bending stiffness of every rule.
 
 \section{Foams and cellular solids}
-\pending{Foams and cellular solids.}
 
-\section{The beam model}
-\pending{The beam model.}
+Cellular solids are usually modelled by idealized unit cells, and the effect of irregularity has
+been studied by comparing periodic and random cells at the same density. In two-dimensional
+honeycombs, a non-periodic arrangement of the walls leaves the elastic moduli unchanged on average
+and adds a variance between samples~\citep{silva1995}. In three-dimensional open-cell foams, more
+irregular cells raise the Young and shear moduli at fixed density and lower the bulk
+modulus~\citep{zhu2000}. Periodic cellular metals, configured as micro-truss lattices or prismatic
+cores, outperform stochastic foams in several functions at once, including ultralight structures,
+compact cooling, energy absorption and vibration control~\citep{evans2001}.
 
-\section{The energy law}
-\pending{The energy law.}
+Recursive divisions are a third kind of cellular solid. They are irregular but not random in the
+sense of a foam: their irregularity is generated by a rule, and the rule can be changed. The six
+rules of Table~\ref{tab:six} give a controlled family in which one choice changes at a time.
 
+\section{The beam model}\label{sec:beammodel}
+
+The calculations of Part~\ref{part:physics} use one framework model~\citep{vazquez2026div}.
+
+\paragraph{Elements.} Each ligament is divided into spans at the junctions it hosts. Each span is
+an Euler--Bernoulli beam with Young's modulus $E$ and unit depth, axial stiffness $EA=E\lambda$ and
+bending stiffness $EI=E\lambda^3/12$. Joints are rigid unless stated otherwise. A span shorter than
+its thickness lies inside a junction block, and its stiffness length is $\max(\ell,\lambda)$. Without
+this cap, the spans that are shorter than their thickness push the modulus above the Voigt bound.
+In the rectangular divisions, coincident junctions (X-crossings) are merged into one rigid joint.
+
+\paragraph{Tiling.} The boundary of the square is generation zero of the division, so the material is
+a tiling of cells whose frames are shared with their neighbours, as in scale-rich
+metamaterials~\citep{both2026}. The division and its three mirror images form a $2\times2$ supercell,
+which is tiled periodically. The mirror tiling is exactly periodic and orthotropic. To check that the
+mirror symmetry does not set the isotropy, the full stiffness of a single cell with affine boundary
+displacements is also computed, which keeps the off-axis terms.
+
+\paragraph{Effective stiffness.} For each macroscopic strain, the displacement is the affine field plus
+a periodic fluctuation that minimizes the energy. The effective stiffness tensor $C$ follows from the
+energy per unit area.
+
+\paragraph{Index.} In the long-wavelength limit a cellular solid of relative density $\bar\rho$ carries
+quasi-longitudinal waves with velocity $v(\hat{\boldsymbol k})$, the square root of the largest
+eigenvalue of the Christoffel matrix $\Gamma_{ik}=C_{ijkl}\hat k_j\hat k_l$ divided by the mean
+density~\citep{auld1973}. The \emph{effective refractive index}\index{refractive index}
+\begin{equation}
+n(\hat{\boldsymbol k})=\frac{c_0}{v(\hat{\boldsymbol k})},
+\end{equation}
+with $c_0=\sqrt{E/\rho_0}$ the bar velocity of the constituent, is the design variable of
+gradient-index devices. We write $\avg n$ for its average over directions and
+$\eta_n=\min n/\max n$ for its isotropy.
+
+\paragraph{Resonance and band edge.} The lowest local resonance $\omega_1$ is that of the cell with its
+boundary clamped. The Bloch band edge $\omega_h$ is the highest frequency at which the longitudinal
+branch keeps its plane-wave character and its index within $10\%$ of the static value. Frequencies are
+in units of $c_0/L$, with $L$ the cell size.
+
+\section{Two general laws}\label{sec:twolaws}
+
+Two relations hold for every rule and organize the results of the next two
+chapters~\citep{vazquez2026div}.
+
+\paragraph{The index has a ceiling.} A porous material is at most as stiff as its constituent diluted
+by the density, the Voigt bound $C\le\bar\rho\,C^0$~\citep{hill1952}. Hence $n\ge1$ for every frame.
+There is no universal upper limit: $n$ diverges as the structure approaches a mechanism. A longitudinal
+wave probes $C_{11}$, which grows with the bulk and the shear moduli, rather than the Young modulus. A
+honeycomb, soft in its Young modulus but stiff in its bulk modulus~\citep{deshpande2001}, therefore keeps
+$n\simeq1.9$ at every density, whereas a network of T junctions is soft in both. The stiffness of a
+division has two parts. With pin joints the network carries load by stretching alone, with a
+longitudinal modulus $C^{\mathrm{pin}}=\bar\rho\,s\,E$ that vanishes if the network is a mechanism for
+the strain probed~\citep{maxwell1864}. Rigid joints add the bending of the ligaments, which grows with
+their slenderness $\lambda/\ell$. Hence
+\begin{equation}
+n^{-2}=s+c\left(\frac{\lambda}{\ell}\right)^{q},\qquad n\le n_{\max}=s^{-1/2},
+\label{eq:ceiling}
+\end{equation}
+where $\ell$ is a span length and $c$ and $q$ characterize the architecture. Fitted rule by rule,
+$q\simeq0.7$--$1.1$, smaller than the value expected for pure bending, so stretching and bending are
+coupled.
+
+The pinned reference is the same frame with the bending stiffness multiplied by $10^{-9}$. Its
+$n_{\max}$ changes by less than $0.01$ between factors $10^{-7}$ and $10^{-11}$. What the pinned frame
+retains is the stiffness of straight lines that cross the whole tiling. Under mirror tiling the edges of
+the square become such lines, and so do the first full-width cuts in the balanced, regular and rect
+divisions. The pinned modulus is a fixed number $m$ of such lines, $\tfrac12(C_{11}+C_{22})^{\mathrm{pin}}
+=m\lambda E$, with $m=1.5$--$1.9$ for SR, centroid, balanced and regular at $\Tcuts=300$, $10^3$ and
+$3000$ alike. At $\alpha=0$ the thickness is $\lambda=\bar\rho/L_{\mathrm{tot}}$, with
+$L_{\mathrm{tot}}$ the total ligament length. Then $s=m/L_{\mathrm{tot}}$, and since
+$L_{\mathrm{tot}}\propto\Tcuts^{1/2}$,
+\begin{equation}
+n_{\max}\propto L_{\mathrm{tot}}^{1/2}\propto\Tcuts^{1/4}.
+\label{eq:nmaxT}
+\end{equation}
+The direction-averaged pinned index of the balanced division is $5.5$, $7.5$ and $9.8$ at $\Tcuts=300$,
+$10^3$ and $3000$. The ceiling is therefore a property of the tiling and its spanning lines, not of the
+network of walls. Chapter~\ref{ch:stiffness} derives it exactly for the rectangular divisions.
+
+\paragraph{The weakest span sets the band.} The lowest local resonance is the flexural mode of the
+weakest span. A span of length $\ell_s$ and thickness $\lambda_s$ has its lowest mode at
+\begin{equation}
+\omega_s=\beta^2\,\frac{\lambda_s}{\sqrt{12}\,\ell_s^2}\,c_0,
+\label{eq:span}
+\end{equation}
+with $\beta=\pi$ for pinned ends and $\beta=4.730$ for clamped ends~\citep{rao2018}. The prediction
+$\omega_{\mathrm{span}}=\min_s\omega_s$ with clamped ends has no free parameter. Over all $480$ cells
+computed, the correlation between $\ln\omega_1$ and $\ln\omega_{\mathrm{span}}$ is $0.979$, over three
+decades of frequency. The correlation is not carried by the differences between rules: within each rule
+and density it is $0.88$--$0.99$. The ratio $\omega_1/\omega_{\mathrm{span}}$ lies between the pinned
+limit $(\pi/4.730)^2=0.44$ and $0.70$, because junctions rotate and the weakest span is partly
+clamped. At $\alpha=0$ all ligaments have the same thickness, and the weakest span is the longest one.
+
+\section{The energy law}\label{sec:energylaw}
+
+\citet{both2026} reported that the elastic energy stored in a ligament of a scale-rich metamaterial
+under load follows a power law in its degree and thickness, $U\sim k^{3/2}\lambda^{1/2}f(\theta)$, with
+$\theta$ the orientation of the ligament. The law links the mechanics of a ligament to its
+connectivity. Part~\ref{part:math} shows why the data cannot single out connectivity~\citep{vazquez2026sr}.
+
+\begin{proposition}[identifiability]\label{prop:identify}
+In an SR division with thickness $\lambda_i=\lambda_0i^{-\alpha}$, a power law $U\sim k^u\lambda^v$ that
+reproduces an age law $U\sim i^{-(3/4+\alpha/2)}$ for every $\alpha$ has $u=3/2$ and $v=1/2$, and the
+same data are reproduced by $U\sim\ell^{3/2}\lambda^{1/2}f(\theta)$.
+\end{proposition}
+
+\begin{proof}
+At fixed $\alpha$ the thickness of ligament $i$ is exactly $\lambda_0i^{-\alpha}$, and its degree and
+length both scale as $i^{-1/2}$ on average (Chapter~\ref{ch:lengths}). Then $k^u\lambda^v\sim
+i^{-(u/2+\alpha v)}$. Matching $3/4+\alpha/2$ for every $\alpha$ requires $u/2=3/4$ and $v=1/2$. At fixed
+age the degree is proportional to the length, $k_i-2\simeq2x_i(\sqrt{t/i}-1)$ with $x_i$ the length in
+units of its cohort mean, so $k$ can be replaced by $\ell$ without changing the fit.
+\end{proof}
+
+The reported marginal laws, in the introduction time, the degree, the length and the thickness, are one
+age law written in different variables. Degree, length and age cannot be separated from cohort scaling.
+Separating them requires per-ligament energies and a regression within birth cohorts. In a slender-beam
+frame model with rigid T junctions and $\Tcuts\le5000$, which is not the finite-element model of
+\citet{both2026}, fits on degree and on length are indistinguishable. Pooled over $\alpha=0.25$--$1$,
+$U\propto k^{1.64}\lambda^{1.61}$ with $R^2=0.634$, and $U\propto\ell^{0.82}\lambda^{2.02}$ with
+$R^2=0.631$ (\texttt{lng/beams\_pool.py}). Within birth cohorts, the partial correlations of the energy
+with the degree and with the length are comparable, $0.22$--$0.30$ and $0.17$--$0.34$. The thickness
+exponent of the frame model, $1.6$--$2.0$, lies between stretching ($\lambda$) and bending
+($\lambda^3$). It is model dependent, and it differs from the reported $1/2$. The robust statements are
+the identifiability argument and the statistical interchangeability of degree and length.
+
+\paragraph{Consequences for design.} Thickness is a function of birth order, and degree and length are
+statistically slaved to birth order. The parameters $\alpha$ and $\lambda_0$ therefore act on the
+material through the age of each ligament on a fixed network. Connectivity becomes a design variable only
+when the rule is changed so that the hit rate stops being proportional to length, as with coherent
+orientation fields, or when the dimension changes the relation between the measure of a ligament and its
+birth order (Chapter~\ref{ch:paths}). The next chapter changes the rule and finds that the physics follows
+a property of the frame that the network of walls does not record.
+
+\paragraph{Density exponents.} Within the frame model, scaling all thicknesses by a common factor $c$ at
+fixed $\Tcuts$ multiplies the axial stiffness matrix by $c$ and the bending matrix by $c^3$. The
+exponent $\dd\ln E/\dd\ln\bar\rho$ along this route therefore lies between $1$ and $3$, as a theorem. It
+falls from $2.9$ at $\bar\rho=0.01$ toward $1$ at high density, and it reaches the stretching regime at
+lower density for larger $\alpha$ (\texttt{rg/elastic\_summary.py}). The divergence of the density
+exponent as $\alpha\to1/2$ reported by \citet{both2026} is not reproduced in this model.
+
+\section{Summary}
+
+\begin{itemize}
+\item Pin-jointed divisions have mean coordination $z=3$ and half a floppy mode per junction. They are
+  bending dominated, except for the stretching stiffness of lines that span the sample.
+\item The index of a division obeys $n^{-2}=s+c(\lambda/\ell)^q$: a stretching ceiling set by the
+  spanning lines, and a bending term set by the slenderness of the spans (Eq.~\eqref{eq:ceiling}).
+\item The lowest resonance is that of the weakest span, Eq.~\eqref{eq:span}, with no free parameter.
+\item The per-ligament energy law cannot separate degree from length or age
+  (Proposition~\ref{prop:identify}).
+\end{itemize}
+Chapter~\ref{ch:six} identifies the span length $\ell$ that makes the bending term the same for every
+rule, and Chapter~\ref{ch:stiffness} computes the ceiling exactly for the rectangular divisions.

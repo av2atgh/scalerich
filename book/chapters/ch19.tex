@@ -1,19 +1,201 @@
 % Chapter: Veins and the cytoskeleton
-% Sources: B 'Leaf veins', 'Actin'; Katifori & Magnasco 2012; Xu et al. 2021; Qiao et al. 2021
+% Sources: B 'Leaf veins', 'Actin in spread cells', Fig. 5, Methods ('Image to network',
+% 'Leaf veins'); S1 Appendix 'Image-to-network validation', 'Leaf veins', 'Actin in spread cells'
+% (Fig. B); bio/NOTES.md; bio/lit/LIT.md; Katifori & Magnasco 2012; Xu et al. 2021; Blonder et al.
+% 2020; Qiao et al. 2021; Bohn et al. 2002; Couder et al. 2002; Tojkander et al. 2015; Vignaud et al.
+% 2021; Luck et al. 2010; Xu et al. 2015 (SOAX); Sadegh et al. 2017
+% Attribution: B is unpublished; results presented as the book's own. The actin result is preliminary.
 \chapter{Veins and the cytoskeleton}\label{ch:veins}
 
+Plant walls are the clearest living instance of recursive division, because lineage dates every wall.
+Two other biological networks are built by insertion. In leaf venation, thinner and later veins end on
+thicker and earlier ones~\citep{couder2002,bohn2002}. In spread animal cells, actin bundles nucleate,
+elongate and terminate on other bundles~\citep{tojkander2015,vignaud2021}. Neither comes with lineage.
+This chapter tests what can be tested from single images. Leaf veins carry the thickness hierarchy and
+the loop nesting of recursive division, but their contact law cannot be identified. The ventral actin
+network of cultured cells is a crossing mesh rather than a partition. Chapter~\ref{ch:parallel} then
+gives the conditions under which a cytoskeleton could be a recursive division.
+
+\section{Leaf veins}
+
+The LeafVeinCNN dataset~\citep{xu2021} contains vein graphs with widths for cleared-leaf samples of
+about $1$~cm$^2$. We used the 44 samples of one plot~\citep{blonder2020}, from 25 species, with 283\,380
+vein segments. Of the vein nodes, $34\%$ are free ends, veinlets that end inside an areole. Recursive
+division has no free ends, so the analysis uses the loop network, the part of the graph that bounds
+areoles. Three properties of recursive division were tested (Fig.~\ref{fig:venation}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/p4_venation.pdf}
+\caption{Leaf venation (44 LeafVeinCNN samples). (A) Largest angle between arms at interior three-way
+junctions; $180^\circ$ is a T and $120^\circ$ a symmetric Y. (B) Area fraction of the smaller part at the
+mergers of the hierarchical loop decomposition: leaves, recursive division with birth-ordered widths,
+recursive division with noisy widths, and a Voronoi tiling with random widths. The shaded band marks
+where centroid and balanced rules place almost all splits.}
+\label{fig:venation}
+\end{figure}
+
 \section{Thickness hierarchy of leaf veins}
-\pending{Thickness hierarchy of leaf veins.}
+
+In recursive division with older walls thicker, as with the thickness law of Eq.~\eqref{eq:thick},
+every wall ends on a thicker wall. At a T junction the stem is then the thinnest of the three arms.
+Vein junctions are rarely straight T's, so the test uses geometry to identify the stem. At a three-way
+junction the stem is the arm opposite the largest angle between arms.
+
+At $67\,926$ three-way nodes of the loop network, the arm opposite the largest angle is the thinnest of
+the three in $71\%$ of cases. At geometrically T-shaped junctions it is the thinnest in $78\%$. Widths
+unrelated to geometry would give $1/3$ (\texttt{images/venation\_angles.py}). Geometry and width
+therefore agree on which vein is the stem, and the stem is the thinner vein.
+
+The angles themselves lie between T and Y. The largest angle at interior three-way nodes has median
+$147^\circ$, and $32\%$ of these angles exceed $155^\circ$ (Fig.~\ref{fig:venation}a). This is consistent
+with junction angles set by vein radii~\citep{bohn2002}. As in plant walls, the junctions of veins
+depart from the straight T of the bare process.
 
 \section{Loop nesting}
-\pending{Loop nesting.}
+
+The hierarchical loop decomposition merges adjacent loops in order of increasing width of the vein
+between them~\citep{katifori2012}. Each merger joins two areoles, or two groups of areoles, into one. For
+recursive division with widths ordered by birth, the thinnest vein is the youngest, so merging by width
+reverses the sequence of divisions. The area fraction of the smaller part at each merger is then the
+smaller split fraction $f$ of Chapter~\ref{ch:rules}. For the SR rule it is uniform on $[0,1/2]$
+(Theorem~\ref{thm:uniform}), with mean $0.25$ and quartiles $0.125$, $0.25$ and $0.375$.
+
+Over $20\,112$ mergers in the leaves, the smaller-part fraction has mean $0.28$ and quartiles $0.16$, $0.30$
+and $0.41$. Its histogram rises toward $1/2$ and shows no excess of very small splits
+(Fig.~\ref{fig:venation}b). Two null models were rasterized and processed like the leaves. In recursive
+division with birth-ordered widths perturbed by lognormal noise of unit standard deviation, the lower
+quartile falls to $0.076$. In a Voronoi tiling with random widths it falls to $0.047$. Both nulls have an
+excess of small splits, which the leaves lack. Centroid and balanced rules place almost all splits
+above $0.45$, with means $0.47$ and $0.48$ (Theorem~\ref{thm:grunbaum}), and the leaves lie between
+the uniform split and these rules (\texttt{images/hld\_null.py}).
+
+The loop hierarchy of the leaves is therefore that of an ordered recursive division, with widths that
+follow the order of divisions and a mild bias toward even splits.
 
 \section{A contact law that is not identifiable}
-\pending{A contact law that is not identifiable.}
+
+The contact law requires wall lines, and vein junctions do not define straight lines. Lines were built
+by continuing the two widest arms through each junction. On the leaf loop networks this
+\emph{width-continuation} construction gives $\Prob(k\ge4)=0.31$, $\Prob(k\ge8)=0.066$ and
+$\Prob(k\ge16)=0.008$. The clustering falls as $C(k)=0.43$, $0.24$, $0.15$, $0.09$, $0.05$ and $0.03$ over
+degree bins starting at $k=2$, $3$, $5$, $8$, $13$ and $21$. The partial correlation between $\ln k$ and the
+log width of a line at fixed log length is $0.40$ (\texttt{images/venation\_width.py}).
+
+The same construction applied to null models removes most of the evidence. On a Voronoi tiling with
+random widths it gives $\Prob(k\ge4)=0.30$, a clustering that falls from $0.34$ to $0.04$ over the same
+bins, and a partial correlation of $0.32$. On recursive division with random widths the partial
+correlation is $0.34$, and with birth-ordered widths it is $0.57$ (\texttt{images/width\_lines\_null.py}).
+The broad contact distribution and the $C(k)\sim1/k$ decay are produced by the line construction itself.
+Only the correlation between width and contacts lies above the random-width nulls, and only slightly.
+
+At this sample size, in which the oldest veins also cross the sample boundary, the venation contact law
+is not evidence for or against recursive division. A test requires whole-leaf vein graphs, in which the
+first veins are complete.
 
 \section{Actin as a crossing mesh}
-\pending{Actin as a crossing mesh.}
+
+The highest-resolution public images of whole spread cells are those of BioSR~\citep{qiao2021}: 51 COS-7
+cells with labelled actin (Lifeact), imaged by structured illumination at $31$~nm per pixel. The
+question is whether the ventral actin network is a partition with T junctions or a mesh of crossing
+bundles.
+
+\paragraph{From images to junctions.} A ridge filter, a threshold and a skeleton give branches. Junction
+clusters joined by branches shorter than $8$ pixels are merged, and arm directions are fitted $6$ to
+$18$ pixels from the junction. A three-arm junction is a T if two arms are collinear within $25^\circ$ and
+a Y otherwise. A four-arm junction with two collinear pairs is a crossing.
+
+\paragraph{Validation.} Model networks of 300 and 800 walls were rendered at $1024^2$ pixels with Gaussian
+blur of $1.5$ pixels and additive noise, then processed in the same way. These were recursive divisions,
+Gilbert tessellations and freely crossing rods. The T share among three-arm junctions is
+$0.87$--$0.97$ for recursive divisions and Gilbert networks. Four-way crossings per junction are
+$0.04$--$0.06$ for these networks and $0.16$--$0.32$ for crossing rods. The junction census therefore
+separates partitions from crossing meshes. The contact tail is not recovered. The route finds
+$\Prob(k\ge4)=0.15$--$0.17$ against true values of $0.27$--$0.31$, and its largest degree is about a third
+of the true one, so contact exponents estimated from fluorescence images are biased upward
+(\texttt{images/validate.py}).
+
+\paragraph{The junction census.} The 51 cells contain $11\,389$ detected junctions: $4192$ T's, $2652$
+Y's, $772$ four-way crossings, and about $1900$ clusters with five or more arms
+(\texttt{images/run\_biosr.py}). Thus $61\%$ of three-way junctions are T-shaped, well below the
+$87$--$97\%$ that the pipeline returns for partitions. Four-way crossings make up $7\%$ of all junctions,
+just above the $4$--$6\%$ of partitions and well below the $16$--$32\%$ of crossing rods, so this count
+alone does not decide. The many clusters with five or more arms, and the long bundles that cross at
+shallow angles over a dense meshwork (Fig.~\ref{fig:actin}), point the same way as the T share. The
+skeleton is fragmented into $62\,791$ line pieces, of which only $7\%$ have two or more contacts. The
+partial correlation between degree and bundle width at fixed length is $0.05$, so thicker bundles do not
+collect more contacts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/p4_actin.png}
+\caption{F-actin in a COS-7 cell (BioSR cell 011, Lifeact, TIRF-SIM, field $31~\mu$m). Left: image.
+Right: skeleton (red) with T (cyan), Y (magenta) and four-way crossing (yellow) junctions. Long bundles
+cross at shallow angles over a dense meshwork.}
+\label{fig:actin}
+\end{figure}
+
+The ventral actin network of these cells is therefore a crossing mesh rather than a partition. The
+segmentation parameters were not tuned for these images, and COS-7 cells derive from monkey kidney, so
+the result is preliminary.
+
+\paragraph{Consistency with known assembly routes.} The structure agrees with how stress fibres are
+built~\citep{tojkander2015}. Arp2/3 branches meet their mother filaments at about $70^\circ$, which makes
+Y-like junctions. Dorsal fibres grow from adhesions and end on transverse arcs, which makes T-like
+junctions. Arcs thicken by lateral fusion and pass over dorsal fibres, which makes crossings. All of
+this sits within a contractile cortical mesh~\citep{vignaud2021}. The fusion of arcs makes older
+bundles thicker, as in recursive division, but by a different mechanism from the thickness law of
+Eq.~\eqref{eq:thick}.
+
+\paragraph{Other cytoskeletal networks.} Keratin networks have a mean vertex degree of
+$3.5$--$4.2$~\citep{luck2010}, above the value $3$ of a partition by T junctions. Tracing algorithms that
+stop a curve when it meets another, such as SOAX~\citep{xu2015soax}, produce T junctions by
+construction, so a junction census must use a tracer that does not force them. The closest published
+analogue of recursive division in the cytoskeleton is the cortical actin compartment. Compartment areas
+are log-normal and have been interpreted as successive fragmentation by growing
+filaments~\citep{sadegh2017}.
 
 \section{What a cytoskeleton needs}
-\pending{What a cytoskeleton needs.}
 
+Chapter~\ref{ch:parallel} gives two conditions for a network built by nucleation and growth to be a
+recursive division.
+
+\paragraph{Slow nucleation.} Parallel growth is sequential only below the length
+$\ell^*=(v/R)^{1/3}$ of Eq.~\eqref{eq:nstar}, where $R$ is the nucleation rate per unit area and $v$ the
+growth speed of a tip. For a cytoskeleton to be a recursive division across a cell of size $L$, the
+nucleation number $\Pi=RL^3/v$ must be of order one or smaller. A new bundle must then usually finish
+growing across its compartment before another starts inside it. When nucleation is fast, the network
+approaches the Gilbert limit, with a short tail of contacts and no correlation between age and length.
+
+\paragraph{Stabilized hubs.} Cytoskeletal networks turn over within minutes~\citep{tojkander2015}. Under
+uniform turnover, the contact law is cut off at $20$--$30$ contacts, because no wall lives long enough to
+collect more. The tail survives only if highly connected elements are removed more slowly
+(Table~\ref{tab:turnover}). A recursively divided cytoskeleton would need bundles that are stabilized by
+the bundles that end on them.
+
+\paragraph{Observables.} Three measurements would show a cytoskeleton in the class:
+\begin{itemize}
+\item a high share of T junctions among three-way junctions, near that of a partition;
+\item the rarity of four-way crossings;
+\item in time-lapse data, an increase of the number of contacts of a bundle with its age, and thicker
+  bundles among the older ones.
+\end{itemize}
+The first two can be measured from single images with a validated pipeline, as here. The third needs
+time-lapse images that follow bundles from nucleation, together with measured nucleation rates, growth
+speeds and lifetimes to place the cell on the $\Pi$ axis. The ventral actin of cultured COS-7 cells
+fails the first test at the resolution analysed, and the second does not decide.
+
+\section{Summary}
+
+\begin{itemize}
+\item Leaf veins carry the thickness hierarchy of recursive division. At three-way junctions the stem is
+  the thinnest arm, and the loop hierarchy is that of an ordered recursive division with a mild bias
+  toward even splits.
+\item The venation contact law is not identifiable from the available samples. The line construction
+  alone produces a broad contact distribution and $C(k)\sim1/k$ on a null model.
+\item The ventral actin network of cultured cells is a crossing mesh. A recursively divided cytoskeleton
+  would need slow nucleation relative to growth and stabilized hubs.
+\end{itemize}
+Of the living networks examined, plant walls are the one in which recursive division is established
+(Chapter~\ref{ch:plants}). Veins agree with it where the data can test it. The cytoskeleton, at the
+resolution and in the cells analysed, does not.

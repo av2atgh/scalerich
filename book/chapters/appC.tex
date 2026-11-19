@@ -1,10 +1,149 @@
-% Chapter: Data and code
-% Sources: P1, P2, C, B methods and code
+% Appendix: Data and code
+% Sources: bio/data/DATA.md, B data availability and S1 Appendix code map, classes supplement,
+% beyond/NOTES.md, lng/NOTES.md, rg/NOTES.md, d3/NOTES.md; script names verified in the repository
 \chapter{Data and code}\label{app:data}
+\sloppy
+
+Every number in this book comes from a script in the repository
+\url{https://github.com/av2atgh/scalerich} and is read from a result file that the script writes. This
+appendix lists the public data sets used in Part~\ref{part:biology} and maps each chapter to its
+scripts and result files. Paths are relative to the repository root. Result files sit in the
+\texttt{results/} folder of the workstream named first in the path. Python scripts that read
+downloaded data run with the isolated interpreter of the workstream environment
+(\texttt{python -I}), as described in \texttt{bio/NOTES.md}.
 
 \section{Data sets}
-\pending{Data sets.}
+
+All data are published and public. Table~\ref{tab:data} lists them.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Public data sets used in the book.}
+\label{tab:data}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.44\textwidth}p{0.28\textwidth}@{}}
+\toprule
+data & content & source\\
+\midrule
+shoot meristems & six \textit{Arabidopsis} shoot apical meristems, imaged every $4$~h for $76$--$84$~h,
+segmented and lineage tracked~\citep{willis2016} & \url{doi:10.17863/CAM.7793}\\
+flower meristems & six wild-type flower meristem films of up to $157$~h, segmented and tracked
+\citep{refahi2021} & \url{doi:10.17863/CAM.61991}\\
+leaf veins & LeafVeinCNN vein graphs with widths and loop decompositions; the 44 samples of one
+plot~\citep{xu2021,blonder2020} & \url{doi:10.5281/zenodo.4008361}\\
+actin & BioSR F-actin, 51 COS-7 cells, Lifeact, linear TIRF-SIM, $31.3$~nm per
+pixel~\citep{qiao2021} & \url{doi:10.6084/m9.figshare.13264793}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The survey behind the choice of the actin data, with twenty other candidate sources and their
+suitability, is in \texttt{bio/data/DATA.md}. Notes on the plant and vein data are in
+\texttt{bio/data/PLANT\_WALLS.md} and \texttt{bio/data/VENATION.md}.
 
 \section{From script to number}
-\pending{From script to number.}
 
+Tables~\ref{tab:map1}--\ref{tab:map3} map the chapters to their scripts. The engines of
+Appendix~\ref{app:algorithms} are not repeated. Figures of the source papers are produced by
+\texttt{figures.py} (first preprint, root folder), \texttt{beyond/manuscript/figs.py} (second preprint),
+\texttt{classes/manuscript/figs.py} and \texttt{supp\_fig*.py} (classes study) and
+\texttt{bio/figures.py} (plant study). Their provenance in the book is listed in
+\texttt{book/figs/SOURCES*.md}.
+
+\begin{table}[p]
+\centering\footnotesize
+\caption{Scripts and result files, Part~\ref{part:math}.}
+\label{tab:map1}
+\begin{tabular}{@{}lp{0.40\textwidth}p{0.44\textwidth}@{}}
+\toprule
+ch. & script & result\\
+\midrule
+3 & \texttt{rg/tree\_stats.py}, \texttt{rg/exact\_checks.py} & \texttt{tree\_stats.json}, \texttt{exact\_checks.json}\\
+ & \texttt{d3/exp\_cells.py} & \texttt{d3/results/cells.txt}\\
+ & \texttt{beyond/network/netstats.py} & \texttt{net\_asym.json} (cell trees of six rules)\\
+4 & \texttt{d3/exp\_cells.py} & \texttt{cells.txt} (Euler identities, $\bar m$)\\
+ & \texttt{lng/exp\_cornercut.py} & \texttt{cornercut.txt}\\
+ & \texttt{lng/exp\_topology.py} & \texttt{topology\_T100000.txt}\\
+ & \texttt{bio/images/meristem\_topo.py} & \texttt{meristem\_topo.json}\\
+ & \texttt{bio/model/pn\_distance.py} & \texttt{pn\_distance.txt}\\
+5 & \texttt{rg/tree\_stats.py} & \texttt{tree\_stats.json} (host age, spans)\\
+ & \texttt{d3/exp\_degree.py} & \texttt{degree\_iso\_s*.txt} (3D host age)\\
+ & \texttt{beyond/network/collapse.py} & \texttt{collapse.json} ($\ell_*$)\\
+6 & \texttt{classes/shapes.py}, \texttt{pisot.py} & \texttt{shapes.json}, \texttt{pisot.json}\\
+ & \texttt{classes/oned.py} & \texttt{oned.json} (1D Bragg weights)\\
+ & \texttt{classes/axis\_bragg.py}, \texttt{diffraction.py} & \texttt{axis\_bragg.json}, \texttt{bragg.json}\\
+7 & \texttt{classes/mech.py} & \texttt{mech\_T1000.json} (spanning lines)\\
+ & \texttt{classes/geo.py}, \texttt{netq.py} & \texttt{geo.json}, \texttt{net.json} (crossing fraction)\\
+8 & \texttt{bio/model/scan.py} & \texttt{scan\_N20000.json}, \texttt{scan\_N20000.txt}\\
+ & \texttt{bio/model/crossover.py} & crossover rank $n^*$\\
+ & \texttt{bio/model/turnover.py} & \texttt{turnover\_nss1500\_stab*.json}, \texttt{turnover\_fixed.txt}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering\footnotesize
+\caption{Scripts and result files, Parts~\ref{part:network} and~\ref{part:physics}.}
+\label{tab:map2}
+\begin{tabular}{@{}lp{0.40\textwidth}p{0.44\textwidth}@{}}
+\toprule
+part & script & result\\
+\midrule
+II & \texttt{lng/exp\_kernel.py} & \texttt{kernel.txt}, \texttt{kernel\_2D.npz}, \texttt{kernel\_3D.npz}\\
+ & \texttt{lng/exp\_mechanism.py}, \texttt{exp\_area\_degree.py} & \texttt{mechanism.txt}, \texttt{area\_degree.txt}\\
+ & \texttt{lng/exp\_ck.py} & \texttt{ck\_T100000.txt}\\
+ & \texttt{lng/exp\_paths.py}, \texttt{exp\_paths2.py} & \texttt{paths\_fit.txt}, \texttt{paths2\_scaling.csv}\\
+ & \texttt{lng/exp\_geometry.py} & \texttt{geometry.csv}\\
+ & \texttt{lng/exp\_polar.py}, \texttt{exp\_polar\_big.py} & \texttt{polar*.csv}\\
+ & \texttt{d3/exp\_degree.py}, \texttt{exp\_mechanism.py}, \texttt{exp\_cluster.py} & \texttt{degree\_iso\_s*.txt}, \texttt{mechanism\_iso\_s*.txt}, \texttt{cluster\_iso\_s4.txt}\\
+ & \texttt{beyond/network/kernel.py} & \texttt{kernel.json} (kernels of six rules)\\
+ & \texttt{bio/model/percell.py} & \texttt{percell.txt} (clustering of four rules)\\
+III & \texttt{lng/beams.py}, \texttt{beams\_pool.py}; \texttt{rg/elastic.py} & \texttt{beams\_fit.txt}, \texttt{beams\_pool.txt}; \texttt{elastic\_summary.json}\\
+ & \texttt{beyond/sweep.py}, \texttt{summarize.py} & \texttt{sweep\_T1000.json}, \texttt{summary\_T1000.txt}\\
+ & \texttt{beyond/network/collapse.py}, \texttt{collapse\_checks.py}, \texttt{pinned\_all.py} & \texttt{collapse*.json}, \texttt{pinned\_all.json}\\
+ & \texttt{beyond/spanmode.py}, \texttt{blochsweep2.py} & \texttt{spanmode.json}, \texttt{bloch2\_T1000.json}\\
+ & \texttt{beyond/anglegrade.py} & \texttt{anglegrade.json} ($\kappa$ family)\\
+ & \texttt{beyond/d3/sweep3d.py} & \texttt{sweep3d\_T300.json}\\
+ & \texttt{classes/mech2.py}, \texttt{mech3.py}, \texttt{ceiling.py}, \texttt{snap.py} & \texttt{mech2.json}, \texttt{mech3.json}, \texttt{ceiling.json}, \texttt{snap.json}\\
+ & \texttt{classes/spinwave*.py} & \texttt{spinwave*.json}\\
+ & \texttt{classes/supercond.py}, \texttt{localisation.py} & \texttt{supercond*.json}, \texttt{localisation*.json}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering\footnotesize
+\caption{Scripts and result files, Part~\ref{part:biology}. All in \texttt{bio/}.}
+\label{tab:map3}
+\footnotesize
+\begin{tabular}{@{}p{0.21\textwidth}p{0.33\textwidth}p{0.36\textwidth}@{}}
+\toprule
+topic & script & result\\
+\midrule
+pipeline validation & \texttt{images/}\allowbreak\texttt{validate.py}, \texttt{validate\_tissue.py} & \texttt{pipeline\_validation.txt}, \texttt{validate\_tissue.txt}\\
+shoot meristems & \texttt{images/}\allowbreak\texttt{meristem.py}, \texttt{meristem\_topo.py} & \texttt{meristem\_plant*.json}, \texttt{meristem\_topo.json}\\
+corner-cut definition & \texttt{images/}\allowbreak\texttt{corner\_detector\_}\allowbreak\texttt{check.py} & \texttt{corner\_detector\_}\allowbreak\texttt{check.txt}\\
+tension fit & \texttt{model/}\allowbreak\texttt{fit\_tension.py} & \texttt{fit\_tension.txt}\\
+model predictions & \texttt{model/}\allowbreak\texttt{predict\_plant.py}, \texttt{pn\_distance.py} & \texttt{plant\_predictions\_}\allowbreak\texttt{N2000.json}, \texttt{plant\_predictions.txt}, \texttt{pn\_distance.txt}\\
+area stiffness & \texttt{model/}\allowbreak\texttt{stiff.py} & \texttt{stiff.txt}\\
+flower meristems & \texttt{images/}\allowbreak\texttt{refahi.py}, \texttt{refahi\_stats.py}, \texttt{model/}\allowbreak\texttt{refahi\_model.py} & \texttt{refahi\_FM*.json}, \texttt{refahi\_stats.json}, \texttt{refahi\_model.json}, \texttt{refahi.txt}\\
+leaf veins & \texttt{images/}\allowbreak\texttt{venation.py}, \texttt{venation\_angles.py}, \texttt{venation\_width.py}, \texttt{hld\_null.py}, \texttt{width\_lines\_null.py} & \texttt{venation\_angles.txt}, \texttt{width\_lines\_null.txt}\\
+actin & \texttt{images/}\allowbreak\texttt{run\_biosr.py} & \texttt{biosr\_summary.json}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducing a number}
+
+A number in the text is reproduced in three steps:
+\begin{enumerate}
+\item find the script named next to it, or in the table of its chapter;
+\item run it from its folder with the arguments recorded in the notes of its workstream
+  (\texttt{NOTES.md}), which also give the number of realizations;
+\item read the value from the result file the script writes, or from its printed output when the
+  table lists none.
+\end{enumerate}
+Large raw outputs, such as the binary step files of the three-dimensional engine, are not stored in the
+repository. They are regenerated by the run scripts, \texttt{d3/run.py} for the plates, in about one
+minute. The machine used was a ten-core laptop with $16$~GB of memory, and every run is single
+threaded.
+\fussy
