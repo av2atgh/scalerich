@@ -1,55 +1,46 @@
-\begin{thebibliography}{6}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+\begin{thebibliography}{1}
 
-\bibitem[Xu et~al.(2021)Xu, Blonder, Jodra, Malhi, and Fricker]{xu2021}
-Hao Xu, Benjamin Blonder, Miguel Jodra, Yadvinder Malhi, and Mark Fricker.
+\bibitem{xu2021}
+Xu H, Blonder B, Jodra M, Malhi Y, Fricker M.
 \newblock Automated and accurate segmentation of leaf venation networks via
   deep learning.
-\newblock \emph{New Phytologist}, 229:\penalty0 631--648, 2021.
-\newblock \doi{10.1111/nph.16923}.
+\newblock New Phytologist. 2021;229:631-48.
+\newblock \href {http://dx.doi.org/10.1111/nph.16923} {doi:10.1111/nph.16923}.
 
-\bibitem[Blonder et~al.(2020)Blonder, Both, Jodra, Xu, Fricker, Matos, Majalap,
-  Burslem, Teh, and Malhi]{blonder2020}
-Benjamin Blonder, Sabine Both, Miguel Jodra, Hao Xu, Mark Fricker, Ilaine~S.
-  Matos, Noreen Majalap, David F. R.~P. Burslem, Yit~Arn Teh, and Yadvinder
-  Malhi.
+\bibitem{blonder2020}
+Blonder B, Both S, Jodra M, Xu H, Fricker M, Matos IS, et~al.
 \newblock Linking functional traits to multiscale statistics of leaf venation
   networks.
-\newblock \emph{New Phytologist}, 228:\penalty0 1796--1810, 2020.
-\newblock \doi{10.1111/nph.16830}.
+\newblock New Phytologist. 2020;228:1796-810.
+\newblock \href {http://dx.doi.org/10.1111/nph.16830} {doi:10.1111/nph.16830}.
 
-\bibitem[Katifori and Magnasco(2012)]{katifori2012}
-Eleni Katifori and Marcelo~O. Magnasco.
+\bibitem{katifori2012}
+Katifori E, Magnasco MO.
 \newblock Quantifying loopy network architectures.
-\newblock \emph{PLoS ONE}, 7:\penalty0 e37994, 2012.
-\newblock \doi{10.1371/journal.pone.0037994}.
+\newblock PLoS ONE. 2012;7:e37994.
+\newblock \href {http://dx.doi.org/10.1371/journal.pone.0037994}
+  {doi:10.1371/journal.pone.0037994}.
 
-\bibitem[L{\"u}ck et~al.(2010)L{\"u}ck, Sailer, Schmidt, and Walther]{luck2010}
-Sebastian L{\"u}ck, Michaela Sailer, Volker Schmidt, and Paul Walther.
+\bibitem{luck2010}
+L{\"u}ck S, Sailer M, Schmidt V, Walther P.
 \newblock Three-dimensional analysis of intermediate filament networks using
   {SEM} tomography.
-\newblock \emph{Journal of Microscopy}, 239:\penalty0 1--16, 2010.
-\newblock \doi{10.1111/j.1365-2818.2009.03348.x}.
+\newblock Journal of Microscopy. 2010;239:1-16.
+\newblock \href {http://dx.doi.org/10.1111/j.1365-2818.2009.03348.x}
+  {doi:10.1111/j.1365-2818.2009.03348.x}.
 
-\bibitem[Xu et~al.(2015)Xu, Vavylonis, Tsai, Koenderink, Nie, Yusuf, Lee, Wu,
-  and Huang]{xu2015soax}
-Ting Xu, Dimitrios Vavylonis, Feng-Ching Tsai, Gijsje~H. Koenderink, Wei Nie,
-  Eddy Yusuf, I-Ju Lee, Jian-Qiu Wu, and Xiaolei Huang.
+\bibitem{xu2015soax}
+Xu T, Vavylonis D, Tsai FC, Koenderink GH, Nie W, Yusuf E, et~al.
 \newblock {SOAX}: a software for quantification of {3D} biopolymer networks.
-\newblock \emph{Scientific Reports}, 5:\penalty0 9081, 2015.
-\newblock \doi{10.1038/srep09081}.
+\newblock Scientific Reports. 2015;5:9081.
+\newblock \href {http://dx.doi.org/10.1038/srep09081} {doi:10.1038/srep09081}.
 
-\bibitem[Sadegh et~al.(2017)Sadegh, Higgins, Mannion, Tamkun, and
-  Krapf]{sadegh2017}
-Sanaz Sadegh, Jenny~L. Higgins, Patrick~C. Mannion, Michael~M. Tamkun, and
-  Diego Krapf.
+\bibitem{sadegh2017}
+Sadegh S, Higgins JL, Mannion PC, Tamkun MM, Krapf D.
 \newblock Plasma membrane is compartmentalized by a self-similar cortical actin
   meshwork.
-\newblock \emph{Physical Review X}, 7:\penalty0 011031, 2017.
-\newblock \doi{10.1103/PhysRevX.7.011031}.
+\newblock Physical Review X. 2017;7:011031.
+\newblock \href {http://dx.doi.org/10.1103/PhysRevX.7.011031}
+  {doi:10.1103/PhysRevX.7.011031}.
 
 \end{thebibliography}

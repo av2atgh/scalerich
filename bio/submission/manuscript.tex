@@ -1,0 +1,777 @@
+% PLOS ONE submission. Built on the PLOS LaTeX template (plos2025.bst).
+% Figures are uploaded separately (submission/Fig1.tif ...); the manuscript carries captions only.
+% Review copy with figures:  pdflatex -jobname=manuscript_review "\def\showfigs{1}\input{manuscript}"
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{changepage}
+\usepackage{textcomp,marvosym}
+\usepackage{cite}
+\usepackage{nameref,hyperref}
+\usepackage[right]{lineno}
+\usepackage[nopatch=eqnum]{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+\usepackage[table]{xcolor}
+\usepackage{array}
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in
+\textheight 8.75in
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\renewcommand{\figurename}{Fig}
+% references inlined from manuscript.bbl (plos2025.bst)
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+\usepackage{lastpage,fancyhdr,graphicx}
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+\hyphenation{Leaf-Vein-CNN}
+
+\providecommand{\showfigs}{0}
+\newcommand{\fig}[2][\textwidth]{\if1\showfigs\includegraphics[width=#1]{#2}\par\fi}
+
+\begin{document}
+\vspace*{0.2in}
+
+\begin{flushleft}
+{\Large
+\textbf{Modeling plant tissues with recursive space partitioning}
+}
+\newline
+\\
+Alexei Vazquez\textsuperscript{1*}
+\\
+\bigskip
+\textbf{1} Nodes \& Links Ltd, Salisbury House, Station Road, Cambridge CB1 2LA, United Kingdom
+\\
+\bigskip
+
+* alexei@nodeslinks.com
+
+\end{flushleft}
+
+\section*{Abstract}
+Mathematical models of space partitioning recursively split a region with new walls that end on
+existing walls. In the network of which wall rests on which, the number of contacts per wall is
+heavy-tailed, a property used to design scale-rich metamaterials. Whether living tissues are
+built this way is unknown, because biological divisions run in parallel, follow specific rules
+and are remodeled after they form. Using simulations, we show that parallel partitioning alters
+only the largest scales and that all partitioning rules share one contact law, whereas the
+clustering of the contact network depends on the rule and on wall mechanics. We then
+reconstructed wall contact networks from lineage-tracked time-lapse images of
+\textit{Arabidopsis} meristems. New walls follow the shortest-wall rule and do not cut across
+cell corners, and their junctions relax from T to Y shapes within one cell cycle. A division
+model built on these two measurements, with no parameter adjusted to flower meristems, predicts
+that 19\% of new walls land on two walls already in contact. Flower meristems give $19\pm6\%$,
+against $0.2\%$ for the same model without junction relaxation. Leaf veins keep the thickness
+hierarchy of recursive partitioning, whereas the actin network of cultured cells is a crossing
+mesh. Plant tissues are therefore consistent with recursive space partitioning, and the
+clustering of their contact networks is set by junction mechanics after division rather than by
+the division rule.
+
+\clearpage
+\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
+\linenumbers
+
+\section*{Introduction}
+
+Recursive space partitioning splits a region with a wall, splits each part again, and
+continues; every new wall extends until it meets an existing wall. Crack patterns in drying
+mud and glazes form this way~\cite{bohn2005,bohn2005b,bohn2005prl}, and the resulting random
+tessellations are a classical subject of stochastic geometry and fracture
+physics~\cite{gilbert1967,nagel2005,cowan2010,andresen2013}. In the mathematical literature
+the process is also known as recursive or iterative cell division~\cite{cowan2010}, where a
+cell is a region of the partition rather than a biological cell. Because each wall ends on
+older walls, the partition is a record of its own history: old walls are long and receive many
+later walls, young walls are short and receive few. The \emph{contact network}
+(Fig~\ref{fig:schematic}) encodes this history: each wall is a node, and a link joins a
+wall to each of the two walls on which its ends rest. For the simplest rule, in which the
+domain to split is chosen in proportion to its area and the cut has a random position and
+angle, the fraction of walls with $k$ contacts is $p_k\simeq12/[k(k+1)(k+2)]\sim
+k^{-3}$~\cite{vazquez2026sr}, and the same tail holds for other partitioning
+rules~\cite{vazquez2026div}. Ligament networks with this architecture, with older walls
+thicker, are the scale-rich metamaterials, in which ligament length, thickness and
+connectivity span orders of magnitude~\cite{both2026}.
+
+\begin{figure}[!h]
+\fig{figs/fig1.pdf}
+\caption{\textbf{Recursive space partitioning and its contact network.}
+(A) A square partitioned recursively: a domain is chosen with probability proportional to its
+area, and a straight cut through a random point at a random angle extends to the domain
+boundary; older walls are drawn thicker. (B) After many splits each wall is a node, and each end
+of a wall that rests on another wall is a link; node size increases with the number of contacts
+$k$. (C) A plant cell divides along the shortest wall through its center, which ends on two
+non-adjacent sides; a random cut can instead join two adjacent sides and cut a corner (dashed).
+(D) A new plant wall meets its host wall at a straight T junction ($\theta=180^\circ$); as the
+tension of the new wall matures, the junction relaxes toward a Y.}
+\label{fig:schematic}
+\end{figure}
+
+Planar partitions also form by insertion in living matter. A dividing plant cell forms a new
+wall from the division site outwards until the wall fuses with the walls of the mother
+cell~\cite{besson2011}; plant walls are bonded to their neighbors, so cells do not exchange
+neighbors. Leaf veins form a hierarchy in which thinner, later veins end on thicker, earlier
+ones~\cite{couder2002,bohn2002}. Actin bundles in spread animal cells nucleate, elongate and
+terminate on other bundles~\cite{tojkander2015,vignaud2021}. These processes depart from
+sequential partitioning in four respects: many cells divide at the same time while new walls
+grow at a finite speed; the division plane follows specific rules, such as Errera's shortest
+wall through the cell center~\cite{errera1888,besson2011}; wall tension moves junctions after
+division; and some materials turn over.
+
+Two questions follow: which properties of recursive-partitioning networks persist under these
+departures, and whether living partitions belong to the class. The second question requires
+data in which every wall is dated and its contacts are identified, as in lineage-tracked
+time-lapse images of plant meristems~\cite{willis2016,refahi2021}. To our knowledge, the
+contact network of a living tissue has not been reconstructed or compared with partitioning
+models.
+
+This work reports four results. (i) Parallel partitioning alters only the first
+$n^*\sim\Pi^{2/3}$ walls, where $\Pi$ measures nucleation against growth, and uniform turnover
+truncates the contact law unless highly connected walls are stabilized. Because the contact
+law is shared by all partitioning rules, the clustering of the contact network, which differs
+between rules, is the observable that distinguishes them. (ii) In contact networks
+reconstructed from lineage in \textit{Arabidopsis} shoot meristems, no division cuts a cell
+corner, as Errera's rule requires, and new junctions relax from T to Y shapes over about one
+cell cycle; these two measurements define a plant division model with tension maturation.
+(iii) Fitted on shoot meristems, the model gives the clustering of flower-meristem contact
+networks with no further adjustment, whereas the same model without junction relaxation
+underestimates it a hundredfold: the clustering of plant walls is set by junction mechanics
+after division, not by the division rule. (iv) Leaf veins carry the thickness hierarchy of
+recursive partitioning, but their contact law is not identifiable from the available samples,
+and the ventral actin network of cultured cells is a crossing mesh.
+
+\section*{Materials and methods}
+
+\subsection*{Data sources}
+All data are published and publicly available. Shoot apical meristems: six
+\textit{Arabidopsis} plants imaged every $4$~h for $76$--$84$~h, with segmented and tracked
+cells, by Willis \textit{et al.}~\cite{willis2016} (doi:10.17863/CAM.7793). Flower meristems:
+six wild-type films of up to $157$~h by Refahi \textit{et al.}~\cite{refahi2021}
+(doi:10.17863/CAM.61991). Leaf veins: the 44 samples of one plot~\cite{blonder2020} in the
+LeafVeinCNN release~\cite{xu2021} (doi:10.5281/zenodo.4008361). Actin: 51 COS-7 cells with
+labeled actin imaged by structured illumination in BioSR~\cite{qiao2021}
+(doi:10.6084/m9.figshare.13264793).
+
+\subsection*{Parallel partitioning}
+Walls nucleate as a Poisson process of rate $R$ per unit area in the unit square, at uniform
+positions and angles, and grow in both directions at speed $v$. A tip stops when it meets an
+existing wall, finished or growing, or the boundary; when two growing walls cross, the later
+arrival stops. The simulation is exact and event driven. Exponents are maximum-likelihood fits
+for $k\geq10$. The crossover rank is the birth rank at which the cohort mean degree reaches half
+of its $\Pi\to0$ value.
+
+\subsection*{Partitioning rules and turnover}
+Sequential rules were simulated with $2\times10^4$ walls. In turnover runs each wall is removed
+at rate $\delta$, or at rate $\delta(2/\max(k,2))^s$ for load-dependent stability, with
+$\delta$ chosen to hold about $1500$ walls; tips that rested on a removed wall resume growth.
+Removal times are drawn exactly, including while no wall grows.
+
+\subsection*{Image to network}
+For label images (meristems), vertices are the $2\times2$ pixel windows where three or more
+labels meet, merged within two pixels, and walls are the pixels separating two labels between
+two vertices. For fluorescence images (actin), a ridge filter, threshold and skeleton give
+branches; junction clusters joined by branches shorter than 8 pixels are merged, and arm
+directions are fitted $6$--$18$ pixels from the junction. A three-arm junction is a T if two
+arms are collinear within $25^\circ$ and a Y otherwise; a four-arm junction with two collinear
+pairs is a crossing. On rendered model networks the measured T share is $0.87$--$0.97$, and on
+rasterized model partitions the contact distribution and clustering obtained from label images
+match the true values (S1 Appendix, section Image-to-network validation).
+
+\subsection*{Meristem walls}
+L1 labels are taken from the outermost tissue voxel along the optical axis; cells on surface
+regions with slope above $0.7$ are excluded. Lineage defines an identity for each wall through
+time (see Results). Hosts of a new wall are the lines of the mother's walls on which its ends
+lie. A corner cut means that the two hosts are sides of the mother meeting at one of its
+vertices. As a check of this definition, $44\%$ of the neighbor pairs of a cell meet at one of
+its vertices, close to the value $2/(n-1)$ expected for an $n$-sided cell. Junction angles are
+measured from wall pixels $2$--$8$ pixels from the vertex. The shoot cell cycle follows from the
+fraction $f$ of cells dividing per interval, $T_{cc}=4~\mathrm{h}\times\ln2/\ln(1+f)$; the
+flower cell cycle is the summed interval length over the summed $\log_2$ of daughter numbers. In
+the flower films intervals of 4--13~h can contain several divisions per mother, so corner cuts
+are scored only on two-daughter divisions. Errors on fractions are binomial standard errors.
+
+\subsection*{Plant division model}
+Cells are polygons with shared vertices in a square. A cell divides with probability
+$\propto A^4$. The new wall passes through the centroid along the shortest of 36 directions
+whose ends lie at least $0.15$ wall lengths from existing vertices. Vertices relax
+quasi-statically to minima of the vertex-model energy~\cite{farhadifar2007}
+\begin{equation}
+E=\sum_{e}T_e\,\ell_e+\sum_{c}\frac{K}{2}\,\frac{(A_c-A_c^0)^2}{(A_c^0)^{3/2}},
+\label{eq:energy}
+\end{equation}
+with $\ell_e$ the wall lengths, $A_c^0$ the area at birth, $K=20$, mature tension $1$ and
+new-wall tension $T(a)=1-(1-t_0)\,e^{-a/\tau}$ at age $a$. Time advances by $1/N$ per
+division with $N$ cells, so one time unit is $T_{cc}/\ln2$. The parameters $(t_0,\tau)$ were
+fitted on a $4\times4$ grid against the shoot-meristem angle--age medians. For the flower test
+the model was run with $T_{cc}=31$~h, $t_0=0.7$, $\tau=36$~h over a $150$~h window, and $\phi$
+was evaluated under the data conditions (both hosts born in the window before the new wall,
+their own hosts known). Raising $K$ to $100$ leaves $\phi$ unchanged (Table D in S1 Appendix).
+
+\subsection*{Leaf veins}
+Vein graphs and their hierarchical loop decompositions are those of the LeafVeinCNN
+release~\cite{xu2021}. Null models are recursive partitioning with birth-ordered widths
+perturbed by lognormal noise of unit standard deviation, and a Voronoi tiling with random
+widths, each rasterized and processed like the leaves (S1 Appendix, section Leaf veins).
+
+\subsection*{Code and AI assistance}
+Simulations and image analysis were written in Python. Code, processed results and figure
+scripts are available at \url{https://github.com/av2atgh/scalerich} (folder \texttt{bio/});
+S1 Appendix lists the script and result file behind each number. The calculations were
+assisted by Claude Opus~5.5, an AI assistant developed by Anthropic.
+
+\section*{Results}
+
+\subsection*{What persists under parallel partitioning, other rules and turnover}
+
+This section establishes which properties of the contact network persist when partitioning
+departs from the sequential model. The first subsection summarizes known results; the
+remaining three are new.
+
+\subsubsection*{Contact law and clustering}
+
+In recursive partitioning a wall with $k$ contacts borders about $k$ domains and receives a
+new wall when one of these domains is split. The rate at which a wall gains contacts is
+therefore linear in $k$, with attachment kernel $(a+bk)/t$ at time $t$ (number of walls) and
+slope $b=2/\langle n\rangle=1/2$, where $\langle n\rangle=4$ is the mean number of corners of
+a domain bounded by straight walls~\cite{vazquez2026sr}. The rate equation for $p_k$ then gives
+the $k^{-3}$ tail~\cite{krapivsky2000}. Because $b$ depends only on $\langle n\rangle$, the tail
+is the same for every partitioning rule tested~\cite{vazquez2026div}. Clustering has a separate
+origin: a new wall closes a triangle in the contact network when its two hosts already touch,
+which, for straight walls, occurs when the wall cuts a corner of its domain. The mean clustering
+coefficient $\langle C\rangle$ and its degree dependence $C(k)\sim1/k$ therefore measure the
+frequency of such events~\cite{vazquez2026sr}.
+
+\subsubsection*{Parallel partitioning}
+
+In tissues many cells divide at once. We model parallel partitioning by nucleating walls as a
+Poisson process of rate $R$ per unit area in a square of side $L$; each wall grows in both
+directions at speed $v$ until each tip meets an existing wall (Materials and methods). The
+control parameter is
+\begin{equation}
+\Pi=\frac{RL^3}{v},
+\label{eq:Pi}
+\end{equation}
+the number of nucleations during the time a tip takes to cross the square. The limit $\Pi\to0$
+is sequential recursive partitioning, and $\Pi\to\infty$ is the Gilbert
+tessellation~\cite{gilbert1967}, in which all walls start before any stops. With $n$ walls
+present, a domain has size $\ell\simeq n^{-1/2}L$ and a tip crosses it in time $\ell/v$, during
+which $R\ell^3/v=\Pi n^{-3/2}$ new walls start inside it. Partitioning is effectively
+sequential when this number is below one, that is, for
+\begin{equation}
+n>n^*\sim\Pi^{2/3},\qquad \ell<\ell^*=(v/R)^{1/3}.
+\label{eq:nstar}
+\end{equation}
+Parallel growth therefore alters only the first $n^*$ walls, the top of the hierarchy; all
+scales below $\ell^*$ are those of sequential partitioning.
+
+Simulations with $2\times10^4$ walls confirm this (Fig~\ref{fig:model}A and~\ref{fig:model}B).
+Up to $\Pi=10^3$, $\gamma\simeq2.85$ and $\langle C\rangle=0.38$, as in sequential
+partitioning. At $\Pi=10^6$, where $n^*$ reaches the system size, the network is Gilbert-like,
+with $\gamma>4$ and at most 16 contacts per wall. The birth rank at which walls reach half of
+their sequential mean number of contacts follows $n^*\simeq0.04\,\Pi^{2/3}$
+(Fig~\ref{fig:model}B; Fig A in S1 Appendix). Simultaneous divisions in a tissue therefore leave
+the contact law intact at all scales below $\ell^*$.
+
+\begin{figure}[!h]
+\fig{figs/fig2.pdf}
+\caption{\textbf{Parallel partitioning and turnover.}
+(A) Contact exponent $\gamma$ (fit for $k\geq10$, circles, left axis) and mean clustering
+$\langle C\rangle$ (squares, right axis) against $\Pi=RL^3/v$; $2\times10^4$ walls, three
+realizations. (B) Crossover rank $n^*$, the birth rank at which walls reach half of the mean
+number of contacts they have in sequential partitioning ($\Pi\to0$), against $\Pi$; the line is
+$0.04\,\Pi^{2/3}$. (C) Contact distribution in the steady state with turnover ($\Pi=0.01$, about
+1500 walls): removal at a uniform rate ($s=0$) and at a rate $\propto(2/k)^s$ ($s=1,2$),
+compared with recursive partitioning without turnover at the same size.}
+\label{fig:model}
+\end{figure}
+
+\subsubsection*{Partitioning rules}
+
+A partitioning rule specifies which domain is split, where the cut passes and at which
+angle~\cite{cowan2010}. We compared four rules: random cuts in domains chosen by area (the rule
+of Fig~\ref{fig:schematic}A), random cuts in domains chosen uniformly, random-angle cuts through
+the domain centroid, and balanced cuts through the centroid perpendicular to the long axis, an
+Errera-like rule~\cite{errera1888}. All four give $\gamma=2.9$--$3.1$, consistent with
+Ref~\cite{vazquez2026div}. Their clustering differs by almost an order of magnitude, from
+$\langle C\rangle=0.45$ for uniform choice to $0.06$ for balanced cuts (Table A in S1 Appendix),
+because a balanced cut through the center rarely joins two adjacent sides. The contact law is a
+property of the whole class; clustering distinguishes the rules.
+
+\subsubsection*{Turnover}
+
+Cytoskeletal networks turn over within minutes~\cite{tojkander2015}. With each wall removed at
+a constant rate, and the tips that rested on it growing again, the network reaches a steady
+state in which the tail of $p_k$ ends at about $20$--$30$ contacts (Fig~\ref{fig:model}C).
+The cutoff depends only weakly on network size, because a wall persists on average for as many
+nucleations as there are walls in the steady state. When the removal rate decreases with the
+number of contacts, as $(2/k)^s$, the tail approaches that of recursive partitioning without
+turnover (Fig~\ref{fig:model}C; Table B in S1 Appendix). A network with turnover remains in the
+class only if highly connected elements are stabilized.
+
+\subsection*{Plant cell walls}
+
+Plant tissues meet two conditions of the model exactly: walls do not slide, and lineage gives
+the birth time of every wall. This section reconstructs their contact networks, measures the
+division rule and the junction mechanics, combines both in a model and tests the model on
+independent data.
+
+\subsubsection*{Wall lines from lineage}
+
+Willis \textit{et al.}~\cite{willis2016} imaged six \textit{Arabidopsis} shoot apical
+meristems every $4$~h for $76$--$84$~h and segmented and tracked every cell of the outer (L1)
+layer. From these data we built contact networks as follows. The L1 layer is projected to a
+planar label image at each time point, from which walls and three-way junctions are extracted
+(Materials and methods). Lineage defines an identity for each wall through time: the wall
+between cells $a$ and $b$ belongs to the same \emph{wall line} as the wall between their
+mothers, unless $a$ and $b$ are sisters, in which case it is a new division wall. A wall line is
+thus the wall formed at one division, followed through time as divisions of neighboring cells
+split it into pieces. The contact network links each new line to the two lines on which it
+ends, its hosts. Fig~\ref{fig:map} shows the lines born during one film: new walls form across
+the whole dome, each ending on older walls.
+
+\begin{figure}[!h]
+\fig[0.75\textwidth]{figs/fig3.pdf}
+\caption{\textbf{Wall lines in a shoot apical meristem.}
+L1 layer, data of Willis \textit{et al.}~\cite{willis2016}, plant~1 (523 cells) at the last time
+point, $76$~h. The 573 walls born during the film are colored by birth time; gray walls were
+present at the start or have an incomplete lineage.}
+\label{fig:map}
+\end{figure}
+
+\subsubsection*{Shoot meristems: division rule and junction mechanics}
+
+\paragraph*{No corner cuts.} Under Errera's rule the new wall follows the shortest path through
+the cell center~\cite{errera1888,besson2011}. Such a wall never joins two adjacent sides, so the
+rule implies that no division cuts a corner. A new wall cuts a corner when its two hosts are
+adjacent sides of the mother cell. In the shoot meristems this occurs in none of 672 divisions
+with both hosts identified ($95\%$ upper bound $0.45\%$), against $21\%$ for random cuts on the
+same definition. Two topological consequences follow. Because plant cells do not exchange
+neighbors, the division of an $n$-sided cell gives daughters with $n_1+n_2=n+4$ sides, and
+without corner cuts no cell has three sides. Both hold: three-sided cells make up $0.3\%$ of
+12182 cell observations, and $n_1+n_2-n$ has mode $4$ in every plant.
+
+\paragraph*{Junctions relax.} At a new junction the angle $\theta$ between the two pieces of
+the host wall is $180^\circ$ for a straight T. At the first observation after division $\theta$
+has median $143^\circ$, and it decreases to $128^\circ$ at $36$--$40$~h in all six plants
+(Fig~\ref{fig:sam}A). The fraction of cells dividing per $4$~h gives a cell cycle
+$T_{cc}\simeq36$~h. Wall lines therefore bend at their junctions into Y shapes within about one
+cell cycle. The time course of this relaxation is the second ingredient of the model below.
+
+\begin{figure}[!h]
+\fig{figs/fig4.pdf}
+\caption{\textbf{Meristem walls against the plant division model.}
+(A) Junction angle $\theta$ of new walls against wall age. Shoot meristems: medians (dots) and
+quartiles (band) over six plants; flower meristems: medians over six films (diamonds). Lines:
+model with the tension maturation $(t_0,\tau)$ fitted on the shoot meristems ($T_{cc}=36$~h),
+and the same model at $t_0=0.7$, $\tau=36$~h with the flower cell cycle $T_{cc}=31$~h
+(dotted). (B) Fraction of cells with $n$ sides: shoot meristems (12182 cell observations),
+Errera division without relaxation, Errera division with tension maturation ($t_0=0.7$,
+$\tau=36$~h), and random cuts; model networks of 2000 cells, two realizations.}
+\label{fig:sam}
+\end{figure}
+
+\paragraph*{The contact law is not measurable in these films.} In $80$~h a cell divides about
+twice, and the largest observed number of contacts of a line is $6$.
+
+\subsubsection*{A plant division model}
+
+Plant division models with Errera's rule have been used to study the side distribution
+$P(n)$~\cite{gibson2006,sahlin2010}. Here a model of this type is extended with tension
+maturation and analyzed through its contact network. Cells are polygons sharing vertices. A
+dividing cell, chosen with a probability that increases steeply with area, is cut by the
+shortest wall through its centroid. Mechanics is quasi-static: vertex positions minimize the
+vertex-model energy of Eq~(\ref{eq:energy}), with wall tensions and cell-area elasticity, in
+which a new wall starts at a fraction $t_0$ of the mature tension and matures over a time $\tau$
+(Materials and methods). At a new junction, force balance gives $\theta=2\arccos(t_0/2)$. Each
+wall keeps the identity of the division that formed it, so the contact network is exact.
+
+Fitting $t_0$ and $\tau$ to the shoot-meristem angle--age curve gives a shallow valley from
+$(t_0,\tau)=(0.6,24~\mathrm{h})$ to $(0.75,48~\mathrm{h})$, with root-mean-square deviation
+below $2^\circ$ (Fig~\ref{fig:sam}A; Table C in S1 Appendix). A new wall starts at about two
+thirds of the mature tension and matures over about one cell cycle.
+
+The model has three consequences (Table~\ref{tab:summary}). First, corner cuts and three-sided
+cells are absent, as observed. Second, the contact law is that of the class, with
+$\gamma=2.8$--$3.0$ in every variant. Third, clustering depends on mechanics. Without junction
+relaxation, $\langle C\rangle=0.001$: with straight lines, a new wall almost never reaches two
+lines that touch. With relaxation, $\langle C\rangle=0.20$--$0.23$ and $C(k)\sim1/k$, because
+lines bend at their junctions and the two sides cut by a new wall can belong to lines that
+already meet elsewhere. Clustering therefore distinguishes a tissue whose junctions relax from
+one whose junctions remain straight, even when both follow the same division rule.
+
+\begin{table}[!ht]
+\begin{adjustwidth}{-2.25in}{0in}
+\centering
+\caption{\textbf{Plant meristem walls against recursive-partitioning models.}}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+ & \textbf{meristems} & \textbf{Errera, relaxed} & \textbf{Errera, unrelaxed} & \textbf{random cuts}\\ \hline
+corner cuts, shoot / flower & $0/672$ / $4/252$ & $0$ & $0$ & $0.21$\\ \hline
+three-sided cells & $0.003$ & $0$ & $0$ & $0.09$\\ \hline
+side distribution, distance from data & -- & $0.11$ & $0.03$ & $0.37$\\ \hline
+junction angle at birth & $143^\circ$ (shoot) & $139^\circ$ & $180^\circ$ & $180^\circ$\\ \hline
+linked-host fraction $\phi$ (flower) & $0.19\pm0.06$ & $0.19$ & $0.002$ & --\\ \hline
+contact exponent $\gamma$ & -- & $2.8$--$2.9$ & $3.0$ & $2.9$\\ \hline
+clustering $\langle C\rangle$ & -- & $0.20$--$0.23$ & $0.001$ & $0.36$\\ \hline
+\end{tabular}
+\begin{flushleft}Model networks: Errera division with and without tension maturation
+($t_0=0.7$, $\tau=36$~h) and random cuts; $\phi$ is computed under the flower-meristem
+observation conditions (Materials and methods). Dashes: not measurable or not applicable.
+\end{flushleft}
+\label{tab:summary}
+\end{adjustwidth}
+\end{table}
+
+The side distribution $P(n)$ follows from the division geometry alone (total-variation
+distance $0.03$ from the data), whereas the equal-tension relaxation that fits the angles makes
+cells too hexagonal (distance $0.11$; Fig~\ref{fig:sam}B). The model reproduces junction
+relaxation but not every aspect of cell shape.
+
+\subsubsection*{Flower meristems: a test without free parameters}
+
+The shoot films are too short to date the hosts of most new walls: only four divisions
+qualify. Refahi \textit{et al.}~\cite{refahi2021} tracked all cells of wild-type flower
+meristems for up to $157$~h. We applied the same wall-line reconstruction to the L1 layer of
+six films, which gives 3008 new walls with identified hosts and, from the number of daughters
+per interval, a cell cycle $T_{cc}=31$~h.
+
+The test statistic is the \emph{linked-host fraction} $\phi$, the fraction of new walls whose
+two hosts already touch in the contact network, that is, the fraction of divisions that close a
+triangle. Deciding whether two hosts touch requires that both were born during the film, before
+the new wall, and that their own hosts are known. Of the 47 divisions that meet these
+conditions, 9 have linked hosts: $\phi=0.19\pm0.06$. The model, with the tension maturation
+fitted on shoot meristems, the flower cell cycle and the same observation conditions, gives
+$\phi=0.19$. Without junction relaxation it gives $\phi=0.002$, under which 9 or more linked
+hosts in 47 divisions has probability below $10^{-15}$. No parameter is adjusted to the flower
+data. A model built from the division rule and the junction mechanics of one organ thus gives
+the clustering of the contact network of another.
+
+The other flower observables agree (Table~\ref{tab:summary}). Corner cuts occur in 4 of 252
+decidable divisions ($1.6\%$). The junction angle decreases from $136^\circ$ in the first $8$~h
+to $125^\circ$ after two days, within $4^\circ$ of the model up to $48$~h; later the data level
+off near $125^\circ$, while the model approaches the equal-tension value $120^\circ$
+(Fig~\ref{fig:sam}A). The mean number of contacts of a line increases with its age as in the
+model up to $70$~h; older lines are censored by the edge of the tracked region (Table E in S1
+Appendix). The largest observed number of contacts is $12$, so the contact law remains
+unmeasured.
+
+\subsection*{Leaf veins}
+
+In leaf venation, thinner and later veins end on thicker and earlier
+ones~\cite{couder2002,bohn2002}. The LeafVeinCNN dataset~\cite{xu2021} contains vein graphs with
+widths for cleared-leaf samples of about $1$~cm$^2$; we used the 44 samples of one
+plot~\cite{blonder2020}, from 25 species (283380 vein segments), and tested three properties of
+recursive partitioning (Fig~\ref{fig:venation}).
+
+\begin{figure}[!h]
+\fig{figs/fig5.pdf}
+\caption{\textbf{Leaf venation (44 LeafVeinCNN samples).}
+(A) Largest angle between arms at interior three-way junctions; $180^\circ$ is a T, $120^\circ$
+a symmetric Y. (B) Area fraction of the smaller part at the mergers of the hierarchical loop
+decomposition: leaves, recursive partitioning with birth-ordered widths, recursive partitioning
+with noisy widths, and a Voronoi tiling with random widths. The shaded band marks where centroid
+and balanced partitioning rules place almost all splits.}
+\label{fig:venation}
+\end{figure}
+
+\paragraph*{Thickness hierarchy.} In recursive partitioning with older walls thicker, each wall
+ends on a thicker wall. At three-way vein junctions the arm opposite the largest angle, the stem
+of a T, is the thinnest of the three in $71\%$ of cases, and in $78\%$ at geometrically T-shaped
+junctions, against $1/3$ for widths unrelated to geometry. Junction angles lie between T and Y
+(Fig~\ref{fig:venation}A), consistent with angles set by vein radii~\cite{bohn2002}.
+
+\paragraph*{Loop nesting.} The hierarchical loop decomposition~\cite{katifori2012} merges
+adjacent loops in order of increasing width of the vein between them. For recursive
+partitioning with widths ordered by birth, this merging reverses the partitioning sequence, and
+the area fraction of the smaller part at each merger is uniform on $[0,1/2]$. The leaves give
+mean $0.28$ and no excess of very small splits, whereas a random (Voronoi) tiling with random
+widths and recursive partitioning with noisy widths both show such an excess
+(Fig~\ref{fig:venation}B). The loop hierarchy is that of an ordered recursive partition,
+with a mild bias toward even splits.
+
+\paragraph*{Contact law not identifiable.} Vein junctions do not define straight lines, so lines
+are built by continuing the two widest arms through each junction. Applied to a Voronoi tiling
+with random widths, this construction alone produces a broad contact distribution and
+$C(k)\sim1/k$ (S1 Appendix, section Leaf veins). At this sample size, in which the oldest veins
+also cross the sample boundary, the venation contact law is not evidence for or against the
+class.
+
+\subsection*{Actin in spread cells}
+
+The highest-resolution public images of whole spread cells are those of BioSR~\cite{qiao2021}:
+51 COS-7 cells with labeled actin imaged by structured illumination ($31$~nm per pixel). With
+the image-to-network pipeline validated on rendered model networks (Materials and methods), the
+ventral actin network is a crossing mesh rather than a partition: $61\%$ of three-way junctions
+are T-shaped, $7\%$ of junctions are four-way crossings, and long bundles cross at shallow
+angles over a dense meshwork (Fig B in S1 Appendix). This structure is consistent with the
+known assembly routes of stress fibers: branches at about $70^\circ$, fibers growing from
+adhesions, and arcs thickening by lateral fusion~\cite{tojkander2015}, within a contractile
+cortical mesh~\cite{vignaud2021}. By the results on parallel partitioning and turnover above, a
+recursively partitioned cytoskeleton would require nucleation slow compared with bundle growth
+across a cell, and stabilization of highly connected bundles.
+
+\section*{Discussion}
+
+Recursive space partitioning generates networks in which every wall rests on older walls, and
+the number of walls resting on a wall has a $k^{-3}$
+distribution~\cite{vazquez2026sr,vazquez2026div}. We asked whether living partitions belong to
+this class and which observable identifies membership. The contact law persists under parallel
+partitioning at scales below $\ell^*=(v/R)^{1/3}$ and is shared by all partitioning rules, so it
+does not distinguish rules or mechanisms. Clustering does, because it equals the frequency of
+new walls joining walls already in contact.
+
+Plant meristems belong to the class, and their clustering is set by junction mechanics.
+Lineage gives the birth time of every wall, and two measurements specify the model: the
+shortest-wall rule, observed as the absence of corner cuts, and the maturation of new-wall
+tension, observed as the T-to-Y relaxation of junctions. Errera division without relaxation
+produces a contact network with almost no triangles; with the measured relaxation it gives the
+linked-host fraction of flower meristems without any parameter adjusted to them. The
+clustering of plant wall networks is therefore formed after division, by the tension that bends
+wall lines at their junctions. This result connects two aspects of plant tissue that are
+usually studied separately, the geometry of division planes and the mechanics of cell walls,
+and identifies a quantity, measurable from lineage alone, that records the mechanical history
+of a tissue.
+
+The study has three limitations. The contact law of plant walls is predicted ($\gamma\simeq3$)
+but not yet observed, because current films span about four cell cycles; films that follow
+walls over more generations, or clonal reconstructions of older organs, would test it. The
+equal-tension relaxation that fits the angles makes cells too regular, which indicates a missing
+ingredient that bends junctions without regularizing cells, such as wall-specific tensions or
+anisotropic growth. And the analysis uses a planar projection of a curved surface, restricted to
+low-slope regions.
+
+Beyond meristems, leaf veins carry the thickness hierarchy and nested loops of recursive
+partitioning, but a test of their contact law requires whole-leaf graphs. The ventral actin
+network of cultured cells is not a recursive partition at the resolution analyzed; the results
+on parallel partitioning and turnover set the conditions under which a cytoskeletal network
+would be one, and the observables that would show it: the share of T junctions, the rarity of
+crossings and, in time-lapse data, the increase of contacts with bundle age.
+
+\section*{Conclusion}
+
+Plant tissues are a living instance of recursive space partitioning. For any partition with
+lineage, the contact network separates the rule that sets the position of new walls, recorded in
+corner cuts, from the mechanics that reshapes them afterwards, which adds clustering beyond that
+set by the rule. In plant meristems this added clustering is quantitatively accounted for by the
+measured maturation of new-wall tension.
+
+\section*{Supporting information}
+
+\paragraph*{S1 Appendix.}
+\label{S1_Appendix}
+\textbf{Supporting methods, tables and figures.} Image-to-network validation (fluorescence and
+label-image routes); parallel partitioning statistics and cohort degree curves (Fig A);
+contact networks of four partitioning rules (Table A); steady states with turnover (Table B);
+shoot-meristem statistics; tension-maturation fit (Table C) and area stiffness (Table D) of the
+plant division model; flower-meristem statistics and comparison with the model (Table E); leaf
+vein statistics and null models; actin junction statistics with an example cell (Fig B); the
+script and result file behind each number.
+
+\section*{Acknowledgments}
+I thank the authors of the shoot-meristem, flower-meristem, LeafVeinCNN and BioSR datasets for
+making them public.
+
+\nolinenumbers
+
+\begin{thebibliography}{10}
+
+\bibitem{bohn2005}
+Bohn S, Pauchard L, Couder Y.
+\newblock Hierarchical crack pattern as formed by successive domain divisions.
+  {I}. {T}emporal and geometrical hierarchy.
+\newblock Physical Review E. 2005;71(4):046214.
+\newblock \href {http://dx.doi.org/10.1103/PhysRevE.71.046214}
+  {doi:10.1103/PhysRevE.71.046214}.
+
+\bibitem{bohn2005b}
+Bohn S, Platkiewicz J, Andreotti B, Adda-Bedia M, Couder Y.
+\newblock Hierarchical crack pattern as formed by successive domain divisions.
+  {II}. {F}rom disordered to deterministic behavior.
+\newblock Physical Review E. 2005;71(4):046215.
+\newblock \href {http://dx.doi.org/10.1103/PhysRevE.71.046215}
+  {doi:10.1103/PhysRevE.71.046215}.
+
+\bibitem{bohn2005prl}
+Bohn S, Douady S, Couder Y.
+\newblock Four sided domains in hierarchical space dividing patterns.
+\newblock Physical Review Letters. 2005;94:054503.
+\newblock \href {http://dx.doi.org/10.1103/PhysRevLett.94.054503}
+  {doi:10.1103/PhysRevLett.94.054503}.
+
+\bibitem{gilbert1967}
+Gilbert EN.
+\newblock Random plane networks and needle-shaped crystals.
+\newblock In: Noble B, editor. Applications of Undergraduate Mathematics in
+  Engineering. New York: Macmillan; 1967. .
+
+\bibitem{nagel2005}
+Nagel W, Wei{\ss} V.
+\newblock Crack {STIT} tessellations: characterization of stationary random
+  tessellations stable with respect to iteration.
+\newblock Advances in Applied Probability. 2005;37(4):859-83.
+
+\bibitem{cowan2010}
+Cowan R.
+\newblock New classes of random tessellations arising from iterative division
+  of cells.
+\newblock Advances in Applied Probability. 2010;42(1):26-47.
+\newblock \href {http://dx.doi.org/10.1239/aap/1269611142}
+  {doi:10.1239/aap/1269611142}.
+
+\bibitem{andresen2013}
+Andresen CA, Hansen A, Le~Goc R, Davy P, Hope SM.
+\newblock Topology of fracture networks.
+\newblock Frontiers in Physics. 2013;1:7.
+\newblock \href {http://dx.doi.org/10.3389/fphy.2013.00007}
+  {doi:10.3389/fphy.2013.00007}.
+
+\bibitem{vazquez2026sr}
+Vazquez A. Scale-rich network metamaterials grow by local rules on a recursive
+  cell division; 2026.
+\newblock arXiv:2611.16513.
+\newblock \href {http://dx.doi.org/10.48550/arXiv.2611.16513}
+  {doi:10.48550/arXiv.2611.16513}.
+
+\bibitem{vazquez2026div}
+Vazquez A. On the richness of metamaterials generated by recursive cell
+  division; 2026.
+\newblock arXiv:2611.19957.
+\newblock \href {http://dx.doi.org/10.48550/arXiv.2611.19957}
+  {doi:10.48550/arXiv.2611.19957}.
+
+\bibitem{both2026}
+Both C, Chen AYJ, Gao TT, Mooij N, Charara M, Wadhwa J, et~al.
+\newblock Scale-rich network-based metamaterials.
+\newblock Nature. 2026;659:345.
+\newblock \href {http://dx.doi.org/10.1038/s41586-026-11191-2}
+  {doi:10.1038/s41586-026-11191-2}.
+
+\bibitem{besson2011}
+Besson S, Dumais J.
+\newblock Universal rule for the symmetric division of plant cells.
+\newblock Proceedings of the National Academy of Sciences USA. 2011;108:6294-9.
+\newblock \href {http://dx.doi.org/10.1073/pnas.1011866108}
+  {doi:10.1073/pnas.1011866108}.
+
+\bibitem{couder2002}
+Couder Y, Pauchard L, Allain C, Adda-Bedia M, Douady S.
+\newblock The leaf venation as formed in a tensorial field.
+\newblock European Physical Journal B. 2002;28:135-8.
+\newblock \href {http://dx.doi.org/10.1140/epjb/e2002-00211-1}
+  {doi:10.1140/epjb/e2002-00211-1}.
+
+\bibitem{bohn2002}
+Bohn S, Andreotti B, Douady S, Munzinger J, Couder Y.
+\newblock Constitutive property of the local organization of leaf venation
+  networks.
+\newblock Physical Review E. 2002;65:061914.
+\newblock \href {http://dx.doi.org/10.1103/PhysRevE.65.061914}
+  {doi:10.1103/PhysRevE.65.061914}.
+
+\bibitem{tojkander2015}
+Tojkander S, Gateva G, Husain A, Krishnan R, Lappalainen P.
+\newblock Generation of contractile actomyosin bundles depends on
+  mechanosensitive actin filament assembly and disassembly.
+\newblock eLife. 2015;4:e06126.
+\newblock \href {http://dx.doi.org/10.7554/eLife.06126}
+  {doi:10.7554/eLife.06126}.
+
+\bibitem{vignaud2021}
+Vignaud T, Copos C, Leterrier C, Toro-Nahuelpan M, Tseng Q, Mahamid J, et~al.
+\newblock Stress fibres are embedded in a contractile cortical network.
+\newblock Nature Materials. 2021;20:410-20.
+\newblock \href {http://dx.doi.org/10.1038/s41563-020-00825-z}
+  {doi:10.1038/s41563-020-00825-z}.
+
+\bibitem{errera1888}
+Errera L.
+\newblock {\"U}ber {Z}ellformen und {S}eifenblasen.
+\newblock Botanisches Centralblatt. 1888;34:395-8.
+
+\bibitem{willis2016}
+Willis L, Refahi Y, Wightman R, Landrein B, Teles J, Huang KC, et~al.
+\newblock Cell size and growth regulation in the \textit{Arabidopsis thaliana}
+  apical stem cell niche.
+\newblock Proceedings of the National Academy of Sciences USA.
+  2016;113:E8238-46.
+\newblock \href {http://dx.doi.org/10.1073/pnas.1616768113}
+  {doi:10.1073/pnas.1616768113}.
+
+\bibitem{refahi2021}
+Refahi Y, Zardilis A, Michelin G, Wightman R, Leggio B, Legrand J, et~al.
+\newblock A multiscale analysis of early flower development in
+  \textit{Arabidopsis} provides an integrated view of molecular regulation and
+  growth control.
+\newblock Developmental Cell. 2021;56:540-56.
+\newblock \href {http://dx.doi.org/10.1016/j.devcel.2021.01.019}
+  {doi:10.1016/j.devcel.2021.01.019}.
+
+\bibitem{blonder2020}
+Blonder B, Both S, Jodra M, Xu H, Fricker M, Matos IS, et~al.
+\newblock Linking functional traits to multiscale statistics of leaf venation
+  networks.
+\newblock New Phytologist. 2020;228:1796-810.
+\newblock \href {http://dx.doi.org/10.1111/nph.16830} {doi:10.1111/nph.16830}.
+
+\bibitem{xu2021}
+Xu H, Blonder B, Jodra M, Malhi Y, Fricker M.
+\newblock Automated and accurate segmentation of leaf venation networks via
+  deep learning.
+\newblock New Phytologist. 2021;229:631-48.
+\newblock \href {http://dx.doi.org/10.1111/nph.16923} {doi:10.1111/nph.16923}.
+
+\bibitem{qiao2021}
+Qiao C, Li D, Guo Y, Liu C, Jiang T, Dai Q, et~al.
+\newblock Evaluation and development of deep neural networks for image
+  super-resolution in optical microscopy.
+\newblock Nature Methods. 2021;18:194-202.
+\newblock \href {http://dx.doi.org/10.1038/s41592-020-01048-5}
+  {doi:10.1038/s41592-020-01048-5}.
+
+\bibitem{farhadifar2007}
+Farhadifar R, R{\"o}per JC, Aigouy B, Eaton S, J{\"u}licher F.
+\newblock The influence of cell mechanics, cell-cell interactions, and
+  proliferation on epithelial packing.
+\newblock Current Biology. 2007;17:2095-104.
+\newblock \href {http://dx.doi.org/10.1016/j.cub.2007.11.049}
+  {doi:10.1016/j.cub.2007.11.049}.
+
+\bibitem{krapivsky2000}
+Krapivsky PL, Redner S, Leyvraz F.
+\newblock Connectivity of growing random networks.
+\newblock Physical Review Letters. 2000;85(21):4629-32.
+\newblock \href {http://dx.doi.org/10.1103/PhysRevLett.85.4629}
+  {doi:10.1103/PhysRevLett.85.4629}.
+
+\bibitem{gibson2006}
+Gibson MC, Patel AB, Nagpal R, Perrimon N.
+\newblock The emergence of geometric order in proliferating metazoan epithelia.
+\newblock Nature. 2006;442(7106):1038-41.
+\newblock \href {http://dx.doi.org/10.1038/nature05014}
+  {doi:10.1038/nature05014}.
+
+\bibitem{sahlin2010}
+Sahlin P, J{\"o}nsson H.
+\newblock A modeling study on how cell division affects properties of
+  epithelial tissues under isotropic growth.
+\newblock PLoS ONE. 2010;5:e11750.
+\newblock \href {http://dx.doi.org/10.1371/journal.pone.0011750}
+  {doi:10.1371/journal.pone.0011750}.
+
+\bibitem{katifori2012}
+Katifori E, Magnasco MO.
+\newblock Quantifying loopy network architectures.
+\newblock PLoS ONE. 2012;7:e37994.
+\newblock \href {http://dx.doi.org/10.1371/journal.pone.0037994}
+  {doi:10.1371/journal.pone.0037994}.
+
+\end{thebibliography}
+
+\end{document}

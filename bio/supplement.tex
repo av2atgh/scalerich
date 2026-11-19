@@ -5,18 +5,18 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{cite}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage{xurl}
 \DeclareRobustCommand{\code}[1]{\path{#1}}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \emergencystretch=2em
-\renewcommand{\thesection}{S\arabic{section}}
-\renewcommand{\thetable}{S\arabic{table}}
-\renewcommand{\thefigure}{S\arabic{figure}}
-\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{\Alph{table}}
+\renewcommand{\thefigure}{\Alph{figure}}
+\renewcommand{\figurename}{Fig}
+\setcounter{secnumdepth}{0}
 
-\title{Electronic supplementary material for\\[4pt]
+\title{S1 Appendix. Supporting methods, tables and figures\\[4pt]
 \large Modeling plant tissues with recursive space partitioning}
 \author{Alexei Vazquez}
 \date{}
@@ -37,7 +37,7 @@ values $0.27$--$0.31$, and the largest degree is about one third of the true one
 estimated from fluorescence images are biased upward (\code{images/validate.py},
 \code{results/pipeline_validation.txt}).
 
-\paragraph{Label-image route.} Model partitions of 1000 domains were rasterised and processed as
+\paragraph{Label-image route.} Model partitions of 1000 domains were rasterized and processed as
 the meristems. For recursive partitioning with random cuts the recovered contact network has
 $P(k\geq4,8,16)=0.30,0.085,0.023$ against true $0.29,0.085,0.026$, mean clustering $0.36$
 against $0.38$, and $3.97$ geometric corners per domain against $4$; for balanced cuts the
@@ -47,7 +47,7 @@ recovered clustering is $0.03$ (\code{images/validate_tissue.py},
 \section{Parallel partitioning}
 \label{sec:parallel}
 
-With $N=2\times10^4$ walls and three realisations per value, $\Pi=10^{-3}$ to $10^3$ gives
+With $N=2\times10^4$ walls and three realizations per value, $\Pi=10^{-3}$ to $10^3$ gives
 $\gamma=2.82$--$2.87$ (maximum likelihood, $k\geq10$), $\langle C\rangle=0.376$,
 $C(k)\sim1/k$, a triangle-closure probability of $0.49$ per new wall and a correlation of
 $0.94$ between $k-2$ and the product of length and age, as in sequential partitioning. At
@@ -63,7 +63,7 @@ $0.055$ for $\Pi=10^3$, $10^4$ and $10^6$ (\code{model/pargrow.py},
 \includegraphics[width=0.55\textwidth]{figs/figS1.pdf}
 \caption{Mean number of contacts of walls of birth rank $i$ under parallel partitioning,
 relative to sequential partitioning ($\Pi\to0$); $N=2\times10^4$ walls, three
-realisations. The crossover rank $n^*$ of main-text figure~2(b) is where the ratio first
+realizations. The crossover rank $n^*$ of Fig 2B of the main text is where the ratio first
 reaches $1/2$ (dotted line).}
 \label{fig:cohort}
 \end{figure}
@@ -127,7 +127,7 @@ fraction of tracked cells dividing per 4~h interval ranges from $6.4\%$ to $12.2
 $T_{cc}=24$--$45$~h (median $36$~h). Over 12182 observations of interior low-slope cells the
 fraction of cells with $n=3,\dots,9$ sides is $0.003$, $0.041$, $0.267$, $0.408$, $0.230$,
 $0.046$, $0.003$; $n_1+n_2-n$ has mode $4$ in every plant, with values $5$ and $6$ when a
-neighbour divides in the same interval. In $80$~h the largest observed number of contacts
+neighbor divides in the same interval. In $80$~h the largest observed number of contacts
 of a line is $6$, and only four divisions have both hosts born during the film
 (\code{images/meristem.py}, \code{images/meristem_topo.py},
 \code{results/meristem_plant*.json}, \code{results/meristem_topo.json},
@@ -139,7 +139,7 @@ of a line is $6$, and only four divisions have both hosts born during the film
 \centering
 \caption{Root-mean-square deviation (degrees) between model and shoot-meristem medians of
 the junction angle against age ($0$--$40$~h), for initial tension $t_0$ and maturation time
-$\tau$; two realisations of 600 cells (\code{model/fit_tension.py},
+$\tau$; two realizations of 600 cells (\code{model/fit_tension.py},
 \code{results/fit_tension.txt}).}
 \label{tab:fit}
 \small
@@ -174,7 +174,7 @@ $2000$ & $0.135$ & $35.2^\circ$ & $0.45$\\
 \end{tabular}
 \end{table}
 
-Model networks of 2000 cells (two realisations; \code{model/predict_plant.py},
+Model networks of 2000 cells (two realizations; \code{model/predict_plant.py},
 \code{results/plant_predictions_N2000.json}, \code{results/plant_predictions.txt},
 \code{model/pn_distance.py}, \code{results/pn_distance.txt}) give, for Errera division
 with tension maturation and cells chosen $\propto A^4$: $\gamma=2.84$ ($k\geq6$),
@@ -285,7 +285,7 @@ All code and results are in the folder \code{bio/} of
 in \code{bio/NOTES.md}; figures are produced by \code{figures.py}. Each section above
 names the scripts and the result files from which its numbers are read.
 
-\bibliographystyle{unsrtnat}
+\bibliographystyle{plos2025}
 \bibliography{references}
 
 \end{document}

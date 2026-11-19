@@ -207,3 +207,16 @@ corner-free rule (Errera) that kills dual clustering; junction relaxation by ten
   Willis plant1, 573 dated walls), fig4 angles + P(n), fig5 venation, figS1 actin.
 - P(n) distances now in results/pn_distance.txt (model/pn_distance.py).
 - To confirm before submission: AI-use declaration, funding statement, Zenodo archive of code.
+
+## 2026-11-19 — PLOS ONE version (J. R. Soc. Interface declined)
+- manuscript.tex rebuilt on the PLOS LaTeX template (plos2025.bst, copied here): unnumbered
+  sections Introduction / Materials and methods / Results / Discussion / Conclusion; "Fig",
+  "Eq", "Ref"; figures carry captions only (\showfigs=1 gives manuscript_review.pdf); table as
+  cell-based tabular; American spelling. Science and numbers unchanged.
+- Funding, competing interests, data availability, CRediT moved to Editorial Manager fields
+  (submission_plosone.md, with cover letter); AI statement in Methods "Code and AI assistance".
+- supplement.tex = S1 Appendix (Fig A cohort, Fig B actin; Tables A–E as old S1–S5).
+- figures.py panel labels now capital A, B, ... (PLOS); figs regenerated, numbers identical.
+- submission/: manuscript.tex with inlined .bbl, manuscript.pdf, Fig1–5.tif (300 dpi LZW),
+  S1_Appendix.pdf.
+- Open: push bio/ (or Zenodo DOI) before submission so the data-availability URL resolves.

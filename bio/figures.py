@@ -32,7 +32,7 @@ def fig_theory():  # -> figs/fig2.pdf
     a.semilogx(x, g, 'o-', color=C1, label=r'$\gamma$ ($k\geq10$)')
     a.set_xlabel(r'$\Pi$'); a.set_ylabel(r'$\gamma$', color=C1); a.set_ylim(2.5, 10)
     a2 = a.twinx(); a2.semilogx(x, C, 's--', color=C2); a2.set_ylabel(r'$\langle C\rangle$', color=C2)
-    a2.set_ylim(0, 0.45); panel(a, '(a)')
+    a2.set_ylim(0, 0.45); panel(a, 'A')
     # crossover n* from cohort mean degree relative to Pi -> 0
     N = 20000; edges = np.unique(np.logspace(0, np.log10(N), 30).astype(int))
     cen = np.sqrt(edges[:-1] * edges[1:])
@@ -57,7 +57,7 @@ def fig_theory():  # -> figs/fig2.pdf
     xx = np.logspace(2.7, 6.3, 10); a.loglog(xx, 0.04 * xx ** (2 / 3), 'k-', lw=0.8,
                                               label=r'$0.04\,\Pi^{2/3}$')
     a.set_xlabel(r'$\Pi$'); a.set_ylabel(r'crossover rank $n^*$')
-    a.legend(frameon=False, fontsize=7, loc='upper left'); panel(a, '(b)')
+    a.legend(frameon=False, fontsize=7, loc='upper left'); panel(a, 'B')
     a = ax[2]
     q = [2, 4, 8, 16, 32, 64]
     sys.path.insert(0, f'{B}/model')
@@ -75,7 +75,7 @@ def fig_theory():  # -> figs/fig2.pdf
         a.loglog(np.array(qq)[m], cc[m], 'o--', color=c, ms=3, label=f'turnover, $s={s}$')
     a.set_xticks(q); a.set_xticklabels([str(v) for v in q]); a.minorticks_off()
     a.set_xlabel('$k$'); a.set_ylabel(r'$P(K\geq k)$'); a.legend(frameon=False, fontsize=6)
-    panel(a, '(c)')
+    panel(a, 'C')
     fig.tight_layout(); fig.savefig(f'{F}/fig2.pdf'); plt.close(fig)
 
 
@@ -167,7 +167,7 @@ def fig_venation():  # -> figs/fig5.pdf
     a.set_xlabel(r'largest arm angle at 3-way node (deg)'); a.set_ylabel('density')
     a.text(0.03, 0.62, f'{len(angs)} junctions\narm opposite largest\nangle thinnest: {thin[0] / thin[1]:.2f}\n(unrelated widths: 0.33)',
            transform=a.transAxes, fontsize=6.5)
-    panel(a, '(a)')
+    panel(a, 'A')
     a = ax[1]; bins = np.linspace(0, 0.5, 11); c = 0.5 * (bins[1:] + bins[:-1])
     for arr, lab, col, ls in [(sp, 'leaves (44)', 'k', '-'), (nul['sr'], 'recursive partitioning, birth-ordered widths', C1, '-'),
                               (nul['srnoise'], 'recursive partitioning, noisy widths', C1, '--'),
@@ -176,7 +176,7 @@ def fig_venation():  # -> figs/fig5.pdf
         a.plot(c, h, ls, color=col, marker='o', ms=2.5, label=lab)
     a.axvspan(0.45, 0.5, color=C3, alpha=0.15); a.text(0.41, 0.3, 'Errera-like', fontsize=6, color=C3, rotation=90)
     a.set_xlabel(r'split fraction $\min(A_1,A_2)/(A_1+A_2)$'); a.set_ylabel('density'); a.set_ylim(0, 5)
-    a.legend(frameon=False, fontsize=6, loc='upper center'); panel(a, '(b)')
+    a.legend(frameon=False, fontsize=6, loc='upper center'); panel(a, 'B')
     fig.tight_layout(); fig.savefig(f'{F}/fig5.pdf'); plt.close(fig)
     return len(angs), thin[0] / thin[1]
 
@@ -211,7 +211,7 @@ def fig_plant():  # -> figs/fig4.pdf
     a.plot(xc, list(rm.values()), ':', color=C1, label=r'model, $T_{cc}=31$ h')
     a.axhline(120, color='k', lw=0.6, ls=':')
     a.set_xlabel('wall age (h)'); a.set_ylabel(r'through angle $\theta$ (deg)'); a.set_ylim(115, 165); a.set_xlim(0, 100)
-    a.legend(frameon=False, fontsize=6); panel(a, '(a)')
+    a.legend(frameon=False, fontsize=6); panel(a, 'A')
     a = ax[1]
     mt = json.load(open(f'{R}/meristem_topo.json'))
     n = np.arange(3, 11); wt = np.array([mt[p]['nPn'] for p in mt])
@@ -224,7 +224,7 @@ def fig_plant():  # -> figs/fig4.pdf
                                        ('plant (errera+relax, size pick)', 'Errera + tension', C2),
                                        ('SR (no relax)', 'random cuts', C4)]):
         a.bar(n + (i - 0.5) * w, [pr[k]['Pn'][str(x)] for x in n], w, color=col, label=lab)
-    a.set_xlabel('sides $n$'); a.set_ylabel('$P(n)$'); a.legend(frameon=False, fontsize=6); panel(a, '(b)')
+    a.set_xlabel('sides $n$'); a.set_ylabel('$P(n)$'); a.legend(frameon=False, fontsize=6); panel(a, 'B')
     fig.tight_layout(); fig.savefig(f'{F}/fig4.pdf'); plt.close(fig)
     return dict(ages=(ages + 2).tolist(), med=np.round(med, 1).tolist(), Pn=np.round(Pm, 3).tolist(), nobs=int(wt.sum()))
 
@@ -332,7 +332,7 @@ def fig_schematic():  # -> figs/fig1.pdf
         draw(ax, n)
         ax.set_title(f'{n} cut' + ('s' if n > 1 else ''), fontsize=7, pad=2)
         if c == 0:
-            ax.text(-0.05, 1.1, 'a', transform=ax.transAxes, fontweight='bold', fontsize=9)
+            ax.text(-0.05, 1.1, 'A', transform=ax.transAxes, fontweight='bold', fontsize=9)
     # (b) contact network
     ax = fig.add_subplot(gsp[:, 3])
     draw(ax, len(segs))
@@ -344,7 +344,7 @@ def fig_schematic():  # -> figs/fig1.pdf
                 ax.plot([mid[i, 0], mid[h, 0]], [mid[i, 1], mid[h, 1]], color=C2, lw=0.45, alpha=0.7, zorder=3)
                 deg[i] += 1; deg[h] += 1
     ax.scatter(mid[:, 0], mid[:, 1], s=2 + 4 * deg, color=C2, edgecolor='w', lw=0.4, zorder=4)
-    ax.text(-0.02, 1.06, 'b', transform=ax.transAxes, fontweight='bold', fontsize=9)
+    ax.text(-0.02, 1.06, 'B', transform=ax.transAxes, fontweight='bold', fontsize=9)
     # (c) plant cell division
     ax = fig.add_subplot(gsp[:, 4])
     ang = np.radians([10, 70, 125, 185, 240, 300])
@@ -370,7 +370,7 @@ def fig_schematic():  # -> figs/fig1.pdf
     ax.text(v[0] - 0.1, v[1] + 0.1, 'corner cut', color=C2, fontsize=6.5, ha='center', va='bottom')
     ax.text(cen[0], -1.1, 'shortest wall\nthrough centroid', color=C3, fontsize=6.5, ha='center', va='top')
     ax.set_xlim(-1.45, 1.45); ax.set_ylim(-1.75, 1.3); ax.set_aspect('equal'); ax.axis('off')
-    ax.text(-0.02, 1.06, 'c', transform=ax.transAxes, fontweight='bold', fontsize=9)
+    ax.text(-0.02, 1.06, 'C', transform=ax.transAxes, fontweight='bold', fontsize=9)
     # (d) junction relaxation
     ax = fig.add_subplot(gsp[:, 5])
     def junction(x0, th_deg, lab):
@@ -389,7 +389,7 @@ def fig_schematic():  # -> figs/fig1.pdf
     ax.text(0, 0.78, 'birth', fontsize=6.5, ha='center', va='bottom')
     ax.text(2.3, 0.78, r'$\sim$1 cell cycle', fontsize=6.5, ha='center', va='bottom')
     ax.set_xlim(-0.75, 3.05); ax.set_ylim(-0.95, 1.2); ax.set_aspect('equal'); ax.axis('off')
-    ax.text(-0.02, 1.06, 'd', transform=ax.transAxes, fontweight='bold', fontsize=9)
+    ax.text(-0.02, 1.06, 'D', transform=ax.transAxes, fontweight='bold', fontsize=9)
     fig.savefig(f'{F}/fig1.pdf', bbox_inches='tight', pad_inches=0.02); plt.close(fig)
     k = deg
     return dict(T=len(segs), kmax=int(k.max()), kmean=float(k.mean()))
