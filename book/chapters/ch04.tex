@@ -1,16 +1,218 @@
 % Chapter: Topology of the tessellation
-% Sources: P1 Secs. II, VIII; P2 Secs. III-IV; B 'No corner cuts'; Weiss & Cowan 2011; d3/NOTES.md Sec. 2
+% Sources: P1 Secs. II ("Corner numbers"), IV (integral-geometry formula, triangle bookkeeping),
+% VIII; P2 Secs. III-IV; B "No corner cuts", Fig. 4b, Table 1; Weiss & Cowan 2011;
+% Cowan & Thale 2014; d3/NOTES.md Sec. 2 (Euler identities, m-bar, face and m distributions)
 \chapter{Topology of the tessellation}\label{ch:topology}
 
+Chapter~\ref{ch:areas} showed that the law of cell volumes forgets the shape of the cells. The
+topology does not forget it. This chapter counts corners, faces and crossings. In the plane the
+mean number of corners of a cell is fixed exactly by the T junctions, whatever the rule. The
+distribution of corners is not fixed, and it is set by one event, the cut that removes a
+corner. In three dimensions even the mean depends on the dynamics.
+
 \section{Euler bookkeeping in the plane}
-\pending{Euler bookkeeping in the plane.}
+
+A vertex of a recursive division is a T junction. At a T junction the stem is a corner of the
+two cells on either side of it. For the cell on the other side of the bar the junction is a
+straight angle, an interior point of one of its sides. The \emph{corner number}\index{corner
+number} $n$ of a cell, its number of corners, therefore does not change when a neighbouring
+cell divides. It is fixed when the cell is born.
+
+\begin{proposition}\label{prop:n4}
+A cut of a cell with $n$ corners whose ends lie in the interiors of two sides produces
+daughters with $n_1$ and $n_2$ corners, where
+\begin{equation}
+n_1+n_2=n+4.
+\label{eq:n4sum}
+\end{equation}
+In a window with $n_0$ corners, after $\Tcuts$ cuts the mean corner number is
+\begin{equation}
+\avg{n}=\frac{n_0+4\Tcuts}{\Tcuts+1}\;\to\;4 .
+\label{eq:nmean}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The chord joins two points in the interiors of two sides. The corners of the mother are shared
+between the daughters, and each end of the chord adds one corner to each daughter. This gives
+four new corners in all. The cells on the other side of the two cut sides gain no corner,
+because a T junction is a straight angle for them. Summing over cells, each cut adds one cell
+and four corners, which gives Eq.~\eqref{eq:nmean}.
+\end{proof}
+
+For the square, $n_0=4$, and $\avg{n}=4$ exactly at every step~\citep{vazquez2026sr}. The
+condition that the ends lie in the interiors of sides holds with probability one for cuts
+through a uniform point. For a cut through the centroid it fails only on a set of directions of
+measure zero. Crack patterns show four-sided domains for the same reason~\citep{bohn2005prl}.
+
+The contrast with side-to-side tessellations is instructive. In a confluent epithelium, the new
+wall of a dividing cell also ends on two sides, and Eq.~\eqref{eq:n4sum} holds. But each end
+creates a new vertex that is also a corner of the neighbour across the cut side. The two
+neighbours each gain a side, the total grows by six per division, and the mean tends to
+six~\citep{gibson2006}. A T junction is therefore the topological signature of recursive
+division: it adds corners to the cell that divides and to no other.
+
+\paragraph{Sides and edges.} A side of a cell is the segment between two consecutive corners.
+Later cuts of neighbouring cells place T junctions on it, so a side can carry several vertices
+and be split into several edges of the tessellation. This is the defining feature of
+tessellations that are not side to side~\citep{cowan2014}. In recursive division the number of
+sides of a cell equals its corner number and is fixed at birth. The number of edges and of
+neighbours grows as the neighbours divide.
 
 \section{Polyhedra and the mean number of crossed faces}
-\pending{Polyhedra and the mean number of crossed faces.}
 
-\section{Corner cuts and three-sided cells}
-\pending{Corner cuts and three-sided cells.}
+In three dimensions a plane cut crosses $m\ge3$ faces of a convex polyhedron. The daughters
+share the faces, edges and vertices of the mother, and the cut adds a polygonal face with $m$
+corners to each daughter.
 
-\section{Side distributions}
-\pending{Side distributions.}
+\begin{proposition}\label{prop:euler3}
+A plane that crosses $m$ faces of a simple convex polyhedron with $F$ faces, $V$ vertices and
+$E$ edges, and avoids its vertices, produces daughters with
+\begin{equation}
+F_1+F_2=F+m+2,\qquad V_1+V_2=V+2m,\qquad E_1+E_2=E+3m .
+\label{eq:euler3}
+\end{equation}
+\end{proposition}
 
+\begin{proof}
+Each crossed face is split between the two daughters, which adds $m$ faces, and the cut face
+is added to both daughters, which adds two more. The cut meets $m$ edges, and each crossing
+point is a new vertex of both daughters, which adds $2m$ vertices. Each crossed edge is split,
+which adds $m$ edges, and the $m$ sides of the cut polygon are edges of both daughters, which
+adds $2m$. The Euler characteristic is preserved: $(V+2m)-(E+3m)+(F+m+2)=(V-E+F)+2$, which is
+$2$ for each of the two daughters.
+\end{proof}
+
+Starting from the cube, $(F,V,E)=(6,8,12)$. After $\Tcuts$ cuts with mean crossing number
+$\bar m$, averaging Eq.~\eqref{eq:euler3} over cells gives
+\begin{equation}
+\avg{F}=2+\bar m,\qquad\avg{V}=2\bar m,\qquad\avg{E}=3\bar m ,
+\label{eq:FVE}
+\end{equation}
+up to terms of order $1/\Tcuts$. This is the three-dimensional counterpart of $\avg{n}=4$. In
+the plane, Eq.~\eqref{eq:nmean} has $m=2$ for every chord, so $\avg{n}=2+m=4$ is fixed by
+topology. In space, $m$ varies from cut to cut, and $\bar m$ is set by the shapes of the cells
+that are cut.
+
+\paragraph{The crossing number is a constant of the dynamics.} For SR plate divisions of the
+cube, with volume-weighted selection and isotropic normals, $\Tcuts=2\times10^6$ cuts give
+$\avg{F}=6.5851$, $\avg{V}=9.1702$ and $\avg{E}=13.7554$. These equal Eq.~\eqref{eq:FVE} to all
+printed digits with $\bar m=4.5853$ (\texttt{d3/exp\_cells.py}). Restricted to interior plates,
+which touch no face of the cube, $\bar m$ rises slowly with time, from $4.456$ for
+$t\in[10^2,10^3)$ to $4.577\pm0.001$ for $t\ge10^6$. The interior distribution of $m$ for
+$m=3,\dots,9$ is $0.116$, $0.388$, $0.336$, $0.129$, $0.027$, $0.004$ and $0.0003$. The crossing
+number grows with the number of faces of the parent, by about $1/3$ per face:
+$\avg{m\mid F}=3.49$, $3.83$, $4.18$, $4.50$ and $4.81$ for $F=4,\dots,8$. For comparison, the
+volume-weighted cell of an isotropic Poisson plane tessellation has $\pi^2/2=4.93$ vertices on
+a random planar section. A closed form for $\bar m$ would require the stationary law of cell
+shapes, which is not known.
+
+Spatial tessellations that are not facet to facet have their own adjacency relations, and
+\citet{weiss2011} developed the mean-value formulae for them. Equation~\eqref{eq:FVE} is the
+special case in which every vertex is created by a plane meeting an edge.
+
+\paragraph{Face distribution.} The number fractions of cells with $F=4,\dots,10$ faces are
+$0.044$, $0.184$, $0.282$, $0.250$, $0.148$, $0.064$ and $0.021$.
+
+\section{Corner cuts and three-sided cells}\label{sec:cornercut}
+
+A chord \emph{cuts a corner}\index{corner cut} when it joins two adjacent sides of its cell. One
+daughter is then a triangle with a corner of the mother, and the other daughter has $n+1$
+corners. Corner cuts are the only way to make a triangle. They also decide the clustering of the
+induced network (Chapter~\ref{ch:clustering}), so their probability is the most important
+topological property of a rule.
+
+\paragraph{An integral-geometry formula.} For the SR rule the corner-cut probability of a cell
+has a closed form~\citep{vazquez2026sr}. A chord through a uniform point at a uniform angle
+samples lines with density $w(s)\,\dd s\,\dd\phi/(\pi A_K)$, where $s$ is the offset of the line
+along its normal, $\phi$ its direction, and $w(s)$ the length of the chord. This is the standard
+measure on lines of integral geometry~\citep{santalo1976}, weighted by the chord length because
+the line passes through a uniform point. For a fixed direction, order the corners by their
+projection on the normal. The chord cuts off the lowest corner alone when its offset lies
+between the projections of the lowest and second-lowest corners. The integral of $w(s)$ over
+that range is the area $A_{\mathrm{lo}}(\phi)$ that the line through the second-lowest corner
+cuts off. Defining $A_{\mathrm{hi}}(\phi)$ in the same way at the other end gives
+\begin{equation}
+P_{\mathrm{corner}}(K)=\frac{1}{\pi A_K}\int_0^\pi
+\big[A_{\mathrm{lo}}(\phi)+A_{\mathrm{hi}}(\phi)\big]\,\dd\phi .
+\label{eq:pcorner}
+\end{equation}
+
+\begin{example}
+For a triangle every chord cuts a corner, and $P_{\mathrm{corner}}=1$. For the unit square,
+Eq.~\eqref{eq:pcorner} gives $P_{\mathrm{corner}}=2\ln2/\pi=0.4413$. Numerical quadrature gives
+$0.303$ for a $1\times4$ rectangle, and $0.232$ and $0.136$ for the regular pentagon and
+hexagon.
+\end{example}
+
+The more corners a cell has, and the more elongated it is, the less likely a random chord is to
+join two adjacent sides. Averaged over the cells of SR divisions, Eq.~\eqref{eq:pcorner} gives
+$1.000$, $0.461$, $0.254$, $0.152$ and $0.10$ for $n=3,\dots,7$. Its area-weighted average is
+$0.447$--$0.449$, equal to the frequency of corner cuts measured during growth. This agreement
+checks the formula and the code against each other. It is not an independent prediction,
+because the cell shapes are taken from the simulation.
+
+\paragraph{Triangle bookkeeping.} A corner cut of a cell with $n\ge4$ corners creates one
+triangle. A triangle can only split into a triangle and a quadrilateral, so cutting it leaves
+the number of triangles unchanged. With area-weighted selection, the number of triangles
+therefore grows at the rate $\avg{P_{\mathrm{corner}}}-w_3$, where $\avg{\cdot}$ is the
+area-weighted average and $w_3$ is the area fraction of triangles. In the stationary state the
+number fraction of triangles equals this rate:
+\begin{equation}
+f_3=\avg{P_{\mathrm{corner}}}-w_3 .
+\label{eq:f3}
+\end{equation}
+For SR, $f_3=0.30=0.449-0.147$~\citep{vazquez2026sr}.
+
+\paragraph{Rules without corner cuts.} The shortest chord through the center of a convex cell
+crosses the cell along its narrowest direction. It joins two adjacent sides only when the corner
+between them is very blunt or one side is very short, so that the cell is close to a triangle.
+Starting from a window with four or more corners, Errera division therefore makes triangles
+rarely. In the plant model of Chapter~\ref{ch:plants}, which also keeps the ends of a new wall
+away from existing vertices, no division cuts a corner, and Eq.~\eqref{eq:f3} gives $f_3=0$.
+Axis-parallel cuts of rectangles never cut a corner either. Cuts through the centroid
+perpendicular to the long axis cut corners rarely, because they cross a cell along its short
+direction, far from its corners. Corner cuts are therefore a property of the position and angle
+choices, and they separate rules that share the same law of areas.
+
+This is the property that Part~\ref{part:biology} measures in tissue. In shoot meristems of
+\textit{Arabidopsis}, none of 672 divisions with both hosts identified cuts a corner, against
+$21\%$ for random cuts on the same definition, and three-sided cells make up $0.3\%$ of 12\,182
+cell observations (Chapter~\ref{ch:plants}).
+
+\section{Side distributions}\label{sec:sides}
+
+The mean corner number is four for every rule, but the distribution $P(n)$ is not. For SR the
+number fractions for $n=3,\dots,7$ are $0.301$, $0.452$, $0.200$, $0.042$ and
+$0.005$~\citep{vazquez2026sr}. Triangles are common because one cut in about two removes a
+corner. The tail is short because a cell gains at most two corners at birth.
+
+Equation~\eqref{eq:n4sum} fixes how corners are shared but not how they are split between the
+daughters. The split depends on how many corners of the mother fall on each side of the chord,
+which depends on the position and angle choices. A Markov chain for $n$ under division, of the
+kind used for proliferating epithelia~\citep{gibson2006}, would give $P(n)$ from the
+probabilities of each split by corner number. Unlike the epithelial case, the chain has no
+neighbour term, because T junctions add no corners to the neighbours.
+
+Errera division changes $P(n)$ in the direction of the data. In the plant model of
+Chapter~\ref{ch:plants}, which uses Errera division with selection $\propto A^4$, the side
+distribution lies at a total-variation distance of $0.03$ from that of shoot meristems, against
+$0.37$ for random cuts. In meristems $n_1+n_2-n$ has its mode at $4$, as
+Eq.~\eqref{eq:n4sum} requires. Values $5$ and $6$ occur when a neighbour divides in the same
+imaging interval.
+
+\section{Summary}
+
+Recursive division is a tessellation of T junctions, and its topology follows from that one
+fact.
+\begin{itemize}
+\item The corner number of a cell is fixed at birth, a cut adds four corners, and $\avg{n}=4$ in
+  the plane for every rule (Proposition~\ref{prop:n4}).
+\item In space the Euler identities give $\avg{F}=2+\bar m$, but $\bar m\simeq4.58$ is a
+  constant of the dynamics rather than of topology (Proposition~\ref{prop:euler3}).
+\item The distribution of corners is set by corner cuts, whose probability has an
+  integral-geometry formula for the SR rule and is rare under Errera division
+  (Section~\ref{sec:cornercut}).
+\end{itemize}
+Corner cuts are the first property in this book that distinguishes rules with the same law of
+areas. Chapter~\ref{ch:clustering} shows that they set the clustering of the network of walls.

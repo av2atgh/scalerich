@@ -1,16 +1,221 @@
 % Chapter: Lengths, spans and the host-age law
-% Sources: P1 Secs. II-III; P2 Secs. III-IV, VI; rg/NOTES.md (host-age law)
+% Sources: P1 Sec. II ("Lengths and the age of the host", "Thickness"), Sec. III (incidences,
+% count by length); P2 Secs. IV, VI.A (span lengths, l_*, Table I); rg/NOTES.md Sec. 2
+% (segment lengths, moments); d3/NOTES.md Secs. 2-3 (plate areas, h/t -> U^3)
 \chapter{Lengths, spans and the host-age law}\label{ch:lengths}
 
+Areas and corners describe the cells. The walls have their own statistics. A wall is born with a
+length set by the cell it divides, and it ends on two older walls, its \emph{hosts}. This chapter
+derives the law of wall lengths and the law of the birth times of the hosts. Both are needed in
+Part~\ref{part:network}, where hosts become links, and in Part~\ref{part:physics}, where lengths
+and thicknesses become stiffness. The chapter ends with the spans, the pieces into which later
+walls cut a wall, which are the elements of the frames of Part~\ref{part:physics}.
+
 \section{Wall lengths fixed at birth}
-\pending{Wall lengths fixed at birth.}
+
+A wall does not grow after it is born. Later walls end on it and cut it into pieces, but its
+total length stays the length of the chord that created it. In a division of the unit square
+after $t$ cuts, the selected cell has an area of order $1/t$, so its chords have lengths of
+order $t^{-1/2}$. For the SR rule the mean length of the wall born at step $t$ is
+\begin{equation}
+\avg{\ell_t}\simeq c_\ell\,t^{-1/2},\qquad c_\ell=1.16,
+\label{eq:ellt}
+\end{equation}
+and the first wall, a random chord of the square through a uniform point, has
+$\avg{\ell_1}=0.945$~\citep{vazquez2026sr}. The total length of the walls is
+\begin{equation}
+L(t)=\sum_{s\le t}\ell_s\simeq c_L\sqrt t,\qquad c_L=2c_\ell=2.33 .
+\label{eq:Lt}
+\end{equation}
+The prefactor $c_\ell$ depends on the shape law of the selected cells, which is not known in
+closed form. The exponent $1/2$ follows from the area law alone and is the same for every rule
+with area-weighted selection.
+
+\paragraph{The length distribution.} Birth times are uniform among the walls present at the
+end. A size that decays as a power of the birth time therefore gives a power-law distribution.
+
+\begin{proposition}\label{prop:sizelaw}
+If the wall born at step $t$ has size $s_t\simeq c\,t^{-\beta}$, and birth times are uniform on
+$\{1,\dots,\Tcuts\}$, then the sizes have density $P(s)\propto s^{-1-1/\beta}$ for
+$c\Tcuts^{-\beta}\ll s\ll c$.
+\end{proposition}
+
+\begin{proof}
+$\Prob(s_t>s)=\Prob\big(t<(c/s)^{1/\beta}\big)=(c/s)^{1/\beta}/\Tcuts$, and differentiating
+gives the density.
+\end{proof}
+
+In the plane, wall lengths have $\beta=1/2$ and density $P(\ell)\propto\ell^{-3}$, up to the
+spread of lengths within a birth cohort. In three dimensions a plate born at step $t$ has area
+$\avg{a_t}\simeq c_at^{-2/3}$ with $c_a=1.23$, the total plate area grows as $3c_at^{1/3}$, and
+the plate areas have density $P(a)\propto a^{-5/2}$. Maximum-likelihood fits give exponents
+$2.490$--$2.510$ (\texttt{d3/exp\_cells.py}). These are the power-law area distributions reported
+for scale-rich plate structures~\citep{both2026}. Proposition~\ref{prop:sizelaw} shows that they
+follow from the area law and the uniform birth times, with no further mechanism.
 
 \section{Hosts are hit in proportion to length}
-\pending{Hosts are hit in proportion to length.}
+
+Each end of a new wall lands on an existing wall. To find which one, count how a wall is reached.
+
+\paragraph{Incidences equal degree.} Call a pair (wall $i$, cell $K$) an \emph{incidence} when
+$i$ contributes a side to $K$. A new wall has two incidences, one cell on each side. When a later
+wall ends on $i$, it cuts one of the sides contributed by $i$ in two, which adds one incidence to
+$i$. A wall whose two ends lie in the interior of the window therefore borders exactly $k_i$
+cells, where $k_i$ is the number of walls that end on it plus the two on which it ends. Each cut
+creates four incidences and $\avg{n}=4$ sides per cell, consistently with
+Proposition~\ref{prop:n4}~\citep{vazquez2026sr}.
+
+\paragraph{Two ways to count the hit rate.} A uniform point selects a cell, and the chord ends on
+the boundary of that cell. A wall is therefore reached through the cells it borders. Counted by
+incidences, a wall bordering $k$ typical cells, each selected with probability $1/t$ and each
+giving each of its $\avg{n}=4$ sides an equal share of the two ends, is hit at the rate
+$k\cdot(1/t)\cdot(2/4)=k/(2t)$. Counted by length, a chord end lands, in mean field, at a point
+uniform along the walls. Two ends fall per step on a total length $L(t)$, so wall $i$ is hit at
+the rate $2\ell_i/L(t)$. The two counts agree on average, because the walls that border many
+cells are the long ones. Chapter~\ref{ch:rate} turns the first count into the degree law of the
+network of walls. Here the second count gives the law of host ages.
+
+The cells next to long walls are typical. In units of the mean, the mean area of the cells that
+border a wall is $1.04$ for walls with two contacts and $1.15$--$1.17$ for walls with between
+$10$ and $160$ contacts~\citep{vazquez2026sr}. Long walls collect hits because they border many
+cells, not because they border large ones.
 
 \section{The host-age law}
-\pending{The host-age law.}
 
-\section{Spans and the frame graph}
-\pending{Spans and the frame graph.}
+Let $h$ be the birth step of the host on which an end of the wall born at step $t$ lands. By
+the count by length, in mean field,
+\begin{equation}
+\Prob(h)\simeq\frac{\avg{\ell_h}}{L(t)}\simeq\frac{c_\ell h^{-1/2}}{2c_\ell t^{1/2}}
+=\frac12\,(ht)^{-1/2},\qquad 1\le h<t .
+\end{equation}
+Summing over $h\le xt$ gives $\Prob(h\le xt)\simeq\sqrt x$.
 
+\begin{proposition}[host-age law]\label{prop:hostage}
+In the plane, with area-weighted selection, the birth time $h$ of the host of a new wall $t$
+satisfies, asymptotically and in mean field,
+\begin{equation}
+\frac{h}{t}\;\to\;U^2,\qquad U\sim\Unif(0,1).
+\label{eq:hostage}
+\end{equation}
+Equivalently, $\ln(t/h)$ is exponential with mean~$2$, and
+$\avg{(h/t)^a}=1/(1+2a)$.
+\end{proposition}
+
+The law has no free parameter. It holds in the scaling regime, $t\gg1$, where the discreteness of
+early walls is forgotten. SR divisions give $\avg{(h/t)^a}=0.667$, $0.498$ and $0.330$ for
+$a=1/4$, $1/2$ and $1$, against $2/3$, $1/2$ and $1/3$ (Fig.~\ref{fig:bst}c). The mean of
+$\ln(t/h)$ approaches the asymptotic value $2$ slowly, from $1.28$ at $t=10$ to $1.96$ at
+$t=10^4$ (\texttt{rg/tree\_stats.py}). The law holds for every one of the six rules of
+Table~\ref{tab:six}, with moments within $0.06$ of the prediction~\citep{vazquez2026div}. It is
+the first property of Part~\ref{part:math} that involves the walls rather than the cells, and
+it is shared across rule space.
+
+\paragraph{Three dimensions.} Plates are hit in proportion to their area, and the plate born at
+$h$ has area $\propto h^{-2/3}$, while the total area grows as $t^{1/3}$. The same argument gives
+$\Prob(h\le xt)=x^{1/3}$, that is,
+\begin{equation}
+\frac{h}{t}\;\to\;U^3,\qquad\avg{(h/t)^a}=\frac{1}{1+3a}.
+\label{eq:hostage3}
+\end{equation}
+Measured values of $\Prob(h/t\le y)$ at $y=10^{-3}$, $10^{-2}$, $0.1$ and $0.5$ are $0.094$,
+$0.217$, $0.474$ and $0.803$, against $0.100$, $0.215$, $0.464$ and $0.794$. The moments for
+$a=1/6$, $1/3$, $1/2$ and $1$ are $0.665$, $0.495$, $0.393$ and $0.243$, against $0.667$,
+$0.500$, $0.400$ and $0.250$ (\texttt{d3/exp\_degree.py}). In $d$ dimensions the exponent is
+$d$, $h/t\to U^d$.
+
+\paragraph{A marginal coupling.} The host-age law has a direct consequence for structures with a
+thickness hierarchy. With the thickness $\lambda_t=\lambda_0t^{-\alpha}$ of
+Eq.~\eqref{eq:thick}, the ratio of the thickness of a new wall to that of its host is
+\begin{equation}
+\frac{\lambda_t}{\lambda_h}=\Big(\frac{h}{t}\Big)^{\alpha}\;\to\;U^{2\alpha}.
+\label{eq:thickratio}
+\end{equation}
+Its law does not depend on $t$. Every generation of walls attaches to the frame that holds it in
+the same statistical way, so the coupling between a generation and the frame below it is
+\emph{exactly marginal}\index{marginal coupling} in the language of the renormalization group.
+The parameter $\alpha$ sets the law of the ratio but not its scale dependence. The inverse
+moments
+\begin{equation}
+\Big\langle\Big(\frac{\lambda_h}{\lambda_t}\Big)^{p}\Big\rangle=\frac{1}{1-2p\alpha}
+\end{equation}
+diverge at $\alpha=1/(2p)$. Bending stiffness grows as the cube of the thickness, so for $p=3$
+the divergence is at $\alpha=1/6$. Above it, a typical wall rests on hosts that are, on average,
+infinitely stiffer than itself. In three dimensions the ratio is $U^{3\alpha}$, and the
+divergence for $p=3$ moves to $\alpha=1/9$.
+
+\section{Spans and the frame graph}\label{sec:spans}
+
+Later walls end on a wall and cut it into \emph{spans}\index{span}, the pieces between consecutive
+junctions. A span is the element of a frame. It is the beam that bends between two joints in
+Part~\ref{part:physics}.
+
+\paragraph{Every generation is cut down to the mesh.} In SR divisions after $\Tcuts$ cuts, the
+spans of a wall have mean length $(0.57$--$0.66)\,\Tcuts^{-1/2}$ for every birth decade except
+the youngest, whose walls have not yet been hit and keep spans of about
+$0.97\,\Tcuts^{-1/2}$ (\texttt{rg/tree\_stats.py}). An old wall is long, but it is cut by many
+later walls, and its spans have the size of the current cells. The typical span therefore
+carries no memory of the birth time. What distinguishes rules is the tail of the span
+distribution, the few spans that remain long.
+
+\paragraph{The long-span moment.} A high moment of the length-weighted distribution of spans
+measures that tail~\citep{vazquez2026div}:
+\begin{equation}
+\ell_*=\left(\frac{\sum_s\ell_s^{p+1}}{\sum_s\ell_s}\right)^{1/p},\qquad p=10 .
+\label{eq:lstar}
+\end{equation}
+As $p$ grows, $\ell_*$ approaches the longest span. Table~\ref{tab:spans} gives $\ell_*\sqrt\Tcuts$
+for the six rules, together with two properties of the cells that set it. The elongation $e$ of
+a cell is the ratio of its largest to its smallest width, where the width in a direction is the
+extent of the projection of the cell on that direction. The fabric
+$a_4=\sum_s\ell_s\cos4\phi_s/\sum_s\ell_s$, with $\phi_s$ the orientation of span $s$, is $1$
+for axis-parallel spans and $0$ for isotropic ones.
+
+\begin{table}[t]
+\centering\small
+\caption{Span and cell statistics of the six rules~\citep{vazquez2026div}. $e_{95}$: 95th
+percentile of the cell elongation; $a_4$: orientation fabric; $\ell_*\sqrt\Tcuts$: long-span
+moment, Eq.~\eqref{eq:lstar}. $\Tcuts=2\times10^4$, except $\ell_*$ at $\Tcuts=10^3$.}
+\label{tab:spans}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+rule & $e_{95}$ & $a_4$ & $\ell_*\sqrt\Tcuts$\\
+\midrule
+SR & 9.4 & 0 & 3.9\\
+uniform & 11 & 0.03 & 13\\
+rect & 918 & 1 & 18\\
+centroid & 6.2 & 0 & 3.2\\
+balanced & 2.0 & 0.36 & 1.7\\
+regular & 1.9 & 0.48 & 1.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The long-span tail follows the cell shapes. Random angles make elongated cells, and an elongated
+cell is crossed by a long chord that later cuts on its sides rarely reach. Cuts across the long
+axis keep the cells compact, with $e<2$ for 95\% of them, and leave no long spans. The
+\emph{rect} rule makes slivers, with elongations up to about $10^3$, and its tail of long spans
+grows without bound as $\Tcuts$ increases. The \emph{uniform} rule has large cells that are rarely
+cut, and its tail is long for that reason.
+
+\paragraph{The frame graph.} The junctions and spans form the \emph{frame graph}\index{frame
+graph}, with junctions as nodes and spans as links. It is a planar graph in which every node has
+degree three, a stem meeting a host that runs straight through. Chapter~\ref{ch:graphs}
+introduces it alongside the cell tree and the network of walls. Chapter~\ref{ch:six} shows that
+$\ell_*$ is the single length that places the stiffness of every rule on one curve.
+
+\section{Summary}
+
+\begin{itemize}
+\item Wall lengths are fixed at birth and decay as $t^{-1/2}$, plate areas as $t^{-2/3}$. With
+  uniform birth times this gives the power laws $\ell^{-3}$ and $a^{-5/2}$
+  (Proposition~\ref{prop:sizelaw}).
+\item A wall borders as many cells as it has contacts, and its hosts are hit in proportion to
+  length. The birth time of the host of a wall born at $t$ follows $h/t\to U^d$ in $d$
+  dimensions (Proposition~\ref{prop:hostage}), for every rule tested.
+\item The thickness ratio between a wall and its host is stationary, so the thickness exponent
+  couples generations marginally.
+\item Spans are cut down to the size of the current cells. Rules differ in the tail of long
+  spans, which is set by cell shape (Table~\ref{tab:spans}).
+\end{itemize}
+The area law, the mean corner number and the host-age law are shared across large parts of rule
+space. The next two chapters turn to properties that are not shared: order and alignment.

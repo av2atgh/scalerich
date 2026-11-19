@@ -300,3 +300,5 @@ reading, the depth law and the host-age law are the book's additions; credit the
   Preface states the two senses of *cell* (Cowan's region, prevailing; the plant cell, Part IV).
 - 2026-11-19: Chs. 2 (rule space) and 3 (areas and the cell tree, with proofs) drafted; figures copied
   from P1, P2 and C (book/figs/SOURCES.md), to be redrawn at the book measure.
+- 2026-11-19: Chs. 4 (topology) and 5 (lengths, spans, host-age law) drafted. Errera "never cuts a
+  corner" (B) softened to "rarely" in the book; the plant model itself has 0 corner cuts.

@@ -1,4 +1,4 @@
-\begin{thebibliography}{32}
+\begin{thebibliography}{33}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -85,6 +85,12 @@ Luc Devroye.
 L{\'e}o Errera.
 \newblock {\"U}ber {Z}ellformen und {S}eifenblasen.
 \newblock \emph{Botanisches Centralblatt}, 34:\penalty0 395--398, 1888.
+
+\bibitem[Gibson et~al.(2006)Gibson, Patel, Nagpal, and Perrimon]{gibson2006}
+Matthew~C. Gibson, Ankit~B. Patel, Radhika Nagpal, and Norbert Perrimon.
+\newblock The emergence of geometric order in proliferating metazoan epithelia.
+\newblock \emph{Nature}, 442\penalty0 (7106):\penalty0 1038--1041, 2006.
+\newblock \doi{10.1038/nature05014}.
 
 \bibitem[Gilbert(1967)]{gilbert1967}
 E.~N. Gilbert.
