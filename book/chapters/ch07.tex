@@ -1,19 +1,215 @@
 % Chapter: Alignment: spanning lines
-% Sources: C Letter; C supp. Secs. 2-3
+% Sources: C Letter ("Aligned divisions are grids", "Anti-aligned divisions", "Network
+% description", Fig. 3a); C supp. Secs. 2-3 (Lemmas 1-2, bounds, anti-aligned rule), Fig. S2;
+% classes/NOTES.md (crossing fraction chi, mu fits)
 \chapter{Alignment: spanning lines}\label{ch:alignment}
 
-\section{Aligned divisions are grids}
-\pending{Aligned divisions are grids.}
+Order records where the junctions sit. A second property records how the walls continue across one
+another. When a cut lands on a host exactly where a cut from the other side already ends, the two
+cuts form one straight line across the host. Such continuations can join into lines that cross the
+whole window. This chapter counts those lines. Their number is set by the side rule, independently
+of the order class, and it splits rule space into an aligned and a non-aligned class.
+Chapter~\ref{ch:stiffness} shows that this class, not the order class, decides whether a framework
+stretches or bends.
 
-\section{The anti-aligned rule}
-\pending{The anti-aligned rule.}
+\section{Crossings and spanning lines}
+
+An \emph{X-crossing}\index{X-crossing} is a cut end that lands on a junction already present on the
+host from the other side. The two stems then continue each other across the host, and the junction
+is locally an X rather than two T's. A \emph{spanning line}\index{spanning line} is a straight line
+of walls that crosses the window from one side to the opposite side. The frame of the window is
+excluded. We write $m=m_h+m_v$ for the number of horizontal and vertical spanning lines, and define
+the \emph{alignment exponent} $\mu$ by
+\begin{equation}
+m\propto\Tcuts^{\mu}.
+\label{eq:mu}
+\end{equation}
+The first cut always spans the window. In the random rules of Chapters~\ref{ch:areas}
+to~\ref{ch:lengths}, a later cut ends on two different walls and never meets a cut from the other
+side at the same point, so $m$ stays at~$1$.
 
 \section{The area window and the aspect ratio}
-\pending{The area window and the aspect ratio.}
+
+The bounds of this chapter rest on two lemmas for largest-first division with a fixed ratio. The
+first is Lemma~\ref{lem:window}: every cell area lies in $[r_{\min}A_{\max},A_{\max}]$. Since the
+$\Tcuts+1$ areas add up to one,
+\begin{equation}
+\frac{1}{\Tcuts+1}\le A_{\max}\le\frac{1}{r_{\min}(\Tcuts+1)} .
+\label{eq:Amax}
+\end{equation}
+
+\begin{lemma}[aspect ratio]\label{lem:aspect}
+Under largest-first division of the unit square perpendicular to the long side, with fixed ratio
+$r_0$, every cell has aspect ratio $a$ (long side over short side) at most $1/r_{\min}$.
+\end{lemma}
+
+\begin{proof}
+The square has $a=1$. Cut a cell with sides $L\ge S$ and $a=L/S\le1/r_{\min}$ perpendicular to $L$.
+A daughter has sides $rL$ and $S$, with $r\ge r_{\min}$. If $rL\ge S$, its aspect ratio is
+$rL/S\le a$. Otherwise it is $S/(rL)=1/(ra)\le1/r_{\min}$, because $a\ge1$.
+\end{proof}
+
+The bound is attained. For the golden split the largest aspect ratio is $2.618=1/r_{\min}$. Together,
+the two lemmas bound every side $w$ of every cell:
+\begin{equation}
+\frac{r_{\min}}{\sqrt{\Tcuts+1}}\le w\le\frac{1}{r_{\min}\sqrt{\Tcuts+1}} ,
+\label{eq:wbounds}
+\end{equation}
+since $w^2$ lies between $A_{\min}/a_{\max}\ge r_{\min}^2/(\Tcuts+1)$ and $A_{\max}a_{\max}\le
+1/[r_{\min}^2(\Tcuts+1)]$. All cells have the same size up to a fixed factor.
+
+\section{Aligned divisions are grids}
+
+Under the aligned rule, $r_0$ is always measured from the low end of the cell, left or bottom.
+
+\begin{proposition}\label{prop:grid}
+Under the aligned rule, the division is a partially refined product $X\times Y$ of two
+one-dimensional $r_0$-splittings: every cell is $I\times J$ with $I$ a node of the splitting tree of
+$X$ and $J$ a node of that of $Y$.
+\end{proposition}
+
+\begin{proof}
+The position of a cut depends only on the extent of the cell across the cut. A horizontal cut of a
+cell that spans the heights $[y_0,y_0+h]$ lies at $y_0+r_0h$, whatever the width of the cell, and
+vertical cuts never change the heights of a cell. The cells of a horizontal row all span the same
+interval $[y_0,y_0+h]$. Each of them is eventually cut horizontally, always at the same height, so the
+row splits into two rows along one line that crosses its whole width. Induction on the rows and, in
+the same way, on the columns gives the product structure.
+\end{proof}
+
+The proof does not use largest-first selection. It needs only that every cell measures $r_0$ from the
+same end. Selecting cells by area keeps the spanning lines. Each one-dimensional factor has
+$(1.1$--$1.3)\,\Tcuts^{1/2}$ coordinates, and the order of the grid is that of its factors
+(Chapter~\ref{ch:order}).
 
 \section{Bounds on the number of spanning lines}
-\pending{Bounds on the number of spanning lines.}
+
+\begin{theorem}\label{thm:mbounds}
+Under largest-first division with fixed ratio $r_0$:
+\begin{enumerate}
+\item for every side rule,
+\begin{equation}
+m\le2\left(\frac{\sqrt{\Tcuts+1}}{r_{\min}}-1\right);
+\label{eq:mup}
+\end{equation}
+\item for the aligned rule,
+\begin{equation}
+m\ge2\left(r_{\min}\sqrt{\Tcuts+1}-1\right).
+\label{eq:mlow}
+\end{equation}
+\end{enumerate}
+Hence $\mu\le1/2$ for every side rule, and $\mu=1/2$ exactly for the aligned rule.
+\end{theorem}
+
+\begin{proof}
+(i) A vertical spanning line meets the bottom edge of the square at a junction between two cells that
+touch that edge. These cells have widths at least $w_{\min}$, so there are at most $1/w_{\min}$ of them,
+and $m_v\le1/w_{\min}-1$. The same argument applies to $m_h$, and Eq.~\eqref{eq:wbounds} gives
+Eq.~\eqref{eq:mup}.
+
+(ii) By Proposition~\ref{prop:grid}, every cell is $I\times J$. Take a node $I$ of the splitting tree of
+$X$ that is longer than the largest current width $w_{\max}$. A cell of $x$-extent $I$ is removed
+either by a horizontal cut, which leaves two cells of $x$-extent $I$, or by a vertical cut, always at
+the same point $x_0+r_0|I|$. The cells of $x$-extent $I$ tile the strip $I\times[0,1]$, because the
+$x$-extents form a tree. No current cell has $x$-extent $I$, so the whole strip has been cut at
+$x_0+r_0|I|$, and these vertical cuts join into a line that spans the square. The nodes of $X$ longer
+than $w_{\max}$ form a subtree. Its children outside the subtree partition $[0,1]$ into intervals of
+length at most $w_{\max}$, so there are at least $1/w_{\max}$ of them and at least $1/w_{\max}-1$ split
+points, each the foot of a spanning line. The same argument applies to $Y$, and
+Eq.~\eqref{eq:wbounds} gives Eq.~\eqref{eq:mlow}.
+\end{proof}
+
+The theorem gives $m=a(\Tcuts)\,\Tcuts^{1/2}$ for the aligned rule, with $2r_{\min}\le a\le2/r_{\min}$
+asymptotically. For the golden split the bounds are $0.76$ and $5.2$. The measured prefactor
+$a=m/\sqrt{\Tcuts+1}$ lies between $1.45$ and $1.71$ for $\Tcuts=10^3$--$10^6$, and between $1.35$ and
+$1.43$ for $r_0=0.3$ (Fig.~\ref{fig:classes-mech}a). The prefactor varies with $\Tcuts$ without a
+trend, within the bounds, because largest-first division refines the cells in generations whose areas
+repeat on a geometric scale.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/classes_mech.pdf}
+\caption{(a) Number $m$ of straight lines spanning the square: aligned divisions (filled) grow as
+$\Tcuts^{1/2}$, anti-aligned divisions (open) keep $m=1$. Panels (b) and (c) give the stiffness
+that these lines carry and are discussed in Chapter~\ref{ch:stiffness}. From the classes study.}
+\label{fig:classes-mech}
+\end{figure}
+
+The \emph{crossing fraction} $\chi$, the share of cut ends that form X-crossings, shows how the lines
+arise. It is $0.98$ for the periodic grid, $0.79$ for the golden split, $0.85$ for the plastic split
+and $0.75$ for $r_0=0.3$ under the aligned rule. It is $0.54$ under the random side rule, and $0$ for
+random split laws.
+
+\section{The anti-aligned rule}
+
+The anti-aligned rule chooses, at each cut, the end whose cut forms fewer X-crossings. For each of the
+two candidate positions, $r_0$ and $1-r_0$ of the extent across the cut, it counts the crossings at the
+two ends of the cut, $0$, $1$ or $2$. It takes the candidate with fewer crossings, and a tie goes to
+$r_0$ on the low side. The first cut of the square meets the frame only, so it lies at $x=r_0$, and the
+rule is deterministic.
+
+The rule continues a cut across its host only when both candidate positions would form a crossing.
+Crossings still occur, but at a minority of cut ends. In the divisions computed, no line other than
+the first cut ever spans the square. The count $m=1$, so $\mu=0$, holds for all five Pisot splits up to
+$\Tcuts=10^6$. The longest straight line other than the first cut is the second cut, of length $1-r_0$,
+at every $\Tcuts$, and no later line grows beyond it. This is an observation, not a theorem.
+Theorem~\ref{thm:mbounds} gives only the upper bound, and the lower-bound argument relies on the
+product structure, which the anti-aligned rule destroys.
+
+The random side rule lies between the two. Its fitted exponent is $\mu=0.21\pm0.01$, between the
+bounds, and there is no derivation of its value.
 
 \section{Two golden divisions}
-\pending{Two golden divisions.}
 
+The aligned and anti-aligned golden divisions are a natural test of the two classifications. Both have
+$r_0=\tau^{-2}$. Both are Meyer sets with Bragg peaks (Proposition~\ref{prop:meyer}), and both have
+three cell shapes. They differ in one property: the aligned division is threaded by
+$m\simeq1.6\,\Tcuts^{1/2}$ spanning lines, while the anti-aligned one has a single spanning line. These
+are two quasicrystals with the same Bragg peaks and opposite alignment.
+
+\paragraph{Alignment classes.} Rule space therefore carries a second classification:
+\begin{itemize}
+\item \emph{aligned}\index{alignment class}: $\mu=1/2$, as for every aligned rule;
+\item \emph{non-aligned}: $\mu=0$, as for the anti-aligned Pisot splits, the uniform split and the
+  SR rule;
+\item \emph{partially aligned}: $0<\mu<1/2$, as for the random side rule.
+\end{itemize}
+Order and alignment are independent (Fig.~\ref{fig:classes-ovals}). Ordered and disordered exclude
+each other, as do aligned and non-aligned, so their overlaps give four classes, and all four are
+realized. The only empty combination is periodic and non-aligned, because the periodic grid has no
+anti-aligned version: for $r_0=1/2$ the two ends coincide.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/classes_ovals.pdf}
+\caption{Order and alignment classes of the divisions. Each oval is one property, ordered (Bragg
+peaks) or disordered, and aligned ($\mu=1/2$) or non-aligned ($\mu=0$). All four overlaps are
+realized. The periodic grid (dashed) has no anti-aligned version. The random-side golden split is
+ordered and partially aligned, between the ovals. The elastic behaviour in brackets anticipates
+Chapter~\ref{ch:stiffness}. Thumbnails after $\Tcuts=89$ cuts. From the classes study.}
+\label{fig:classes-ovals}
+\end{figure}
+
+\section{What the network of walls does not see}
+
+The network of walls, with walls as nodes and contacts as links, is the subject of
+Part~\ref{part:network}. It does not distinguish the alignment classes. Every rectangle rule has
+clustering $C=0$, because no cut of a rectangle joins two adjacent sides. The degree law follows
+$p_k\sim k^{-3}$ for every side rule, with $K^2\Prob(k\ge K)$ varying by less than a factor of $2.5$ over
+$K=4$--$96$. Whether two collinear cuts continue each other across a host, which separates the
+classes, is exactly what the network does not record. A wall that crosses its host and a wall that
+ends on it make the same two links.
+
+\section{Summary}
+
+\begin{itemize}
+\item In largest-first divisions with a fixed ratio, every cell side lies within fixed multiples of
+  $\Tcuts^{-1/2}$ (Lemmas~\ref{lem:window} and~\ref{lem:aspect}).
+\item The aligned rule makes a product grid with $m\propto\Tcuts^{1/2}$ spanning lines, with bounds on
+  both sides (Proposition~\ref{prop:grid}, Theorem~\ref{thm:mbounds}).
+\item The anti-aligned rule keeps $m=1$, observed up to $\Tcuts=10^6$, and the random side rule is
+  partially aligned.
+\item Order and alignment are independent classifications. The network of walls records neither.
+\end{itemize}
+The last chapter of Part~\ref{part:math} leaves the sequential process and asks what survives when
+walls grow in parallel.

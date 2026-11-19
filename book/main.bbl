@@ -1,4 +1,4 @@
-\begin{thebibliography}{33}
+\begin{thebibliography}{41}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -12,6 +12,12 @@ Christian~Andr{\'e} Andresen, Alex Hansen, Romain Le~Goc, Philippe Davy, and
 \newblock Topology of fracture networks.
 \newblock \emph{Frontiers in Physics}, 1:\penalty0 7, 2013.
 \newblock \doi{10.3389/fphy.2013.00007}.
+
+\bibitem[Baake and Grimm(2013)]{baake2013}
+Michael Baake and Uwe Grimm.
+\newblock \emph{Aperiodic Order, Vol. 1: A Mathematical Invitation}.
+\newblock Cambridge University Press, Cambridge, 2013.
+\newblock \doi{10.1017/CBO9781139025256}.
 
 \bibitem[Besson and Dumais(2011)]{besson2011}
 S{\'e}bastien Besson and Jacques Dumais.
@@ -44,6 +50,12 @@ Steffen Bohn, Jonathan Platkiewicz, Bruno Andreotti, Mokhtar Adda-Bedia, and
 \newblock \emph{Physical Review E}, 71\penalty0 (4):\penalty0 046215,
   2005{\natexlab{c}}.
 \newblock \doi{10.1103/PhysRevE.71.046215}.
+
+\bibitem[Bombieri and Taylor(1986)]{bombieri1986}
+E.~Bombieri and J.~E. Taylor.
+\newblock Which distributions of matter diffract? {A}n initial investigation.
+\newblock \emph{J. Phys. Colloques}, 47:\penalty0 C3--19, 1986.
+\newblock \doi{10.1051/jphyscol:1986303}.
 
 \bibitem[Both et~al.(2026)Both, Chen, Gao, Mooij, Charara, Wadhwa, Portela, and
   Barab{\'a}si]{both2026}
@@ -97,6 +109,17 @@ E.~N. Gilbert.
 \newblock Random plane networks and needle-shaped crystals.
 \newblock In B.~Noble, editor, \emph{Applications of Undergraduate Mathematics
   in Engineering}. Macmillan, New York, 1967.
+
+\bibitem[Godr{\`e}che and Luck(1989)]{godreche1989}
+C.~Godr{\`e}che and J.~M. Luck.
+\newblock Quasiperiodicity and randomness in tilings of the plane.
+\newblock \emph{J. Stat. Phys.}, 55:\penalty0 1, 1989.
+\newblock \doi{10.1007/BF01042590}.
+
+\bibitem[Gorin(2021)]{gorin2021}
+Vadim Gorin.
+\newblock \emph{Lectures on Random Lozenge Tilings}.
+\newblock Cambridge University Press, Cambridge, 2021.
 
 \bibitem[Gr{\"u}nbaum(1960)]{grunbaum1960}
 B.~Gr{\"u}nbaum.
@@ -157,10 +180,30 @@ Claudia Redenbach and Christian Jung.
 \newblock URL
   \url{https://www.springerprofessional.de/en/random-tessellations-an-overview-of-models/51414442}.
 
+\bibitem[Richard et~al.(1998)Richard, H{\"o}ffe, Hermisson, and
+  Baake]{richard1998}
+Christoph Richard, Moritz H{\"o}ffe, Joachim Hermisson, and Michael Baake.
+\newblock Random tilings: concepts and examples.
+\newblock \emph{Journal of Physics A}, 31:\penalty0 6385--6408, 1998.
+
 \bibitem[Santal{\'o}(1976)]{santalo1976}
 L.~A. Santal{\'o}.
 \newblock \emph{Integral Geometry and Geometric Probability}.
 \newblock Addison-Wesley, Reading, MA, 1976.
+
+\bibitem[Shechtman et~al.(1984)Shechtman, Blech, Gratias, and
+  Cahn]{shechtman1984}
+D.~Shechtman, I.~Blech, D.~Gratias, and J.~W. Cahn.
+\newblock Metallic phase with long-range orientational order and no
+  translational symmetry.
+\newblock \emph{Phys. Rev. Lett.}, 53:\penalty0 1951, 1984.
+\newblock \doi{10.1103/PhysRevLett.53.1951}.
+
+\bibitem[Siegel(1944)]{siegel1944}
+Carl~Ludwig Siegel.
+\newblock Algebraic integers whose conjugates lie in the unit circle.
+\newblock \emph{Duke Math. J.}, 11:\penalty0 597, 1944.
+\newblock \doi{10.1215/S0012-7094-44-01152-X}.
 
 \bibitem[Smilansky(2021)]{smilansky2021}
 Yotam Smilansky.
@@ -179,6 +222,12 @@ Boris Solomyak.
 \newblock Dynamics of self-similar tilings.
 \newblock \emph{Ergod. Theory Dyn. Syst.}, 17:\penalty0 695, 1997.
 \newblock \doi{10.1017/S0143385797084988}.
+
+\bibitem[Strungaru(2005)]{strungaru2005}
+Nicolae Strungaru.
+\newblock Almost periodic measures and long-range order in {M}eyer sets.
+\newblock \emph{Discrete Comput. Geom.}, 33:\penalty0 483, 2005.
+\newblock \doi{10.1007/s00454-004-1156-9}.
 
 \bibitem[Tarasevich et~al.(2026)Tarasevich, Eserkepov, and
   Burmistrov]{tarasevich2026}

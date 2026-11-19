@@ -3,3 +3,6 @@
 - bst_sr.pdf         <- figs/fig2.pdf (P1 Fig. 2; figures.py)
 - rules_split.pdf    <- classes/manuscript/figS1.pdf (C supp. Fig. S1; supp_fig.py)
 - classes_ovals.pdf  <- classes/manuscript/figS2.pdf (C supp. Fig. S2; supp_fig2.py)
+- classes_div.pdf    <- classes/manuscript/fig1.pdf (C Fig. 1)
+- order_bragg.pdf    <- classes/manuscript/fig2.pdf (C Fig. 2)
+- classes_mech.pdf   <- classes/manuscript/fig3.pdf (C Fig. 3)

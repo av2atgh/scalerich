@@ -302,3 +302,5 @@ reading, the depth law and the host-age law are the book's additions; credit the
   from P1, P2 and C (book/figs/SOURCES.md), to be redrawn at the book measure.
 - 2026-11-19: Chs. 4 (topology) and 5 (lengths, spans, host-age law) drafted. Errera "never cuts a
   corner" (B) softened to "rarely" in the book; the plant model itself has 0 corner cuts.
+- 2026-11-19: Chs. 6 (order) and 7 (alignment) drafted from C Letter + supplement; Meyer-set
+  argument given as a proof sketch (Prop. 6.2); anti-aligned m = 1 stated as observation.

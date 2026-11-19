@@ -1,22 +1,228 @@
 % Chapter: Order: periodic, quasiperiodic and random divisions
-% Sources: C 'Order'; C supp. Sec. 1; Siegel 1944; Shechtman et al. 1984; Bombieri & Taylor 1986; Strungaru 2005; Solomyak 1997; Radin 1994; Smilansky & Solomon 2021; Smilansky 2022; Richard et al. 1998; Gorin 2021
+% Sources: C Letter ("Rules", "Order", Fig. 2); C supp. Secs. 1-3; classes/NOTES.md (Bragg weights,
+% shape counts); Siegel 1944; Shechtman et al. 1984; Bombieri & Taylor 1986; Strungaru 2005;
+% Solomyak 1997; Radin 1994; Baake & Grimm 2013; Kakutani 1976; Smilansky & Solomon; Smilansky;
+% Godreche & Luck 1989; Richard et al. 1998; Gorin 2021
 \chapter{Order: periodic, quasiperiodic and random divisions}\label{ch:order}
 
-\section{Largest-first division with a fixed ratio}
-\pending{Largest-first division with a fixed ratio.}
+The rules of Chapters~\ref{ch:areas} to~\ref{ch:lengths} were random, and their patterns were
+disordered. Recursive division can also be deterministic. Always cutting the largest cell at a
+fixed ratio is Kakutani's splitting carried to the plane. This chapter shows that this one
+member of rule space contains the three kinds of order known in solids. The periodic grid
+appears at ratio $1/2$, quasicrystals at ratios set by Pisot numbers, and disordered patterns at
+all other ratios. The ratio decides the order through the arithmetic of the junction
+coordinates.
+
+\section{Largest-first division with a fixed ratio}\label{sec:fixedratio}
+
+The rules are those of Section~\ref{sec:splitrules}. At each step the cell of largest area is cut,
+with ties broken by birth order. The cut is perpendicular to the long side of the cell, vertical
+for a square, so all cells stay rectangles. It lies at a fraction $r_0$ of the cell length from
+one end. A side rule chooses the end. Figure~\ref{fig:classes-div} shows the periodic grid, three
+golden divisions with different side rules, and two random references.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{figs/classes_div.pdf}
+\caption{Divisions of the unit square after $\Tcuts=233$ cuts. (a)--(e) The largest cell is cut
+perpendicular to its long side. (a) Periodic grid, $r_0=1/2$. (b)--(d) Golden split
+$r_0=\tau^{-2}$ with the aligned, anti-aligned and random side rules. (e) Uniform split,
+$r\sim\Unif(0,1)$. (f) SR rule. From the classes study.}
+\label{fig:classes-div}
+\end{figure}
+
+Two facts from Part~\ref{part:math} constrain these divisions. By Lemma~\ref{lem:window}, every
+cell area lies in the window $[r_{\min}A_{\max},A_{\max}]$ with $r_{\min}=\min(r_0,1-r_0)$. And
+every area has the form
+\begin{equation}
+A=r_0^{\,a}(1-r_0)^{b},\qquad a,b\in\{0,1,2,\dots\},
+\label{eq:areaform}
+\end{equation}
+where $a$ and $b$ count the times the lineage of the cell received the fraction $r_0$ and
+$1-r_0$. The window bounds the depth of the cell tree and, with it, the spread of $a+b$. Which
+pairs $(a,b)$ fall in the window depends on $r_0$.
 
 \section{Commensurate ratios and Pisot numbers}
-\pending{Commensurate ratios and Pisot numbers.}
+
+The pairs $(a,b)$ collapse onto few values when both fractions are powers of one number. Write
+\begin{equation}
+r_0=\theta^{-p},\qquad 1-r_0=\theta^{-q},
+\end{equation}
+with coprime integers $p\ge q\ge1$ and $\theta>1$. Adding the two equations and multiplying by
+$\theta^p$ shows that $\theta$ is a root of
+\begin{equation}
+x^{p}-x^{p-q}-1=0 .
+\label{eq:theta}
+\end{equation}
+The ratio is then \emph{commensurate}\index{commensurate ratio}. Every area is a power of
+$\theta$, $A=\theta^{-(pa+qb)}$, and the window admits only the finitely many powers between
+$r_{\min}A_{\max}$ and $A_{\max}$.
+
+\begin{definition}
+A \emph{Pisot number}\index{Pisot number} is an algebraic integer $\theta>1$ whose other roots
+(its Galois conjugates) all have modulus less than one.
+\end{definition}
+
+The polynomial of Eq.~\eqref{eq:theta} is monic with integer coefficients, so $\theta$ is an
+algebraic integer. Whether it is a Pisot number depends on $(p,q)$. For $p\le7$ the only
+rational case is the periodic grid, $p=q=1$ and $\theta=2$. The irrational Pisot cases are
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$(p,q)$ & $\theta$ & name\\
+\midrule
+$(2,1)$ & $1.618$ & golden mean $\tau$\\
+$(3,1)$ & $1.466$ & \\
+$(3,2)$ & $1.325$ & plastic number $\rho$\\
+$(4,1)$ & $1.380$ & \\
+$(5,1)$ & $1.325$ & plastic number again\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last case repeats the plastic number because $x^5-x^4-1=(x^2-x+1)(x^3-x-1)$. The plastic
+number is the smallest Pisot number~\citep{siegel1944}. All other $(p,q)$ with $p\le7$ give
+non-Pisot~$\theta$. A ratio that is not commensurate, such as $r_0=0.3$, is
+\emph{incommensurate}.
 
 \section{Finite shape sets}
-\pending{Finite shape sets.}
+
+Commensurate ratios give finitely many cell shapes. The areas take finitely many values in the
+window. The aspect ratios are bounded as well. A cell with long side $L$ and short side $S$ is cut
+across $L$ into daughters with sides $rL$ and $S$, $r\ge r_{\min}$, and induction shows that every
+aspect ratio stays at most $1/r_{\min}$ (Lemma~\ref{lem:aspect}). The sides of every rectangle are
+powers of $\theta$ times the sides of the window. A finite set of areas and a bounded aspect
+ratio therefore leave finitely many rectangles up to similarity.
+
+The periodic grid has two shapes, the square and the $1\times2$ rectangle. The five Pisot splits
+have between three and six shapes up to similarity. An incommensurate ratio has a number of shapes
+that grows with $\Tcuts$, roughly as $\ln\Tcuts$ for $r_0=0.3$. Multiscale substitution tilings
+behave differently. Their incommensurable members have finitely many shapes that appear at
+infinitely many scales~\citep{smilansky2020}.
 
 \section{Diffraction and Bragg peaks}
-\pending{Diffraction and Bragg peaks.}
+
+A solid is \emph{ordered} when its diffraction pattern has Bragg peaks, sharp spots that carry a
+finite fraction of the scattered intensity. Periodic crystals have them on a lattice.
+Quasicrystals have them on a dense set with no lattice~\citep{shechtman1984}. Which point sets
+diffract in this sense is a question of mathematics as much as of
+physics~\citep{bombieri1986,baake2013}.
+
+\paragraph{Junction coordinates.} Every junction coordinate of a commensurate division is a finite
+sum of powers $\theta^{-k}$, each multiplied by $r_0$ or $1-r_0$. All coordinates therefore lie in
+the ring $\mathbb{Z}[\theta]$. Replacing $\theta$ by a Galois conjugate $\theta'$ maps each
+coordinate $x$ to a \emph{shadow} coordinate $x'$.
+
+\begin{proposition}[sketch]\label{prop:meyer}
+For a Pisot ratio and any side rule, the set of junction coordinates along each axis, measured in
+units of the smallest cell, is a Meyer set. It therefore has a relatively dense set of Bragg peaks
+of positive intensity.
+\end{proposition}
+
+\begin{proof}[Sketch]
+The sum of powers of a conjugate of modulus less than one converges. The shadows of all
+coordinates therefore stay in a bounded region, whatever the number of cuts. A set of points of
+$\mathbb{Z}[\theta]$ whose shadows are bounded lies in a cut-and-project set. The size window of
+Lemma~\ref{lem:window} makes the junctions uniformly separated, and it leaves no large holes.
+These are the conditions for a Meyer set, and Meyer sets have a relatively dense set of Bragg
+peaks~\citep{strungaru2005}. The argument uses only the arithmetic of the coordinates, not which
+end each cut was measured from, so it holds for every side rule.
+\end{proof}
+
+The argument fails in two ways. For non-Pisot $\theta$, some conjugate lies outside the unit
+circle, and the shadows grow without bound. When cells are selected by area rather than largest
+first, the size window disappears. The same structure underlies the Bragg peaks of Pisot
+substitution tilings~\citep{bombieri1986,solomyak1997}.
+
+\paragraph{A numerical test.} The structure factor of $N$ points $x_j$ on a line is
+$S(q)=N^{-1}\big|\sum_je^{iqx_j}\big|^2$. The weight of the brightest peak,
+$I_{\max}=\max_qS(q)/N$, stays finite as $N$ grows when there is a Bragg peak and decays as $N^{-1}$
+when the spectrum is diffuse. The search runs over $q/2\pi\in[0.25,2]\,N$ in one dimension and over
+$[0.25,2]\,\Tcuts^{1/2}$ along an axis in two dimensions, around the inverse mean spacing
+(Fig.~\ref{fig:order-bragg}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/order_bragg.pdf}
+\caption{Weight of the brightest diffraction peak, $I_{\max}=\max_qS(q)/N$. A Bragg peak keeps
+$I_{\max}$ constant, and a diffuse spectrum follows lines $\propto N^{-1}$ ($\Tcuts^{-1}$).
+(a) One-dimensional split sequences with $N$ points. (b) Junction sets of the two-dimensional
+divisions after $\Tcuts$ cuts; filled symbols aligned, open symbols anti-aligned. From the classes
+study.}
+\label{fig:order-bragg}
+\end{figure}
+
+\begin{itemize}
+\item In one dimension every Pisot split keeps a constant weight over three decades of $N$. The
+  non-Pisot and incommensurate splits decay toward the diffuse level.
+\item The arithmetic decides whether peaks exist, not how bright they are. The $(5,1)$ and $(3,2)$
+  splits share $\theta$, yet their weights differ by a factor of $25$. The factor is set by the
+  shape of each window in shadow space~\citep{baake2013}.
+\item In two dimensions the brightest peaks lie along the axes. For aligned divisions over
+  $\Tcuts=4\times10^3$--$2\times10^6$, the golden weight stays at $0.78$. The $(3,1)$ and $(4,1)$
+  weights stay in $0.41$--$0.47$ and $0.19$--$0.27$. The plastic weight falls from $0.11$ to $0.037$
+  over this range, and its fate is not settled. Non-Pisot and incommensurate splits decay to
+  $0.01$--$0.03$, and the uniform split decays as $1/N$.
+\item Anti-aligned divisions keep constant weights up to $\Tcuts=10^6$: $0.53$--$0.62$ for the
+  golden split, $0.11$--$0.14$ for $(5,1)$ and $0.08$--$0.11$ for $(3,2)$. The side rule changes the
+  intensities of the Bragg peaks, not their presence.
+\end{itemize}
+
+\paragraph{Order classes.} The divisions fall into four \emph{order classes}\index{order class}:
+\begin{itemize}
+\item periodic ($r_0=1/2$);
+\item quasiperiodic (Pisot $r_0$);
+\item multiscale (non-Pisot or incommensurate $r_0$, with a growing shape set and no Bragg peaks);
+\item random (random split laws, including the SR rule).
+\end{itemize}
+The first two are ordered. Chapter~\ref{ch:alignment} adds a second, independent classification,
+by how the walls line up.
 
 \section{Kakutani splitting and multiscale substitution tilings}
-\pending{Kakutani splitting and multiscale substitution tilings.}
 
-\section{Random tilings}
-\pending{Random tilings.}
+In one dimension, largest-first splitting at a fixed ratio is Kakutani's problem. Kakutani proved
+that the sequence of partitions of $[0,1]$ obtained by always splitting the longest interval at the
+ratio $r_0$ is uniformly distributed, for every $r_0$~\citep{kakutani1976}. Uniform distribution is a
+statement about the density of points, not about their order. The Bragg test above separates ratios
+that Kakutani's theorem treats alike. The aligned two-dimensional divisions are products of two such
+one-dimensional sequences (Chapter~\ref{ch:alignment}), so their order is that of their
+one-dimensional factors.
 
+Multiscale substitution tilings carry Kakutani's idea to higher dimensions with several prototiles
+and several scales at once~\citep{smilansky2020}. Random versions of Kakutani's procedure have exact
+statistics and gap distributions~\citep{smilansky2021}. Substitution tilings in general replace every
+tile at once by a fixed pattern, and self-similar tilings with Pisot inflation factors have pure point
+diffraction~\citep{solomyak1997}. The pinwheel tiling shows that substitution can also create
+rotational disorder, with tiles in infinitely many orientations~\citep{radin1994}. Recursive division
+with a fixed ratio differs from all of these in one respect. It refines one cell at a time, and the
+order of the refinements is set by the area of the cells. The window of Lemma~\ref{lem:window} is what
+makes the one-at-a-time process equivalent, at large scales, to a substitution.
+
+\section{Randomness that keeps order}
+
+Not every random rule destroys order. With the golden ratio and a random side rule, the side is chosen
+by a fair coin at every cut. Yet the junction coordinates are still sums of powers of $\tau$, and
+Proposition~\ref{prop:meyer} still applies. The axis Bragg weight stays at $0.63$--$0.71$. Randomness
+in the choice of side, at a fixed Pisot ratio, moves the junctions within the same Meyer set.
+Randomness in the ratio itself, as in the uniform split, removes the order. Random substitutions in
+the plane show the same coexistence of quasiperiodicity and randomness~\citep{godreche1989}.
+
+Random tilings are the other classical route to disordered order. A random tiling is an ensemble of
+tilings by a fixed set of tiles, weighted by entropy rather than generated by a
+rule~\citep{richard1998}. Lozenge tilings are the best-studied example, with exact limit shapes and
+fluctuations~\citep{gorin2021}. In a random tiling the randomness lies in how fixed tiles are
+arranged. In recursive division it lies in the rule that makes the tiles. The two meet in the
+random-side golden division, whose tiles come from a finite set while their arrangement is random.
+
+\section{Summary}
+
+\begin{itemize}
+\item Largest-first division with a fixed ratio $r_0$ confines all areas to a window and all aspect
+  ratios to $1/r_{\min}$.
+\item Commensurate ratios, $r_0=\theta^{-p}$ and $1-r_0=\theta^{-q}$, give finitely many shapes. Pisot
+  ratios give junction sets that are Meyer sets with Bragg peaks, for every side rule
+  (Proposition~\ref{prop:meyer}).
+\item The ratio sets the order class: periodic, quasiperiodic, multiscale or random. The side rule
+  changes the peak intensities but not the class.
+\end{itemize}
+The order class records where the junctions sit. It does not record whether walls continue each other
+across a host. That is the subject of the next chapter, and it turns out to decide the mechanics.
