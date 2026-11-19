@@ -52,6 +52,23 @@ neighbours each gain a side, the total grows by six per division, and the mean t
 six~\citep{gibson2006}. A T junction is therefore the topological signature of recursive
 division: it adds corners to the cell that divides and to no other.
 
+Figure~\ref{fig:corners} sets the two cases side by side. In both, a pentagon is cut by a chord
+that ends on two of its sides, and the daughters have five and four corners. In recursive
+division (panel~A) the end of the chord on the shared side is a straight angle for the neighbour,
+which keeps its four corners. In a side-to-side tessellation (panel~B) the same point becomes a
+corner of the neighbour as well, which now has five.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch04_corners.pdf}
+\caption{Corner bookkeeping. (A) A T-junction cut of a pentagon gives daughters with $n_1+n_2=n+4$
+corners; the neighbour (shaded) is unchanged, because the junction is a straight angle on its
+side. (B) In a side-to-side tessellation, such as a confluent epithelium, the same cut also adds
+a corner to each neighbour across a cut side. Schematic (\texttt{ch04\_corners}).}
+\label{fig:corners}
+\end{figure}
+
+
 \paragraph{Sides and edges.} A side of a cell is the segment between two consecutive corners.
 Later cuts of neighbouring cells place T junctions on it, so a side can carry several vertices
 and be split into several edges of the tessellation. This is the defining feature of
@@ -114,6 +131,23 @@ special case in which every vertex is created by a plane meeting an edge.
 \paragraph{Face distribution.} The number fractions of cells with $F=4,\dots,10$ faces are
 $0.044$, $0.184$, $0.282$, $0.250$, $0.148$, $0.064$ and $0.021$.
 
+Figure~\ref{fig:polyhedron} shows the two extremes of a plane cut of a cube and the distribution
+of the crossing number. A plane close to a corner crosses three faces and cuts off a tetrahedron,
+the three-dimensional analogue of a corner cut. A plane through the center perpendicular to a
+diagonal crosses all six faces in a regular hexagon. In plate divisions most cuts cross four or
+five faces.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch04_polyhedron.pdf}
+\caption{Plane cuts of polyhedra. (A) A plane near a corner of the cube crosses $m=3$ faces.
+(B) A plane perpendicular to the diagonal through the center crosses $m=6$ faces. (C) Distribution
+of $m$ for interior plates in SR plate divisions of the cube, mean of three realizations of
+$\Tcuts=2\times10^6$ (\texttt{d3/results/cells.txt}; \texttt{ch04\_polyhedron}).}
+\label{fig:polyhedron}
+\end{figure}
+
+
 \section{Corner cuts and three-sided cells}\label{sec:cornercut}
 
 A chord \emph{cuts a corner}\index{corner cut} when it joins two adjacent sides of its cell. One
@@ -152,6 +186,29 @@ $0.447$--$0.449$, equal to the frequency of corner cuts measured during growth. 
 checks the formula and the code against each other. It is not an independent prediction,
 because the cell shapes are taken from the simulation.
 
+Figure~\ref{fig:cornercut} draws the two areas that enter Eq.~\eqref{eq:pcorner} for one direction
+and compares the formula with measured frequencies. The lines through the second-lowest and
+second-highest corners cut off the regions $A_{\mathrm{lo}}$ and $A_{\mathrm{hi}}$. A chord in
+direction $\phi$ cuts a corner exactly when the uniform point falls in one of them. For regular
+polygons the formula gives $1$, $0.441$, $0.232$, $0.136$ and $0.087$ for $n=3,\dots,7$
+(\texttt{ch04\_cornercut}). Measured frequencies in SR divisions, by the corner number of the cell
+that is cut, lie slightly above these values for $n=4$ to $6$. The cells of recursive division
+are not regular polygons, so the two need not agree; the formula evaluated on the actual cells
+reproduces the measured frequency, as stated above.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch04_cornercut.pdf}
+\caption{Corner cuts. (A) For the direction $\phi$ of the dotted lines, a chord through a uniform
+point cuts off the lowest corner when the point falls in $A_{\mathrm{lo}}$, and the highest corner
+when it falls in $A_{\mathrm{hi}}$; the solid chord is an example. (B) Corner-cut probability by
+corner number: Eq.~\eqref{eq:pcorner} for regular polygons (open squares) and the measured
+frequency in an SR division with $\Tcuts=2\times10^4$ (dots); dotted line: the square,
+$2\ln2/\pi$ (\texttt{ch04\_cornercut}).}
+\label{fig:cornercut}
+\end{figure}
+
+
 \paragraph{Triangle bookkeeping.} A corner cut of a cell with $n\ge4$ corners creates one
 triangle. A triangle can only split into a triangle and a quadrilateral, so cutting it leaves
 the number of triangles unchanged. With area-weighted selection, the number of triangles
@@ -186,6 +243,21 @@ The mean corner number is four for every rule, but the distribution $P(n)$ is no
 number fractions for $n=3,\dots,7$ are $0.301$, $0.452$, $0.200$, $0.042$ and
 $0.005$~\citep{vazquez2026sr}. Triangles are common because one cut in about two removes a
 corner. The tail is short because a cell gains at most two corners at birth.
+
+Figure~\ref{fig:pn} compares five rules. Rules with random angles have many triangles: $31\%$ of
+the cells for SR and $20\%$ for \emph{centroid}, whose bounded splits avoid the thinnest slivers.
+Rules that cut across the long axis make almost only quadrilaterals: $93\%$ of the cells for
+\emph{balanced} and $95\%$ for \emph{regular}, with triangles and pentagons in equal small numbers
+(\texttt{ch04\_pn}). The mean is four in every case, as Proposition~\ref{prop:n4} requires.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch04_pn.pdf}
+\caption{Distribution of the corner number $n$ for five rules after $\Tcuts=2\times10^4$ cuts.
+\emph{rect} is not shown: all its cells are rectangles (\texttt{ch04\_pn}).}
+\label{fig:pn}
+\end{figure}
+
 
 Equation~\eqref{eq:n4sum} fixes how corners are shared but not how they are split between the
 daughters. The split depends on how many corners of the mother fall on each side of the chord,

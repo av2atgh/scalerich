@@ -34,7 +34,7 @@ rate equation. The degree law, the clustering spectrum and the degree correlatio
 face locality, not by how the sides of the face are sampled.
 
 The two differ in distances. At $\Tcuts=10^5$ the mean distance of the surrogate is $14.1$, against $8.69$
-for SR. Both grow logarithmically, with prefactors $1.40$ and $0.60$ (Fig.~\ref{fig:paths}a). In the
+for SR. Both grow logarithmically, with prefactors $1.40$ and $0.60$ (Fig.~\ref{fig:paths}A). In the
 geometric rule, chords hit long sides preferentially, and long sides belong to old, long walls, so new
 nodes attach close to the hubs. In the surrogate, sides are hit regardless of the age of the wall that
 carries them, and repeated cuts across faces can build long chains of squares. Geometry matters for the
@@ -53,6 +53,26 @@ routes. For a random graph with given degrees, the mean multiplicity between two
 and local growth rules depart from this baseline in a rule-dependent way~\citep{vazquezpaths2026}. For
 $\gamma=3$, $c_2$ grows as $\ln\Tcuts$.
 
+Figure~\ref{fig:pathdraw} shows what is being counted. Two walls of an SR division are chosen, and every
+wall that lies on some fewest-turn route between them is drawn in blue. The routes run along long walls,
+the hubs of the network, and switch wall only where a stem meets its host. In an axis-parallel division
+the routes run through a grid of long walls, and several equivalent detours around the same rectangles
+give the same number of turns. Over many pairs, the multiplicity of the \emph{rect} division is larger,
+and that of the \emph{balanced} division lies between (panel~C). This is the square-lattice redundancy
+quantified below.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch12_pathdraw.pdf}
+\caption{Fewest-turn paths. (A, B) A typical pair of walls (orange) in an SR and a \emph{rect} division
+with $\Tcuts=160$, and every wall on some shortest route between them (blue). The pair has the median
+distance of 400 sampled pairs, and the median multiplicity among pairs at that distance. (C) Distribution
+of the multiplicity over 300 random pairs of late walls, $\Tcuts=2000$; the medians are $4$ (SR), $10$
+(\emph{balanced}) and $14$ (\emph{rect}). Fresh runs of \texttt{beyond/divisions.py};
+\texttt{book/scripts/figs\_ch09-13.py}.}
+\label{fig:pathdraw}
+\end{figure}
+
 \paragraph{Comparison.} The SR contact network was compared with its degree-preserving randomization,
 written SR$^*$, and with the edge-attachment model of \citet{dorogovtsev2001}, written DM, averaging over
 six realizations and $100$ sources per realization for $\Tcuts=10^3$ to $10^5$~\citep{vazquez2026sr}. Over
@@ -64,6 +84,9 @@ against $4.48$ to $6.06$ for SR$^*$.
   $\Tcuts=10^5$.
 \item The DM model stays within $0.87$--$1.20$ of the baseline.
 \end{itemize}
+Panel~B of Fig.~\ref{fig:paths} shows the three curves together. The randomized network and the
+edge-attachment model stay on the baseline, while the SR network climbs away from it as the division
+grows.
 Because $\mu$ has a heavy tail, $\avg\mu$ is dominated by rare pairs, and the mean logarithm is better
 determined. The excess $\Delta\avg{\ln\mu}=\avg{\ln\mu}_{\mathrm{SR}}-\avg{\ln\mu}_{\mathrm{SR}^*}$, taken at
 the same degree sequence, grows from $0.40$ to $1.03$ over the same range. The growth is consistent with
@@ -71,19 +94,20 @@ both a log-quadratic law and a weak power law over the range studied.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{figs/p2_paths.pdf}
-\caption{(A) Mean distance in the contact network against $\Tcuts$ for the SR rule (circles), its
-degree-preserving randomization (down triangles), the edge-attachment model (up triangles) and the
-topological surrogate with $p_4=0.29$ (squares). (B) Excess of the mean log-multiplicity over each
-network's degree-preserving randomization against the fraction of new nodes that close a triangle,
-$\Tcuts=3\times10^4$: SR rule variants (circles) and the surrogate with $p_4=0.1$, $0.29$, $0.6$ and $0.9$
-(squares). From \citet{vazquez2026sr}.}
+\includegraphics[width=\textwidth]{figs/ch12_paths.pdf}
+\caption{Distances and multiplicity, six realizations per point. (A) Mean distance in the contact
+network against $\Tcuts$ for the SR rule, its degree-preserving randomization SR$^*$, the
+edge-attachment model and the topological surrogate ($p_4=0.29$). (B) Mean multiplicity relative to the
+baseline $c_2/e$ of Eq.~\eqref{eq:mubase}. (C) Excess of the mean log-multiplicity over each network's
+randomization against the fraction of new nodes that close a triangle, $\Tcuts=3\times10^4$: SR rule
+variants and the surrogate with $p_4=0.1$, $0.29$, $0.6$ and $0.9$. Data:
+\texttt{lng/results/paths2\_scaling.csv}, \texttt{paths\_scaling.csv}, \texttt{paths2\_control.csv}.}
 \label{fig:paths}
 \end{figure}
 
 \paragraph{Squares carry the redundancy.} To find where the excess comes from, the fraction of new nodes
 that close a triangle was varied at fixed construction, and $\Delta\avg{\ln\mu}$ was measured against each
-network's own randomization ($\Tcuts=3\times10^4$, six realizations; Fig.~\ref{fig:paths}b).
+network's own randomization ($\Tcuts=3\times10^4$, six realizations; Fig.~\ref{fig:paths}C).
 \begin{itemize}
 \item In the surrogate, raising $p_4$ from $0.1$ to $0.9$ raises the triangle-closing fraction from $0.24$
   to $0.97$ and lowers the excess monotonically, from $2.09\pm0.17$ to $0.19\pm0.03$.
@@ -128,7 +152,7 @@ with these controls, not on the raw value of $\hat\gamma$~\citep{vazquez2026sr}.
 
 \paragraph{Design rules that leave $\gamma=3$.} The design rules of scale-rich
 metamaterials~\citep{both2026} were tested at $\Tcuts=3\times10^4$, two realizations each
-(Fig.~\ref{fig:gamma}a):
+(Fig.~\ref{fig:gamma}A):
 \begin{itemize}
 \item Thickness in the tunable-density phase ($\alpha=0.5$--$1$, $\lambda_0=0.01$--$0.1$, density
   $0.12$--$0.45$) gives $\gamma_{\mathrm{MLE}}=2.85$--$2.92$ and a cohort exponent of $0.50$--$0.52$.
@@ -143,13 +167,19 @@ metamaterials~\citep{both2026} were tested at $\Tcuts=3\times10^4$, two realizat
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/p2_gamma.pdf}
+\includegraphics[width=\textwidth]{figs/ch12_gamma.pdf}
 \caption{(A) Maximum-likelihood exponent ($k\ge10$) for the design rules of scale-rich metamaterials,
-$\Tcuts=3\times10^4$, two realizations; 3D plates at $\Tcuts=2\times10^6$. The number on the right is the
-mean clustering. Dashed line: $\gamma=3$; dotted line: $\gamma=2.5$. (B) Exponent against the fraction of
-walls whose angle follows a circular or a wave orientation field. From \citet{vazquez2026sr}.}
+$\Tcuts=3\times10^4$, two realizations; the column on the right is the mean clustering. Dashed line:
+$\gamma=3$; dotted line: $\gamma=2.5$. (B) Exponent against the fraction of walls whose angle follows a
+circular or a wave orientation field; the point at zero is the SR rule. Data:
+\texttt{lng/results/geometry.csv}, \texttt{polar.csv}.}
 \label{fig:gamma}
 \end{figure}
+
+Panel~A of Fig.~\ref{fig:gamma} reads as a negative result. Every design variation of the planar rule,
+from thick walls to jammed structures, angle sets, alignment, selection powers and gradients, lands on the
+same exponent within the bias of the estimator, while the clustering column on the right moves from $0$ to
+$0.45$. The single point that leaves the band is the polarized rule of the next section.
 
 \section{Polarized orientation fields}
 
@@ -172,7 +202,26 @@ The measured exponents are stable. For a circular field and for waves $\theta=\p
 $w=0.125$--$1$, $\gamma\simeq2.44$--$2.51$, stable from $\Tcuts=10^4$ to $2\times10^5$. At $\Tcuts=10^6$ the
 maximum-likelihood exponent is $2.43$--$2.50$ for the circular field and $2.36$--$2.47$ for the shortest wave,
 while the uniform control gives $2.88$--$2.98$. The exponent decreases continuously as the fraction of
-walls that follow the field increases (Fig.~\ref{fig:gamma}b). Coherent orientation fields are the one
+walls that follow the field increases (Fig.~\ref{fig:gamma}B).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch12_fields.pdf}
+\caption{Orientation fields. (A--C) Divisions with $\Tcuts=500$ walls under uniform angles, a circular
+field $\theta=\arctan[(y-\tfrac12)/(x-\tfrac12)]+\pi/2$ and a wave field $\theta=\pi(x+y)$. (D)
+Complementary degree distributions at $\Tcuts=2\times10^4$, two realizations each, with the exact law
+$6/[k(k+1)]$ of Eq.~\eqref{eq:pk} and a guide of slope $-1.45$. Fresh runs of \texttt{lng/srcells.py};
+\texttt{book/scripts/figs\_ch09-13.py}.}
+\label{fig:fields}
+\end{figure}
+
+Figure~\ref{fig:fields} shows what the field does to the division and to the network. Under the circular
+field the walls wrap around the centre, and under the wave field they run in bands. In both, a new wall is
+nearly parallel to its neighbours and ends on the few walls that cross the local field, which collect most
+of the hits. The
+degree distributions part from the exact law of uniform angles above $k\approx20$ and keep a shallower
+tail. At $\Tcuts=2\times10^4$ the largest degree is $287$ under uniform angles, against $784$ and $935$
+under the two fields. Coherent orientation fields are the one
 variation of the planar rule found to move $\gamma$, and with it the connectivity of the material.
 
 \section{Parallel growth and turnover in the network}

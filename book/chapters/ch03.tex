@@ -65,19 +65,29 @@ cell breaks the second condition. So does the uniformly random line of integral 
 which picks position and direction jointly.
 
 \paragraph{Checks.} In SR divisions of the square, the fraction of the left daughter is uniform
-(Fig.~\ref{fig:bst}a). In three-dimensional plate divisions of the cube, with $\Tcuts=2\times
+(Fig.~\ref{fig:uniform}C). In three-dimensional plate divisions of the cube, with $\Tcuts=2\times
 10^6$ cuts, the daughter fraction has mean $0.4997$--$0.5001$ and variance
 $0.0832$--$0.0834$, against $1/2$ and $1/12$, with a Kolmogorov--Smirnov distance of at most
 $10^{-3}$ from the uniform law (\texttt{d3/exp\_cells.py}).
 
+Figure~\ref{fig:uniform} shows why the theorem holds. For a fixed direction, the volume on the
+lower side of the cut is the area of the cell below the line, and as the point moves along the
+normal this area grows from zero to $V_K$ (panel~B, dashed). The point is uniform in the cell, so
+its offset has the density $a(s)/V_K$, the section length normalized by the volume (panel~B,
+solid). The area below the line is then the distribution function of the offset evaluated at the
+offset itself, and a distribution function evaluated at its own random variable is uniform. The
+histogram of panel~C is flat for the SR rule. The centroid rule, which violates the first
+condition, concentrates all splits between $4/9$ and $5/9$ (Section~\ref{sec:bounded}).
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/bst_sr.pdf}
-\caption{The cell hierarchy of the SR rule (six realizations, $\Tcuts=2\times10^4$). (a) The
-area fraction of a daughter is uniform. (b) Rescaled cell areas follow $e^{-x}$, the spacing law
-of uniform points (Corollary~\ref{cor:exp}). (c) The birth index $h$ of the wall on which a new
-wall $t$ ends follows $h/t\to U^2$ (Chapter~\ref{ch:lengths}). From \citet{vazquez2026sr}.}
-\label{fig:bst}
+\includegraphics[width=\textwidth]{figs/ch03_uniform.pdf}
+\caption{Uniform split fractions. (A) A convex cell cut by the line through a point (dot) with
+normal $\nu$; the shaded part has volume $V_-=UV_K$. (B) Along the normal, the density
+$a(s)/V_K$ of the offset of a uniform point (solid) and the fraction $F(s)=V_-/V_K$ below the
+line (dashed); the dotted line marks the point of panel~A. (C) Histogram of the split fraction $U$
+in SR and centroid divisions, $\Tcuts=2\times10^4$ (\texttt{ch03\_uniform}).}
+\label{fig:uniform}
 \end{figure}
 
 \section{The one-dimensional linkage}\label{sec:linkage}
@@ -100,6 +110,24 @@ everything else. The two steps together place a point uniformly in $[0,1]$ and s
 interval that contains it at that point. The $\Tcuts$ steps therefore place $\Tcuts$
 independent uniform points, and the intervals are their spacings.
 \end{proof}
+
+Figure~\ref{fig:linkage} draws the linkage for a division with six cuts. The seven cells of
+panel~A are laid on the interval in panel~B, each as long as its area, with the left daughter of
+every cut on the left. Each cut is then a point of the interval, its key, numbered by birth.
+Selecting a cell with probability equal to its area and cutting it at a uniform fraction is the
+same as dropping the next key uniformly on the interval. The geometry of panel~A, with its
+slanted walls and its triangles, has disappeared from panel~B. Only the areas remain.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch03_linkage.pdf}
+\caption{The one-dimensional linkage. (A) An SR division after six cuts, with cells labelled
+a--g and cuts numbered by birth. (B) The same cells as intervals of $[0,1]$ with lengths equal to
+their areas; the vertical lines are the keys of the six cuts. (C) The binary search tree built by
+inserting the keys in birth order: each cut is a node, and its depth is the number of earlier
+cuts that contain it (\texttt{ch03\_linkage}).}
+\label{fig:linkage}
+\end{figure}
 
 The spacings of $\Tcuts$ uniform points have the flat Dirichlet law
 $\mathrm{Dir}(1,\dots,1)$ on the simplex of $\Tcuts+1$ volumes summing to one. Each volume has
@@ -132,11 +160,29 @@ uniform spacings.
 
 \paragraph{Checks.} SR divisions of the square at $\Tcuts=3\times10^4$ give $\Prob(\Tcuts A>x)
 =0.606$, $0.368$, $0.136$ and $0.018$ at $x=1/2$, $1$, $2$ and~$4$, against $e^{-x}=0.607$,
-$0.368$, $0.135$ and $0.018$ (Fig.~\ref{fig:bst}b). At $\Tcuts=2\times10^4$,
+$0.368$, $0.135$ and $0.018$ (Fig.~\ref{fig:bst}A). At $\Tcuts=2\times10^4$,
 $\sum_KA_K^2=9.998\times10^{-5}$, against $2/(\Tcuts+2)=9.999\times10^{-5}$
 (\texttt{rg/tree\_stats.py}). For plates in the cube at $\Tcuts=2\times10^6$,
 $\Prob(\Tcuts V>x)$ at $x=1$, $3$ and $5$ lies within $2\times10^{-4}$ of $e^{-x}$, and
 $(\Tcuts+2)\sum V^2/2=0.9992$--$1.0010$ (\texttt{d3/exp\_cells.py}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch03_arealaw.pdf}
+\caption{Laws of the cell hierarchy, $\Tcuts=2\times10^4$. (A) Complementary distribution of the
+rescaled cell area for SR, \emph{uniform} and \emph{centroid} divisions, against the spacing law
+$e^{-x}$. (B) Mean and variance of the depth of cut $t$ in SR divisions against $\ln t$, with the
+slope $2$ of Eq.~\eqref{eq:depth}. (C) The birth index $h$ of the wall on which a new wall $t>2000$
+ends: $\ln(t/h)$ follows the exponential law of mean $2$ that $h/t\to U^2$ implies
+(Chapter~\ref{ch:lengths}) (\texttt{ch03\_arealaw}).}
+\label{fig:bst}
+\end{figure}
+
+Panel~A of Fig.~\ref{fig:bst} also shows what the linkage does not cover. Equally likely
+selection breaks it, and the \emph{uniform} rule has far too many tiny cells and a tail of huge
+ones (Section~\ref{sec:selection}). Centroid cuts break it in the other direction: their areas are
+more even than uniform spacings, and the tail falls faster than $e^{-x}$
+(Section~\ref{sec:bounded}).
 
 \section{The cell tree is a random binary search tree}\label{sec:bst}
 
@@ -226,6 +272,22 @@ $\propto A^q$ interpolates between equally likely ($q=0$) and largest first ($q\
 Only $q=1$ is exactly solvable by the linkage, and the clustering and shapes of other values of
 $q$ are studied numerically in Part~\ref{part:network}.
 
+Figure~\ref{fig:equal} makes Proposition~\ref{prop:shape} visible. The two divisions of panels~A
+and~B differ only in selection. Their cell trees have the same law, and the distributions of the
+depth of a cell coincide (panel~C). Their areas do not: under area-weighted selection the rescaled
+areas cluster around one, while under equally likely selection they spread over eight decades,
+with most cells far smaller than the mean (panel~D).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch03_equal.pdf}
+\caption{Same tree, different areas. (A, B) SR and \emph{uniform} divisions after $\Tcuts=500$
+cuts. (C) Distribution of the depth of a cell in the cell tree, $\Tcuts=2\times10^4$: the two
+selection laws give the same tree shape. (D) Distribution of the rescaled area $(\Tcuts+1)A$ on a
+logarithmic scale (\texttt{ch03\_equal}).}
+\label{fig:equal}
+\end{figure}
+
 \section{Bounded splits}\label{sec:bounded}
 
 A cut through the centroid is not a cut through a uniform point, and Theorem~\ref{thm:uniform}
@@ -247,6 +309,22 @@ The bound is reached by a triangle cut parallel to a side. Elongated and triangu
 therefore the ones that give the most uneven centroid splits, and the angle law decides how
 often they occur. Balanced cuts, perpendicular to the long axis, keep cells compact and push
 $f$ toward $1/2$ (Chapter~\ref{ch:six}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch03_centroid.pdf}
+\caption{Bounded splits. (A) The line through the centroid of a triangle parallel to a side
+leaves $4/9$ of the area on one side, the bound of Theorem~\ref{thm:grunbaum} in the plane.
+(B) Distribution of the smaller-daughter fraction $f$ for SR (uniform on $[0,1/2]$, density $2$),
+\emph{centroid} and \emph{balanced} divisions, $\Tcuts=2\times10^4$; dotted line at $4/9$
+(\texttt{ch03\_centroid}).}
+\label{fig:centroid}
+\end{figure}
+
+In Fig.~\ref{fig:centroid}B the uniform law of SR spreads the smaller fraction over $[0,1/2]$,
+while the two centroid rules live in the narrow window above $4/9$. \emph{balanced} is pressed
+further toward $1/2$, because its cells are compact and a compact cell is split almost evenly by
+any line through its centroid.
 
 \section{Largest-first selection}\label{sec:largest}
 
@@ -276,6 +354,21 @@ The cell tree of a largest-first rule is therefore as balanced as the split allo
 of all leaves lie within a band of fixed width, and the window of Lemma~\ref{lem:window} holds
 for every side rule. Which volumes occur in the window, and how the cells are arranged, depends
 on the arithmetic of $r_0$. Chapter~\ref{ch:order} shows that this is where order enters.
+
+Figure~\ref{fig:largest} compares the areas of a largest-first golden division with those of an
+SR division, both relative to the largest cell. The golden division has only three area values,
+all inside the window between $r_{\min}$ and one. The SR division has areas spread over three
+decades below the largest. This is the difference between a rule that keeps all cells in one
+generation and a rule that keeps cells of every age.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch03_largest.pdf}
+\caption{The area window. Distribution of cell areas relative to the largest, $A/A_{\max}$.
+(A) Golden split $r_0=\tau^{-2}$ with largest-first selection, $\Tcuts=1000$: three values, all
+above $r_{\min}$ (dotted). (B) SR, $\Tcuts=2\times10^4$ (\texttt{ch03\_largest}).}
+\label{fig:largest}
+\end{figure}
 
 \section{Summary}
 

@@ -49,6 +49,24 @@ clustering of plant walls & junction mechanics after division (Ch.~\ref{ch:plant
 \end{tabular}
 \end{table}
 
+Figure~\ref{fig:recipe} draws the same information as a map. Each choice of the rule sends arrows to the
+properties it sets. Selection sets the law of areas and, with position, the balance of the cell tree.
+Position and angle together set the corner cuts and with them the clustering. Angle alone sets the cell
+shapes and the long spans, and through them the index and bandwidth of a framework. The split ratio and
+the side rule set the order and the alignment, and the alignment decides whether the framework stretches
+or bends. A fifth box stands outside the rule: the mechanics that acts after division, which in plant
+tissue sets the junction angles and the clustering. Below the map are the properties that no arrow
+reaches, because they are the same for every rule.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch20_recipe.pdf}
+\caption{The recipe as a map: the four choices of a division rule, and the mechanics after division, with
+arrows to the properties each sets (Table~\ref{tab:recipe}). The properties at the bottom are fixed across
+the rules studied.}
+\label{fig:recipe}
+\end{figure}
+
 Three lessons follow from the table.
 
 \paragraph{The network of walls is a weak witness.} The contact law, the mean degree and the
@@ -68,6 +86,24 @@ creates the clustering that is measured. A pattern is a recipe followed by every
 it afterwards.
 
 \section{Natural designs read as recipes}
+
+Figure~\ref{fig:gallery} draws four designs from their recipes, with the choices printed under each. Two
+are natural and two are human. The four pictures differ at a glance, and each difference can be traced to
+one choice. The crack-like and plant-like divisions have compact cells because their cuts cross the cell
+along its short direction. The scale-rich division has slivers and long spans because its angles are
+random. The quasicrystal has a few rectangles repeated at a few scales because its ratio is fixed and its
+cells are chosen largest first.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch20_gallery.pdf}
+\caption{Four designs and their recipes (selection, position, angle, split). (A) Crack-like: balanced
+division, 120 cuts. (B) Plant-like: Errera division with selection $\propto A^4$ and tension maturation
+($t_0=0.7$, $\tau$ one cell cycle) in the vertex model, 90 cells. (C) Scale-rich: SR rule, 220 cuts.
+(D) Golden quasicrystal: largest first, $r_0=\tau^{-2}$, anti-aligned side rule, 144 cuts. Line width
+decreases with birth time (\texttt{scripts/figs\_ch18-20.py}).}
+\label{fig:gallery}
+\end{figure}
 
 \paragraph{Crack patterns.} A drying layer divides its domains one at a time, across their long axis
 and close to their middle~\citep{bohn2005,bohn2005b}. In rule space this is a balanced rule:

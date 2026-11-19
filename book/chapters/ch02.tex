@@ -10,7 +10,7 @@ space}\index{rule space}. One rule is a point in it.
 \section{Selection, position, angle and split law}
 
 One step of recursive division cuts one cell by one chord. Four choices fix the step
-(Fig.~\ref{fig:rules-six}a).
+(Fig.~\ref{fig:rules-step}).
 \begin{enumerate}
 \item \emph{Selection}: which cell is cut. The cell may be chosen with probability
   proportional to its area, or to a power $A^q$ of it, uniformly among the cells, or
@@ -24,6 +24,17 @@ One step of recursive division cuts one cell by one chord. Four choices fix the 
   rules this fraction follows from the position and the angle. For deterministic rules it is
   set directly, as a fixed ratio~$r$.
 \end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch02_step.pdf}
+\caption{The choices of one step, on one convex cell. Position: a uniform point $x$ or the
+centroid $c$. Angle: uniform, axis-parallel, or perpendicular to the long axis (dotted) of the
+cell; all three cuts are drawn through the centroid. Split law: the cut gives one daughter the
+area fraction $U$ and the other $1-U$ (\texttt{ch02\_step}). Schematic.}
+\label{fig:rules-step}
+\end{figure}
+
 The four choices are not fully independent. A chord through a uniform point fixes the split
 law to be uniform, whatever the angle (Chapter~\ref{ch:areas}). A chord through the centroid
 bounds it. A chord at a fixed fraction of the cell length sets it. The \emph{split
@@ -60,7 +71,7 @@ chord through a uniform point at a uniform angle~\citep{both2026}.
 
 Six rules recur throughout the book. They change one choice at a time, starting from the SR
 rule, so that the effect of each choice can be isolated~\citep{vazquez2026div}. Their
-definitions are collected in Table~\ref{tab:six}, and Fig.~\ref{fig:rules-six}b shows a
+definitions are collected in Table~\ref{tab:six}, and Fig.~\ref{fig:rules-six} shows a
 realization of each after $\Tcuts=400$ cuts.
 
 \begin{table}[t]
@@ -84,15 +95,23 @@ regular & largest first & centroid & $\perp$ long axis\\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{figs/rules_six.pdf}
-\caption{Rule space. (a) One step: a cell is picked (shaded), the cut passes through a uniform
-point $x$ or the centroid $c$, and its angle is uniform, axis-parallel or perpendicular to the
-long axis of the cell. The cut ends on two sides of the cell, where it forms two T junctions.
-Dashed: an SR cut. Solid: a balanced cut. (b) The six rules of Table~\ref{tab:six} after
-$\Tcuts=400$ cuts, with line width decreasing with birth time. From
-\citet{vazquez2026div}.}
+\includegraphics[width=\textwidth]{figs/ch02_gallery.pdf}
+\caption{The six rules of Table~\ref{tab:six} after $\Tcuts=400$ cuts, same random seed for all.
+Wall width decreases with birth time as $t^{-1/2}$. The symbol beside each name marks that rule
+in every figure of the book (\texttt{ch02\_gallery}).}
 \label{fig:rules-six}
 \end{figure}
+
+The gallery shows what each choice does. SR and \emph{uniform} share position and angle and
+differ only in selection, yet they look different. Equally likely selection keeps cutting small
+cells and leaves a few large ones untouched for a long time, so the \emph{uniform} division is
+dominated by large empty cells beside dense clusters of slivers. \emph{rect} differs from SR only
+in angle. Its cells are rectangles, many of them long and thin, and no cut ever joins two
+adjacent sides. \emph{centroid} differs from SR only in position. Its cells are as elongated as
+those of SR, because the angle is still random, but no cell is split very unevenly.
+\emph{balanced} cuts across the long axis, which keeps the cells compact and close to
+quadrilaterals. \emph{regular} adds largest-first selection, and the division proceeds generation
+by generation, so the pattern is nearly a refined grid.
 
 The \emph{long axis}\index{long axis} of a cell is the major axis of its second-moment tensor.
 A cut perpendicular to it divides the cell across its longest direction, as a crack divides a
@@ -106,6 +125,18 @@ at the angle
 where $\phi_\perp$ is perpendicular to the long axis, $\kappa=0$ gives \emph{balanced} and
 $\kappa=1$ gives \emph{centroid}. Chapter~\ref{ch:six} uses this family to tune the physics
 continuously.
+Figure~\ref{fig:kappa} shows the family. At $\kappa=0$ every cut crosses its cell along the
+short direction, and the cells stay compact. As $\kappa$ grows, cuts tilt away from the
+perpendicular, cells become elongated, and long walls begin to run across the window. At
+$\kappa=1$ the angle is uniform and the pattern is the \emph{centroid} division.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch02_kappa.pdf}
+\caption{The cut-angle family of Eq.~\eqref{eq:kappa} after $\Tcuts=300$ cuts, from
+\emph{balanced} ($\kappa=0$) to \emph{centroid} ($\kappa=1$) (\texttt{ch02\_kappa}).}
+\label{fig:kappa}
+\end{figure}
 
 Each of the six rules isolates a choice. \emph{uniform} differs from SR only in selection.
 \emph{rect} differs only in angle, and its cells are all rectangles. \emph{centroid} differs
@@ -135,14 +166,23 @@ reference. It is the split law that the SR rule induces (Chapter~\ref{ch:areas})
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/rules_split.pdf}
-\caption{Split-law rules. (a) Golden split $r_0=\tau^{-2}$: the largest cell is cut
-perpendicular to its long side at a fraction $r_0$ of its length. Red: the newest cut; dashed:
-the other candidate position. Top: aligned rule. Bottom: anti-aligned rule, which takes the
-other position whenever that avoids continuing a cut across a host. (b) The SR rule for
-comparison. From the classes study.}
+\includegraphics[width=\textwidth]{figs/ch02_split.pdf}
+\caption{The first eight cuts of the golden split, $r_0=\tau^{-2}$, under the aligned (top) and
+anti-aligned (bottom) side rules. In each panel the largest cell is cut perpendicular to its long
+side at the fraction $r_0$ from one end (thick); the dashed line is the other candidate position.
+The two rows agree up to $\Tcuts=3$. At $\Tcuts=4$ the aligned cut continues the cut of
+$\Tcuts=2$ across the first wall, forming an X-crossing, and the anti-aligned rule takes the other
+position (\texttt{ch02\_split}).}
 \label{fig:rules-split}
 \end{figure}
+
+Figure~\ref{fig:rules-split} follows the two rules step by step. Each cut has two candidate
+positions, at $r_0$ and at $1-r_0$ of the length of the cell. The aligned rule always takes the
+one measured from the left or bottom, so cuts in neighbouring cells of equal height fall at the
+same height and continue each other across the wall between them. The anti-aligned rule looks at
+both candidates and takes the one that does not continue a cut from the other side. After a few
+steps the two rows differ, and Chapter~\ref{ch:alignment} shows that the difference grows into
+two opposite classes of structure.
 
 These rules are Kakutani's splitting of the interval~\citep{kakutani1976}, carried to the
 plane. The ratio $r_0$ decides the order of the pattern (Chapter~\ref{ch:order}). The side
@@ -186,6 +226,23 @@ A last variation removes the sequential order itself. Walls nucleate in parallel
 finite speed, as in the Gilbert tessellation. Chapter~\ref{ch:parallel} treats it as a
 continuous deformation of rule space.
 
+Figure~\ref{fig:variations} shows six of these variations at the same number of cuts. Angle sets
+make the cells polygons with sides in few directions: rectangles for $\{0,\pi/2\}$, triangles and
+parallelograms for $\{0,\pi/3,2\pi/3\}$. A von Mises law aligns the walls with one axis and makes
+the cells long and thin in that direction. An orientation field, here tangent to circles about
+the center, bends the pattern into rings. The selection power changes the balance of sizes. With
+$q=0$ (equally likely selection) a few cells grow very large while others are cut again and
+again, and with $q=2$ the largest cells are cut first and the sizes even out.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch02_variations.pdf}
+\caption{Variations of the SR rule after $\Tcuts=300$ cuts: two angle sets, a von Mises
+alignment of the cut direction (concentration $4$ on the doubled angle), a circular orientation
+field, and selection $\propto A^q$ with $q=0$ and $q=2$ (\texttt{ch02\_variations}).}
+\label{fig:variations}
+\end{figure}
+
 \section{Thickness as decoration}\label{sec:thickness}
 
 A material built on a division gives its walls a thickness. In scale-rich metamaterials the
@@ -206,6 +263,22 @@ same selection, position and angle~\citep{vazquez2026sr}. Jamming stops the proc
 $\Tcuts$, but it does not reshape what has been built (Chapter~\ref{ch:paths}). Parts~\ref
 {part:math} and~\ref{part:network} therefore treat zero-thickness divisions. Thickness returns
 in Part~\ref{part:physics}, where it sets the stiffness of each wall.
+
+Figure~\ref{fig:thickness} paints one division with three thickness laws. With $\alpha=0$ all walls
+have the same thickness, and the pattern reads as a uniform mesh. With $\alpha=1/2$ the first
+walls stand out as a skeleton that carries the rest. With $\alpha=1$ the hierarchy is extreme:
+the first few walls dominate, and late walls are almost invisible. The topology is the same in
+the three panels. Only the painting differs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch02_thickness.pdf}
+\caption{One SR division ($\Tcuts=400$) painted with the thickness law
+$\lambda_t=\lambda_0t^{-\alpha}$ of Eq.~\eqref{eq:thick}, for $\alpha=0$, $1/2$ and $1$. Drawn
+widths are proportional to $\lambda_t$ for $\alpha>0$; overlaps and jamming are not modelled
+(\texttt{ch02\_thickness}).}
+\label{fig:thickness}
+\end{figure}
 
 \section{A map of rule space}
 

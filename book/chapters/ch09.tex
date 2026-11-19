@@ -13,6 +13,47 @@ This chapter defines the three graphs, shows how they map onto one another, and 
 used in the rest of the book. The next four chapters study the contact network, which is the graph in
 which the laws of Part~\ref{part:math} become network laws.
 
+\section{A worked example}\label{sec:worked}
+
+Figure~\ref{fig:threegraphs} shows one small SR division, with $\Tcuts=12$ walls, drawn four times.
+It is worth reading slowly, because every later chapter uses one of its four views.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch09_three_graphs.pdf}
+\caption{One SR division with $\Tcuts=12$ walls, seen as each of its three graphs. (A) The division.
+Walls are numbered by birth and drawn thinner as they get younger; the thirteen cells are lettered.
+(B) The cell tree. Each circle is a cut, labelled by the wall it created, and each square is a cell of
+panel~A. (C) The contact network. Each wall is a node at its midpoint, with area proportional to its
+degree, and each arrow joins a stem to its host. (D) The frame graph: junctions (dots) and the spans
+between them, alternately dark and light along each wall. Computed with \texttt{beyond/divisions.py}
+(seed 26); figure script \texttt{book/scripts/figs\_ch09-13.py}.}
+\label{fig:threegraphs}
+\end{figure}
+
+\paragraph{The division.} Wall~1 crosses the whole square and ends on the frame at both ends. Walls~2
+and~3 cut the two halves, and each ends on wall~1 and on the frame. Every later wall ends on two older
+walls, on an older wall and the frame, or, near the edges, on the frame twice. The cells are what is left
+between the walls (panel~A).
+
+\paragraph{The cell tree.} Reading panel~B from the top gives the history. The root is cut~1, which
+divided the window. Its two children are the cuts that divided the two halves, and so on down to the
+thirteen cells at the leaves. The cells $l$ and $m$ lie six cuts below the root, while $a$ lies only two
+cuts below it: its lineage was cut twice and then left alone. The depth of a leaf is the number of cuts
+along its lineage, and its law for the SR rule is that of a random binary search tree
+(Theorem~\ref{thm:bst}).
+
+\paragraph{The contact network.} In panel~C each arrow points from a wall to the wall on which one of
+its ends rests. Wall~11, for example, ends on walls~4 and~6, and walls~2, 3, 6 and~9 end on wall~1. The
+two oldest walls, 1 and~2, collect the most arrows and have degree four. Walls whose ends rest on the
+frame make fewer links, and wall~7, which runs from frame to frame and receives no stem, has none.
+
+\paragraph{The frame graph.} Panel~D cuts each wall at the junctions on it. Each of the $2\Tcuts=24$
+wall ends is a junction, and each wall is cut into one more span than the number of stems resting on
+it. Here twelve ends rest on walls and twelve on the frame, so the walls carry $12+12=24$ spans. In a
+division without a frame, every end rests on a wall, and the count becomes $3\Tcuts$
+(Eq.~\eqref{eq:frame}).
+
 \section{The cell tree}
 
 The \emph{cell tree}\index{cell tree} is the binary tree of cells
@@ -37,15 +78,19 @@ stem to a host (Fig.~\ref{fig:dual}). We write $k_i$ for the number of links of 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/p2_dual.pdf}
-\caption{(A) An SR division with $\Tcuts=60$ walls; line width increases with the thickness
-$\lambda_t=\lambda_0t^{-1/2}$. (B) Its contact network: each wall is a node, placed at its midpoint
-with a size that grows with its degree, and each junction is a link. (C) A new wall (orange) splits
-one cell. The nodes of the sides of the cell are shown in blue, and dotted lines join sides that meet
-at a corner. A wall that cuts off a corner joins two adjacent sides and closes a triangle; otherwise it
-typically joins two sides at distance two and closes a square. From \citet{vazquez2026sr}.}
+\includegraphics[width=\textwidth]{figs/ch09_large.pdf}
+\caption{(A) An SR division with $\Tcuts=400$ walls; line width decreases with birth time as
+$t^{-1/2}$. (B) Its contact network on the faint division: each wall is a node at its midpoint, with
+area proportional to its degree, and each junction is a link. The largest degree is $34$. Seed~3,
+\texttt{book/scripts/figs\_ch09-13.py}.}
 \label{fig:dual}
 \end{figure}
+
+Figure~\ref{fig:dual} shows the contact network of a larger division. The long walls of the first
+generations become hubs, with dozens of short stems resting on them, and most walls have degree three
+or four. The network is drawn on the division because its nodes have positions: a link always joins
+two walls that touch, so the network is planar and spatially local. Nothing in it reaches across the
+square.
 
 The network is a directed graph in a natural way. A wall points to its two hosts when it is born, and
 it receives links from the stems that later end on it. Every wall with two interior ends therefore has
@@ -127,6 +172,22 @@ interior ends borders exactly $k$ cells (Chapter~\ref{ch:lengths}). The degree o
 therefore also the number of cells it bounds, and the four sides per cell of
 Proposition~\ref{prop:n4} are the four incidences per cut. This identity is the starting point of the
 rate equation of Chapter~\ref{ch:rate}.
+
+Figure~\ref{fig:incidences} checks the three relations on one wall. Wall~9 of a division with
+$\Tcuts=70$ walls has degree $k=8$: two hosts at its ends, walls~8 and~4, and six stems resting on it,
+three from each side. It borders eight cells, one per link, and the six stems cut it into seven spans, $k-1$. Each stem
+that arrives adds one link, one cell side and one span at the same time, which is why the three counts
+move together.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch09_incidences.pdf}
+\caption{One wall and its three counts. (A) Wall~9 (black) of an SR division with $\Tcuts=70$ walls,
+the stems that end on it (orange) and the eight cells it borders (shaded). (B) The same wall
+straightened: six stems, from both sides, cut it into seven spans. Degree $k=8$, cells bordered $8$,
+spans $k-1=7$. Seed~11, \texttt{book/scripts/figs\_ch09-13.py}.}
+\label{fig:incidences}
+\end{figure}
 
 \section{Observables and conventions}
 

@@ -19,8 +19,27 @@ outcome of local sampling.
 
 In the contact network, one step of the SR rule reads as follows. Choose a face, a cell, with
 probability equal to its area. Choose the two sides of that face that the chord meets. Join the new
-node to the two walls that carry those sides (Fig.~\ref{fig:dual}c). The new node never links to a node
+node to the two walls that carry those sides (Fig.~\ref{fig:facestep}). The new node never links to a node
 outside the chosen face.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch10_facestep.pdf}
+\caption{The face-local step, schematic. (A) A cell with five sides; each side lies on a wall (black)
+that runs on past one corner, where the next wall ends on it. In the contact network the five walls
+(numbered nodes) form a cycle (dashed), because every corner is a junction. (B) A chord through a
+uniform point $x$ ends on sides~5 and~2; the new node (orange) links to the walls that carry them. (C) The
+cell is now two cells, and the cycle is now two cycles (shaded), which share the new node and the two hit
+walls. Their lengths add up to $n+4$.}
+\label{fig:facestep}
+\end{figure}
+
+Figure~\ref{fig:facestep} shows the step as an operation on the network. A cell with $n$ sides is a cycle
+of $n$ walls in the contact network, because consecutive sides meet at a corner, and every corner is a T
+junction, that is, a link. The chord picks two nodes of that cycle and joins a new node to both. The
+cycle splits into two cycles that share the new node and the two hit nodes, so their lengths add up to
+$n+4$. This is Proposition~\ref{prop:n4} read in the network. The new faces are again cycles, so the
+next step finds the same structure, and the rule never needs to look beyond one face.
 
 This is a \emph{local rule}\index{local rule} in the sense of local network
 growth~\citep{vazquez2003,vazquezbook}. In a local rule a newcomer enters at one place in the network
@@ -128,24 +147,32 @@ fit for $k\le200$ gives
 \begin{equation}
 \kappa(k)=-0.006+0.502\,k,
 \end{equation}
-with intercepts from $-0.002$ to $-0.008$ over realizations (Fig.~\ref{fig:degree}a; results in
+with intercepts from $-0.002$ to $-0.008$ over realizations (Fig.~\ref{fig:kernel}A; results in
 \texttt{lng/results/kernel.txt}). The stationary solution of Eq.~\eqref{eq:rec}
 with the deduced constants matches the simulated distribution with no fitted parameter
-(Fig.~\ref{fig:degree}b). The ratio of the simulated to the predicted complementary distribution is
+(Fig.~\ref{fig:kernel}B). The ratio of the simulated to the predicted complementary distribution is
 $1.014$ at $K=8$, $0.998$ at $K=32$ and $0.960$ at $K=256$. The mean degree of the cohort born at $i$
 falls as $i^{-\beta}$ with $\beta=0.50$--$0.51$, as $k_i\propto(t/i)^b$ requires.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{figs/p2_degree.pdf}
-\caption{Degrees and clustering of the SR contact network. (A) Attachment kernel measured from the
-growth history, $\kappa(k)/k$, in two dimensions ($\Tcuts=10^6$) and for plates in three dimensions
-($\Tcuts=2\times10^6$). Lines: deduced kernels, $\kappa=k/2$ and $\kappa=-\avg o/3+2k/3$. (B) Degree
+\includegraphics[width=\textwidth]{figs/ch10_kernel.pdf}
+\caption{The kernel and the degree law. (A) Attachment kernel measured from the growth history,
+$\kappa(k)/k$, in two dimensions ($\Tcuts=10^6$) and for plates in three dimensions ($\Tcuts=2\times
+10^6$). Lines: the deduced kernels, $\kappa=k/2$ and $\kappa=-\avg o/3+2k/3$. (B) Complementary degree
 distributions (symbols) and the stationary solution of the rate equation with the deduced constants
-(lines); no parameter is fitted. (C) Clustering spectrum, $\Tcuts=10^5$, with Eq.~\eqref{eq:ck}.
-(D) Mean neighbour degree; the dashed line is $\ln\Tcuts$. From \citet{vazquez2026sr}.}
-\label{fig:degree}
+(lines); no parameter is fitted. (C) The amplitude $K^2\Prob(k\ge K)$ in two dimensions: simulation and
+rate equation approach the exact asymptote~$6$. Data: \texttt{lng/results/kernel\_2D.npz},
+\texttt{kernel\_3D.npz} (\texttt{lng/exp\_kernel.py}).}
+\label{fig:kernel}
 \end{figure}
+
+Figure~\ref{fig:kernel} shows the three steps of the argument at once. Panel~A is the rule: divided by
+$k$, the measured kernel is flat at $1/2$ in two dimensions, so a wall gains links in proportion to the
+links it has, without anything in the rule referring to links. Panel~B is the consequence: the rate
+equation, fed only with the deduced constants, lies on the simulated distribution over five decades.
+Panel~C magnifies the tail. Multiplying by $K^2$ removes the power law and leaves the amplitude, which
+the rate equation fixes at~$6$.
 
 \section{Length as a birth attribute}
 
@@ -165,6 +192,27 @@ earlier hits. Three tests confirm this~\citep{vazquez2026sr}.
   relative to Eq.~\eqref{eq:kl}, are uncorrelated, overall ($r=-0.027$ to $0.045$) and for the oldest
   walls with $\mu_i>16$ ($r=-0.017$ to $0.094$).
 \end{enumerate}
+
+Figure~\ref{fig:length} shows the first two tests on the same data. In panel~A each wall is a point:
+its received hits against the hits predicted from its birth length and age. The cloud follows the
+diagonal over two decades, with no fitted constant. Panel~B averages over cohorts and recovers the mean-
+field law $k_i\simeq2\sqrt{T/i}$, the growth law usually attributed to preferential attachment, from walls
+whose rule never mentions degree. Panel~C is the dispersion test: for a Poisson count the variance equals the mean,
+$D=1$, and the walls stay close to that line at every predicted mean. A wall that had been hit often
+would, under reinforcement, be hit more often still, and its count would scatter far more widely.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch10_length.pdf}
+\caption{Length as a birth attribute (SR, $\Tcuts=10^5$, three realizations, walls born after step~30).
+(A) Received hits $k_i-2$ against the prediction $\mu_i$ of Eq.~\eqref{eq:kl} from birth length and age;
+grey scale: number of walls (log); line: equality. Correlation $0.96$. (B) Mean degree of birth cohorts
+against $T/i$, with the mean-field law $2\sqrt{T/i}$. (C) Dispersion
+$D=\avg{(k_i-2-\mu_i)^2}/\avg{\mu_i}$ in doubling bins of $\mu_i$; dashed: the Poisson value.
+Data: \texttt{figs/cache\_main.npz}; prediction as in \texttt{lng/exp\_review2.py}; figure script
+\texttt{book/scripts/figs\_ch09-13.py}.}
+\label{fig:length}
+\end{figure}
 
 A topological surrogate makes the contrast explicit (Chapter~\ref{ch:paths}). It selects the sides of a
 face uniformly and has the same kernel, $b=1/2$, by construction. There, each hit adds an incidence and
@@ -225,7 +273,7 @@ mean $\avg o$. The two counts agree in two dimensions only because $m/(2+m)=(d-1
 
 \paragraph{The measured kernel selects the count by area.} At $\Tcuts=2\times10^6$, three realizations,
 a linear fit for $k\le200$ gives $\kappa(k)=-1.477+0.660\,k$. The deduced kernel with $\avg o=4.538$ is
-$-1.513+0.667\,k$ (\texttt{lng/results/kernel.txt}; Fig.~\ref{fig:degree}a). The stationary solution with
+$-1.513+0.667\,k$ (\texttt{lng/results/kernel.txt}; Fig.~\ref{fig:kernel}A). The stationary solution with
 these constants and the measured $q_k$ matches the simulated distribution. The count by incidences fails
 because the faces of a plate are not typical. An old plate is tiled by faces of linear size $t^{-1/3}$,
 so its number of faces grows as $t^{2/3}$, more slowly than the $t^{0.694}$ that uniform hitting per

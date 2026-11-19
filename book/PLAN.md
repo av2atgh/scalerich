@@ -310,3 +310,6 @@ reading, the depth law and the host-age law are the book's additions; credit the
   Ch. 4 notes that tissue side counts are neighbour counts (mean ≈ 6). Open: redraw copied figures at the
   book measure; numbers in Parts II–IV taken from paper texts, spot-check against results/ files; check
   van Lieshout, Møller–Stoyan, Voss et al. bib details; index entries are sparse.
+- 2026-11-19: figure pass — 76 full-width figures at book measure (scripts/figs_chNN-MM.py + bookstyle.py,
+  provenance in figs/SOURCES.md), text expanded around each; 251 pp. Cover: cover/cover.py (KDP
+  paperback wrap, SR division across back/spine/front; spine from page count; rerun with final count).

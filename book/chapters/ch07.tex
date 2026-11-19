@@ -28,6 +28,26 @@ The first cut always spans the window. In the random rules of Chapters~\ref{ch:a
 to~\ref{ch:lengths}, a later cut ends on two different walls and never meets a cut from the other
 side at the same point, so $m$ stays at~$1$.
 
+Figure~\ref{fig:crossing} shows the local event that decides alignment. A host wall already
+carries a stem from below (A). A new cut from above can land exactly on the foot of that stem (B).
+The two stems then continue each other across the host, and the three walls meet at an X. If the new
+cut lands anywhere else (C), the host carries two separate T junctions, one on each side. In the
+random rules of Part~\ref{part:math}, landing exactly on an existing junction has probability zero.
+In the fixed-ratio rules it happens often, because the cut positions are determined by the cell
+extents, and neighbouring cells share their extents. Each X-crossing extends a straight line by one
+cell. A spanning line is a chain of such continuations that reaches from one side of the window to
+the other.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch07_crossing.pdf}
+\caption{X-crossings (schematic). (A) A host wall (thick) with a stem from below. (B) A new cut from
+above lands on the foot of the stem: the two stems continue each other across the host, an
+X-crossing. (C) The new cut lands elsewhere: two T junctions. The anti-aligned rule compares the two
+candidate positions of a cut and takes the one with fewer X-crossings.}
+\label{fig:crossing}
+\end{figure}
+
 \section{The area window and the aspect ratio}
 
 The bounds of this chapter rest on two lemmas for largest-first division with a fixed ratio. The
@@ -82,6 +102,22 @@ same end. Selecting cells by area keeps the spanning lines. Each one-dimensional
 $(1.1$--$1.3)\,\Tcuts^{1/2}$ coordinates, and the order of the grid is that of its factors
 (Chapter~\ref{ch:order}).
 
+Figure~\ref{fig:lines} shows the grid structure directly. Both panels divide the square with the
+golden ratio, and both have the same Bragg peaks (Chapter~\ref{ch:order}). Panel~A uses the aligned
+rule. Every line that crosses the whole square is drawn in orange, and there are $40$ of them after
+$610$ cuts, close to $1.6\,\Tcuts^{1/2}$. The division is a sheet of graph paper with irregular
+rulings. Panel~B uses the anti-aligned rule. The only orange line is the first cut. No other line,
+horizontal or vertical, reaches across.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch07_lines.pdf}
+\caption{Spanning lines (orange) in golden divisions after $\Tcuts=610$ cuts. (A) Aligned rule:
+$m=40$. (B) Anti-aligned rule: $m=1$, the first cut. Data: \texttt{book/scripts/figs\_ch05-08.py},
+from \texttt{classes/qdiv.py}.}
+\label{fig:lines}
+\end{figure}
+
 \section{Bounds on the number of spanning lines}
 
 \begin{theorem}\label{thm:mbounds}
@@ -122,16 +158,28 @@ Eq.~\eqref{eq:wbounds} gives Eq.~\eqref{eq:mlow}.
 The theorem gives $m=a(\Tcuts)\,\Tcuts^{1/2}$ for the aligned rule, with $2r_{\min}\le a\le2/r_{\min}$
 asymptotically. For the golden split the bounds are $0.76$ and $5.2$. The measured prefactor
 $a=m/\sqrt{\Tcuts+1}$ lies between $1.45$ and $1.71$ for $\Tcuts=10^3$--$10^6$, and between $1.35$ and
-$1.43$ for $r_0=0.3$ (Fig.~\ref{fig:classes-mech}a). The prefactor varies with $\Tcuts$ without a
+$1.43$ for $r_0=0.3$ (Fig.~\ref{fig:classes-mech}A). The prefactor varies with $\Tcuts$ without a
 trend, within the bounds, because largest-first division refines the cells in generations whose areas
 repeat on a geometric scale.
 
+Panel~A of Fig.~\ref{fig:classes-mech} plots $m$ against $\Tcuts$. The shaded band is the region
+allowed by Theorem~\ref{thm:mbounds} for the golden ratio. The aligned divisions run through the
+middle of the band with slope $1/2$. The anti-aligned divisions stay at $m=1$, below the band, which
+the theorem allows because its lower bound is for the aligned rule only. The random side rule lies
+between, with a smaller slope. Panels~B and~C record what the lines do to stiffness, which
+Chapter~\ref{ch:stiffness} explains: an aligned division has an index ceiling that does not grow with
+$\Tcuts$, and a non-aligned one has a ceiling that grows as $\Tcuts^{1/4}$.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/classes_mech.pdf}
-\caption{(a) Number $m$ of straight lines spanning the square: aligned divisions (filled) grow as
-$\Tcuts^{1/2}$, anti-aligned divisions (open) keep $m=1$. Panels (b) and (c) give the stiffness
-that these lines carry and are discussed in Chapter~\ref{ch:stiffness}. From the classes study.}
+\includegraphics[width=\textwidth]{figs/ch07_mech.pdf}
+\caption{Spanning lines and what they carry. (A) Number $m$ of spanning lines against $\Tcuts$;
+shaded: the bounds of Theorem~\ref{thm:mbounds} for the golden ratio. Anti-aligned divisions keep
+$m=1$. (B) Largest index allowed by the pinned stiffness along $x$ (lines and open or filled
+symbols) and the index with rigid joints at $\bar\rho=0.1$ (stars). (C) Stretching share $s$ of the
+rigid-joint stiffness for $\bar\rho=0.05$, $0.1$ and $0.2$ against $x=\bar\rho^2\Tcuts^{1/2}$.
+Panels B and C are discussed in Chapter~\ref{ch:stiffness}. Data: \texttt{classes/results/ceiling.json}
+and \texttt{mech3.json}, redrawn by \texttt{book/scripts/figs\_ch05-08.py}.}
 \label{fig:classes-mech}
 \end{figure}
 
@@ -179,14 +227,19 @@ each other, as do aligned and non-aligned, so their overlaps give four classes, 
 realized. The only empty combination is periodic and non-aligned, because the periodic grid has no
 anti-aligned version: for $r_0=1/2$ the two ends coincide.
 
+Figure~\ref{fig:classes-ovals} arranges the divisions in a table of the two classifications. The
+rows separate order, the columns alignment. Each row contains both aligned and non-aligned members,
+and each column both ordered and disordered ones. The golden anti-aligned division sits beside the
+uniform split and the SR rule in mechanics, and beside the periodic grid in diffraction.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/classes_ovals.pdf}
-\caption{Order and alignment classes of the divisions. Each oval is one property, ordered (Bragg
-peaks) or disordered, and aligned ($\mu=1/2$) or non-aligned ($\mu=0$). All four overlaps are
-realized. The periodic grid (dashed) has no anti-aligned version. The random-side golden split is
-ordered and partially aligned, between the ovals. The elastic behaviour in brackets anticipates
-Chapter~\ref{ch:stiffness}. Thumbnails after $\Tcuts=89$ cuts. From the classes study.}
+\includegraphics[width=\textwidth]{figs/ch07_classes.pdf}
+\caption{Order and alignment classes, with divisions after $\Tcuts=89$ cuts. Rows: ordered (Bragg
+peaks) or disordered. Columns: aligned ($\mu=1/2$) or non-aligned ($\mu=0$), with the elastic
+behaviour derived in Chapter~\ref{ch:stiffness}. The periodic grid has no anti-aligned version.
+*The random-side golden split is ordered and partially aligned, $\mu\approx0.2$. Data:
+\texttt{book/scripts/figs\_ch05-08.py}.}
 \label{fig:classes-ovals}
 \end{figure}
 

@@ -16,6 +16,20 @@ Several properties follow from the T-junction geometry alone and are the same fo
 derived for the SR rule in Chapters~\ref{ch:topology} to~\ref{ch:rate}. For the other five rules of
 Table~\ref{tab:six} they have been checked numerically~\citep{vazquez2026div}.
 
+Figure~\ref{fig:networks} shows the contact networks of the six rules side by side. They look alike: a
+few hubs with many short stems, most nodes of degree three or four, and links only between walls that touch.
+The differences are in the geometry under them, and, among network properties, in the mean clustering
+printed above each panel.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch13_networks.pdf}
+\caption{Contact networks of the six rules of Table~\ref{tab:six}, each with $\Tcuts=250$ walls (seed~4),
+drawn on the faint division with node area proportional to degree. The mean clustering above each panel is
+the value at $\Tcuts=2\times10^4$ from \texttt{beyond/results/net\_asym\_T20000.json}.}
+\label{fig:networks}
+\end{figure}
+
 \paragraph{Mean corner number and mean degree.} A T junction is a straight angle for the cell across the
 bar, so the corner number of a cell is fixed at birth and $\avg n=4$ for every rule
 (Proposition~\ref{prop:n4}). Each wall has two ends, so the mean degree tends to four. The measured values
@@ -40,26 +54,26 @@ generation, and its kernel is not stationary in time.
 
 What is shared is the exponent, not the whole distribution. In every case $K^2\Prob(k\ge K)$ is flat between
 $K=8$ and $128$, so $\gamma=3$, with an amplitude of $3.2$--$6.1$ against $6$ for the SR law
-(Fig.~\ref{fig:mappings}b). The \emph{balanced} rule lies lowest, near $4$. The split-law rules of
+(Fig.~\ref{fig:shared}A). The \emph{balanced} rule lies lowest, near $4$. The split-law rules of
 Chapter~\ref{ch:order} follow the same law for every side rule: $K^2\Prob(k\ge K)$ varies by less than a
 factor of $2.5$ over $K=4$--$96$.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.55\textwidth]{figs/p2_mappings.pdf}
-\caption{Network mappings of the six rules, $\Tcuts=2\times10^4$, four realizations. (A) Area fraction $f$ of
-the smaller daughter at each split; dotted line, $f=4/9$. (B) Degree law, $K^2\Prob(k\ge K)$; dotted line, the
-asymptote $6$ of $p_k=12/[k(k+1)(k+2)]$. (C) Distribution of the cell elongation $e$. From
-\citet{vazquez2026div}.}
-\label{fig:mappings}
+\includegraphics[width=\textwidth]{figs/ch13_shared.pdf}
+\caption{What the six rules share ($\Tcuts=2\times10^4$, four realizations). (A) The tail amplitude
+$K^2\Prob(k\ge K)$, flat for every rule, so $\gamma=3$; dotted line, the asymptote $6$ of the SR law.
+(B) Moments of the host-age ratio, with the law $1/(1+2a)$ of $h/t\to U^2$. (C) Mean fewest-turn
+distance. Data: \texttt{beyond/results/net\_asym\_T20000.json}.}
+\label{fig:shared}
 \end{figure}
 
 \paragraph{The host-age law.} The birth index $h$ of the wall hit by the new wall $t$ follows $h/t\to U^2$
 (Proposition~\ref{prop:hostage}). The moments $\avg{(h/t)^a}$ for $a=1/4$, $1/2$ and $1$ lie within $0.06$
-of $2/3$, $1/2$ and $1/3$ for every rule.
+of $2/3$, $1/2$ and $1/3$ for every rule (Fig.~\ref{fig:shared}B).
 
 \paragraph{Distances.} Mean fewest-turn distances are $7.1$--$8.3$ for all six rules at
-$\Tcuts=2\times10^4$.
+$\Tcuts=2\times10^4$ (Fig.~\ref{fig:shared}C).
 
 These properties are shared, so they cannot explain why the materials built on different rules behave
 differently (Part~\ref{part:physics}).
@@ -106,16 +120,50 @@ Some differences between rules are invisible in the contact network.
 meeting a stem from the other side make the same two links. The contact network therefore does not record
 X-crossings, and it does not see the alignment classes of Chapter~\ref{ch:alignment}. Aligned and anti-aligned
 golden divisions have the same degree law and the same zero clustering, although one is threaded by
-$m\propto\Tcuts^{1/2}$ spanning lines and the other by one.
+$m\propto\Tcuts^{1/2}$ spanning lines and the other by one (Fig.~\ref{fig:golden}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch13_golden.pdf}
+\caption{Two networks that cannot be told apart. (A, B) Golden divisions ($r_0=\tau^{-2}$, largest cell
+first) after $\Tcuts=89$ cuts under the aligned and the anti-aligned side rule, with their spanning lines
+in orange: $m=14$ and $m=1$. (C) Their degree laws at $\Tcuts=2\times10^4$; both have $C=0$. Fresh runs of
+\texttt{classes/qdiv.py}; \texttt{book/scripts/figs\_ch09-13.py}.}
+\label{fig:golden}
+\end{figure}
+
+Figure~\ref{fig:golden} makes the point with two drawings. The aligned division is a grid: its cuts line
+up across the whole square. The anti-aligned division, with the same cell shapes, has staggered cuts and
+a single spanning line, the first cut. The two contact networks have the same tail, and both have zero
+clustering. Chapter~\ref{ch:stiffness} shows that, as slender frameworks, the first is stretch dominated and the
+second bending dominated. A
+network description cannot predict that difference, because it does not contain the straight lines that
+carry the load.
 
 \paragraph{The cell tree.} The area hierarchy of the cell tree differs strongly between rules. The mean
 smaller-daughter fraction is $0.25$ for SR, \emph{uniform} and \emph{rect} and $0.47$--$0.49$ for the centroid
 rules, and the leaf-depth variance falls from $15$--$16$ to $0.2$--$0.9$ (Chapter~\ref{ch:areas};
-Fig.~\ref{fig:mappings}a). None of this changes the degree law.
+Fig.~\ref{fig:notseen}A). None of this changes the degree law.
 
 \paragraph{Cell shapes and spans.} The elongation of the cells and the tail of long spans differ by orders of
-magnitude across the six rules (Table~\ref{tab:spans}; Fig.~\ref{fig:mappings}c). They are properties of the
+magnitude across the six rules (Table~\ref{tab:spans}; Fig.~\ref{fig:notseen}B,C). They are properties of the
 frame graph, not of the contact network.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch13_notseen.pdf}
+\caption{What the six rules do not share ($\Tcuts=2\times10^4$). (A) Area fraction of the smaller
+daughter at each split; the dotted line marks Gr\"unbaum's bound $4/9$ for centroid cuts. (B) Cell
+elongation, largest over smallest width. (C) Span lengths in units of the mean cell size. Data:
+\texttt{beyond/results/net\_asym\_T20000.json}, \texttt{net\_fig.json}.}
+\label{fig:notseen}
+\end{figure}
+
+Figures~\ref{fig:shared} and~\ref{fig:notseen} are best read together. In the first, the six rules fall
+on one another. In the second, they separate into families by the choice that differs: uniform-point cuts
+spread the split fraction uniformly while centroid cuts pile it up between $4/9$ and $1/2$; random angles
+and axis-parallel cuts make elongated cells and long spans, while cuts across the long axis keep both
+short. These are the quantities that set the physics of Part~\ref{part:physics}.
 
 \paragraph{Degree, length and age.} Within one rule, the degree of a wall is slaved to its length and its age
 (Eq.~\eqref{eq:kl}). In scale-rich metamaterials the thickness is a function of birth order,

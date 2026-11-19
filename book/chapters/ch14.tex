@@ -44,6 +44,32 @@ factor $10^8$ reduces the Young modulus by a factor of about $5\times10^6$
 the straight lines that cross the whole sample can carry by stretching
 (Chapter~\ref{ch:stiffness}).
 
+\paragraph{An exact count.} The count can be made exact for a division of the square with its frame. After
+$\Tcuts$ cuts the frame has $N=2\Tcuts+4$ joints, the four corners and the two ends of every cut, and
+$B=3\Tcuts+4$ spans: each cut adds one span of its own and splits one span of each of its two hosts. If the
+bars impose independent constraints, the number of floppy modes beyond the three rigid motions is
+\begin{equation}
+2N-B-3=\Tcuts+1 .
+\label{eq:floppycount}
+\end{equation}
+Figure~\ref{fig:maxwell} checks this on SR divisions. The rigidity matrix of the pin-jointed frame has full
+rank in every case computed, and the frame has exactly $\Tcuts+1$ floppy modes for $\Tcuts=4$ to $128$,
+three realizations each (\texttt{book/scripts/figs\_ch14-17.py}). One mode is drawn in
+Fig.~\ref{fig:maxwell}B. The youngest wall swings sideways, carrying its two junctions along the hosts, and
+the spans around it rotate without changing length. Every junction adds such a freedom, because the host runs
+straight through it and a straight pair of pinned bars offers no resistance to a transverse push.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch14_maxwell.pdf}
+\caption{Pin-jointed frames of recursive divisions are mechanisms. (A) The frame of spans of an SR division
+with $\Tcuts=7$ cuts, frame of the square included; dots are joints. (B) A floppy mode of the same frame
+(blue) over the reference (grey): every span keeps its length. The mode shown is the one that moves the two
+junctions of the youngest wall the most. (C) Number of floppy modes, beyond the three rigid motions, against
+$\Tcuts$ (three SR realizations per point, all identical); dashed line: Eq.~\eqref{eq:floppycount}.}
+\label{fig:maxwell}
+\end{figure}
+
 \paragraph{Stretching against bending.} \citet{deshpande2001} turned rigidity into a design
 criterion for cellular solids. A cellular solid whose pin-jointed framework is rigid deforms by
 stretching its walls and is \emph{stretching dominated}. One whose pin-jointed framework is a
@@ -54,6 +80,23 @@ scaling signature. A wall of thickness $\lambda$ and length $\ell$ has axial sti
 $\propto E\lambda/\ell$ and bending stiffness $\propto E\lambda^3/\ell^3$. With the relative
 density $\bar\rho\propto\lambda/\ell$ in the plane, a stretching-dominated solid has a modulus
 $\propto\bar\rho$ and a bending-dominated one a modulus $\propto\bar\rho^3$.
+
+Figure~\ref{fig:stretchbend} shows the two responses in their simplest settings. A triangle cannot change
+shape without changing the length of a bar, so a load is carried by stretching. A honeycomb vertex has three
+arms at $120^\circ$, and a vertical load bends the two lower arms. A T junction is the vertex of recursive
+division. The stem pushes on the host at an interior point, and the host, straight through the junction,
+bends between its own supports. In a division every wall is the host of the walls born after it, so this
+bending is repeated at every scale of the hierarchy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch14_stretchbend.pdf}
+\caption{Stretching and bending (schematic). Grey: unloaded; black: loaded; arrows: applied load. (A) A
+triangle carries load by changing the lengths of its bars. (B) A honeycomb vertex carries it by bending its
+arms. (C) At a T junction, the stem pushes on the host, which bends between its supports. Recursive
+division builds frames entirely out of T junctions.}
+\label{fig:stretchbend}
+\end{figure}
 
 \section{Bracing rectangular frameworks}\label{sec:bracing}
 
@@ -121,6 +164,21 @@ metamaterials~\citep{both2026}. The division and its three mirror images form a 
 which is tiled periodically. The mirror tiling is exactly periodic and orthotropic. To check that the
 mirror symmetry does not set the isotropy, the full stiffness of a single cell with affine boundary
 displacements is also computed, which keeps the off-axis terms.
+
+Figure~\ref{fig:tiling} shows the element and the tiling. A span is the piece of a wall between two
+consecutive junctions; at each end it is welded to the walls that meet it. The mirror images of a cell
+match along the square, so the four copies join without gaps, and the frame of the square becomes a set of
+straight lines running through the whole tiling. Those lines matter for the ceiling of the next section.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch14_tiling.pdf}
+\caption{The beam model. (A) A span of length $\ell$ and thickness $\lambda$ between two rigid joints
+(black), with its axial and bending stiffnesses (schematic). (B) An SR cell with $\Tcuts=60$ cuts, line width
+decreasing with birth time. (C) The cell (shaded) and its three mirror images form the $2\times2$ supercell
+that is tiled periodically. The frame of the square becomes straight lines that cross the whole tiling.}
+\label{fig:tiling}
+\end{figure}
 
 \paragraph{Effective stiffness.} For each macroscopic strain, the displacement is the affine field plus
 a periodic fluctuation that minimizes the energy. The effective stiffness tensor $C$ follows from the
@@ -195,6 +253,23 @@ decades of frequency. The correlation is not carried by the differences between 
 and density it is $0.88$--$0.99$. The ratio $\omega_1/\omega_{\mathrm{span}}$ lies between the pinned
 limit $(\pi/4.730)^2=0.44$ and $0.70$, because junctions rotate and the weakest span is partly
 clamped. At $\alpha=0$ all ligaments have the same thickness, and the weakest span is the longest one.
+
+Figure~\ref{fig:twolaws} shows both laws. The pinned ceilings of four rules lie on parallel lines of slope
+$1/4$, with the rule entering only through the number $m$ of lines carried by the tiling ($m=1.5$--$1.9$,
+\texttt{beyond/results/pinned\_all.json}). The resonances of $480$ cells of all six rules fall between the
+clamped and the pinned predictions of Eq.~\eqref{eq:span} over four decades, without a fitted parameter.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch14_twolaws.pdf}
+\caption{The two general laws~\citep{vazquez2026div}. (A) Pinned ceiling $n_{\max}$, the index of the frame
+with bending switched off, against the number of cuts; dashed line: $\Tcuts^{1/4}$,
+Eq.~\eqref{eq:nmaxT}. (B) Lowest local resonance $\omega_1$ of every cell ($\Tcuts=10^3$, all densities and
+thickness exponents) against the weakest-span prediction $\omega_{\mathrm{span}}$ of Eq.~\eqref{eq:span};
+dashed: clamped spans, dotted: pinned spans. Data: \texttt{beyond/results/pinned\_all.json},
+\texttt{spanmode.json}.}
+\label{fig:twolaws}
+\end{figure}
 
 \section{The energy law}\label{sec:energylaw}
 

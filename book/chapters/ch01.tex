@@ -20,6 +20,25 @@ The walls are the segments, and a point where a wall ends on another wall is a
 \emph{T junction}\index{T junction}: the wall that arrives forms the stem of the T, and the wall
 on which it ends forms the bar.
 
+Figure~\ref{fig:snapshots} follows one division of the square through its first 256 cuts. The
+first wall crosses the whole square. The second ends on the first wall and on the boundary. By
+the eighth cut every new wall ends on two older walls, and the square is already a mosaic of
+cells of different sizes. After 256 cuts the pattern has a hierarchy that can be read by eye: a
+few long walls, drawn thick because they are old, divide the square into large regions, and each
+region is filled with shorter, thinner walls that end on them. Nothing in the rule refers to this
+hierarchy. It is the record of the order in which the walls were made.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch01_snapshots.pdf}
+\caption{One recursive division of the square with the SR rule after $\Tcuts=1$, 2, 4, 8, 32 and
+256 cuts. The wall born at step $t$ is drawn with a width proportional to $t^{-1/2}$, so the same
+wall has the same width in every panel and old walls are thick (\texttt{book/scripts/figs\_ch01-04.py},
+\texttt{ch01\_snapshots}).}
+\label{fig:snapshots}
+\end{figure}
+
+
 Three features of the process make it worth a book. First, it is simple: one choice of cell,
 one choice of cut, repeated. Second, it is a record of its own history. A wall born early is
 long and ends on few walls, but many later walls end on it. A wall born late is short and
@@ -70,6 +89,26 @@ fixed window after $\Tcuts$ cuts, rescaled by $\sqrt{\Tcuts+1}$, is Cowan's $W_\
 \end{itemize}
 Area weighting is the same as choosing a point uniformly in the window and dividing the cell
 that contains it. That equivalence is the key to most exact results of Part~\ref{part:math}.
+
+One step of the SR rule is shown in Fig.~\ref{fig:anatomy}. A point is drawn uniformly in the
+window. It falls in some cell, which is the cell selected, with probability equal to its area
+(panel~1). A direction is drawn uniformly, and the line through the point in that direction is
+the candidate cut (panel~2). The line is followed in both directions from the point until it
+meets the boundary of the cell (panel~3). Each end lands on a wall that is already there, and the
+new wall stops there, forming a T junction with it. The cell is now two cells (panel~4). Nothing
+outside the selected cell changes, except that two existing walls each carry one more junction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch01_anatomy.pdf}
+\caption{Anatomy of one cut of the SR rule, on a division after nine cuts. (1) The cell that
+contains a uniform point is selected (shaded). (2) The line through the point at a uniform angle
+(dashed). (3) The line is cut back to the chord of the selected cell; its ends form two T
+junctions (open squares) with the walls on which they land. (4) The two daughters
+(\texttt{ch01\_anatomy}).}
+\label{fig:anatomy}
+\end{figure}
+
 
 \paragraph{Division rules.} Three ways to choose the chord appear in Cowan's
 paper~\citep{cowan2010}:
@@ -142,6 +181,28 @@ selection and cut laws that can be chosen freely. Other generative constructions
 cluster tessellations~\citep{matzutt2007} and tessellations derived from random geometric
 graphs~\citep{cowan2016}, show how wide the space of rules is.
 
+The four reference constructions and recursive division are compared in
+Fig.~\ref{fig:reference}, at about forty cells each. Their junctions tell them apart at a glance.
+Every vertex of the Poisson line tessellation is an X, where two lines cross. Every vertex of the
+Voronoi tessellation is a Y, where three cells meet at angles near $120^\circ$. The Gilbert,
+STIT-like and recursive tessellations have only T junctions, and they differ in how the walls are
+ordered: all at once in Gilbert's model, by perimeter and with uniformly random lines in STIT,
+and by area with chords through a uniform point in the SR rule. The STIT-like panel is the
+discrete sequence of divisions of the STIT process: cells selected by perimeter and cut by
+isotropic random lines.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch01_reference.pdf}
+\caption{Five random tessellations of the square with about forty cells. Dots mark the X
+junctions of the Poisson line tessellation and the Y junctions of the Poisson--Voronoi
+tessellation. The Gilbert panel is the all-parallel limit of the growth model of
+Chapter~\ref{ch:parallel} ($\Pi=10^9$). The STIT-like panel selects cells by perimeter and cuts
+them by isotropic uniformly random lines (\texttt{ch01\_reference}).}
+\label{fig:reference}
+\end{figure}
+
+
 \section{Tessellations that are not side to side}
 
 In a Poisson line or Voronoi tessellation, two neighbouring cells share a whole side, and each
@@ -212,6 +273,25 @@ crack networks by successive division are used to model such films~\citep{tarase
 Networks of geological fractures, in which each fracture is a node joined to the fractures it
 abuts, have broad degree distributions~\citep{andresen2013}. This is the network of walls that
 Part~\ref{part:network} studies.
+
+The hierarchy of crack patterns is closer to some division rules than to others.
+Figure~\ref{fig:crack} sets a balanced division, which always cuts the largest cell through its
+centroid across its long axis, beside an SR division with the same number of cuts. The balanced
+pattern looks like a dried layer: compact domains of similar size, crossed by a few long early
+walls that later walls meet at right angles. The SR pattern has elongated cells and a broad range
+of sizes. Chapter~\ref{ch:rules} places both in rule space, and Chapter~\ref{ch:recipe} returns
+to cracks as a natural recipe.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch01_crack.pdf}
+\caption{(A) A balanced division with largest-first selection, the member of rule space closest
+to hierarchical crack patterns. (B) An SR division. Both after $\Tcuts=300$ cuts, with wall width
+decreasing as $t^{-1/2}$. Schematic comparison: neither panel is fitted to a crack pattern
+(\texttt{ch01\_crack}).}
+\label{fig:crack}
+\end{figure}
+
 
 Crack patterns also show what the bare process leaves out. Cracks curve, junctions relax away
 from right angles over time, and in some films cracks are not straight from the start. Each of

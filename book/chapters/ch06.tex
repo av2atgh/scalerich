@@ -18,16 +18,29 @@ coordinates.
 The rules are those of Section~\ref{sec:splitrules}. At each step the cell of largest area is cut,
 with ties broken by birth order. The cut is perpendicular to the long side of the cell, vertical
 for a square, so all cells stay rectangles. It lies at a fraction $r_0$ of the cell length from
-one end. A side rule chooses the end. Figure~\ref{fig:classes-div} shows the periodic grid, three
-golden divisions with different side rules, and two random references.
+one end. A side rule chooses the end.
+
+Figure~\ref{fig:classes-div} shows eight members of this family after $\Tcuts=233$ cuts, drawn with
+older walls thicker. The periodic grid (A) is the familiar square lattice refined level by level.
+The golden split (B) has the same overall look, a grid, but with two widths of strips alternating in
+a pattern that never repeats. Panels~C and~D keep the golden ratio and change only the side from
+which it is measured. Under the anti-aligned rule (C), cuts in neighbouring cells avoid each other,
+the walls no longer line up, and the pattern looks like brickwork. Under the random side rule (D),
+cuts line up in some places and not in others. Panels~E and~F use two other Pisot ratios, the
+plastic split and the $(3,1)$ split, and panel~G an incommensurate ratio, $r_0=0.3$. To the eye, E,
+F and~G look alike. The difference between them lies in the arithmetic of the positions, which the
+diffraction test below detects. Panel~H draws a new uniform fraction for every cut. Its cells span a
+wide range of sizes, and the largest-first selection is the only remaining source of regularity.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.75\textwidth]{figs/classes_div.pdf}
-\caption{Divisions of the unit square after $\Tcuts=233$ cuts. (a)--(e) The largest cell is cut
-perpendicular to its long side. (a) Periodic grid, $r_0=1/2$. (b)--(d) Golden split
-$r_0=\tau^{-2}$ with the aligned, anti-aligned and random side rules. (e) Uniform split,
-$r\sim\Unif(0,1)$. (f) SR rule. From the classes study.}
+\includegraphics[width=\textwidth]{figs/ch06_divisions.pdf}
+\caption{Largest-first divisions of the unit square after $\Tcuts=233$ cuts, each cell cut
+perpendicular to its long side, walls drawn thicker when older. (A) Periodic grid, $r_0=1/2$.
+(B)--(D) Golden split $r_0=\tau^{-2}$ with the aligned, anti-aligned and random side rules. (E)
+Plastic split $r_0=\rho^{-3}$, aligned. (F) The $(3,1)$ split, aligned. (G) $r_0=0.3$, aligned. (H)
+Uniform split, $r\sim\Unif(0,1)$. Data: \texttt{book/scripts/figs\_ch05-08.py}, from
+\texttt{classes/qdiv.py}.}
 \label{fig:classes-div}
 \end{figure}
 
@@ -94,7 +107,24 @@ powers of $\theta$ times the sides of the window. A finite set of areas and a bo
 ratio therefore leave finitely many rectangles up to similarity.
 
 The periodic grid has two shapes, the square and the $1\times2$ rectangle. The five Pisot splits
-have between three and six shapes up to similarity. An incommensurate ratio has a number of shapes
+have between three and six shapes up to similarity. Figure~\ref{fig:shapes} draws them for three
+of the splits after $\Tcuts=2000$ cuts. Each rectangle is drawn with the same short side, so that
+only its aspect ratio shows, and the number above it is its share of the cells. The golden split has
+three shapes, with aspect ratios $1$, $\tau$ and $\tau^2$. Cutting a square at $\tau^{-2}$ gives
+a $\tau^2$ rectangle and a $\tau$ rectangle. Cutting the long side of a $\tau^2$ rectangle gives a
+square and a $\tau$ rectangle, and cutting a $\tau$ rectangle gives a $\tau$ rectangle and a square.
+The shapes close under division, which is what makes the set finite. The plastic and $(3,1)$ splits need four shapes to close.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch06_shapes.pdf}
+\caption{Cell shapes up to similarity after $\Tcuts=2000$ cuts of largest-first divisions with a
+commensurate ratio, drawn with equal short sides. Inside each rectangle: its aspect ratio; above it:
+its share of the cells. Data: \texttt{book/scripts/figs\_ch05-08.py}, from \texttt{classes/qdiv.py}.}
+\label{fig:shapes}
+\end{figure}
+
+ An incommensurate ratio has a number of shapes
 that grows with $\Tcuts$, roughly as $\ln\Tcuts$ for $r_0=0.3$. Multiscale substitution tilings
 behave differently. Their incommensurable members have finitely many shapes that appear at
 infinitely many scales~\citep{smilansky2020}.
@@ -128,6 +158,25 @@ peaks~\citep{strungaru2005}. The argument uses only the arithmetic of the coordi
 end each cut was measured from, so it holds for every side rule.
 \end{proof}
 
+Figure~\ref{fig:shadow} makes the boundedness visible. In one dimension, the junctions of the
+golden split are exact elements of $\mathbb{Z}[\tau]$ and can be generated with integer arithmetic.
+Panel~A plots each junction against its shadow, measured in units of the smallest interval. The
+shadows fill a strip of fixed width, from $-0.62$ to $1$, and the strip does not widen as points are
+added. This strip is the window of a cut-and-project description of the set. Panel~B tracks the
+widest shadow as the number of points grows. It is constant for the golden and plastic splits, and it
+grows as a power of $N$ for two splits whose $\theta$ is not a Pisot number.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch06_shadow.pdf}
+\caption{Shadows of junction coordinates. (A) Junctions $x$ of the one-dimensional golden split with
+$N=1500$ points against their shadows $x'$, the image under $\tau\mapsto-1/\tau$, in units of the
+smallest interval. (B) Largest $|x'|$ against $N$ for two Pisot splits and two splits with non-Pisot
+$\theta$, $(p,q)=(4,3)$ and $(5,3)$. Exact integer arithmetic in $\mathbb{Z}[\theta]$; data:
+\texttt{book/scripts/figs\_ch05-08.py}.}
+\label{fig:shadow}
+\end{figure}
+
 The argument fails in two ways. For non-Pisot $\theta$, some conjugate lies outside the unit
 circle, and the shadows grow without bound. When cells are selected by area rather than largest
 first, the size window disappears. The same structure underlies the Bragg peaks of Pisot
@@ -140,14 +189,30 @@ when the spectrum is diffuse. The search runs over $q/2\pi\in[0.25,2]\,N$ in one
 $[0.25,2]\,\Tcuts^{1/2}$ along an axis in two dimensions, around the inverse mean spacing
 (Fig.~\ref{fig:order-bragg}).
 
+Figure~\ref{fig:sq} shows what the test measures. For $N=4096$ points of the golden split, the
+structure factor is a set of sharp lines. The brightest carries a weight $S/N=0.59$, so more than half
+of the scattered intensity falls in a single peak. For the incommensurate ratio $r_0=0.3$ the same
+range of $q$ shows no line at all, and the largest value of $S/N$ is $0.007$. The weight of the
+brightest peak is therefore a single number that separates the two cases, and following it as $N$
+grows separates a true Bragg peak from a finite-size accident.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/order_bragg.pdf}
+\includegraphics[width=\textwidth]{figs/ch06_sq.pdf}
+\caption{Structure factor $S(q)/N$ of one-dimensional largest-first splittings with $N=4096$ points:
+(A) golden ratio, (B) $r_0=0.3$, on the same scale. Data: \texttt{book/scripts/figs\_ch05-08.py}.}
+\label{fig:sq}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch06_bragg.pdf}
 \caption{Weight of the brightest diffraction peak, $I_{\max}=\max_qS(q)/N$. A Bragg peak keeps
-$I_{\max}$ constant, and a diffuse spectrum follows lines $\propto N^{-1}$ ($\Tcuts^{-1}$).
-(a) One-dimensional split sequences with $N$ points. (b) Junction sets of the two-dimensional
-divisions after $\Tcuts$ cuts; filled symbols aligned, open symbols anti-aligned. From the classes
-study.}
+$I_{\max}$ constant, and a diffuse spectrum follows the line $\propto N^{-1}$ ($\Tcuts^{-1}$). (A)
+One-dimensional split sequences with $N$ points. (B) Junction sets of two-dimensional divisions after
+$\Tcuts$ cuts, along an axis; filled symbols aligned, open symbols anti-aligned. Data:
+\texttt{classes/results/oned.json} and \texttt{bragg2.json}, redrawn by
+\texttt{book/scripts/figs\_ch05-08.py}.}
 \label{fig:order-bragg}
 \end{figure}
 

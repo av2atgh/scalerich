@@ -31,6 +31,30 @@ The prefactor $c_\ell$ depends on the shape law of the selected cells, which is 
 closed form. The exponent $1/2$ follows from the area law alone and is the same for every rule
 with area-weighted selection.
 
+Figure~\ref{fig:births} shows what these laws mean for a single division. In panel~A the walls of an
+SR division after $300$ cuts are shaded by birth time, darker for older walls. The first wall, drawn
+in black, crosses the whole square. It is the longest wall, and many later walls end on it: the walls
+drawn in orange are its stems, all born after it and all shorter. Panel~B
+measures the length law. The mean length of the wall born at step $t$, multiplied by $t^{1/2}$,
+settles near $c_\ell\simeq1.16$ after a few hundred cuts. The scatter at small $t$ is the discreteness of
+the first walls, whose lengths depend on the shape of the square rather than on the statistics of
+typical cells. Panel~C collects all walls of a division after $\Tcuts=2\times10^4$ cuts. Their lengths,
+in units of the typical cell size $\Tcuts^{-1/2}$, have a density that falls as $\ell^{-3}$ above
+the typical size, as Proposition~\ref{prop:sizelaw} below predicts. The young walls make the bulk
+of the distribution, and the old walls make its tail.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch05_births.pdf}
+\caption{Wall lengths are fixed at birth. (A) An SR division after $\Tcuts=300$ cuts, walls shaded
+by birth time (darker is older). The first wall is drawn in black and the walls that end on it in
+orange. (B) Mean length of the wall born at step $t$, times $t^{1/2}$ (three divisions of
+$2\times10^4$ cuts and 150 of $10^3$ cuts). (C) Density of wall lengths after $\Tcuts=2\times10^4$
+cuts, in units of $\Tcuts^{-1/2}$; the line is $\propto\ell^{-3}$. Data:
+\texttt{book/scripts/figs\_ch05-08.py}, from \texttt{beyond/divisions.py}.}
+\label{fig:births}
+\end{figure}
+
 \paragraph{The length distribution.} Birth times are uniform among the walls present at the
 end. A size that decays as a power of the birth time therefore gives a power-law distribution.
 
@@ -103,12 +127,33 @@ $\avg{(h/t)^a}=1/(1+2a)$.
 
 The law has no free parameter. It holds in the scaling regime, $t\gg1$, where the discreteness of
 early walls is forgotten. SR divisions give $\avg{(h/t)^a}=0.667$, $0.498$ and $0.330$ for
-$a=1/4$, $1/2$ and $1$, against $2/3$, $1/2$ and $1/3$ (Fig.~\ref{fig:bst}c). The mean of
+$a=1/4$, $1/2$ and $1$, against $2/3$, $1/2$ and $1/3$ (Fig.~\ref{fig:hostage}). The mean of
 $\ln(t/h)$ approaches the asymptotic value $2$ slowly, from $1.28$ at $t=10$ to $1.96$ at
 $t=10^4$ (\texttt{rg/tree\_stats.py}). The law holds for every one of the six rules of
 Table~\ref{tab:six}, with moments within $0.06$ of the prediction~\citep{vazquez2026div}. It is
 the first property of Part~\ref{part:math} that involves the walls rather than the cells, and
 it is shared across rule space.
+
+Figure~\ref{fig:hostage} shows the law in two forms. In panel~A the variable $x=\ln(t/h)$ is
+measured for every end of every wall born after step $2000$. Its density is the exponential
+$\tfrac12e^{-x/2}$ over four decades, which is the statement $h/t\to U^2$ in logarithmic form. The
+small deficit at large $x$ comes from walls whose host is among the first few walls, where the
+discreteness of the early division matters. Panel~B plots the cumulative law directly. A fraction
+$y^{1/2}$ of hosts are younger than $yt$ in the plane, and $y^{1/3}$ in space. A new wall therefore
+rests, typically, on a wall a few times older than itself, and only rarely on one of the first walls.
+The points fall below $y^{1/2}$ at small $y$ for the same reason as in panel~A: a host born at
+$h\le yt$ with $yt$ of order one is one of the first walls, and the law describes the scaling regime.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch05_hostage.pdf}
+\caption{The host-age law. (A) Density of $x=\ln(t/h)$ for walls born after step $2000$ in SR
+divisions of $2\times10^4$ cuts, against $\frac12e^{-x/2}$ \citep{vazquez2026sr}. (B) Fraction of hosts
+born before $yt$: in the plane (circles; three SR divisions of $2\times10^4$ cuts, walls born after
+step $2000$) against $y^{1/2}$, and in space (squares; plate divisions, \texttt{d3/exp\_degree.py})
+against $y^{1/3}$. Data: \texttt{book/scripts/figs\_ch05-08.py}.}
+\label{fig:hostage}
+\end{figure}
 
 \paragraph{Three dimensions.} Plates are hit in proportion to their area, and the plate born at
 $h$ has area $\propto h^{-2/3}$, while the total area grows as $t^{1/3}$. The same argument gives
@@ -157,6 +202,12 @@ later walls, and its spans have the size of the current cells. The typical span 
 carries no memory of the birth time. What distinguishes rules is the tail of the span
 distribution, the few spans that remain long.
 
+Figure~\ref{fig:spans} follows one wall through this process. In panels~A to~C the first long wall
+of an SR division is drawn in alternating colours, one colour per span. After $30$ cuts it carries
+$9$ spans, after $120$ cuts $20$, and after $600$ cuts $51$. The wall keeps its length, but each later
+wall that ends on it, from either side, adds a junction and cuts one span in two. The spans of an old
+wall therefore shrink at the same pace as the cells around it.
+
 \paragraph{The long-span moment.} A high moment of the length-weighted distribution of spans
 measures that tail~\citep{vazquez2026div}:
 \begin{equation}
@@ -189,6 +240,27 @@ regular & 1.9 & 0.48 & 1.3\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+Panel~D of Fig.~\ref{fig:spans} compares the six rules through the share of total wall length that
+lies in spans longer than $\ell$. All six agree for spans shorter than the typical cell, which hold
+most of the length. They separate in the tail. The balanced and regular rules have almost no length
+in spans longer than twice the typical size. The SR and centroid rules have a tail that extends to
+six to eight times the typical size. The uniform and rect rules keep a sizeable share of their length
+in spans ten times longer than typical, and some in spans up to fifty times longer. The values of $\ell_*\sqrt\Tcuts$ in the legend are
+computed at $\Tcuts=2000$, and they rank the rules as Table~\ref{tab:spans} does at $\Tcuts=10^3$. The
+uniform and rect values are larger at the larger $\Tcuts$, because their tails grow with the number
+of cuts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch05_spans.pdf}
+\caption{Spans. (A--C) The first long wall of an SR division, drawn in alternating colours span by
+span, after $\Tcuts=30$, $120$ and $600$ cuts. (D) Share of the total wall length that lies in spans
+longer than $\ell$, in units of $\Tcuts^{-1/2}$, for the six rules of Table~\ref{tab:six}
+($\Tcuts=2000$, four divisions each); the legend gives the long-span moment of Eq.~\eqref{eq:lstar}.
+Data: \texttt{book/scripts/figs\_ch05-08.py}, from \texttt{beyond/divisions.py}.}
+\label{fig:spans}
+\end{figure}
 
 The long-span tail follows the cell shapes. Random angles make elongated cells, and an elongated
 cell is crossed by a long chord that later cuts on its sides rarely reach. Cuts across the long

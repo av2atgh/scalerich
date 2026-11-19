@@ -38,6 +38,22 @@ Fig.~\ref{fig:phys} shows the index against density and the band edge at fixed i
 described below through its network, its physics, and the link between them. The network statistics
 are those of Table~\ref{tab:spans}.
 
+Figure~\ref{fig:structures} shows one realization of each rule as a frame, with the line width proportional to
+the ligament thickness for $\alpha=1/2$. The differences that matter for the physics are visible by eye. SR and
+\emph{uniform} leave long, nearly uncut walls that run across large empty cells. The \emph{rect} cells are
+slivers, some of them crossing the square. The \emph{centroid} walls are as oblique as those of SR, but no wall
+is cut so close to a corner that it leaves a needle. The \emph{balanced} and \emph{regular} frames look like
+irregular brickwork: every cell is compact, and no span is much longer than the cell size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch15_structures.pdf}
+\caption{The six rules of Table~\ref{tab:six} as frames, $\Tcuts=300$ cuts, line width proportional to the
+ligament thickness $\lambda_t\propto t^{-1/2}$ (frame of the square drawn thickest). The symbol next to each
+name marks the rule in every figure of Part~\ref{part:physics}.}
+\label{fig:structures}
+\end{figure}
+
 \begin{table}[t]
 \centering\small
 \caption{Physical properties of the six rules~\citep{vazquez2026div}. $\Tcuts=10^3$, $\alpha=0$,
@@ -63,11 +79,13 @@ regular & 2.7 & 0.77 & 1.23 & 0.42 & 0.16\\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{figs/p3_phys.pdf}
-\caption{Physical properties of the six rules, periodic tilings, $\Tcuts=10^3$, $\alpha=0$; grey:
-reference lattices. (a) Direction-averaged index against density. (b) Bloch band edge $\omega_h$ at fixed
-index. (c) $\omega_h$ against the weakest-span prediction $\omega_{\mathrm{span}}$ of Eq.~\eqref{eq:span};
-dotted lines: clamped and pinned spans. From \citet{vazquez2026div}.}
+\includegraphics[width=\textwidth]{figs/ch15_phys.pdf}
+\caption{Physical properties of the six rules, periodic tilings, $\Tcuts=10^3$, $\alpha=0$. (A)
+Direction-averaged index against density; grey open symbols: square, triangular and honeycomb lattices.
+(B) Bloch band edge $\omega_h$ at fixed index, mean over realizations and directions. (C) $\omega_h$ against the
+weakest-span prediction $\omega_{\mathrm{span}}$ of Eq.~\eqref{eq:span}; dashed: clamped spans, dotted: pinned
+spans. Data of \citet{vazquez2026div}: \texttt{beyond/results/psweep\_T1000.json}, \texttt{bloch2*.json},
+\texttt{spanmode\_bloch2.json}.}
 \label{fig:phys}
 \end{figure}
 
@@ -143,7 +161,7 @@ uniform division is not the best one.
 \section{The long spans set the index}\label{sec:collapse}
 
 The six structures suggest a single cause for their differences: the tail of long spans in the frame graph
-(Fig.~\ref{fig:link}a). Bending compliance grows as $\ell^3$, so the longest spans dominate the softness of
+(Fig.~\ref{fig:link}A). Bending compliance grows as $\ell^3$, so the longest spans dominate the softness of
 the frame. Take as the length scale of Eq.~\eqref{eq:ceiling} the long-span moment $\ell_*$ of
 Eq.~\eqref{eq:lstar}, and fix the stretching term at the pinned value $s_{\mathrm{pin}}$ of each cell, so
 that only the bending term is fitted. For the rules whose long-span tail is bounded, SR, \emph{centroid},
@@ -153,19 +171,25 @@ single power law,
 n^{-2}-s_{\mathrm{pin}}=c\left(\frac{\lambda}{\ell_*}\right)^{q},\qquad c=1.18,\quad q=0.97,
 \label{eq:collapse}
 \end{equation}
-for every rule and density (Fig.~\ref{fig:link}b).
+for every rule and density (Fig.~\ref{fig:link}B).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.55\textwidth]{figs/p3_link.pdf}
-\caption{From the network to the physics. (a) Distribution of span lengths in units of the mean cell size,
-$\Tcuts=2\times10^4$. (b) Index of every cell against the slenderness of its long spans, $\lambda/\ell_*$,
-with the stretching term of each cell subtracted; line: Eq.~\eqref{eq:collapse}. Large symbols: the five
-frame rules; small grey dots: the cut-angle family. (c) The cut-angle family at $\bar\rho=0.2$: index and
-$\ell_*$ relative to $\kappa=0$, isotropy $\eta_n$, affine isotropy of the span fabric, and fabric $a_4$.
-From \citet{vazquez2026div}.}
+\includegraphics[width=\textwidth]{figs/ch15_link.pdf}
+\caption{From the network to the physics. (A) Complementary distribution of span lengths in units of the mean
+cell size, $\Tcuts=2\times10^4$. (B) Index of every cell against the slenderness of its long spans,
+$\lambda/\ell_*$, with the stretching term of each cell subtracted; line: Eq.~\eqref{eq:collapse}. Symbols:
+the frame rules; grey dots: the cut-angle family. (C) The cut-angle family at $\bar\rho=0.2$: index and
+$\ell_*$ relative to $\kappa=0$, isotropy $\eta_n$, and fabric $a_4$. Data of \citet{vazquez2026div}:
+\texttt{beyond/results/net\_fig.json}, \texttt{collapse\_pin.json}.}
 \label{fig:link}
 \end{figure}
+
+The collapse has a simple reading. Panel~A of Fig.~\ref{fig:link} shows where the rules differ: the SR,
+\emph{uniform} and \emph{rect} distributions have tails of spans several times longer than a cell, whereas the
+\emph{balanced} and \emph{regular} distributions stop near two cell sizes. Panel~B shows that once each cell is
+placed by the slenderness of its long spans, the rule no longer matters. A frame is as soft as its longest
+spans are slender.
 
 \paragraph{How good is the collapse?} The root-mean-square deviation in $\ln n$ is $0.059$, against $0.047$
 for separate three-parameter fits to each rule and a total spread of $0.26$. The mean offset of each rule is
@@ -210,7 +234,7 @@ long spans has the higher band, provided it reaches that index far from its ceil
 resonances, Eq.~\eqref{eq:tradeoff} describes the balanced and regular divisions within $1$--$9\%$, and the
 SR divisions within about $30\%$, where the weakest span varies from realization to realization.
 
-The Bloch edge follows the weakest-span prediction too (Fig.~\ref{fig:phys}c), with correlations of
+The Bloch edge follows the weakest-span prediction too (Fig.~\ref{fig:phys}C), with correlations of
 $0.94$--$0.97$, but with a prefactor $\omega_h/\omega_{\mathrm{span}}$ that differs between rules by a
 factor of $2.5$: $0.79$ for \emph{centroid}, $0.63$ for SR and $0.31$ for \emph{balanced}. The low value
 for \emph{balanced} is attributed to many spans of nearly the same length resonating together, but it is
@@ -220,17 +244,30 @@ at equal index below is measured, not derived.
 \section{The cut angle as a continuous variable}
 
 The cut-angle family of Eq.~\eqref{eq:kappa} keeps the centroid cut and the area tree fixed and changes only
-the angle, from perpendicular to the long axis ($\kappa=0$) to uniform ($\kappa=1$). As $\kappa$ grows:
+the angle, from perpendicular to the long axis ($\kappa=0$) to uniform ($\kappa=1$). Figure~\ref{fig:kappaphys}
+shows the family. At $\kappa=0$ the walls cross the cells along their short direction, and the frame is a
+brickwork aligned with the square. A small spread of angles breaks the alignment while the cells stay compact.
+Toward $\kappa=1$ oblique walls meet at sharp angles, and some walls run across several cells. As $\kappa$
+grows:
 \begin{itemize}
 \item triangles become more frequent, and the clustering rises from $0.05$ to $0.28$;
 \item junctions become oblique, and the elongation tail grows, with $e_{95}$ from $2.0$ to $6.0$;
-\item $\ell_*$ grows by a factor of $1.9$ (Fig.~\ref{fig:link}c);
+\item $\ell_*$ grows by a factor of $1.9$ (Fig.~\ref{fig:link}C);
 \item the index rises monotonically, from $2.94$ to $4.41$ at $\bar\rho=0.2$, so that one family covers
   $2.4\le n\le5.5$ over the densities scanned;
 \item the Bloch band edge at $\bar\rho=0.2$ falls from $1.00$ to $0.29$.
 \end{itemize}
 Each of these network quantities correlates with $n$ across the family, but only $\ell_*$ also collapses
-the other rules. The clustering, for example, vanishes for \emph{rect}, which has the highest index.
+the other rules.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch15_kappa.pdf}
+\caption{The cut-angle family of Eq.~\eqref{eq:kappa}: the cut passes through the centroid, at the angle
+perpendicular to the long axis plus a uniform tilt of spread $\kappa\pi$. $\Tcuts=300$, same seed in every
+panel; $\kappa=0$ is \emph{balanced} and $\kappa=1$ is \emph{centroid}.}
+\label{fig:kappaphys}
+\end{figure} The clustering, for example, vanishes for \emph{rect}, which has the highest index.
 
 \paragraph{The isotropy has a maximum.} The isotropy is not monotone: $\eta_n=0.76$ at $\kappa=0$, $0.89$ at
 $\kappa=0.4$ and $0.79$ at $\kappa=1$. Two network properties explain the maximum. The fabric of
@@ -243,8 +280,23 @@ between $\kappa=0.2$ and $0.6$, so the maximum is not an artifact of the tiling.
 
 \section{Which structure is best}\label{sec:best}
 
-The ranking at equal index is measured (Fig.~\ref{fig:phys}b), and the network properties that set $\ell_*$
-explain its main features.
+The ranking at equal index is measured (Fig.~\ref{fig:phys}B), and the network properties that set $\ell_*$
+explain its main features. Figure~\ref{fig:tradeoff} shows the price of index cell by cell. Every cell of every
+rule computed at $\alpha=0$ is one point. Of the $16$ cells per rule, an isotropy of $0.8$ or more is reached by $6$
+\emph{balanced} cells, $4$ SR cells and $1$ \emph{regular} cell, and by none of the others. The \emph{rect}
+cells, with the highest indices, are also the most anisotropic. The
+lowest resonance falls with the index for every rule, but the \emph{balanced}, \emph{centroid} and SR clouds are
+offset from each other: at the same index the compact cells resonate higher.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch15_tradeoff.pdf}
+\caption{The price of index, one point per cell ($\Tcuts=10^3$, $\alpha=0$, densities $0.1$--$0.4$, four
+realizations). (A) Isotropy $\eta_n$ against the direction-averaged index; dotted line: $\eta_n=0.8$. (B) Lowest
+local resonance $\omega_1$ against the index. Data of \citet{vazquez2026div},
+\texttt{beyond/results/psweep\_T1000.json}.}
+\label{fig:tradeoff}
+\end{figure}
 \begin{itemize}
 \item Below $n\simeq2.7$ only the balanced and regular divisions are available, with band edges up to about
   $2$. Balanced keeps the wider band, $1.11$ against $0.89$ at $n=2.5$.
@@ -275,6 +327,27 @@ balanced end of the family and intermediate cut angles. And the device works onl
 weakest cell, which at high index favours centroid cuts over SR. Above the band edge, local resonances open
 band gaps~\citep{liu2000}, a separate design problem in which the broad span spectrum of a scale-rich
 division may be an asset.
+
+\paragraph{A worked design.} Figure~\ref{fig:lens} carries the recipe through for a Luneburg lens of radius
+three tiles, built from one balanced division with $\Tcuts=200$ cuts that is mirror tiled. Only the ligament
+thickness changes from tile to tile. First, the index of the tile is computed at several densities; it falls
+from $4.3$ at $\bar\rho=0.02$ to $2.3$ at $\bar\rho=0.28$. A background index $n_b=2.9$ then requires densities
+between about $0.03$ at the centre of the lens and $0.12$ outside it, read off the calibration by
+interpolation. The map in panel~B is the result: the lens is a disc of lighter, more slender tiles in a denser
+background. The isotropy of this tile is $0.68$--$0.76$ over the calibration range, so the design inherits a
+residual anisotropy (\texttt{beyond/lens\_calib.py}, \texttt{beyond/lens.py}). How well such a lens focuses
+was not established in this work and is not claimed here.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch15_lens.pdf}
+\caption{A Luneburg lens from one balanced division. (A) Direction-averaged index of a mirror-tiled balanced
+tile ($\Tcuts=200$) against its density; shaded: the range $n_b\le n\le\sqrt2\,n_b$ needed for $n_b=2.9$.
+(B) Density of each tile in a $12\times12$ device: the Luneburg profile $n(r)=n_b\sqrt{2-(r/R)^2}$ inside the
+circle of radius $R=3$ tiles (dashed), $n_b$ outside. Data: \texttt{beyond/results/lens\_calib.json},
+\texttt{lens.json}.}
+\label{fig:lens}
+\end{figure}
 
 \section{Summary}
 

@@ -44,8 +44,27 @@ n>n^*\sim\Pi^{2/3},\qquad\ell<\ell^*=\left(\frac{v}{R}\right)^{1/3}.
 Parallel growth alters only the first $n^*$ walls, the top of the hierarchy. All scales below
 $\ell^*$ are those of sequential division.
 
+Figure~\ref{fig:parsnapshots} shows the three regimes at the same number of walls, $300$, with walls
+drawn thicker when they nucleated earlier. At $\Pi=10^{-2}$ (A) each wall is complete before the
+next one starts, and the pattern is a recursive division: a few long early walls cross the square,
+and later walls are short and fill the cells between them. At $\Pi=10^4$ (B) the first walls
+nucleate before the earliest ones have finished, and $n^*\approx0.04\,\Pi^{2/3}$ is about $20$.
+Only those first walls are affected. Below their scale the pattern is again a recursive division,
+and at this number of walls (B) is hard to tell from (A). At $\Pi=10^6$ (C) all walls start almost at once and stop on
+their neighbours. There is no hierarchy: early and late walls have similar lengths, and thick lines
+are scattered across the square. This is the Gilbert tessellation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch08_snapshots.pdf}
+\caption{Parallel growth with $300$ walls at (A) $\Pi=10^{-2}$, (B) $\Pi=10^4$ and (C) $\Pi=10^6$;
+line width decreases with nucleation rank. Data: \texttt{book/scripts/figs\_ch05-08.py}, from
+\texttt{bio/model/pargrow.py}.}
+\label{fig:parsnapshots}
+\end{figure}
+
 \paragraph{Checks.} Simulations with $2\times10^4$ walls and three realizations per value confirm
-Eq.~\eqref{eq:nstar} (Fig.~\ref{fig:parallel}). For $\Pi=10^{-3}$ to $10^3$, the contact exponent of
+Eq.~\eqref{eq:nstar} (Fig.~\ref{fig:parallel}A,B). For $\Pi=10^{-3}$ to $10^3$, the contact exponent of
 the network of walls is $\gamma=2.82$--$2.87$ (maximum likelihood for $k\ge10$), the mean clustering
 is $\avg C=0.376$, and the triangle-closure probability is $0.49$ per new wall, as in sequential
 division. At $\Pi=10^4$ the largest number of contacts is $65$, against $281$ at $\Pi=10^{-3}$. At
@@ -54,30 +73,27 @@ $k\ge10$ and $4.61$ for $k\ge6$, at most $16$ contacts per wall, and $\avg C=0.2
 
 The \emph{crossover rank}\index{crossover rank} is the birth rank at which walls reach half of their
 mean number of contacts in sequential division. It follows $n^*\simeq0.04\,\Pi^{2/3}$
-(Fig.~\ref{fig:parallel}b). The ratio $n^*/\Pi^{2/3}$ is $0.024$, $0.038$ and $0.055$ at $\Pi=10^3$,
+(Fig.~\ref{fig:parallel}C). The ratio $n^*/\Pi^{2/3}$ is $0.024$, $0.038$ and $0.055$ at $\Pi=10^3$,
 $10^4$ and $10^6$, so the prefactor drifts slowly, while the exponent $2/3$ holds over three decades
-(\texttt{bio/model/crossover.py}). Figure~\ref{fig:parallel-cohort} shows the cohort curves from
-which $n^*$ is read.
+(\texttt{bio/model/crossover.py}).
+
+Panel~D of Fig.~\ref{fig:parallel} shows how $n^*$ is read. Each curve is the mean number of contacts
+of walls of a given birth rank, divided by its value in sequential division. Early walls fall short,
+because they stop on each other before they reach the size they would have in a sequential process.
+Late walls recover the sequential value. The crossover rank is where the ratio first reaches one
+half. For $\Pi=10^3$ it is a few walls, for $\Pi=10^6$ several hundred. At intermediate ranks the
+ratio overshoots one before it settles; the overshoot is not analysed here.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/parallel_turnover.pdf}
-\caption{Parallel division and turnover. (A) Contact exponent $\gamma$ (fit for $k\ge10$, circles)
-and mean clustering $\avg C$ (squares) against $\Pi=RL^3/v$; $2\times10^4$ walls, three
-realizations. (B) Crossover rank $n^*$ against $\Pi$; the line is $0.04\,\Pi^{2/3}$. (C) Contact
-distribution in the steady state with turnover ($\Pi=0.01$, about 1500 walls), with removal at a
-uniform rate ($s=0$) and at a rate $\propto(2/k)^s$ ($s=1,2$), compared with recursive division
-without turnover at the same size. From the plant-tissue study.}
+\includegraphics[width=\textwidth]{figs/ch08_scan.pdf}
+\caption{Parallel division, $2\times10^4$ walls, three realizations per value. (A) Contact exponent
+$\gamma$ against $\Pi=RL^3/v$, fitted for $k\ge10$ and $k\ge6$; dotted: $\gamma=3$. (B) Mean
+clustering $\avg C$. (C) Crossover rank $n^*$; the line is $0.04\,\Pi^{2/3}$. (D) Mean number of
+contacts of walls of birth rank $i$ relative to sequential division ($\Pi\to0$); dotted: one half.
+Data: \texttt{bio/results/scan\_N20000.json} and \texttt{k\_N20000\_Pi*.npy}, redrawn by
+\texttt{book/scripts/figs\_ch05-08.py}.}
 \label{fig:parallel}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.6\textwidth]{figs/parallel_cohort.pdf}
-\caption{Mean number of contacts of walls of birth rank $i$ under parallel division, relative to
-sequential division ($\Pi\to0$); $2\times10^4$ walls, three realizations. The crossover rank $n^*$
-is where the ratio first reaches $1/2$ (dotted line). From the plant-tissue study.}
-\label{fig:parallel-cohort}
 \end{figure}
 
 Simultaneous divisions therefore leave the network of walls intact at all scales below $\ell^*$.
@@ -137,9 +153,25 @@ wall. In the model, each wall is removed at rate $\delta$, and $\delta$ is chose
 $1500$ walls in the steady state at $\Pi=0.01$. Removal times are drawn exactly, including while no
 wall is growing.
 
+Figure~\ref{fig:turnover}A shows the move. A tip that stopped on a wall is free again when that wall
+is removed, and it grows until it meets the next wall in its way. Turnover therefore does not leave
+dangling walls: every contact lost with the removed wall is replaced by a contact with a wall further
+along the tip's path.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch08_turnover.pdf}
+\caption{Turnover. (A) Schematic: a tip stops on a wall, the wall is removed, and the tip grows again
+to the next wall. (B) Contact distribution in the steady state with turnover ($\Pi=0.01$, about $1500$
+walls), with removal at a uniform rate and at a rate $\propto(2/k)^s$, $s=1,2$, against recursive
+division without turnover at the same size. Data: \texttt{bio/results/turnover\_nss1500\_stab*.json};
+reference from \texttt{bio/model/pargrow.py}; drawn by \texttt{book/scripts/figs\_ch05-08.py}.}
+\label{fig:turnover}
+\end{figure}
+
 \paragraph{Uniform removal truncates the tail.} With every wall removed at the same rate, the network
 reaches a steady state in which the tail of $p_k$ ends at about $20$--$30$ contacts
-(Fig.~\ref{fig:parallel}c). The largest number of contacts is $18$, $22$ and $27$ for steady states of
+(Fig.~\ref{fig:turnover}B). The largest number of contacts is $18$, $22$ and $27$ for steady states of
 $300$, $1500$ and $4000$ walls, so the cutoff depends only weakly on size. The reason is that a wall
 persists, on average, for as many nucleations as there are walls in the steady state. Old walls,
 which in recursive division collect most of the contacts, do not live long enough to do so. The

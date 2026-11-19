@@ -30,6 +30,21 @@ from a turn at a junction. Waves that do not make this distinction are blind to 
 anti-aligned golden splits are the controlled pair for every test of this chapter: both are Meyer sets with
 Bragg peaks and three cell shapes, and they differ only in their straight lines.
 
+Figure~\ref{fig:junction} shows the distinction at a single T junction. A scalar field takes one value at the
+junction and passes freely into all three wires; nothing in its junction condition knows which wire is the
+stem. The in-plane precession of a spin wave is tied to the direction of each wire. It continues from one half
+of the bar to the other, which are collinear, but the stem meets the bar at a right angle and receives nothing:
+for the in-plane motion the stem ends freely at the junction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch17_junction.pdf}
+\caption{What a wave feels at a T junction (schematic). (A) A scalar field, or the out-of-plane precession of
+a spin wave, takes one value at the junction and is shared by the three wires. (B) The in-plane precession
+passes straight along the bar; for it the stem ends freely (dotted).}
+\label{fig:junction}
+\end{figure}
+
 \section{Elastic waves at finite frequency}
 
 At wavelengths of the order of the cell size, Bragg scattering can open band gaps. Along a spanning line the
@@ -88,6 +103,20 @@ $D'_s(e^{i\chi}\psi)=e^{i\chi}D_s\psi$, and $\psi'=e^{i\chi}\psi$ solves the def
 $k^2$ and the same $|\psi|^2$.
 \end{proof}
 
+Figure~\ref{fig:gauge} illustrates the deformation. Every wire of the network on the left is straight, and one
+horizontal line crosses the whole sample. On the right the same wires are bent, so that no line is straight any
+more, while each wire keeps its length and each cell its area. For a scalar wave in a uniform field the two
+networks are the same problem, up to a phase.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch17_gauge.pdf}
+\caption{The gauge deformation of Proposition~\ref{prop:gauge} (schematic). (A) A network of straight wires
+with a spanning line (orange). (B) The same network with bent wires; lengths, connectivity and cell areas are
+kept, and the spanning line is no longer straight. A scalar wave on wires does not distinguish the two.}
+\label{fig:gauge}
+\end{figure}
+
 The spectrum, the field dependence of the transition temperature and the localization of every state are
 therefore functions of the wire lengths, the connectivity and the cell areas alone. The deformation can bend
 every straight line of the network, so the alignment class drops out. What survives are the lengths and areas,
@@ -145,15 +174,17 @@ lines and ordered spacings.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/p3_spinwave.pdf}
+\includegraphics[width=\textwidth]{figs/ch17_spinwave.pdf}
 \caption{Spin waves on magnetic wire networks drawn on the divisions, minimal model of Eq.~\eqref{eq:spinE}.
-(a) Participation fraction $p$ of the modes against the number of cuts $\Tcuts$: median over the $60$ modes
-nearest each of eight frequencies $4\le\omega\le8$, geometric mean over the frequencies. The dotted line has
-slope $-1$, a mode of fixed length. (b) $p$ at each frequency for $\Tcuts=16000$. From the classes study.}
+(A) Participation fraction $p$ of the modes against the number of cuts $\Tcuts$: median over the $60$ modes
+nearest each of eight frequencies $4\le\omega\le8$, geometric mean over the frequencies; bars: range over
+three seeds for the random rules; open symbols: anti-aligned. The dotted line has slope $-1$, a mode of fixed
+length. (B) $p$ at each frequency for $\Tcuts=16000$. Data of the classes study,
+\texttt{classes/results/spinwave\_avg*.json}.}
 \label{fig:spinwave}
 \end{figure}
 
-\paragraph{Results.} Figure~\ref{fig:spinwave}a separates the four corners of the classification of
+\paragraph{Results.} Figure~\ref{fig:spinwave}A separates the four corners of the classification of
 Fig.~\ref{fig:classes-ovals} (\texttt{classes/spinwave.py}, \texttt{classes/spinwave\_avg.py}).
 \begin{itemize}
 \item In the three non-aligned divisions, $p\propto\Tcuts^{-1}$: the modes have a fixed length and are
@@ -164,7 +195,7 @@ Fig.~\ref{fig:classes-ovals} (\texttt{classes/spinwave.py}, \texttt{classes/spin
   split with $r_0=0.3$ decays steadily, as expected once the sample exceeds $\xi$, whereas the aligned golden
   split stops decaying beyond $\Tcuts\approx4000$.
 \item In the aligned golden split, $p$ varies by an order of magnitude between nearby frequencies
-  (Fig.~\ref{fig:spinwave}b), as the critical states of a quasiperiodic chain do. In the random divisions it
+  (Fig.~\ref{fig:spinwave}B), as the critical states of a quasiperiodic chain do. In the random divisions it
   does not depend on frequency.
 \end{itemize}
 
@@ -209,10 +240,12 @@ the signature of a stretching-dominated response with a low ceiling. Their pinne
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.6\textwidth]{figs/p3_3d.pdf}
-\caption{Three dimensions, divisions of the cube, $\Tcuts=300$. Solid lines: plates; dotted lines: struts.
-(a) Direction-averaged index against density, $\alpha=0$. (b) Lowest local resonance $\omega_1$ against $\avg
-n$, $\alpha\in\{0,1/2,1\}$; the plates lie at $\avg n<2$ and the struts above. From \citet{vazquez2026div}.}
+\includegraphics[width=\textwidth]{figs/ch17_3d.pdf}
+\caption{Three dimensions, divisions of the cube, $\Tcuts=300$. (A) Direction-averaged index against density,
+$\alpha=0$; solid lines and filled symbols: plates; dotted lines and open symbols: struts. The plates stay
+below $\avg n=2$ for every rule. (B) Lowest local resonance $\omega_1$ of the plate cells against their index,
+$\alpha\in\{0,1/2,1\}$. Data of \citet{vazquez2026div}: \texttt{beyond/results/sweep3d\_T300.json},
+\texttt{skel3d\_T300.json}.}
 \label{fig:3d}
 \end{figure}
 

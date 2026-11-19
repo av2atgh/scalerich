@@ -39,10 +39,41 @@ many bars it is made of. Vertical bars carry no load under $\varepsilon_{xx}$. S
 vertical lines independently and costs nothing.
 \end{proof}
 
+Figure~\ref{fig:pinned} draws the argument. A short horizontal bar held between two vertical bars is carried
+along by them when the sample is stretched horizontally: the vertical bars tilt freely at pinned joints, and
+the short bar translates without changing length. A horizontal line that reaches both sides of the period has
+nowhere to go and must stretch with the sample. Only such lines count.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch16_pinned.pdf}
+\caption{Why the pinned stiffness counts spanning lines (schematic). (A) A frame with one horizontal spanning
+line (orange) and one short horizontal bar between two vertical bars (blue). (B) Under a horizontal strain with
+pinned joints, the short bar is carried rigidly by the vertical bars, while the spanning line and the frame
+stretch.}
+\label{fig:pinned}
+\end{figure}
+
 Nothing else enters, neither the number of bars nor their lengths. The count of spanning lines is the
 pinned stiffness. Equation~\eqref{eq:Cpin} agrees to machine precision with finite-element calculations of
 the beam model of Section~\ref{sec:beammodel}, with $E I=0$, for aligned, random-side and anti-aligned
 divisions (\texttt{classes/mech.py}).
+
+Figure~\ref{fig:stifflines} makes the count visible. In the aligned golden division with $\Tcuts=233$ cuts, $24$
+straight lines cross the square, and they form a grid; under a horizontal strain every horizontal one of them
+stretches. In the anti-aligned division with the same split ratio and the same cell shapes, only the first cut
+crosses the square. Every other horizontal wall stops on a vertical wall, and the next wall on the other side
+of that host is offset by the anti-aligned rule. The two frames contain the same number of walls and the same
+total length.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch16_lines.pdf}
+\caption{Spanning lines (orange) in two golden divisions with $r_0=\tau^{-2}$ and $\Tcuts=233$ cuts. (A) Aligned
+side rule: $m=24$ lines cross the square. (B) Anti-aligned side rule: only the first cut does. Grey: all other
+walls. Lines counted by merging collinear walls (\texttt{book/scripts/figs\_ch14-17.py}).}
+\label{fig:stifflines}
+\end{figure}
 
 \section{The ceiling by alignment class}
 
@@ -58,7 +89,7 @@ at any density, with $\mu$ the alignment exponent of Eq.~\eqref{eq:mu}. Rigid jo
 so they lower $n$ below this ceiling. Equation~\eqref{eq:nmax} ties the elasticity to the alignment class
 alone. The aligned class, $\mu=1/2$, has a ceiling that does not grow with $\Tcuts$. The non-aligned class,
 $\mu=0$, has a ceiling that grows as $\Tcuts^{1/4}$, for anti-aligned quasicrystals and random divisions
-alike (Fig.~\ref{fig:classes-mech}b). This is the exact form, for rectangles, of the general ceiling of
+alike (Fig.~\ref{fig:stiffness}A). This is the exact form, for rectangles, of the general ceiling of
 Eq.~\eqref{eq:nmaxT}.
 
 \section{The stretching share}
@@ -96,7 +127,20 @@ $\propto\bar\rho^3$, because the incomplete parts of the grid lines, which hold 
 ligament length, also carry axial load through the rigid joints. Proposition~\ref{prop:share} applies only
 to $m=1$.
 
-\paragraph{Tests.} Figure~\ref{fig:classes-mech}c tests Eq.~\eqref{eq:share} with the rigid-joint beam
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch16_stiffness.pdf}
+\caption{Stiffness by alignment class~\citep{vazquezclasses}. (A) Pinned ceiling $n_{\max,x}$ of
+Eq.~\eqref{eq:nmax} against $\Tcuts$ (lines; open symbols: anti-aligned), and the rigid-joint index at
+$\bar\rho=0.1$ (dotted, open squares). The aligned ceiling stays flat; the non-aligned ceilings grow as
+$\Tcuts^{1/4}$. (B) Stretching share as $s/(1-s)$ against $x=\bar\rho^2\Tcuts^{1/2}$, for
+$\bar\rho=0.05$, $0.1$ and $0.2$ and $\Tcuts=300$--$10^4$; line: Eq.~\eqref{eq:share}. The aligned golden
+division (filled circles) stays near the top, $s>0.9$. Data: \texttt{classes/results/ceiling.json},
+\texttt{mech3.json}.}
+\label{fig:stiffness}
+\end{figure}
+
+\paragraph{Tests.} Figure~\ref{fig:stiffness}B tests Eq.~\eqref{eq:share} with the rigid-joint beam
 model. Aligned divisions keep $s>0.9$ at every size: their index sits at its ceiling, and they are
 stretching dominated. For the three anti-aligned Pisot splits and for the uniform split, $s/(1-s)$
 follows $x^{-1}$ with $x=\bar\rho^2\Tcuts^{1/2}$ approximately.

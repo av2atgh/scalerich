@@ -22,17 +22,21 @@ The LeafVeinCNN dataset~\citep{xu2021} contains vein graphs with widths for clea
 about $1$~cm$^2$. We used the 44 samples of one plot~\citep{blonder2020}, from 25 species, with 283\,380
 vein segments. Of the vein nodes, $34\%$ are free ends, veinlets that end inside an areole. Recursive
 division has no free ends, so the analysis uses the loop network, the part of the graph that bounds
-areoles. Three properties of recursive division were tested (Fig.~\ref{fig:venation}).
+areoles. Three properties of recursive division were tested.
+
+Figure~\ref{fig:veins} shows one sample, with line width proportional to vein width. Seen whole, the
+network looks like a recursive division drawn in ink of decreasing weight: a few thick veins cross the
+sample, thinner veins run between them, and the thinnest veins close the smallest loops. The zoom shows
+the property that the tests make quantitative. A thin vein ends on a thicker one, and where three veins
+meet, one of them is usually much thinner than the two that continue each other.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/p4_venation.pdf}
-\caption{Leaf venation (44 LeafVeinCNN samples). (A) Largest angle between arms at interior three-way
-junctions; $180^\circ$ is a T and $120^\circ$ a symmetric Y. (B) Area fraction of the smaller part at the
-mergers of the hierarchical loop decomposition: leaves, recursive division with birth-ordered widths,
-recursive division with noisy widths, and a Voronoi tiling with random widths. The shaded band marks
-where centroid and balanced rules place almost all splits.}
-\label{fig:venation}
+\includegraphics[width=\textwidth]{figs/ch19_veins.pdf}
+\caption{A LeafVeinCNN vein graph~\citep{xu2021}, with line width proportional to the measured vein width.
+(A) The whole sample, about $1$~cm$^2$. (B) The boxed region: thin veins end on thicker ones at
+junctions close to T's (\texttt{scripts/figs\_ch18-20.py}).}
+\label{fig:veins}
 \end{figure}
 
 \section{Thickness hierarchy of leaf veins}
@@ -46,6 +50,25 @@ At $67\,926$ three-way nodes of the loop network, the arm opposite the largest a
 the three in $71\%$ of cases. At geometrically T-shaped junctions it is the thinnest in $78\%$. Widths
 unrelated to geometry would give $1/3$ (\texttt{images/venation\_angles.py}). Geometry and width
 therefore agree on which vein is the stem, and the stem is the thinner vein.
+
+The agreement grows with the T-ness of the junction (Fig.~\ref{fig:venation}b). When the largest angle
+is close to $120^\circ$ the junction is a symmetric Y, no arm is singled out by geometry, and the arm
+opposite the largest angle is the thinnest in about half the cases. As the largest angle opens toward
+$180^\circ$, that arm is more and more often the thinnest, reaching $89\%$ above $165^\circ$
+(\texttt{scripts/figs\_ch18-20.py}). The straighter the junction, the clearer the hierarchy. This is consistent with junction angles set
+by vein radii~\citep{bohn2002}: a junction of three veins of similar width is a Y, and a thin vein meeting
+a thick one makes a T.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch19_thickness.pdf}
+\caption{The thickness hierarchy of veins at $67\,926$ interior three-way junctions of the 44 samples.
+(A) Largest angle between arms; $180^\circ$ is a T and $120^\circ$ a symmetric Y. (B) Fraction of
+junctions in which the stem, the arm opposite the largest angle, is the thinnest arm, by largest angle,
+with binomial errors; the dashed line is the value $1/3$ for widths unrelated to geometry
+(\texttt{scripts/figs\_ch18-20.py}).}
+\label{fig:venation}
+\end{figure}
 
 The angles themselves lie between T and Y. The largest angle at interior three-way nodes has median
 $147^\circ$, and $32\%$ of these angles exceed $155^\circ$ (Fig.~\ref{fig:venation}a). This is consistent
@@ -61,9 +84,14 @@ reverses the sequence of divisions. The area fraction of the smaller part at eac
 smaller split fraction $f$ of Chapter~\ref{ch:rules}. For the SR rule it is uniform on $[0,1/2]$
 (Theorem~\ref{thm:uniform}), with mean $0.25$ and quartiles $0.125$, $0.25$ and $0.375$.
 
+Figure~\ref{fig:loops}a shows the idea on a small division. The walls are numbered in the order in which
+the decomposition removes them, thinnest first. Removing wall 1 merges the two cells it separated, which
+undoes the last division. Removing wall 2 undoes the one before, and so on, until the square is whole
+again. Each merger records the split fraction of one division.
+
 Over $20\,112$ mergers in the leaves, the smaller-part fraction has mean $0.28$ and quartiles $0.16$, $0.30$
 and $0.41$. Its histogram rises toward $1/2$ and shows no excess of very small splits
-(Fig.~\ref{fig:venation}b). Two null models were rasterized and processed like the leaves. In recursive
+(Fig.~\ref{fig:loops}b). Two null models were rasterized and processed like the leaves. In recursive
 division with birth-ordered widths perturbed by lognormal noise of unit standard deviation, the lower
 quartile falls to $0.076$. In a Voronoi tiling with random widths it falls to $0.047$. Both nulls have an
 excess of small splits, which the leaves lack. Centroid and balanced rules place almost all splits
@@ -72,6 +100,18 @@ the uniform split and these rules (\texttt{images/hld\_null.py}).
 
 The loop hierarchy of the leaves is therefore that of an ordered recursive division, with widths that
 follow the order of divisions and a mild bias toward even splits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch19_loops.pdf}
+\caption{Loop nesting. (A) The hierarchical loop decomposition on an SR division of the square after nine
+cuts, with widths ordered by birth: walls are numbered in the order in which the decomposition removes
+them, thinnest first, which reverses the divisions. (B) Area fraction of the smaller part at each merger:
+44 leaves, recursive division with birth-ordered widths, the same with lognormal noise on the widths, and
+a Voronoi tiling with random widths. The dotted line is the uniform density $2$ on $[0,1/2]$
+(\texttt{images/hld\_null.py}, \texttt{scripts/figs\_ch18-20.py}).}
+\label{fig:loops}
+\end{figure}
 
 \section{A contact law that is not identifiable}
 
@@ -126,12 +166,20 @@ skeleton is fragmented into $62\,791$ line pieces, of which only $7\%$ have two 
 partial correlation between degree and bundle width at fixed length is $0.05$, so thicker bundles do not
 collect more contacts.
 
+Figure~\ref{fig:actin} sets the census against the validation. The actin T share lies far below the band
+of partitions and even below that of crossing rods, because many three-arm junctions of the mesh are
+Y-like branch points. The crossing count lies just above the band of partitions, far below the rods.
+Neither measure alone places actin in a class, but together they rule out a partition by T junctions.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/p4_actin.png}
-\caption{F-actin in a COS-7 cell (BioSR cell 011, Lifeact, TIRF-SIM, field $31~\mu$m). Left: image.
-Right: skeleton (red) with T (cyan), Y (magenta) and four-way crossing (yellow) junctions. Long bundles
-cross at shallow angles over a dense meshwork.}
+\includegraphics[width=\textwidth]{figs/ch19_actin.pdf}
+\caption{Actin in spread cells. (A) F-actin in a COS-7 cell (BioSR cell 011, Lifeact, TIRF-SIM, field
+$31~\mu$m). Left: image. Right: skeleton (red) with T (cyan), Y (magenta) and four-way crossing (yellow)
+junctions. (B) Share of T junctions among three-arm junctions and (C) four-way crossings per junction,
+for the 51 cells and for rendered model networks processed by the same pipeline: partitions (recursive
+division and Gilbert, 300 and 800 walls) and freely crossing rods; bars span the model range
+(\texttt{images/run\_biosr.py}, \texttt{images/validate.py}).}
 \label{fig:actin}
 \end{figure}
 

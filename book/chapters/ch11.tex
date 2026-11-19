@@ -19,6 +19,24 @@ when the two sides meet at a corner of the cell: the corner is a T junction, and
 A new wall therefore closes a triangle whenever it \emph{cuts a corner} of its cell, joining two adjacent
 sides~\citep{vazquez2026sr}.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch11_closures.pdf}
+\caption{What a new wall closes, schematic. Each cell is a cycle of walls in the contact network
+(dashed); the new wall (orange) links to the two walls it hits. (A) A corner cut joins two adjacent
+sides, which are already linked at the corner: the new node closes a triangle. (B) A cut across joins
+two opposite sides, at distance two around the cycle: it closes a square. (C) A cut across a cell whose
+two side walls meet outside the cell, above it: the two targets are already linked through that
+junction, and the cut closes a triangle on a link that is not a corner of the face.}
+\label{fig:closures}
+\end{figure}
+
+Figure~\ref{fig:closures} shows the three cases that occur. The face is a cycle of walls, and the new node
+joins two of its nodes. If the two nodes are neighbours on the cycle, the new node and the two hosts form a
+triangle (panel~A). If they are two steps apart, the new node completes a square with the node between
+them (panel~B). A third case is rarer: two nodes that are not neighbours on the cycle can still be linked,
+because their walls meet somewhere else (panel~C).
+
 For the SR rule the probability of a corner cut has the integral-geometry form of
 Eq.~\eqref{eq:pcorner}. Its area-weighted average over the cells is $0.447$--$0.449$, equal to the
 frequency of corner cuts measured during growth (\texttt{lng/exp\_cornercut.py}). The fraction of new
@@ -57,15 +75,32 @@ and four, $0.53$ for five to nine, and $0.56$--$0.58$ for degrees ten and above 
 $\Tcuts=10^5$). Hits on hubs are more likely to land next to a neighbour, because hubs are long walls that
 carry many short stems, and a chord near a long wall often ends on one of those stems. With $p_0=0.494$
 and a single fitted $p=0.53$, Eq.~\eqref{eq:ck} is within $2\%$ of the data for $k\ge15$
-(Fig.~\ref{fig:degree}c). The product $kC(k)$ tends to $1.06$--$1.1$. A theory of $p$ would need the joint
+(Fig.~\ref{fig:ck}A). The product $kC(k)$ tends to $1.06$--$1.1$. A theory of $p$ would need the joint
 law of the shapes of the cells next to long walls, which is not known.
 
 \paragraph{Mean clustering and degree correlations.} The mean clustering is $\avg C=0.38$. At $k=2$ the
 measured $C=0.536$ exceeds $p_0$, because walls born by a corner cut are short and rarely hit again, so
 they keep their birth triangle. The degree assortativity is $r\simeq-0.02$. The mean degree of the
 neighbours of a node, $k_{nn}(k)$, falls from $19.5$ at $k=2$ to a plateau of $11.1$--$11.5$ for hubs
-(Fig.~\ref{fig:degree}d). For a linear kernel with $b=1/2$ and birth degree two, the plateau is
+(Fig.~\ref{fig:ck}C). For a linear kernel with $b=1/2$ and birth degree two, the plateau is
 expected at $\ln\Tcuts$, which is $11.5$ at $\Tcuts=10^5$~\citep{vazquez2026sr}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch11_ck.pdf}
+\caption{Clustering and degree correlations of the SR contact network ($\Tcuts=10^5$, three
+realizations), binned by degree. (A) Clustering spectrum with Eq.~\eqref{eq:ck} ($p_0=0.494$,
+$p=0.531$) and its asymptote $2p/k$. (B) The product $kC(k)$, which approaches $2p$. (C) Mean neighbour
+degree, with the plateau $\ln\Tcuts$. Data: \texttt{figs/cache\_main.npz},
+\texttt{lng/results/ck\_T100000.txt}.}
+\label{fig:ck}
+\end{figure}
+
+Panel~B of Fig.~\ref{fig:ck} is the clearest way to read the spectrum. Multiplying $C(k)$ by $k$ removes
+the hierarchical decay and leaves the number of triangles that each hit brings, which is close to
+constant over two decades of degree. Its slow rise with $k$ is the rise of $p$ described above. Panel~C
+shows that the network is weakly disassortative: young walls with few links rest on old hubs, so the
+neighbours of a low-degree wall have high degree, while hubs touch walls of every age.
 
 \section{Local rules with the same exponent}
 
@@ -133,6 +168,25 @@ Three choices move clustering.
 \end{itemize}
 Across these rules the exponent stays between $2.87$ and $3.06$ (Chapter~\ref{ch:paths} discusses the
 estimator). The angle set and the selection weight tune clustering from $0$ to $0.45$ at fixed~$\gamma$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ch11_rulespace.pdf}
+\caption{Clustering across rule space ($\Tcuts=2\times10^4$, four realizations). (A) Mean clustering of
+the six rules of Table~\ref{tab:six}. (B) The cut-angle family of Eq.~\eqref{eq:kappa}: cuts through the
+centroid at an angle spread $\kappa$ about the perpendicular to the long axis, from \emph{balanced}
+($\kappa=0$) to \emph{centroid} ($\kappa=1$). (C) Clustering spectra; \emph{rect} has $C=0$ and is not
+shown. Data: \texttt{beyond/results/net\_asym\_T20000.json} (\texttt{beyond/network/netstats.py}).}
+\label{fig:rulespace}
+\end{figure}
+
+Figure~\ref{fig:rulespace} turns the table into a picture. The rules fall into two groups (panel~A). Random
+angles, wherever the cut passes, give clustering between $0.28$ and $0.45$. Cuts across the long axis, or
+along the axes, give almost none. Panel~B shows that the passage between the groups is continuous. As the
+spread of the cut angle grows from zero, the cut starts to reach the corners, and the mean clustering rises
+smoothly from $0.05$ to $0.28$. Clustering is therefore a dial, set by the angle law, not a switch. Panel~C
+shows that every rule keeps the hierarchical form $C(k)\sim1/k$; the rules differ in the amplitude, which
+is the corner-cut probability per hit.
 
 \paragraph{Thickness and jamming.} Clustering does not respond to the decorations of
 Section~\ref{sec:thickness}. In the tunable-density phase of the SR rule, $C=0.376$--$0.378$, and in the
