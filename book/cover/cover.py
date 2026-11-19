@@ -43,7 +43,7 @@ WALL = '#efe9dc'    # warm paper white
 ACCENT = '#eb6834'  # orange (palette slot 2)
 TEXT = '#f7f3ea'
 
-TITLE = 'Recursive Cell Division'
+TITLE = 'The Splitting Automata'
 SUBTITLE = 'A Recipe for Natural and Human Design'
 AUTHOR = 'Alexei Vazquez'
 
@@ -150,9 +150,9 @@ def draw(pages, paper='white', seed=11, T=700, guides=False, plain=False):
                            alpha=0.86, zorder=3, lw=0))
     ax.plot([fx0 + 0.55, fx1 - 0.55], [band_y0 + 0.95] * 2, color=ACCENT, lw=1.4, zorder=4)
     cx = (fx0 + fx1) / 2
-    ax.text(cx, band_y0 + 2.15, 'Recursive', ha='center', va='center', color=TEXT, fontsize=44,
+    ax.text(cx, band_y0 + 2.15, 'The Splitting', ha='center', va='center', color=TEXT, fontsize=44,
             zorder=5, **serif)
-    ax.text(cx, band_y0 + 1.45, 'Cell Division', ha='center', va='center', color=TEXT,
+    ax.text(cx, band_y0 + 1.45, 'Automata', ha='center', va='center', color=TEXT,
             fontsize=44, zorder=5, **serif)
     ax.text(cx, band_y0 + 0.55, SUBTITLE, ha='center', va='center', color=TEXT, fontsize=15,
             style='italic', zorder=5, **serif)

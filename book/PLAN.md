@@ -20,14 +20,9 @@ division), worked examples and figures. It brings in no new research programme: 
 are only in the workstream notes (`lng/`, `rg/`, `d3/`) enter only where they back a statement
 of P1, P2, C or B.
 
-## Working title
+## Title
 
-Not settled. The direction is the author's: *"Recursive … division: a recipe for natural and
-human design"*. Candidates:
-- **Recursive Cell Division: A Recipe for Natural and Human Design**
-- *Recursive Space Division: A Recipe for Natural and Human Design* (avoids the biological
-  reading of "cell")
-- *Cut Until It Stops: Recursive Cell Division as a Recipe for Natural and Human Design*
+**The Splitting Automata: A Recipe for Natural and Human Design** (fixed 2026-11-19 by the author).
 
 ## Thesis
 
