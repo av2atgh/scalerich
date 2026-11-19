@@ -23,11 +23,11 @@ of P1, P2, C or B.
 ## Working title
 
 Not settled. The direction is the author's: *"Recursive … division: a recipe for natural and
-engineered design"*. Candidates:
-- **Recursive Cell Division: A Recipe for Natural and Engineered Design**
-- *Recursive Space Division: A Recipe for Natural and Engineered Design* (avoids the biological
+human design"*. Candidates:
+- **Recursive Cell Division: A Recipe for Natural and Human Design**
+- *Recursive Space Division: A Recipe for Natural and Human Design* (avoids the biological
   reading of "cell")
-- *Cut Until It Stops: Recursive Cell Division as a Recipe for Natural and Engineered Design*
+- *Cut Until It Stops: Recursive Cell Division as a Recipe for Natural and Human Design*
 
 ## Thesis
 
@@ -252,7 +252,7 @@ it induces, Part III is the physics of structures built on it, and Part IV is bi
 
 **Ch. 20. A recipe for design.**
 - The rule as a recipe: which choices set which properties, collected across Parts I–IV.
-- Natural designs (cracks, tissues) read as recipes; engineered designs written as recipes.
+- Natural designs (cracks, tissues) read as recipes; human designs (metamaterials, lenses) written as recipes.
 - Open problems from the four texts.
 - Sources: [conclusions of P1, P2, C, B]
 
