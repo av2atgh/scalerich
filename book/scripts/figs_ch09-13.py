@@ -864,7 +864,8 @@ def ch13_notseen():
     ax.axvline(4 / 9, color=MUTED, lw=0.6, ls=':')
     ax.set_yscale('log'); ax.set_xlim(0, 0.5); ax.set_ylim(0.3, 300)
     ax.set_xlabel('smaller-daughter fraction $f$'); ax.set_ylabel('density $p(f)$')
-    ax.legend(fontsize=5.5, loc='upper left', ncol=2, handlelength=1.2, columnspacing=0.6)
+    fig.legend(*ax.get_legend_handles_labels(), loc='outside upper center', ncol=6, fontsize=6.5,
+               handlelength=1.6, columnspacing=1.0, frameon=False)
     panel(ax, 'A')
     ax = axs[1]
     for r in RULES6:

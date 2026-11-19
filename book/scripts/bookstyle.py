@@ -120,7 +120,7 @@ def tighten_drawings(fig, margin=0.03):
     """For drawing panels (axis off, 2D), fit the view to what is drawn so it fills the box."""
     import numpy as np
     for ax in fig.axes:
-        if ax.name == '3d' or ax.axison:
+        if ax.name == '3d' or ax.axison or ax.get_aspect() in ('auto', None):
             continue
         dl = ax.dataLim
         if not np.all(np.isfinite([dl.x0, dl.x1, dl.y0, dl.y1])) or dl.width <= 0 or dl.height <= 0:
@@ -132,10 +132,20 @@ def tighten_drawings(fig, margin=0.03):
         ax.set_ylim(max(min(y0, y1), dl.y0 - m), min(max(y0, y1), dl.y1 + m))
 
 
-def fill_width(fig, target=0.98, hmax=6.5):
+def enlarge_plots(fig, factor=1.25, hmax=6.5):
+    """Data figures (no equal-aspect drawing panels) get taller panels, so plots print large."""
+    if any(a.name == '3d' or a.get_aspect() not in ('auto', None) for a in fig.axes):
+        return
+    w, h = fig.get_size_inches()
+    fig.set_size_inches(W, min(hmax, h * factor))
+
+
+def fill_width(fig, target=0.98, hmax=6.5, grow_max=1.5):
     """Grow the height until every equal-aspect panel fills the width of its own slot.
     Stops when the panels fill (ratio >= target), when growth no longer helps, or at hmax."""
     prev = None
+    h_start = fig.get_size_inches()[1]
+    hmax = min(hmax, grow_max * h_start)
     for _ in range(10):
         ra = _aspect_fill(fig)
         if ra >= target or (prev is not None and ra <= prev + 0.003):
@@ -208,15 +218,24 @@ def declutter_legends(fig):
                 best = (o, loc)
             if o == 0:
                 break
-        if best[0] > 0:       # no clear corner: move the legend below the axes
+        if best[0] > 0:       # no clear corner: move the legend below the axes, never wider than it
             handles, labels = ax.get_legend_handles_labels()
             n = len(labels)
             leg.remove()
             xb = ax.xaxis.get_tightbbox(r)
-            yb = ax.transAxes.inverted().transform((0, xb.y0))[1] - 0.03 if xb is not None else -0.25
-            ax.legend(handles, labels, loc='upper center', bbox_to_anchor=(0.5, yb),
-                      ncol=min(3, n), frameon=False, fontsize=7, borderaxespad=0.0,
-                      columnspacing=1.2, handlelength=1.8)
+            ab = ax.get_window_extent(r)
+            drop_pt = ((ab.y0 - xb.y0) if xb is not None else 20.0) * 72.0 / fig.dpi + 3.0
+            aw = ab.width
+            for ncol in range(min(3, n), 0, -1):
+                # anchored to the bottom of the axes, pushed down by the tick labels and the
+                # x label in absolute units, so a later change of the axes size cannot overlap
+                lg = ax.legend(handles, labels, loc='upper center', bbox_to_anchor=(0.5, 0.0),
+                               ncol=ncol, frameon=False, fontsize=6.5,
+                               borderaxespad=drop_pt / 6.5, columnspacing=1.0, handlelength=1.6)
+                fig.canvas.draw()
+                if lg.get_window_extent(r).width <= aw * 1.02 or ncol == 1:
+                    break
+                lg.remove()
             best = (0, 'below')
         elif best[1] is not None:
             leg.set_loc(best[1])
@@ -272,6 +291,7 @@ def save(fig, name, fill=True):
     """Save at exactly the text width; by default grow the height so panels fill the width."""
     if fill:
         tighten_drawings(fig)
+        enlarge_plots(fig)
         fill_width(fig)
     declutter_legends(fig)          # may move a legend below its axes ...
     if fill:

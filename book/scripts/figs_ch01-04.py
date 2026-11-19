@@ -536,7 +536,7 @@ def ch03_linkage():
     b.set_xlim(0, 1); b.set_ylim(-0.6, 1.6); b.set_yticks([]); b.spines['left'].set_visible(False)
     b.set_xlabel('position on $[0,1]$'); panel(b, 'B', x=-0.02)
     # BST of the keys in insertion order; x = in-order rank, y = -depth
-    schematic(c)
+    schematic(c); c.set_aspect('auto')
     par = {}; dep = {}; ks = dict((t, u) for u, t in keys)
     for u, t in keys:
         if t == 1:

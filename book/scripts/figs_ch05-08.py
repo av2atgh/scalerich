@@ -270,7 +270,7 @@ def ch06_bragg():
     d = [o for o in od if o['case'] == 'r=0.3']
     a.loglog([o['N'] for o in d], [o['Imax'] for o in d], marker='v', color=C[5], ms=3, ls='--', lw=0.9, label=r'$r_0=0.3$')
     Nn = np.array([1e3, 3e6]); a.loglog(Nn, 2.0 / Nn, color=INK, lw=0.6)
-    a.text(2.5e5, 3e-5, r'$\propto N^{-1}$', fontsize=8)
+    a.text(1.6e3, 4e-6, r'$\propto N^{-1}$', fontsize=8)
     a.set_xlabel('$N$ points'); a.set_ylabel(r'$I_{\max}$, one dimension'); panel(a, 'A')
     a.legend(loc='upper center', bbox_to_anchor=(0.45, -0.22), fontsize=6.5, ncol=2)
     b2 = json.load(open(os.path.join(CR, 'bragg2.json')))
@@ -283,7 +283,7 @@ def ch06_bragg():
         if d:
             b.loglog([o['T'] for o in d], [o['Imax'] for o in d], marker=mk, color=col, ls=ls, lw=0.9, ms=3.2,
                      mfc=col if filled else 'white', label=lab)
-    Tt = np.array([3e3, 1.5e6]); b.loglog(Tt, 6.0 / Tt, color=INK, lw=0.6); b.text(1.2e5, 1.2e-5, r'$\propto T^{-1}$', fontsize=8)
+    Tt = np.array([3e3, 1.5e6]); b.loglog(Tt, 6.0 / Tt, color=INK, lw=0.6); b.text(4.5e3, 1.5e-5, r'$\propto T^{-1}$', fontsize=8)
     b.set_xlabel('$T$ cuts'); b.set_ylabel(r'$I_{\max}$, along an axis'); panel(b, 'B')
     b.legend(loc='upper center', bbox_to_anchor=(0.45, -0.22), fontsize=6.5, ncol=2)
     return save(fig, 'ch06_bragg')
@@ -367,7 +367,7 @@ def shadows(p, q, N):
 def ch06_shadow():
     """A: junctions of the 1D golden split and their shadows (conjugate images) in units of the
     smallest interval. B: spread of the shadows against N: bounded for Pisot splits, growing otherwise."""
-    fig, (a, b) = figure(1, 2, 2.0)
+    fig, (a, b) = figure(1, 2, 2.6)
     th, zabs, X, Y = shadows(2, 1, 1500)
     a.plot(X, Y.real, '.', color=C[0], ms=1.6)
     a.set_xlabel(r'junction coordinate $x$'); a.set_ylabel(r"shadow $x^\prime$ (smallest-interval units)")
@@ -382,7 +382,7 @@ def ch06_shadow():
         b.loglog(Ns, spr, marker=MARK[i], color=C[i], ls=LS[i], lw=0.9, ms=3.2, label=lab)
         print('ch06_shadow', lab, 'max|shadow| vs N:', np.round(spr, 2))
     b.set_xlabel('$N$ points'); b.set_ylabel(r"largest $|x'|$"); b.set_ylim(0.5, 400)
-    b.legend(loc='upper left', ncol=2, fontsize=6.5); panel(b, 'B')
+    b.legend(loc='center right', bbox_to_anchor=(1.0, 0.42), ncol=1, fontsize=6); panel(b, 'B')
     return save(fig, 'ch06_shadow')
 
 

@@ -13,7 +13,8 @@ The artwork is one SR division (Cowan's rule: cell by area, uniform point, unifo
 grown on the whole wrap, so the walls run continuously over back, spine and front. Wall
 width falls with birth time (lambda_t = lambda_0 t^-1/2), as in a scale-rich metamaterial.
 
-Usage: python cover.py --pages 320 [--paper white|cream] [--seed 7] [--guides]
+Usage: python cover.py --pages 320 [--paper white|cream|color] [--seed 11] [--guides] [--plain]
+  --plain: artwork only (no title, blurb, spine text or barcode box); also writes front_art.png
 Output: book/cover/cover_<pages>p.pdf (and a PNG preview).
 """
 import argparse
@@ -120,7 +121,7 @@ def rule_strip(ax, x0, y0, w, h):
                 zorder=6, family='serif', fontname='Times New Roman', style='italic')
 
 
-def draw(pages, paper='white', seed=11, T=700, guides=False):
+def draw(pages, paper='white', seed=11, T=700, guides=False, plain=False):
     spine, W, H, xb, xs, xf = geometry(pages, paper)
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -129,6 +130,16 @@ def draw(pages, paper='white', seed=11, T=700, guides=False):
     ax.axis('off')
     ax.add_patch(Rectangle((0, 0), W, H, color=BG, zorder=0))
     artwork(ax, W, H, T, seed)
+    if plain:                     # artwork only: KDP places title, author, spine text and barcode
+        out = os.path.join(HERE, f'cover_art_{pages}p')
+        fig.savefig(out + '.pdf', dpi=600); fig.savefig(out + '.png', dpi=60)
+        # front panel alone (with bleed on three sides), 300 dpi, for KDP Cover Creator
+        fx0 = BLEED + TRIM_W + spine
+        ax.set_xlim(fx0, W); ax.set_ylim(0, H)
+        fig.set_size_inches(W - fx0, H)
+        fig.savefig(os.path.join(HERE, 'front_art.png'), dpi=300)
+        plt.close(fig)
+        return out + '.pdf', spine, W, H
 
     serif = {'family': 'serif', 'fontname': 'Times New Roman'}
 
@@ -195,6 +206,7 @@ if __name__ == '__main__':
     ap.add_argument('--seed', type=int, default=11)
     ap.add_argument('--T', type=int, default=700)
     ap.add_argument('--guides', action='store_true')
+    ap.add_argument('--plain', action='store_true', help='artwork only, no text')
     a = ap.parse_args()
-    path, spine, W, H = draw(a.pages, a.paper, a.seed, a.T, a.guides)
+    path, spine, W, H = draw(a.pages, a.paper, a.seed, a.T, a.guides, a.plain)
     print(f'{path}: spine {spine:.3f} in, full cover {W:.3f} x {H:.3f} in')
