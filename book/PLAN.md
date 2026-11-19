@@ -13,14 +13,14 @@ Draft 2026-11-19. Sources are the scalerich workstreams (`lng/`, `rg/`, `d3/`, `
 One generative rule, splitting a cell with a wall that ends on existing walls, applied again
 and again, produces a huge family of structures, including crack patterns, plant tissues,
 scale-rich metamaterials, quasicrystals and treemaps. The rule is specified by a short
-"genome": which cell is cut, where the cut passes, at what angle and with what split law.
-Some properties are the same for every genome. They are the area law (binary search tree),
+*division rule* with four components: which cell is cut, where the cut passes, at what angle and with what split law.
+Some properties are the same for every rule. They are the area law (binary search tree),
 the Euler bookkeeping (⟨n⟩ = 4 in 2D), the contact law (k⁻³ in 2D, k⁻⁵ᐟ² in 3D) and the
-host-age law. These properties cannot tell two structures apart. The genome shows up instead
+host-age law. These properties cannot tell two structures apart. The rule shows up instead
 in clustering, cell shapes, alignment into spanning lines and order (periodic, quasiperiodic or
 random). Those features in turn set the physics: stretching against bending, the wave index and
 its bandwidth, localization, and synchronization. The book derives the shared laws once and then
-reads each application as the choice of a genome plus a measurement that identifies it.
+reads each application as the choice of a rule plus a measurement that identifies it.
 
 ## Recursive division as a cellular automaton
 
@@ -42,7 +42,7 @@ are all that change. Its formal relatives are rewriting systems:
 
 The book should use the automaton framing as its organizing language (rule → orbit →
 classes) without claiming a formal equivalence. The open question to settle in Ch. 1 is
-whether there is a Wolfram-like classification of division genomes. `classes/` already has the
+whether there is a Wolfram-like classification of division rules, as Wolfram did for elementary CA rules. `classes/` already has the
 ingredients: order class × alignment class.
 
 ## Audience and style
@@ -94,9 +94,10 @@ figures. This book uses the standard scientific-monograph trim:
 
 **Ch. 1. A rule that cuts until it stops.**
 - Crack patterns, plant cytokinesis and metamaterial printing as the same rule.
-- The genome: pick × where × angle × split law × (thickness painting).
+- The rule: pick × where × angle × split law, with thickness painting as a decoration that
+  leaves the topology unchanged. The set of all rules is *rule space*.
 - The automaton view, the rewriting relatives and a gallery (`illustrations/*.gif`).
-- Has: README probe, `illustrations/`. New: genome table, CA/L-system history.
+- Has: README probe, `illustrations/`. New: rule table, CA/L-system history.
 
 **Ch. 2. Stochastic geometry of divisions.**
 - Random tessellations: Poisson line, Voronoi, Gilbert, STIT, Cowan's iterated division.
@@ -105,7 +106,7 @@ figures. This book uses the standard scientific-monograph trim:
   segments), Nagel 2023, Weiss–Cowan 2011, Redenbach–Jung 2025, van Lieshout, Møller–Stoyan,
   Voss–Gloaguen–Schmidt (Cox), Matzutt 2007, Faraco 2023.
 
-**Ch. 3. Exact laws shared by every genome.**
+**Ch. 3. Exact laws shared by every rule.**
 - Uniform split fractions for any convex cell and any angle law.
 - Area-weighted choice gives a random binary search tree: Dirichlet areas, depth 2 ln t, no
   multiscaling.
@@ -182,11 +183,11 @@ figures. This book uses the standard scientific-monograph trim:
 - Exact generation flow for conductance and the fixed line Φ(α).
 - Buckling cascades (delocalized; thickness is not the cause).
 - Redundant load paths and multiplicity across rules.
-- Has: `rg/` §§4, 6. Open: conductance and buckling across the six genomes (`beyond` list).
+- Has: `rg/` §§4, 6. Open: conductance and buckling across the six rules (`beyond` list).
 
 **Ch. 13. Waves: index, isotropy, bandwidth.**
 - Long-wave index from Christoffel. Bloch band edges.
-- Spans set the lowest resonance, so SR wins index per density and the balanced genome wins
+- Spans set the lowest resonance, so SR wins index per density and the balanced rule wins
   bandwidth at equal index.
 - GRIN, Luneburg and fish-eye lenses (Tol et al. 2017; Lefebvre et al. 2015). Shock routing,
   including the failed full-lattice check, which should be reported honestly.
@@ -204,7 +205,7 @@ synchronization.**
 
 **Ch. 15. Three dimensions.**
 - Plates and struts: γ = 5/2 and the 3D random Apollonian network.
-- Near-affine and stretch-dominated for every genome.
+- Near-affine and stretch-dominated for every rule.
 - Has: `d3/`, `beyond/d3/`.
 
 ## Part V — Living divisions
@@ -214,6 +215,8 @@ synchronization.**
 - Wall lines from lineage, the plant division model, and the parameter-free linked-host test
   in flower meristems.
 - Map L-systems as the historical model.
+- Only here is the rule read as a *genome*: the cell's division program, with Errera's rule
+  and tension maturation as its measured components. Elsewhere the book says "rule".
 - Has: `bio/` (the full PLOS/JRSI manuscript).
 
 **Ch. 17. Veins, cytoskeleton and skin.**
@@ -226,7 +229,7 @@ synchronization.**
 
 ## Part VI — Beyond
 
-**Ch. 18. Divisions everywhere.** Each section names the genome, the observable that
+**Ch. 18. Divisions everywhere.** Each section names the rule, the observable that
 identifies it, and whether the book tests it (✓) or only maps it (○).
 - Cracks: drying films, glazes and mud (Bohn et al. 2005; Tarasevich et al. 2026,
   arXiv:2603.24171). Rock fracture duals (Andresen 2013). ✓ partly.
@@ -241,10 +244,10 @@ identifies it, and whether the book tests it (✓) or only maps it (○).
   thin-film electronics, lightweight cores and packaging, multiscale filters and absorbers.
   ○ (the `beyond` applications list)
 
-**Ch. 19. Designing with genomes.**
-- Inverse problem: which genome gives a target (index, isotropy, bandwidth, stiffness per
+**Ch. 19. Designing in rule space.**
+- Inverse problem: which rule gives a target (index, isotropy, bandwidth, stiffness per
   weight, clustering)?
-- Measurement recipes that identify a genome from an image or from lineage.
+- Measurement recipes that identify a rule from an image or from lineage.
 - Open problems.
 
 **Appendices.**
@@ -262,7 +265,7 @@ identifies it, and whether the book tests it (✓) or only maps it (○).
 | Drafted in manuscripts (adapt) | 3, 6, 7, 9–11, 13, 15, 16, 17 |
 | Results in notes, not written up | 4 (partly), 8, 12, 14 |
 | Mostly new writing or literature | 1, 2, 5, 18, 19 |
-| New computation needed | γ(pfield) theory (8); genome scan of conductance and buckling (12); Ch. 18 ✓ items for cracks and treemaps; possibly the CA-style classification (1, 19) |
+| New computation needed | γ(pfield) theory (8); rule scan of conductance and buckling (12); Ch. 18 ✓ items for cracks and treemaps; possibly the CA-style classification (1, 19) |
 
 ## Reference notes (`~/Downloads/scalerich`)
 
@@ -286,7 +289,7 @@ identifies it, and whether the book tests it (✓) or only maps it (○).
 3. Part III and Part IV from the `classes/` and `beyond/` manuscripts. Ch. 14 needs the
    unpublished field results consolidated first.
 4. Part V from `bio/`.
-5. Part VI and Ch. 1 last, once the genome table is fixed.
+5. Part VI and Ch. 1 last, once the rule table is fixed.
 
 ## Decisions for the author
 
