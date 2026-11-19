@@ -44,7 +44,7 @@ ACCENT = '#eb6834'  # orange (palette slot 2)
 TEXT = '#f7f3ea'
 
 TITLE = 'The Splitting Automata'
-SUBTITLE = 'A Recipe for Natural and Human Design'
+SUBTITLE = 'In Mathematics, Physics and Biology'
 AUTHOR = 'Alexei Vazquez'
 
 BLURB = [

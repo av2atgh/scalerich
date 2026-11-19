@@ -22,7 +22,7 @@ of P1, P2, C or B.
 
 ## Title
 
-**The Splitting Automata: A Recipe for Natural and Human Design** (fixed 2026-11-19 by the author).
+**The Splitting Automata: In Mathematics, Physics and Biology** (fixed 2026-11-19 by the author).
 
 ## Thesis
 
