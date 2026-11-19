@@ -22,8 +22,12 @@ of P1, P2, C or B.
 
 ## Working title
 
-**Recursive Cell Division: Networks, Materials and Tissues**
-(alternatives: *Cut Until It Stops*; *One Rule, Many Structures*)
+Not settled. The direction is the author's: *"Recursive … division: a recipe for natural and
+engineered design"*. Candidates:
+- **Recursive Cell Division: A Recipe for Natural and Engineered Design**
+- *Recursive Space Division: A Recipe for Natural and Engineered Design* (avoids the biological
+  reading of "cell")
+- *Cut Until It Stops: Recursive Cell Division as a Recipe for Natural and Engineered Design*
 
 ## Thesis
 
@@ -69,7 +73,7 @@ already does. The style is declarative, and a symbol, once defined, names its qu
 
 Source layout: LaTeX `book` class (`book/main.tex`, one `.tex` per chapter, `figs/` built by
 scripts). The figures come from the existing `figures.py` / `figs.py` of each text, redrawn to
-the book's measure. Length target: 19 chapters plus 3 appendices, about 250 pp.
+the book's measure. Length target: 20 chapters plus 3 appendices, about 250 pp.
 
 ## Print format: standard monograph, Amazon KDP
 
@@ -105,149 +109,157 @@ figures. This book uses the standard scientific-monograph trim:
 
 ## Contents (source for each chapter in brackets)
 
-### Part I — The rule
+The book starts from Cowan's recursive cell division (Cowan 2010, *Adv. Appl. Prob.* 42, 26)
+and builds outward. Part I is the mathematics of the division itself. Part II is the network
+it induces, Part III is the physics of structures built on it, and Part IV is biology.
 
-**Ch. 1. Cut until it stops.**
-- Mud and glaze cracks, plant cytokinesis and printed metamaterials as one process.
-- Division rules and rule space; the automaton framing.
-- The four questions of the book: networks, materials, order and tissues.
-- Sources: [P1 §1, P2 §1, C intro, B intro; R: Bohn et al. 2005, Both et al. 2026]
+### Part I — Cowan's recursive cell division: the mathematics
 
-**Ch. 2. Random tessellations.**
-- Poisson line, Voronoi, Gilbert, STIT and Cowan's iterated division.
-- T-junction (not side-to-side) tessellations and their topological relations.
-- Crack-pattern algorithms.
+**Ch. 1. The process.**
+- Cowan's definition: choose a cell, choose a point, choose an angle, cut to the boundary.
+- Where it sits among random tessellations: Poisson line, Voronoi, Gilbert, STIT. T-junction
+  (not side-to-side) tessellations.
+- The automaton view: the cells are the state, and each local step rewrites the lattice.
+- Crack patterns as the physical prototype.
 - Sources: [R: Cowan 2010, 2013, 2016; Cowan–Thäle 2014; Nagel 2023; Weiss–Cowan 2011;
-  Redenbach–Jung 2025; van Lieshout; Møller–Stoyan; Voss–Gloaguen–Schmidt; Matzutt 2007;
-  Tarasevich et al. 2026; Faraco 2023]
+  Redenbach–Jung 2025; van Lieshout; Møller–Stoyan; Matzutt 2007; Bohn et al. 2005;
+  Tarasevich et al. 2026; P1 §2]
 
-**Ch. 3. Rule space and three graphs of a division.**
-- The six rules of P2: SR, uniform pick, rect, centroid, balanced, regular.
-- The split-law rules of C.
-- Cell tree, contact (dual) network and frame graph.
-- Sources: [P2 §2, C "Rules", P1 §2, B Fig. 1]
+**Ch. 2. Rule space.**
+- The four components: cell choice, cut point, cut angle and split law.
+- Cowan's rule families; the six rules of P2 (SR, uniform pick, rect, centroid, balanced,
+  regular); the split-law and side rules of C; the Errera-like rule of B.
+- Thickness painting as a decoration that leaves the topology unchanged.
+- Sources: [P2 §2.1, C "Rules", B "Partitioning rules", P1 §2]
 
-**Ch. 4. Laws shared by every rule.**
-- Uniform split fractions for any convex cell.
-- The binary search tree and Dirichlet areas.
-- Euler bookkeeping: ⟨n⟩ = 4, and ⟨F⟩ = 2 + m̄ in 3D.
-- The host-age law.
-- The two general laws of P2.
-- Sources: [P1 §2, P2 §§3–4, P1 §8 (3D)]
+**Ch. 3. Areas and the cell tree.**
+- Uniform split fractions for any convex cell and any angle law, in any dimension.
+- Area-weighted choice gives a random binary search tree: Dirichlet areas, depth 2 ln t,
+  no multiscaling.
+- Other choice laws (uniform, area^q) and the cell tree they give.
+- Sources: [P1 §2, P2 §3, d3/rg notes behind them]
 
-### Part II — Networks
+**Ch. 4. Topology of the tessellation.**
+- Euler bookkeeping: ⟨n⟩ = 4 in 2D; ⟨F⟩ = 2 + m̄, ⟨V⟩ = 2m̄ and ⟨E⟩ = 3m̄ in 3D.
+- Corner cuts and three-sided cells; the n₁ + n₂ = n + 4 rule.
+- Side distributions P(n) for each rule.
+- Sources: [P1 §§2, 8; P2 §§3–4; B "No corner cuts"; R: Weiss–Cowan 2011]
 
-**Ch. 5. Local growth and the rate equation.**
+**Ch. 5. Lengths, spans and the host-age law.**
+- Wall lengths fixed at birth, ℓ ∝ t^(−1/2).
+- Hosts hit in proportion to length, giving the host-age law h = tU².
+- Spans and the frame graph's tail of long spans; how the rule sets that tail.
+- Sources: [P1 §§2–3, P2 §§3–4, §6]
+
+**Ch. 6. Order: periodic, quasiperiodic and random divisions.**
+- Largest-first division with split ratio r: the area window and finite shape sets.
+- Commensurate r = θ⁻ᵖ and Pisot numbers; Bragg peaks.
+- The Kakutani and multiscale-substitution connection; random tilings as the contrast.
+- Sources: [C "Order"; C supp. §1; R: Siegel 1944; Shechtman et al. 1984; Bombieri–Taylor
+  1986; Strungaru 2005; Solomyak 1997; Radin 1994; Smilansky–Solomon 2021; Smilansky 2022;
+  Richard et al. 1998; Gorin]
+
+**Ch. 7. Alignment: spanning lines.**
+- Aligned rules are grids; the anti-aligned rule.
+- Lemmas on the area window and aspect ratio; bounds on the number of spanning lines,
+  m ~ T^μ with μ ≤ 1/2.
+- Two golden divisions with the same Bragg peaks and different alignment.
+- Sources: [C Letter; C supp. §§2–3]
+
+**Ch. 8. Parallel and continuous-time division.**
+- Nucleation against growth, Π = RL³/v, and the crossover n* ~ Π²ᐟ³.
+- Gilbert as the all-parallel limit and STIT as the continuous-time relative.
+- Turnover: removal and regrowth of walls.
+- Sources: [B "What persists …", S1 Appendix Fig. A, Table B; R: Gilbert 1967, Nagel 2023]
+
+### Part II — The induced network
+
+**Ch. 9. Three graphs of one division.**
+- Cell tree, contact (dual) network and frame graph: definitions and mappings.
+- Sources: [P2 §2.2, P1 §1, B Fig. 1]
+
+**Ch. 10. Local growth and the rate equation.**
 - The face-local step and the kernel (a + bk)/t, with b = 2/⟨n⟩ and a sum rule giving a = 0.
-- p_k = 12/[k(k+1)(k+2)].
+- p_k = 12/[k(k+1)(k+2)]; in d dimensions b = (d−1)/d, so 3D plates give γ = 5/2.
 - Preferential attachment as a mean-field outcome; length as a birth attribute with no
   reinforcement.
-- Sources: [P1 §3; R: Krapivsky–Redner–Leyvraz 2000]
+- Sources: [P1 §§3, 8; R: Krapivsky–Redner–Leyvraz 2000]
 
-**Ch. 6. Corner cuts, triangles and clustering.**
+**Ch. 11. Corner cuts, triangles and clustering.**
 - Triangle closure equals the corner-cut probability; C(k) ≈ 2p/k.
 - Closures through a link off the face.
 - Clustering differs between rules while the contact law does not.
 - Sources: [P1 §4, B "Partitioning rules", C "Network description"]
 
-**Ch. 7. What topology reproduces, and fewest-turn paths.**
-- Topological surrogates.
-- Shortest-path multiplicity above its value at a fixed degree sequence.
-- Sources: [P1 §§5–6]
+**Ch. 12. Paths, surrogates and the exponent.**
+- What topology alone reproduces.
+- Fewest-turn paths and their multiplicity.
+- What leaves γ = 3 (thickness, jamming, angle sets, gradients) and what moves it (polarized
+  fields).
+- Parallel division and turnover seen in the network.
+- Sources: [P1 §§5–7; B "Parallel partitioning", "Turnover"]
 
-**Ch. 8. What moves the exponent; three dimensions.**
-- Thickness, jamming, angle sets and gradients leave γ = 3; polarized fields move it.
-- Plates in 3D: b = 2/3, γ = 5/2.
-- The energy law cannot separate degree from length or age.
-- Sources: [P1 §§7–9]
+**Ch. 13. What the network cannot tell apart.**
+- Properties shared by all rules (degree law, mean degree, host-age law).
+- Clustering as the observable that separates rules.
+- Sources: [P2 §4, P1 §9, B "Contact law and clustering"]
 
-**Ch. 9. Parallel division and turnover.**
-- Nucleation against growth, Π = RL³/v, and n* ~ Π²ᐟ³; Gilbert as the all-parallel limit.
-- Turnover truncates the contact law unless highly connected walls are stabilized.
-- Sources: [B "What persists …", S1 Appendix Tables A–B]
+### Part III — Physics
 
-### Part III — Materials
-
-**Ch. 10. Frameworks: stretching and bending.**
+**Ch. 14. Frameworks: stretching and bending.**
 - Maxwell counting and rigidity; bracing rectangular frameworks.
-- Floppy modes and nonaffinity in fiber networks.
-- Foams and cellular metals.
-- The beam model used throughout Part III.
+- Floppy modes in fiber networks; foams and cellular metals.
+- The beam model; the energy law and its identifiability.
 - Sources: [R: Connelly; Bolker–Crapo 1979; Heussinger–Frey 2006; Broedersz–MacKintosh 2014;
   Deshpande–Ashby–Fleck 2001; Silva–Hayes–Gibson 1995; Zhu et al. 2000; Evans et al. 2001;
-  C supp. "Beam model"; P2 §2.3]
+  C supp. "Beam model"; P2 §2.3; P1 §§8–9]
 
-**Ch. 11. Six structures.**
-- Each rule of P2 as a material: cell tree, cell shapes, spans, index and band.
-- Sources: [P2 §5]
+**Ch. 15. Six structures as materials.**
+- Each rule of P2 as a material: index, isotropy and band.
+- Spans set the index and the band; the cut angle as a continuous variable.
+- Which structure is best.
+- GRIN and Luneburg lenses.
+- Sources: [P2 §§5–7; R: Rao; Tol et al. 2017; Lefebvre et al. 2015]
 
-**Ch. 12. Spans set the index and the band.**
-- Long-wave index from the Christoffel equation; the bending part follows one power law in the
-  longest span.
-- The same spans set the lowest resonance and the band edge.
-- The cut angle as a continuous variable.
-- Which structure is best, and plates in 3D.
-- Graded-index (GRIN) and Luneburg lenses as the target application.
-- Sources: [P2 §§6–8; R: Rao *Mechanical Vibrations*; Tol et al. 2017; Lefebvre et al. 2015]
-
-**Ch. 13. Order: periodic, quasiperiodic, random.**
-- The split law r with largest-first choice; commensurate r and Pisot numbers.
-- Finite shape sets and Bragg peaks.
-- The Kakutani and multiscale-substitution connection; random tilings as the contrast.
-- Sources: [C "Order"; R: Shechtman et al. 1984; Siegel 1944; Bombieri–Taylor 1986;
-  Strungaru 2005; Solomyak 1997; Radin 1994; Smilansky–Solomon 2021; Smilansky 2022;
-  Richard et al. 1998; Gorin]
-
-**Ch. 14. Alignment: spanning lines and stiffness.**
-- Aligned rules are grids; the anti-aligned rule.
-- Bounds on the number of spanning lines; exact pinned stiffness.
-- Stretching share ~ T⁻¹ᐟ²; slenderness, Timoshenko beams and finite thickness.
-- Two golden quasicrystals with the same peaks and opposite mechanics.
+**Ch. 16. Order, alignment and stiffness.**
+- Exact pinned stiffness; stretching share ~ T⁻¹ᐟ².
+- Slenderness, Timoshenko beams and finite thickness.
 - Penrose tilings as jammed solids; topological floppy modes.
-- Sources: [C Letter; C supp. §§2–6; R: Stenull–Lubensky 2014; Zhou–Zhang–Mao 2019]
+- Sources: [C Letter; C supp. §§4–6; R: Stenull–Lubensky 2014; Zhou–Zhang–Mao 2019]
 
-**Ch. 15. Beyond elasticity: waves on wire networks.**
-- Elastic waves at finite frequency.
-- Scalar fields (superconducting wire networks, single-mode electron wires), which follow the
-  order class alone.
-- Spin waves in magnetic wire networks, which depend on both classes.
-- Localization along a line of scatterers.
-- Sources: [C "Beyond elasticity"; C supp. §§7–8]
+**Ch. 17. Waves on wire networks, and three dimensions.**
+- Elastic waves at finite frequency; scalar fields (superconducting and single-mode wires);
+  spin waves in magnetic wire networks; localization.
+- Plates and struts in 3D: stretching dominated for every rule.
+- Sources: [C supp. §§7–8; P2 §8; P1 §8]
 
-### Part IV — Tissues
+### Part IV — Biology
 
-**Ch. 16. Plant walls as a recursive division.**
-- Wall lines from lineage; Errera's rule observed as zero corner cuts.
-- Junctions relax from T to Y within one cell cycle.
-- Here the division rule is read as the cell's *genome* (its division programme). Elsewhere
-  the book says "rule".
-- Sources: [B "Plant cell walls" §§1–2; R: Errera 1888, Besson–Dumais 2011, Willis 2016]
+**Ch. 18. Plant walls.**
+- Wall lines from lineage; Errera's rule observed as zero corner cuts; T-to-Y junction
+  relaxation.
+- A plant division model with tension maturation; the parameter-free flower-meristem test.
+- Here the division rule is read as the cell's *genome*.
+- Sources: [B "Plant cell walls"; S1 Appendix Tables C–E; R: Errera 1888; Besson–Dumais 2011;
+  Willis 2016; Refahi 2021; Farhadifar 2007]
 
-**Ch. 17. A plant division model and a test without free parameters.**
-- Tension maturation and the vertex-model energy.
-- The linked-host fraction in flower meristems: 0.19 predicted, 0.19 ± 0.06 measured.
-- What the model misses: cells come out too regular.
-- Sources: [B §§3–4, S1 Appendix Tables C–E; R: Farhadifar 2007, Refahi 2021]
-
-**Ch. 18. Veins and actin.**
-- Leaf veins: thickness hierarchy and loop nesting; the contact law is not identifiable.
-- The ventral actin network is a crossing mesh, and what a cytoskeleton would need in order to
-  be a recursive division.
-- Sources: [B "Leaf veins", "Actin"; R: Katifori–Magnasco 2012, Xu 2021, Qiao 2021]
+**Ch. 19. Veins and the cytoskeleton.**
+- Leaf veins: thickness hierarchy, loop nesting, and a contact law that is not identifiable.
+- Actin as a crossing mesh; what a cytoskeleton needs in order to be a recursive division.
+- Sources: [B "Leaf veins", "Actin"; R: Katifori–Magnasco 2012; Xu 2021; Qiao 2021]
 
 ### Closing
 
-**Ch. 19. What identifies a rule.**
-- The observables that do and do not discriminate, collected from all four texts.
-- Open problems as stated in the conclusions of P1, P2, C and B.
-- Short pointers, cited only and not tested: rock-fracture networks (Andresen 2013), Cox
-  processes on road and telecom tessellations (Voss et al.), origami tessellations (Lang).
+**Ch. 20. A recipe for design.**
+- The rule as a recipe: which choices set which properties, collected across Parts I–IV.
+- Natural designs (cracks, tissues) read as recipes; engineered designs written as recipes.
+- Open problems from the four texts.
+- Sources: [conclusions of P1, P2, C, B]
 
 **Appendices.**
 - A. Rate equations for growing networks.
-- B. Algorithms: exact division engines in 2D and 3D, event-driven parallel growth, the
-  image-to-network pipeline and the beam/Bloch solvers.
-- C. Data sets and the script → number map, merged from the four texts.
+- B. Algorithms (2D/3D division engines, parallel growth, image-to-network, beam/Bloch solvers).
+- C. Data sets and the script → number map.
 
 ---
 
@@ -263,15 +275,14 @@ figures. This book uses the standard scientific-monograph trim:
 
 1. Skeleton: `main.tex` in the monograph format above, chapter files with headings and a
    source comment block, and the merged `references.bib`.
-2. Part II and Ch. 4 from P1: this is the most complete text and the one every later chapter
-   cites.
-3. Part III from P2 and C, with the Ch. 10 background written fresh from R.
-4. Part IV from B.
-5. Chs. 1–3 and 19 last, once the symbols and the rule table are fixed.
+2. Part I first: Cowan's process and its exact mathematics, which every later part cites.
+   Chs. 1–2 fix the rule table and the symbols.
+3. Part II from P1 (with P2 §4 and B).
+4. Part III from P2 and C, with the Ch. 14 background written fresh from R.
+5. Part IV from B, then Ch. 20.
 
 ## Decisions for the author
 
-- **Title.**
 - **B is unpublished.** The book would be its first appearance, unless it goes to a journal
   first.
 - **Notation.** One symbol set across the four texts. For example, T is the number of cuts in
