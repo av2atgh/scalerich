@@ -1,19 +1,190 @@
 % Chapter: Parallel and continuous-time division
-% Sources: B 'What persists'; S1 Appendix Fig. A, Table B; Gilbert 1967; Nagel & Weiss 2005; Nagel 2023
+% Sources: B "What persists under parallel partitioning, other rules and turnover", Fig. 2,
+% Methods; S1 Appendix "Parallel partitioning" (Fig. A), "Turnover" (Table B);
+% Gilbert 1967; Nagel & Weiss 2005; Nagel 2023
 \chapter{Parallel and continuous-time division}\label{ch:parallel}
 
+Recursive division cuts one cell at a time, and each cut is complete before the next begins. In
+cracking films, growing tissues and the cytoskeleton, many walls form at once, and each grows at a
+finite speed. This chapter asks what survives when the sequential order is relaxed. The answer is
+that parallel growth changes only the top of the hierarchy, the first walls, and leaves all
+smaller scales as in sequential division. The chapter then places recursive division among
+continuous-time processes and ends with turnover, in which walls disappear as well as form.
+
 \section{Nucleation against growth}
-\pending{Nucleation against growth.}
+
+In the parallel model, walls nucleate as a Poisson process of rate $R$ per unit area in a square of
+side $L$, at uniform positions and angles. Each wall grows in both directions at speed $v$. A tip
+stops when it meets an existing wall, finished or growing, or the boundary. When two growing walls
+cross, the later arrival stops. The simulation is exact and event driven (Appendix~\ref
+{app:algorithms}). The model has one dimensionless parameter,
+\begin{equation}
+\Pi=\frac{RL^3}{v},
+\label{eq:Pi}
+\end{equation}
+the number of nucleations in the window during the time a tip takes to cross it. The limit
+$\Pi\to0$ is sequential recursive division with the SR rule: each wall is complete before the next
+nucleates, and a uniform nucleation point selects a cell in proportion to its area. The limit
+$\Pi\to\infty$ is the Gilbert tessellation~\citep{gilbert1967}, in which all walls start before any
+stops.
 
 \section{The crossover rank}
-\pending{The crossover rank.}
+
+With $n$ walls present, a cell has linear size $\ell\simeq n^{-1/2}L$, and a tip crosses it in time
+$\ell/v$. During that time
+\begin{equation}
+\frac{R\ell^3}{v}=\Pi\,n^{-3/2}
+\end{equation}
+new walls start inside the cell. Division is effectively sequential when this number is below one,
+that is, once
+\begin{equation}
+n>n^*\sim\Pi^{2/3},\qquad\ell<\ell^*=\left(\frac{v}{R}\right)^{1/3}.
+\label{eq:nstar}
+\end{equation}
+Parallel growth alters only the first $n^*$ walls, the top of the hierarchy. All scales below
+$\ell^*$ are those of sequential division.
+
+\paragraph{Checks.} Simulations with $2\times10^4$ walls and three realizations per value confirm
+Eq.~\eqref{eq:nstar} (Fig.~\ref{fig:parallel}). For $\Pi=10^{-3}$ to $10^3$, the contact exponent of
+the network of walls is $\gamma=2.82$--$2.87$ (maximum likelihood for $k\ge10$), the mean clustering
+is $\avg C=0.376$, and the triangle-closure probability is $0.49$ per new wall, as in sequential
+division. At $\Pi=10^4$ the largest number of contacts is $65$, against $281$ at $\Pi=10^{-3}$. At
+$\Pi=10^6$, where $n^*$ reaches the number of walls, the network is Gilbert-like: $\gamma=9.05$ for
+$k\ge10$ and $4.61$ for $k\ge6$, at most $16$ contacts per wall, and $\avg C=0.26$.
+
+The \emph{crossover rank}\index{crossover rank} is the birth rank at which walls reach half of their
+mean number of contacts in sequential division. It follows $n^*\simeq0.04\,\Pi^{2/3}$
+(Fig.~\ref{fig:parallel}b). The ratio $n^*/\Pi^{2/3}$ is $0.024$, $0.038$ and $0.055$ at $\Pi=10^3$,
+$10^4$ and $10^6$, so the prefactor drifts slowly, while the exponent $2/3$ holds over three decades
+(\texttt{bio/model/crossover.py}). Figure~\ref{fig:parallel-cohort} shows the cohort curves from
+which $n^*$ is read.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/parallel_turnover.pdf}
+\caption{Parallel division and turnover. (A) Contact exponent $\gamma$ (fit for $k\ge10$, circles)
+and mean clustering $\avg C$ (squares) against $\Pi=RL^3/v$; $2\times10^4$ walls, three
+realizations. (B) Crossover rank $n^*$ against $\Pi$; the line is $0.04\,\Pi^{2/3}$. (C) Contact
+distribution in the steady state with turnover ($\Pi=0.01$, about 1500 walls), with removal at a
+uniform rate ($s=0$) and at a rate $\propto(2/k)^s$ ($s=1,2$), compared with recursive division
+without turnover at the same size. From the plant-tissue study.}
+\label{fig:parallel}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figs/parallel_cohort.pdf}
+\caption{Mean number of contacts of walls of birth rank $i$ under parallel division, relative to
+sequential division ($\Pi\to0$); $2\times10^4$ walls, three realizations. The crossover rank $n^*$
+is where the ratio first reaches $1/2$ (dotted line). From the plant-tissue study.}
+\label{fig:parallel-cohort}
+\end{figure}
+
+Simultaneous divisions therefore leave the network of walls intact at all scales below $\ell^*$.
+The result matters for every application in this book. A tissue in which many cells divide at once,
+or a film in which many cracks run at once, is a recursive division below the scale $\ell^*$, and
+the laws of Part~\ref{part:network} apply there.
 
 \section{The Gilbert limit}
-\pending{The Gilbert limit.}
+
+In the Gilbert tessellation every wall nucleates at time zero and grows until it meets another.
+There is no hierarchy of birth times. All walls are equally old, and the length of a wall is set by
+which neighbours it meets first, not by the size of the cell it divides. The degree law is narrow
+and the tail is short, as the $\Pi=10^6$ simulations show. Clustering remains, because a wall that
+stops on a wall that has itself stopped on a third closes a triangle, but at a lower level.
+
+In the Gilbert tessellation, as in recursive division, every vertex is a T junction, and the mean
+corner number is four. What the Gilbert limit removes is the correlation between age and length.
+That correlation is the source of the heavy tail in recursive division (Chapter~\ref{ch:rate}), and
+it is set by the sequential order.
 
 \section{STIT and continuous time}
-\pending{STIT and continuous time.}
+
+Recursive division can also be read in continuous time. Let each cell divide after an exponential
+lifetime whose rate equals its area, independently of the other cells.
+
+\begin{proposition}\label{prop:jump}
+For a window of unit area, the divisions of this continuous-time process form a Poisson process of
+rate one, and its sequence of divisions is recursive division with area-weighted selection.
+\end{proposition}
+
+\begin{proof}
+The cells divide at rates equal to their areas, which sum to one at all times. The time to the next
+division is therefore exponential with rate one, whatever the current tessellation. The cell that
+divides next is chosen with probability equal to its rate over the total, that is, equal to its
+area.
+\end{proof}
+
+With uniform-point cuts this is the SR rule in continuous time. Time and the number of cuts are
+then interchangeable, which is why this book counts cuts. STIT tessellations are the continuous-time
+process in which the lifetime rate of a cell is the measure of the lines that hit it, proportional
+to its perimeter in the isotropic case, and the cut is a uniformly random
+line~\citep{nagel2005}. Cell-division processes with other lifetime laws extend the
+construction~\citep{nagel2023}. In the Mondrian case, where all cells are boxes, the intrinsic
+volumes other than the Euler characteristic can serve as the parameter of the exponential lifetime.
+Area is one of them, and Proposition~\ref{prop:jump} is the planar instance with that choice.
+
+Continuous-time division and parallel growth are different relaxations of the sequential process.
+In continuous time the cuts are still instantaneous, and only their timing becomes random. In
+parallel growth the cuts take time to form, and walls interact while they grow. The first leaves
+the tessellation unchanged. The second changes its top levels.
 
 \section{Turnover}
-\pending{Turnover.}
 
+Cytoskeletal networks turn over within minutes~\citep{tojkander2015}. Turnover adds a new move to
+rule space: a wall disappears, and the tips that rested on it grow again until they meet another
+wall. In the model, each wall is removed at rate $\delta$, and $\delta$ is chosen to hold about
+$1500$ walls in the steady state at $\Pi=0.01$. Removal times are drawn exactly, including while no
+wall is growing.
+
+\paragraph{Uniform removal truncates the tail.} With every wall removed at the same rate, the network
+reaches a steady state in which the tail of $p_k$ ends at about $20$--$30$ contacts
+(Fig.~\ref{fig:parallel}c). The largest number of contacts is $18$, $22$ and $27$ for steady states of
+$300$, $1500$ and $4000$ walls, so the cutoff depends only weakly on size. The reason is that a wall
+persists, on average, for as many nucleations as there are walls in the steady state. Old walls,
+which in recursive division collect most of the contacts, do not live long enough to do so. The
+cutoff is also insensitive to $\Pi$: at $1500$ walls, $\Pi=0.01$, $100$ and $3000$ give
+$\Prob(k\ge16)=0.003$--$0.008$ and a largest degree of $22$--$26$.
+
+\paragraph{Stabilizing hubs restores it.} When the removal rate decreases with the number of contacts,
+as $\delta(2/\max(k,2))^s$, highly connected walls survive, and the tail approaches that of recursive
+division without turnover (Table~\ref{tab:turnover}). With $s=2$, $\Prob(k\ge16)=0.016$ against
+$0.021$ without turnover, and the largest degree is $75$ against $82$.
+
+\begin{table}[t]
+\centering\small
+\caption{Steady states with turnover at $\Pi=0.01$, removal rate $\delta(2/\max(k,2))^s$ with
+$\delta$ set for about $1500$ walls (\texttt{bio/model/turnover.py}). Last row: recursive division
+without turnover with $1500$ walls. corr$(k,\text{age})$: correlation between contacts and age.}
+\label{tab:turnover}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & walls & $\Prob(k\ge16)$ & $k_{\max}$ & $\avg C$ & corr$(k,\text{age})$\\
+\midrule
+$s=0$ (uniform) & 1481 & 0.003 & 22 & 0.30 & 0.68\\
+$s=1$ & 1438 & 0.016 & 60 & 0.34 & 0.71\\
+$s=2$ & 1456 & 0.016 & 75 & 0.36 & 0.65\\
+$s=3$ & 1583 & 0.020 & 67 & 0.35 & 0.61\\
+no turnover & 1500 & 0.021 & 82 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A network with turnover therefore remains in the class of recursive division only if its highly
+connected elements are stabilized. Chapter~\ref{ch:veins} uses this criterion, together with
+Eq.~\eqref{eq:nstar}, to ask whether the actin cytoskeleton could be a recursive division.
+
+\section{Summary}
+
+\begin{itemize}
+\item Parallel growth with nucleation rate $R$ and growth speed $v$ is sequential below the length
+  $\ell^*=(v/R)^{1/3}$. It changes only the first $n^*\simeq0.04\,\Pi^{2/3}$ walls.
+\item The Gilbert tessellation is the all-parallel limit. It keeps T junctions but loses the
+  correlation between age and length.
+\item Area-proportional lifetimes give recursive division in continuous time, with divisions as a
+  Poisson process (Proposition~\ref{prop:jump}). STIT is the perimeter-proportional relative.
+\item Uniform turnover truncates the contact law at $20$--$30$ contacts, and stabilizing highly
+  connected walls restores it.
+\end{itemize}
+This completes Part~\ref{part:math}. The process, its rule space, and the laws of its areas, corners,
+lengths, order and alignment are in place. Part~\ref{part:network} turns the walls into a network.

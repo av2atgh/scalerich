@@ -1,4 +1,4 @@
-\begin{thebibliography}{41}
+\begin{thebibliography}{42}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -235,6 +235,15 @@ Yuri~Yu. Tarasevich, Andrei~V. Eserkepov, and Andrei~S. Burmistrov.
 \newblock Algorithms for generating planar networks simulating hierarchical
   patterns of cracks formed during film drying.
 \newblock arXiv:2603.24171, 2026.
+
+\bibitem[Tojkander et~al.(2015)Tojkander, Gateva, Husain, Krishnan, and
+  Lappalainen]{tojkander2015}
+Sari Tojkander, Gergana Gateva, Amjad Husain, Ramaswamy Krishnan, and Pekka
+  Lappalainen.
+\newblock Generation of contractile actomyosin bundles depends on
+  mechanosensitive actin filament assembly and disassembly.
+\newblock \emph{eLife}, 4:\penalty0 e06126, 2015.
+\newblock \doi{10.7554/eLife.06126}.
 
 \bibitem[van Lieshout(2012)]{vanlieshout}
 M.~N.~M. van Lieshout.

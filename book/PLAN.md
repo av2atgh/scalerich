@@ -304,3 +304,4 @@ reading, the depth law and the host-age law are the book's additions; credit the
   corner" (B) softened to "rarely" in the book; the plant model itself has 0 corner cuts.
 - 2026-11-19: Chs. 6 (order) and 7 (alignment) drafted from C Letter + supplement; Meyer-set
   argument given as a proof sketch (Prop. 6.2); anti-aligned m = 1 stated as observation.
+- 2026-11-19: Ch. 8 (parallel, continuous time, turnover) drafted; Part I complete.

@@ -6,3 +6,5 @@
 - classes_div.pdf    <- classes/manuscript/fig1.pdf (C Fig. 1)
 - order_bragg.pdf    <- classes/manuscript/fig2.pdf (C Fig. 2)
 - classes_mech.pdf   <- classes/manuscript/fig3.pdf (C Fig. 3)
+- parallel_turnover.pdf <- bio/figs/fig2.pdf (B Fig. 2; bio/figures.py fig_theory)
+- parallel_cohort.pdf   <- bio/figs/figS1.pdf (B S1 Appendix Fig. A)
