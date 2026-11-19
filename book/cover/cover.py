@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(REPO, 'beyond'))
 import divisions  # noqa: E402
 
 TRIM_W, TRIM_H, BLEED = 6.14, 9.21, 0.125
-PER_PAGE = {'white': 0.002252, 'cream': 0.0025}
+PER_PAGE = {'white': 0.002252, 'cream': 0.0025, 'color': 0.002347}   # color = KDP premium colour
 
 BG = '#0e2240'      # deep ink blue
 CELL_DARK = '#0a1a31'
