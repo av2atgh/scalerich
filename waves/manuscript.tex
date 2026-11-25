@@ -1,0 +1,364 @@
+\documentclass[pre,twocolumn,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+
+\begin{document}
+
+\title{Waves in recursive cell division and their relation to the Riemann hypothesis}
+
+\author{Alexei Vazquez}
+\email{alexei@nodeslinks.com}
+\affiliation{Nodes \& Links Ltd, Salisbury House, Station Road, Cambridge, CB1 2LA, UK}
+
+\date{\today}
+
+\begin{abstract}
+Recursive division of a cell generates fragments, search trees and scale-rich metamaterials. It is known that the number $N(x)$ of cells cut until every area is below $1/x$ has a smooth part, proportional to $x$, and waves $x^{\rho}$ with complex exponents $\rho$, and that for random splits the waves dominate the fluctuations of $N$ only when $\re\rho>1/2$. The Riemann hypothesis (RH) places the waves of the prime numbers at the same value, $1/2$. We ask how the threshold changes when cells have shape, and how close the relation to the RH is. For boxes in $d$ dimensions cut across the longest side we find conserved sums of products of powers of the sides. They imply side waves with exponent $(\rho+d-1)/d$, which appear in the orientations of the cuts and are absent from $N$, and a threshold at $\re\rho=1-d/2$. Close-to-even division is detected in the orientations before it is detected in the number of cuts, and earlier in three dimensions than in two. Simulations agree. Centroid cuts of polygons also carry waves above the threshold, whereas under area-weighted selection the number of cuts has none. For the second question, we read the cells of a fixed-ratio division as generalized integers and its Lyndon cells as generalized primes. The formulas then share their form with those of the primes and differ in the nature of the waves, the symmetry and the origin of $1/2$. A lossy rule removes the difference: inside every square of side $\ell$ the squares of sides $\ell/2,\ell/3,\ell/4,\dots$ are placed and the rest is discarded. The number of squares at even depth minus the number at odd depth, for sides at least $1/x$, is the Mertens function, whose waves are the Riemann zeros. The dark area tends to $6/\pi^2$ with a dependence on resolution that contains the zeros, and the overtones of strings with alternating sign cancel, leaving the fundamental. The rule has the integers as input. It restates the RH geometrically and carries no evidence on it.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+
+In recursive division a cell is cut in two, the daughters are cut in two, and so on. The process describes fragmentation~\cite{krapivsky1994}, search trees~\cite{chern2001,devroye2000}, random tessellations~\cite{cowan2010}, and the scale-rich metamaterials obtained by adding one ligament at a time~\cite{both2026,vazquez2026sr,vazquez2026div}. Let $N(x)$ be the number of cuts made until every cell has area below $1/x$, for a window of unit area. The expansion of $N(x)$ has a smooth part, proportional to $x$, and terms $x^\rho$ with complex $\rho$, the \emph{waves}, which are periodic in $\ln x$. This is known for fixed split ratios~\cite{lapidus2013} and for random ones, where the waves dominate the fluctuations only if $\re\rho>1/2$~\cite{dean2002,chern2001,janson2008}. The count of the prime numbers has an expansion of the same form, in which $\rho$ are the non-trivial zeros of the Riemann zeta function~\cite{edwards1974}. The Riemann hypothesis (RH) states that $\re\rho=1/2$ for all of them.
+
+Two questions follow. Does the threshold $1/2$ govern division when cells have shape as well as size? And is the value shared with the RH more than a coincidence?
+
+We approach the first question with the sides of the cells in place of their areas. We approach the second by constructing the integers and primes of a division, and by searching for a rule whose waves are the Riemann zeros.
+
+The new results are, to our knowledge, the following.
+(1) Products of powers of the sides of boxes have conserved sums. With cuts across the longest side they imply side waves with exponent $(\rho+d-1)/d$ in $d$ dimensions, which are present in the orientations of the cuts and absent from their number (Sec.~\ref{sec:side}).
+(2) Centroid cuts of polygons carry waves above the threshold, and area-weighted selection removes the waves from the number of cuts (Sec.~\ref{sec:rules}).
+(3) The cells of a fixed-ratio division are generalized integers and its Lyndon cells generalized primes. This makes the comparison with the RH precise, including where it fails (Sec.~\ref{sec:integers}).
+(4) A division of the square with ratios $1/n$, counted with a sign that alternates with depth, has the Riemann zeros as waves (Sec.~\ref{sec:squares}).
+(5) The same rule has additive physical properties fixed by the values of $1/\zeta$ (Sec.~\ref{sec:physical}).
+
+Section~\ref{sec:known} collects the known results on which these rest, and contains nothing new. Sections~\ref{sec:side} to~\ref{sec:physical} contain the new results and refer to Sec.~\ref{sec:known} where a known result is used.
+
+%======================================================================
+\section{Known results}\label{sec:known}
+
+\subsection{Waves of the number of cuts}\label{sec:area}
+
+Every cell of area $A\ge1/x$ is cut into areas $UA$ and $(1-U)A$. The order of the cuts is immaterial, so this is also largest-first selection, and with a fixed ratio it is Kakutani's splitting~\cite{kakutani1976,smilansky2020,smilansky2021}. If the law of $U$ does not depend on the shape of the cell, the areas follow the same process in any dimension~\cite{cowan2010}. The law of $U$ is taken symmetric about $1/2$, or fixed. The mean $m(x)=\E N(x)$ satisfies
+\begin{equation}
+m(x)=1+2\,\E\,m(Ux)\ \ (x\ge1),\qquad m(x)=0\ \ (x<1).
+\label{eq:renewal}
+\end{equation}
+For a fixed ratio $r$ the factor $2\,\E\,m(Ux)$ stands for $m(rx)+m((1-r)x)$, and $2\E[U^s]$ below for $r^s+(1-r)^s$. With
+\begin{equation}
+f(s)=1-2\E[U^s],\qquad h(s)=f'(s)=-2\E[U^s\ln U],
+\label{eq:f}
+\end{equation}
+the Mellin transform of $m$ is $1/[s f(s)]$, and its residues give~\cite{lapidus2013,dean2002}
+\begin{equation}
+m(x)=\frac{x}{H}-1+\sum_\rho\frac{x^\rho}{\rho\,h(\rho)},\qquad H=h(1).
+\label{eq:explicit}
+\end{equation}
+The sum runs over the roots $\rho\neq1$ of $f$ and gives the waves. The root $s=1$ expresses conservation of area and gives the smooth part. The formula is understood with $N$ at the midpoint of each jump and the sum taken symmetrically.
+
+For a fixed ratio $N$ is deterministic (Fig.~\ref{fig:explicit}). If $\ln r/\ln(1-r)$ is rational (\emph{lattice}) there are roots with $\re\rho=1$. Otherwise (\emph{non-lattice}) the roots have $\re\rho<1$ and approach $\re s=1$ arbitrarily closely. The density of the roots along the imaginary direction is constant, $-\ln r_{\min}/2\pi$ for the smallest ratio $r_{\min}$~\cite{lapidus2013}.
+
+For $U$ of law $\mathrm{Beta}(a,a)$ the roots solve
+\begin{equation}
+\frac{2\,\Gamma(2a)\Gamma(a+s)}{\Gamma(a)\Gamma(2a+s)}=1 .
+\label{eq:beta}
+\end{equation}
+Uniform splits, $a=1$, have the only root $s=1$ and no waves. They are the split law of a cut through a uniform point of a convex cell~\cite{cowan2010}, and of scale-rich divisions~\cite{vazquez2026sr}. Halving is the limit $a\to\infty$. The leading complex root is denoted $\rho$ from here on in the discussion of random splits. It has $\im\rho\simeq2\pi/\ln2$, and $\re\rho$ increases with $a$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/fig1.pdf}
+\caption{Known results: explicit formula for a fixed split ratio. (a) Number of cuts $N(x)$ for $r=1/3$, the smooth part of Eq.~(\ref{eq:explicit}), and the sum over roots up to two heights. (b) Roots of $f$ for a non-lattice ratio, a lattice ratio, and random splits of law $\mathrm{Beta}(a,a)$, for which the two lowest are shown. Vertical lines: $\re\rho=1/2$ (dotted) and $\re\rho=1$ (solid).}
+\label{fig:explicit}
+\end{figure*}
+
+\subsection{The threshold one half}\label{sec:half}
+
+Conditioning on the first cut, the variance $V(x)$ of $N(x)$ obeys
+\begin{equation}
+V(x)=2\,\E\,V(Ux)+b(x),
+\label{eq:var}
+\end{equation}
+with $b(x)=\E[(m(Ux)+m((1-U)x)+1-m(x))^2]$. The linear and constant terms of Eq.~(\ref{eq:explicit}) cancel in $b$, so that $b(x)\sim x^{2\re\rho}$, and the homogeneous part of Eq.~(\ref{eq:var}) grows as $x$. Therefore~\cite{dean2002,chern2001,janson2008}
+\begin{equation}
+V(x)\sim
+\begin{cases}
+x, & \re\rho<1/2,\\
+x\ln x, & \re\rho=1/2,\\
+x^{2\re\rho}, & \re\rho>1/2,
+\end{cases}
+\label{eq:threshold}
+\end{equation}
+up to functions periodic in $\ln x$. For Eq.~(\ref{eq:beta}) the threshold is $a_c\simeq59.5$, which corresponds to the change of median-of-$(2t+1)$ quicksort after $t=58$, with $a=t+1$~\cite{chern2001}.
+
+\subsection{Closed orbits of a self-similar flow}\label{sec:orbits}
+
+A flow with two periodic orbits of periods $-\ln r$ and $-\ln(1-r)$ joined at a point has the zeta function
+\begin{equation}
+\zeta_D(s)=\prod_{p}\frac{1}{1-e^{-s\tau_p}}=\frac{1}{f(s)} ,
+\label{eq:euler}
+\end{equation}
+where $p$ runs over the primitive closed orbits, of period $\tau_p$. The explicit formula for the closed orbits is~\cite{lapidus2013}
+\begin{equation}
+\psi_D(x)=\sum_{e^{k\tau_p}\le x}\tau_p = x+\sum_\rho\frac{x^\rho}{\rho}+\ln[r(1-r)] .
+\label{eq:psi}
+\end{equation}
+Such formulas belong with the trace formulas of quantum chaos~\cite{gutzwiller1971,berry1999}. The primitive orbits are indexed by the Lyndon words in two letters, the primitive words that are smaller than all their rotations. By the theorem of Chen, Fox and Lyndon every word is a unique non-increasing product of Lyndon words~\cite{chen1958}. A multiset of generalized primes with its products is a Beurling system~\cite{hilberdink2006}. There are Beurling systems with a regular count of integers whose zeta function has zeros beyond any line $\re s<1$~\cite{diamond2006}.
+
+\subsection{Primes and the Riemann hypothesis}\label{sec:primes}
+
+With $\psi(x)=\sum_{p^k\le x}\ln p$ over prime powers, Riemann's explicit formula reads~\cite{edwards1974}
+\begin{equation}
+\psi(x)=x-\sum_{\rho}\frac{x^{\rho}}{\rho}-\ln2\pi-\tfrac12\ln(1-x^{-2}),
+\label{eq:riemann}
+\end{equation}
+where $\rho$ are the non-trivial zeros of $\zeta$. The RH is equivalent to $\psi(x)-x=O(x^{1/2+\epsilon})$ for every $\epsilon>0$. The functional equation maps a zero $\rho$ to $1-\rho$, so that $1/2$ is the smallest possible value of the supremum of $\re\rho$. The density of the zeros at height $\gamma$ is $(1/2\pi)\ln(\gamma/2\pi)$. A formal proof of the RH in the Lean proof assistant was announced in November 2026~\cite{alpoge2026}. The present work does not use it.
+
+\subsection{The M\"obius function}\label{sec:mobius}
+
+The M\"obius function $\mu$ is defined by $\sum_n\mu(n)n^{-s}=1/\zeta(s)$, or by $\sum_{n|m}\mu(n)=1$ for $m=1$ and $0$ otherwise. Its sum, the Mertens function $M(x)=\sum_{n\le x}\mu(n)$, satisfies $\sum_{n\ge1}M(x/n)=1$ for $x\ge1$. If the zeros are simple, and with suitable grouping of the terms~\cite{edwards1974},
+\begin{equation}
+M(x)=\sum_\rho\frac{x^\rho}{\rho\,\zeta'(\rho)}-2+O(x^{-2}).
+\label{eq:Mexplicit}
+\end{equation}
+The RH is equivalent to $M(x)=O(x^{1/2+\epsilon})$ for every $\epsilon>0$. The ratio $|M(x)|/\sqrt x$ exceeds $1$ for some $x$~\cite{odlyzko1985}. The statement $\sum_n\mu(n)/n=0$ is equivalent to the prime number theorem, and $\sum_n\mu(n)/n^2=6/\pi^2$ is the probability that two integers are coprime~\cite{apostol1976}. The number of ordered factorizations of the integers up to $x$ grows as $x^{\mathcal D}$, where $\zeta(\mathcal D)=2$ and $\mathcal D\simeq1.729$~\cite{kalmar1931}. In physics, M\"obius inversion is used for phonon and blackbody spectra~\cite{chennx1990}, and $\mu$ is the operator $(-1)^F$ of the fermionic states~\cite{spector1990} of the primon gas, whose bosonic partition function is $\zeta$~\cite{julia1990}. The points $(p,q)$ with $\gcd(p,q)=1$, the primitive or visible lattice points, have been studied for their count~\cite{huxley1996} and their diffraction~\cite{baake2000}.
+
+\subsection{Geometric facts}\label{sec:geofacts}
+
+A cut through the centroid of a convex planar cell leaves at least $4/9$ of the area on each side~\cite{grunbaum1960}. The squares of sides $1/2,1/3,1/4,\dots$ can be packed in a unit square~\cite{meir1968}. Lapidus proposed to search for geometries whose complex dimensions are the Riemann zeros~\cite{lapidus2008}. A different link between division and $\zeta$ is the theorem of Lapidus and Maier on fractal strings, the intervals discarded by a lossy division of the line into a set of dimension between $0$ and $1$. The absence of geometric oscillations can be inferred from the vibration frequencies for every dimension except $1/2$ if and only if the RH is true~\cite{lapidus1995}.
+
+%======================================================================
+\section{Side waves}\label{sec:side}
+
+\subsection{Conserved sums}
+
+Consider a box with sides $\ell_1,\dots,\ell_d$ and area (volume) $A=\prod_i\ell_i$. A cut across side $i$ replaces $\ell_i$ by $U\ell_i$ and $(1-U)\ell_i$ in the two daughters. Let $p_1,\dots,p_d$ be roots of $f$, Eq.~(\ref{eq:f}), where $p=1$ is included. A cut across side $i$ multiplies the expected sum over the daughters of $\prod_j\ell_j^{p_j}$ by $2\E[U^{p_i}]=1$. Hence
+\begin{equation}
+Q_{p_1\dots p_d}=\sum_{\mathrm{cells}}\prod_{j=1}^{d}\ell_j^{p_j}
+\label{eq:conserved}
+\end{equation}
+is conserved on average, for any rule that selects the cell and the side from the present sides. The area is the case $p_j=1$ for all $j$.
+
+Let the cut be made across the longest side. Aspect ratios then stay of order one, apart from rare extreme splits, and each side of a cell with $A\sim1/x$ is of order $x^{-1/d}$. The product in Eq.~(\ref{eq:conserved}) is $A^{s}g$, where $g$ depends on the aspect ratios only and
+\begin{equation}
+s=\frac1d\sum_{j=1}^{d}p_j .
+\label{eq:s}
+\end{equation}
+Equivalently, $g$ is an eigenfunction with eigenvalue $1$ of the operator that transports functions of the aspect ratios through one cut with weight $2U^s$. Sums over cells of functions of the aspect ratios that overlap with $g$ therefore contain waves $x^{s}$. With one $p_j=\rho$ and the others equal to $1$, the leading side wave is
+\begin{equation}
+\rho_{\mathrm{side}}=\frac{\rho+d-1}{d},
+\label{eq:side}
+\end{equation}
+with frequency $\im\rho/d\simeq2\pi/(d\ln2)$. Each cut acts on one side only, so a side wave loses coherence $d$ times more slowly per cut than the area wave.
+
+\subsection{Threshold in the orientations}
+
+The functions $g$ of Eq.~(\ref{eq:side}) with $p_j=\rho$ for different $j$ are permuted by relabelling the axes. A natural observable is the orientational sum
+\begin{equation}
+D(x)=\sum_{\mathrm{cuts}}e^{2\pi ik/d},
+\label{eq:D}
+\end{equation}
+where $k\in\{1,\dots,d\}$ is the axis of the cut. For $d=2$, $D$ is, up to sign, the difference between the numbers of cuts in the two directions. The count $N$ depends on areas only and does not couple to the side waves. The argument that gives the known result~(\ref{eq:threshold}), repeated with the aspect ratios as an internal state, gives $\mathrm{Var}\,D\sim x^{\max(1,2\re\rho_{\mathrm{side}})}$. The threshold $\re\rho_{\mathrm{side}}=1/2$ reads
+\begin{equation}
+\re\rho=1-\frac d2 .
+\label{eq:dthreshold}
+\end{equation}
+For $\mathrm{Beta}(a,a)$ splits it is $a_c\simeq29.9$ for $d=2$ and $a_c\simeq19.9$ for $d=3$ [Fig.~\ref{fig:theory}(a)]. They lie below the known value $a_c\simeq59.5$ of the area. Between the side and area thresholds the number of cuts shows only independent noise, whereas the orientations show the wave.
+
+The conservation of $Q$ is exact. The step from Eq.~(\ref{eq:s}) to the variance of $D$ is a scaling argument. For $d=2$ we checked it against the spectrum of the transport operator, discretized in $\ln(\ell_1/\ell_2)$ in the sectors even and odd under exchange of the sides. The leading oscillating roots of the two sectors agree with Eq.~(\ref{eq:side}) to four digits for all $a$ examined, and mixed roots such as $(\rho+\bar\rho)/2$ are also found.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/fig2.pdf}
+\caption{Area and side waves for $\mathrm{Beta}(a,a)$ splits. (a) Real part of the leading wave root for the area and for the sides in $d=2$ and $d=3$, Eq.~(\ref{eq:side}). Circles: thresholds at real part $1/2$. The area curve and its threshold are known~\cite{dean2002,chern2001}; the side curves are new. (b) Exponent of the variance of $N$ and $D$ over the last three periods of simulations up to $x=2^{18}$. Lines: $\max(1,2\re\rho)$ and $\max(1,2\re\rho_{\mathrm{side}})$. Error bars, smaller than the symbols, are statistical and do not include the finite-$x$ bias of Fig.~\ref{fig:approach}(a).}
+\label{fig:theory}
+\end{figure*}
+
+\subsection{Simulations}\label{sec:sim}
+
+We grew $600$ divisions for each $a$ and $d$, up to $x=2^{18}$, from a box of unequal sides. The variances of $N$ and $D$ were averaged over each period of the side wave, and the exponents were fitted over the last three periods. Figure~\ref{fig:theory}(b) shows the result. The exponent of $N$ departs from $1$ only above $a_c\simeq59.5$, which reproduces Eq.~(\ref{eq:threshold}) and anchors the calculation. The exponent of $D$ departs earlier, and earlier in $d=3$ than in $d=2$, following Eq.~(\ref{eq:dthreshold}). At $a=45$ the two observables of the same division belong to different regimes. At each threshold the fitted exponents lie above the lines, as expected from the logarithm in Eq.~(\ref{eq:threshold}).
+
+Two deviations remain at finite $x$. For $d=3$ the exponents of $D$ lie below the line for most $a$ above the threshold, by at most $0.04$, and for $d=2$ they lie above it at the largest $a$ by a similar amount. The second case is examined in Fig.~\ref{fig:approach}(a). The local exponent of $D$ overshoots and then decreases toward the predicted value, while that of $N$ approaches from below. The growth rate of the wave in $\E D$, measured separately up to $x=2^{20}$, also decreases toward $\re\rho_{\mathrm{side}}$ and differs from it by $0.003$ in the last period. We have not examined the approach for $d=3$ at the same level.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/fig3.pdf}
+\caption{(a) Local exponent of the variance, between consecutive periods, for $d=2$ and $a=200$. Dashed: predictions. (b) Largest-first division of polygons from a square window: variance of the number of cuts divided by $x$, averaged over octaves, for three cut rules. The uniform point is the known reference without waves.}
+\label{fig:approach}
+\end{figure*}
+
+%======================================================================
+\section{Waves under other rules}\label{sec:rules}
+
+\subsection{Cuts through the centroid}
+
+When a polygon is cut through its centroid, the smaller fraction $\phi\ge4/9$ depends on the shape (Sec.~\ref{sec:geofacts}). The areas no longer form an autonomous process and Eq.~(\ref{eq:beta}) does not apply. We simulated largest-first division of the square with three rules [Fig.~\ref{fig:approach}(b)]. A uniform point with a random angle, the known reference without waves, shows the linear variance of Eq.~(\ref{eq:threshold}). Centroid cuts with a random angle show a wave of growth rate $0.804$, above the threshold. Independent fractions drawn from the measured law of $\phi$ would give $0.761$, so correlations of shape along a lineage increase the memory.
+
+Centroid cuts across the long axis show a stronger wave. From an exact square this rule is plain halving, so the first cut was given a random angle. The measured growth rate lies between $0.92$ and $0.95$ and still drifts upward at the largest $x$, so that no asymptotic exponent can be assigned. We conclude only that it is above the threshold.
+
+\subsection{Area-weighted selection}
+
+In scale-rich divisions cells are selected with probability proportional to area. In continuous time a cell of area $A$ is cut at rate $A$. The total rate is the total area, which is $1$. The number of cuts is therefore a Poisson process for every split law, shape and dimension, and it has no waves. Waves can survive in other observables with small amplitude: for exact halving, $t\,\E\sum A^2$ oscillates with a relative peak-to-peak amplitude of order $10^{-5}$. Selection thus decides whether the waves can be observed. Scale-rich divisions lack them twice, because the uniform split has no complex root and because area-weighted selection removes them from the count.
+
+%======================================================================
+\section{Cells as integers, Lyndon cells as primes}\label{sec:integers}
+
+\subsection{Construction}
+
+For a fixed ratio $r$, a cell is indexed by the word of its history in the letters $r$ and $1-r$, and its area is the product of the letters. Assign to each cell $w$ the norm $\|w\|=1/A_w$. Norms multiply under concatenation of words, and every word is a unique non-increasing product of Lyndon words (Sec.~\ref{sec:orbits}). The cells of a division are therefore generalized integers with unique factorization, and the Lyndon cells are their primes. The sum over cells $\sum_w\|w\|^{-s}$ equals $\zeta_D(s)$ of Eq.~(\ref{eq:euler}). The number of cuts $N(x)$ is the number of generalized integers of norm at most $x$, the undivided window being the unit, and $\psi_D$ of Eq.~(\ref{eq:psi}) is the Chebyshev function of the Lyndon cells. A count of cuts and a count of closed orbits, known separately, are thus the count of the integers and of the primes of one system.
+
+We enumerated the Lyndon cells for $r=0.3$, $r=1/3$ and the golden ratio. With the roots up to height $1500$, their $\psi_D$ agrees with Eq.~(\ref{eq:psi}) within $0.2\%$, while the smooth part alone is off by up to $16\%$.
+
+\subsection{Comparison with the primes}
+
+\begin{table*}
+\caption{The primes (known, Sec.~\ref{sec:primes}), the division at fixed ratio $r$ (Sec.~\ref{sec:integers}), and the square divided with ratios $1/n$ and counted with sign (Sec.~\ref{sec:squares}). The last row refers, for the fixed ratio, to its random counterpart.}
+\label{tab:rh}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+ & Riemann & Division, fixed ratio & Squares, ratios $1/n$, signed\\
+\colrule
+elements & integers $n$ & cells, norm $1/A$ & squares, norm $1/\ell$\\
+primes & $p$ & Lyndon cells & ---\\
+generating function & $\zeta(s)$ & $1/f(s)$ & $1/\zeta(s)$\\
+waves & zeros of $\zeta$ & poles of $1/f$ & poles of $1/\zeta$\\
+counting function & $\psi(x)$ & $N(x)$, $\psi_D(x)$ & $B(x)=\sum_{n\le x}\mu(n)$\\
+smooth part & $x$ & $x/H$, $x$ & none\\
+functional equation & yes & no & inherited from $\zeta$\\
+density of waves at height $\gamma$ & $\frac{1}{2\pi}\ln\frac{\gamma}{2\pi}$ & constant & $\frac{1}{2\pi}\ln\frac{\gamma}{2\pi}$\\
+origin of $1/2$ & functional equation & noise & functional equation\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The division and the primes share unique factorization, an Euler product and an explicit formula obtained from the logarithmic derivative. Table~\ref{tab:rh} shows the differences in the columns for the primes and for the fixed ratio. Four of them matter.
+
+(i) \emph{Zeros and poles.} The waves of the primes are zeros of $\zeta$. The waves of the division are poles of $\zeta_D$, which has no zeros. The count of the integers carries no waves, whereas $N$ does, and the sums over $\rho$ in Eqs.~(\ref{eq:psi}) and~(\ref{eq:riemann}) have opposite signs.
+
+(ii) \emph{Symmetry.} The division has no functional equation, and $\re\rho$ of the leading root of random splits takes any value below $1$ as $a$ varies. The map of Eq.~(\ref{eq:side}) sends the line $\re\rho=1-d/2$ to $\re\rho_{\mathrm{side}}=1/2$, but it is a relation between two observables and not a symmetry of the roots.
+
+(iii) \emph{Origin of one half.} In the division $1/2$ is the exponent of a sum of independent contributions, and the waves may lie on either side of it. The primes have no independent noise, and their fluctuations are the waves.
+
+(iv) \emph{Density.} The density of waves is constant for any finite number of fixed ratios and grows as the logarithm of the height for $\zeta$. A division with the zeros of $\zeta$ as waves needs infinitely many ratios.
+
+The division is nonetheless a family in which a bound of the form of the RH holds or fails with a parameter. Equations~(\ref{eq:explicit}) and~(\ref{eq:threshold}) imply that
+\begin{equation}
+\E\big[(N(x)-x/H)^2\big]=O(x^{1+\epsilon})\ \text{for every}\ \epsilon>0
+\label{eq:rhd}
+\end{equation}
+holds if and only if $\re\rho\le1/2$, that is $a\le a_c$, and it fails when a wave crosses the line $1/2$. By the scaling argument of Sec.~\ref{sec:side}, the same is true of $D$ with Eq.~(\ref{eq:dthreshold}). The non-lattice division is an elementary geometric system in which unique factorization and an Euler product coexist with waves arbitrarily close to $\re s=1$. Unlike in the Beurling systems of Sec.~\ref{sec:orbits}, the count of its integers is not regular.
+
+%======================================================================
+\section{A division with the Riemann zeros as waves}\label{sec:squares}
+
+\subsection{Rule}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/fig4.pdf}
+\caption{Division of the square with ratios $1/n$. (a) In every square of side $\ell$, squares of sides $\ell/2,\ell/3,\dots$ stand on shelves and the rest is discarded. Dark: even depth, light: odd depth. (b) Fourier amplitude of $B(x)/\sqrt x$ in $\ln x$ for $50\le x\le10^6$, in units of its maximum. Dotted lines: imaginary parts of the zeros of $\zeta$.}
+\label{fig:squares}
+\end{figure*}
+
+Point (iv) above requires infinitely many ratios. Consider $1/2,1/3,1/4,\dots$. They do not fit in an interval, because $\sum1/n$ diverges, but the corresponding squares fit in a square. An explicit arrangement that can be iterated is the following. In a square of side $\ell$, place the squares of sides $\ell/n$, $2^k\le n<2^{k+1}$, side by side on a shelf of height $\ell2^{-k}$, with $k=1,2,\dots$. Each shelf has length at most $5\ell/6$ and the heights add up to $\ell$. Discard the rest, which is a fraction $2-\pi^2/6$ of the area, and repeat in every square [Fig.~\ref{fig:squares}(a)]. The depth of a square is the number of squares that contain it.
+
+\subsection{Balance between even and odd depth}
+
+Let $T(x)$ be the number of squares with side at least $1/x$ in the unit square, and let
+\begin{equation}
+B(x)=\sum_{\ell\ge1/x}(-1)^{\mathrm{depth}}
+\label{eq:B}
+\end{equation}
+be the difference between the numbers at even and odd depth. One generation contributes the factor $\sum_{n\ge2}n^{-s}=\zeta(s)-1$. The generating functions of $T$ and $B$ are therefore
+\begin{equation}
+\frac{1}{1-[\zeta(s)-1]}=\frac{1}{2-\zeta(s)},\qquad
+\frac{1}{1+[\zeta(s)-1]}=\frac{1}{\zeta(s)} .
+\label{eq:TB}
+\end{equation}
+Hence
+\begin{equation}
+B(x)=M(x)
+\label{eq:mertens}
+\end{equation}
+exactly, and by Eq.~(\ref{eq:Mexplicit}) the waves of $B$ are the Riemann zeros. The RH is equivalent to
+\begin{equation}
+B(x)=O(x^{1/2+\epsilon})\quad\text{for every }\epsilon>0 .
+\label{eq:RHB}
+\end{equation}
+
+The count $T$ has different waves, the roots of $\zeta(s)=2$. It equals the number of ordered factorizations of the integers up to $x$, so that $\mathcal D\simeq1.729$ of Sec.~\ref{sec:mobius} is the similarity dimension of the pattern. It exceeds $1$ and is below $2$. If a square at depth $k$ is counted with the weight $z^k$, the waves are the roots of
+\begin{equation}
+\zeta(s)=1+\frac1z ,
+\label{eq:z}
+\end{equation}
+which joins the waves of $T$, $z=1$, to the Riemann zeros, $z=-1$. In these terms the RH states that about $x^{1.73}$ squares balance between even and odd depth to about $x^{1/2}$.
+
+\subsection{Numerical check}
+
+We generated the squares by placement alone, up to $x=10^6$. The sum of $(-1)^{\mathrm{depth}}$ over the squares of side $1/m$ equals $\mu(m)$ for every $m$. The spectrum of $B(x)/\sqrt x$ has its peaks at the zeros, within the spacing $0.02$ of the frequency grid [Fig.~\ref{fig:squares}(b)].
+
+\subsection{Scope}
+
+The ratios $1/n$ have the integers as input, so the zeros are not obtained from an independent principle, and the functional equation is inherited from $\zeta$. The rule does not explain why $\re\rho=1/2$: Eq.~(\ref{eq:RHB}) restates the RH as a cancellation. The sign is necessary here. Every piece is a square with positive area, but the zeros appear in the difference of two counts, and whether a division counted with positive weights can have exactly these waves is open. The balance is not the noise of independent signs, since it is deterministic with the spectrum of Fig.~\ref{fig:squares}(b). In relation to the search proposed by Lapidus (Sec.~\ref{sec:geofacts}), the squares realize the zeros in a restricted sense, because the zeros belong to the signed count and the geometric dimensions are the roots of $\zeta(s)=2$.
+
+%======================================================================
+\section{Physical properties of the squares}\label{sec:physical}
+
+\subsection{Number, perimeter and area}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/fig5.pdf}
+\caption{Physical properties of the squares. (a) Fourier amplitude in $\ln x$ of the deviation of the dark area $S_2(x)$ from its limit, scaled by $x^{3/2}$, in units of its maximum. Dotted lines: imaginary parts of the zeros of $\zeta$. (b) Number of modes with frequency at most $x$, less the area term, for a single square drum and for the sum over the squares with sign $(-1)^{\mathrm{depth}}$.}
+\label{fig:physical}
+\end{figure*}
+
+The factor $1/\zeta$ enters the properties of the pattern that are additive over the squares, independent of their positions, and weighted with $(-1)^{\mathrm{depth}}$. For a property proportional to $\ell^\alpha$ define
+\begin{equation}
+S_\alpha(x)=\sum_{\ell\ge1/x}(-1)^{\mathrm{depth}}\ell^\alpha=\sum_{n\le x}\frac{\mu(n)}{n^\alpha},
+\label{eq:S}
+\end{equation}
+so that $S_0=B$ and, for $\alpha\ge1$, $S_\alpha(x)\to1/\zeta(\alpha)$, where $1/\zeta(1)$ stands for $0$. Three classical statements on $\mu$ (Sec.~\ref{sec:mobius}) become statements on the geometry of one object. The RH is the bound~(\ref{eq:RHB}) on the balance of the number of squares, $\alpha=0$. The prime number theorem is the vanishing of the balance of the perimeters, $\alpha=1$. The probability of coprimality, $6/\pi^2$, is the area of the dark phase, $\alpha=2$. For the area the sign is not imposed: when the division is stopped at sides $1/x$, $S_2(x)$ is the area of the dark phase. With cubes of side $\ell/n$ in three dimensions the dark volume tends to $1/\zeta(3)$.
+
+The dark area approaches its limit with the waves
+\begin{equation}
+S_2(x)-\frac{6}{\pi^2}=\sum_\rho\frac{x^{\rho-2}}{(\rho-2)\,\zeta'(\rho)}+\cdots,
+\label{eq:darkarea}
+\end{equation}
+under the conditions of Eq.~(\ref{eq:Mexplicit}). Its dependence on the resolution $1/x$ therefore contains the Riemann zeros [Fig.~\ref{fig:physical}(a)]. If the RH holds each wave decays as $x^{-3/2}$.
+
+\subsection{Signed resonators}
+
+Let the squares be independent resonators and let each mode be weighted with $(-1)^{\mathrm{depth}}$, as for resonators driven in antiphase or carrying opposite charge. A string of length $\ell$ has the frequencies $j/\ell$, $j=1,2,\dots$, in units of its fundamental at $\ell=1$. The frequency $m$ receives the weight $\sum_{n|m}\mu(n)$, which is $1$ for $m=1$ and $0$ otherwise. All overtones cancel and one mode survives. The generating function is $\zeta(s)/\zeta(s)=1$, so the zeros cancel as well and the spectrum has no waves. If the amplitudes of the overtones do not depend on the length, the set of strings emits a pure tone. Any quantity additive over the modes equals its value for the fundamental, provided that the sums converge.
+
+For square drums the modes of side $\ell=1/n$ have frequencies $n(p^2+q^2)^{1/2}$ with $p,q\ge1$. The mode $(p,q)$ of the unit square survives with weight $1$ if $\gcd(p,q)=1$ and with weight $0$ otherwise, so the signed spectrum is the set of primitive lattice points. The generating function of the signed modes is
+\begin{equation}
+\frac{\zeta(s/2)\beta_4(s/2)-\zeta(s)}{\zeta(s)}=\frac{\zeta(s/2)\beta_4(s/2)}{\zeta(s)}-1,
+\label{eq:drum}
+\end{equation}
+where $\beta_4(s)=\sum_{k\ge0}(-1)^k(2k+1)^{-s}$. The pole at $s=2$ gives the area term $3x^2/2\pi$. The pole at $s=1$, which for a single drum gives the boundary term $-x$ of the mode count, is absent, because the signed perimeter vanishes [Fig.~\ref{fig:physical}(b)]. The waves of $1/\zeta$ are present in principle, but we have not separated them from the error of counting lattice points in a circle.
+
+We verified the cancellations in the generated squares, for strings up to the $2000$th harmonic and for drums up to $p,q=300$. They concern the number of modes of decoupled resonators and not the wave equation of a connected sheet.
+
+\subsection{Properties without the zeros}
+
+Properties without the sign, or dependent on the positions, do not contain the zeros in general. The intensity scattered by the two-phase pattern, for instance, is expected to decay as $q^{-(4-\mathcal D)}$ from the dimension of the boundary, with exponent $-2.27$, and a raster of the pattern gives $-2.22$.
+
+%======================================================================
+\section{Discussion}
+
+The number of cells in a recursive division is known to have an explicit formula with waves, which for random splits dominate the noise only if $\re\rho>1/2$. We asked how the threshold changes when cells have shape, and whether the coincidence with the critical line of the RH is meaningful. The first question was addressed through conserved sums over the sides of the cells, and the second by constructing the integers and primes of the division and a rule whose waves are the Riemann zeros.
+
+Sides carry waves of their own. A cut acts on one side out of $d$, so the side waves lose coherence more slowly than the area wave, and the threshold moves to $\re\rho=1-d/2$. A division can therefore be featureless in its counts and carry a memory of its split ratio in its orientations. This suggests a test for images of divided patterns: the orientational imbalance of the cuts as a function of scale is a more sensitive probe of near-even splitting than the number of cells. The test is established here for largest-first selection. Area-weighted selection removes the waves from the count, and its effect on $D$ remains to be computed.
+
+The relation to the RH has two levels. For a fixed ratio it is one of form, with poles in place of zeros and, for random splits, noise in place of symmetry. For the ratios $1/n$ in the plane it is an identity: the balance between even and odd depth is the Mertens function. The identity turns the RH into a statement on cancellation between generations, without proving it. The same cancellation fixes the dark area, whose dependence on resolution contains the zeros, and removes the overtones of signed resonators. Nothing here is evidence for or against the RH. Three problems remain open: a proof of the limit law of $D$, the exponent of the centroid rule across the long axis, and the existence of a division, counted with positive weights, whose waves are the Riemann zeros.
+
+\begin{acknowledgments}
+All code is available at \url{https://github.com/av2atgh/scalerich/tree/master/waves}.
+The calculations were assisted by Claude Opus~5.5, an AI assistant developed by Anthropic. Nodes \& Links Ltd provided support in the form of salary for Alexei Vazquez but did not have any additional role in the conceptualization of the study, the analysis, the decision to publish or the preparation of the manuscript.
+\end{acknowledgments}
+
+\bibliography{references}
+
+\end{document}

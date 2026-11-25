@@ -1,0 +1,350 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{32}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Krapivsky}\ and\ \citenamefont
+  {Ben-Naim}(1994)}]{krapivsky1994}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~L.}\ \bibnamefont
+  {Krapivsky}}\ and\ \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Ben-Naim}},\ }\bibfield  {title} {\bibinfo {title} {Scaling and multiscaling
+  in models of fragmentation},\ }\href
+  {https://doi.org/10.1103/PhysRevE.50.3502} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review E}\ }\textbf {\bibinfo {volume} {50}},\ \bibinfo
+  {pages} {3502} (\bibinfo {year} {1994})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chern}\ and\ \citenamefont
+  {Hwang}(2001)}]{chern2001}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-H.}\ \bibnamefont
+  {Chern}}\ and\ \bibinfo {author} {\bibfnamefont {H.-K.}\ \bibnamefont
+  {Hwang}},\ }\bibfield  {title} {\bibinfo {title} {Phase changes in random
+  $m$-ary search trees and generalized quicksort},\ }\href
+  {https://doi.org/10.1002/rsa.10005} {\bibfield  {journal} {\bibinfo
+  {journal} {Random Struct. Algorithms}\ }\textbf {\bibinfo {volume} {19}},\
+  \bibinfo {pages} {316} (\bibinfo {year} {2001})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Devroye}\ \emph {et~al.}(2000)\citenamefont
+  {Devroye}, \citenamefont {Jabbour},\ and\ \citenamefont
+  {Zamora-Cura}}]{devroye2000}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Devroye}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Jabbour}},\
+  and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Zamora-Cura}},\
+  }\bibfield  {title} {\bibinfo {title} {Squarish {$k$-$d$} trees},\ }\href
+  {https://doi.org/10.1137/S0097539799358926} {\bibfield  {journal} {\bibinfo
+  {journal} {SIAM J. Comput.}\ }\textbf {\bibinfo {volume} {30}},\ \bibinfo
+  {pages} {1678} (\bibinfo {year} {2000})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cowan}(2010)}]{cowan2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Cowan}},\ }\bibfield  {title} {\bibinfo {title} {New classes of random
+  tessellations arising from iterative division of cells},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Advances in Applied Probability}\
+  }\textbf {\bibinfo {volume} {42}},\ \bibinfo {pages} {26} (\bibinfo {year}
+  {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Both}\ \emph {et~al.}(2026)\citenamefont {Both},
+  \citenamefont {Chen}, \citenamefont {Gao}, \citenamefont {Mooij},
+  \citenamefont {Charara}, \citenamefont {Wadhwa}, \citenamefont {Portela},\
+  and\ \citenamefont {Barab{\'a}si}}]{both2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Both}}, \bibinfo {author} {\bibfnamefont {A.~Y.-J.}\ \bibnamefont {Chen}},
+  \bibinfo {author} {\bibfnamefont {T.-T.}\ \bibnamefont {Gao}}, \bibinfo
+  {author} {\bibfnamefont {N.}~\bibnamefont {Mooij}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Charara}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Wadhwa}}, \bibinfo {author} {\bibfnamefont {C.~M.}\
+  \bibnamefont {Portela}},\ and\ \bibinfo {author} {\bibfnamefont {A.-L.}\
+  \bibnamefont {Barab{\'a}si}},\ }\bibfield  {title} {\bibinfo {title}
+  {Scale-rich network-based metamaterials},\ }\href
+  {https://doi.org/10.1038/s41586-026-11191-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature}\ }\textbf {\bibinfo {volume} {659}},\ \bibinfo {pages}
+  {345} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Vazquez}(2026{\natexlab{a}})}]{vazquez2026sr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Vazquez}},\ }\href {https://doi.org/10.48550/arXiv.2611.16513} {\bibinfo
+  {title} {Scale-rich network metamaterials grow by local rules on a recursive
+  cell division}} (\bibinfo {year} {2026}{\natexlab{a}}),\ \bibinfo {note}
+  {arXiv:2611.16513},\ \Eprint {https://arxiv.org/abs/2611.16513}
+  {arXiv:2611.16513} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Vazquez}(2026{\natexlab{b}})}]{vazquez2026div}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Vazquez}},\ }\href {https://doi.org/10.48550/arXiv.2611.19957} {\bibinfo
+  {title} {On the richness of metamaterials generated by recursive cell
+  division}} (\bibinfo {year} {2026}{\natexlab{b}}),\ \bibinfo {note}
+  {arXiv:2611.19957},\ \Eprint {https://arxiv.org/abs/2611.19957}
+  {arXiv:2611.19957} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lapidus}\ and\ \citenamefont {van
+  Frankenhuijsen}(2013)}]{lapidus2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont
+  {Lapidus}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {van
+  Frankenhuijsen}},\ }\href {https://doi.org/10.1007/978-1-4614-2176-4} {\emph
+  {\bibinfo {title} {Fractal Geometry, Complex Dimensions and Zeta
+  Functions}}},\ \bibinfo {edition} {2nd}\ ed.\ (\bibinfo  {publisher}
+  {Springer},\ \bibinfo {address} {New York},\ \bibinfo {year}
+  {2013})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dean}\ and\ \citenamefont
+  {Majumdar}(2002)}]{dean2002}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~S.}\ \bibnamefont
+  {Dean}}\ and\ \bibinfo {author} {\bibfnamefont {S.~N.}\ \bibnamefont
+  {Majumdar}},\ }\bibfield  {title} {\bibinfo {title} {Phase transition in a
+  random fragmentation problem with applications to computer science},\ }\href
+  {https://doi.org/10.1088/0305-4470/35/32/101} {\bibfield  {journal} {\bibinfo
+   {journal} {J. Phys. A: Math. Gen.}\ }\textbf {\bibinfo {volume} {35}},\
+  \bibinfo {pages} {L501} (\bibinfo {year} {2002})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Janson}\ and\ \citenamefont
+  {Neininger}(2008)}]{janson2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Janson}}\ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Neininger}},\ }\bibfield  {title} {\bibinfo {title} {The size of random
+  fragmentation trees},\ }\href {https://doi.org/10.1007/s00440-007-0110-1}
+  {\bibfield  {journal} {\bibinfo  {journal} {Probab. Theory Relat. Fields}\
+  }\textbf {\bibinfo {volume} {142}},\ \bibinfo {pages} {399} (\bibinfo {year}
+  {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Edwards}(1974)}]{edwards1974}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~M.}\ \bibnamefont
+  {Edwards}},\ }\href@noop {} {\emph {\bibinfo {title} {Riemann's Zeta
+  Function}}}\ (\bibinfo  {publisher} {Academic Press},\ \bibinfo {address}
+  {New York},\ \bibinfo {year} {1974})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kakutani}(1976)}]{kakutani1976}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Kakutani}},\ }\bibfield  {title} {\bibinfo {title} {A problem of
+  equidistribution on the unit interval $[0,1]$},\ }in\ \href
+  {https://doi.org/10.1007/BFb0081068} {\emph {\bibinfo {booktitle} {Measure
+  Theory, Oberwolfach 1975}}},\ \bibinfo {series} {Lect. Notes Math.}, Vol.\
+  \bibinfo {volume} {541}\ (\bibinfo  {publisher} {Springer},\ \bibinfo
+  {address} {Berlin},\ \bibinfo {year} {1976})\ p.\ \bibinfo {pages}
+  {369}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Smilansky}\ and\ \citenamefont
+  {Solomon}(2021)}]{smilansky2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Smilansky}}\ and\ \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Solomon}},\ }\bibfield  {title} {\bibinfo {title} {Multiscale substitution
+  tilings},\ }\href {https://doi.org/10.1112/plms.12404} {\bibfield  {journal}
+  {\bibinfo  {journal} {Proc. London Math. Soc.}\ }\textbf {\bibinfo {volume}
+  {123}},\ \bibinfo {pages} {517} (\bibinfo {year} {2021})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Smilansky}(2021)}]{smilansky2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Smilansky}},\ }\href {https://doi.org/10.48550/arXiv.2108.05956} {\bibinfo
+  {title} {Statistics and gap distributions in random {K}akutani partitions and
+  multiscale substitution tilings}} (\bibinfo {year} {2021}),\ \bibinfo {note}
+  {arXiv:2108.05956},\ \Eprint {https://arxiv.org/abs/2108.05956}
+  {arXiv:2108.05956} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gutzwiller}(1971)}]{gutzwiller1971}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~C.}\ \bibnamefont
+  {Gutzwiller}},\ }\bibfield  {title} {\bibinfo {title} {Periodic orbits and
+  classical quantization conditions},\ }\href
+  {https://doi.org/10.1063/1.1665596} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Math. Phys.}\ }\textbf {\bibinfo {volume} {12}},\ \bibinfo
+  {pages} {343} (\bibinfo {year} {1971})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Berry}\ and\ \citenamefont
+  {Keating}(1999)}]{berry1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~V.}\ \bibnamefont
+  {Berry}}\ and\ \bibinfo {author} {\bibfnamefont {J.~P.}\ \bibnamefont
+  {Keating}},\ }\bibfield  {title} {\bibinfo {title} {The {R}iemann zeros and
+  eigenvalue asymptotics},\ }\href {https://doi.org/10.1137/S0036144598347497}
+  {\bibfield  {journal} {\bibinfo  {journal} {SIAM Rev.}\ }\textbf {\bibinfo
+  {volume} {41}},\ \bibinfo {pages} {236} (\bibinfo {year} {1999})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Chen}\ \emph {et~al.}(1958)\citenamefont {Chen},
+  \citenamefont {Fox},\ and\ \citenamefont {Lyndon}}]{chen1958}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~T.}\ \bibnamefont
+  {Chen}}, \bibinfo {author} {\bibfnamefont {R.~H.}\ \bibnamefont {Fox}},\ and\
+  \bibinfo {author} {\bibfnamefont {R.~C.}\ \bibnamefont {Lyndon}},\ }\bibfield
+   {title} {\bibinfo {title} {Free differential calculus, {IV}. {T}he quotient
+  groups of the lower central series},\ }\href
+  {https://doi.org/10.2307/1970044} {\bibfield  {journal} {\bibinfo  {journal}
+  {Ann. Math.}\ }\textbf {\bibinfo {volume} {68}},\ \bibinfo {pages} {81}
+  (\bibinfo {year} {1958})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hilberdink}\ and\ \citenamefont
+  {Lapidus}(2006)}]{hilberdink2006}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~W.}\ \bibnamefont
+  {Hilberdink}}\ and\ \bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont
+  {Lapidus}},\ }\bibfield  {title} {\bibinfo {title} {Beurling zeta functions,
+  generalised primes, and fractal membranes},\ }\href
+  {https://doi.org/10.1007/s10440-006-9063-0} {\bibfield  {journal} {\bibinfo
+  {journal} {Acta Appl. Math.}\ }\textbf {\bibinfo {volume} {94}},\ \bibinfo
+  {pages} {21} (\bibinfo {year} {2006})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Diamond}\ \emph {et~al.}(2006)\citenamefont
+  {Diamond}, \citenamefont {Montgomery},\ and\ \citenamefont
+  {Vorhauer}}]{diamond2006}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~G.}\ \bibnamefont
+  {Diamond}}, \bibinfo {author} {\bibfnamefont {H.~L.}\ \bibnamefont
+  {Montgomery}},\ and\ \bibinfo {author} {\bibfnamefont {U.~M.~A.}\
+  \bibnamefont {Vorhauer}},\ }\bibfield  {title} {\bibinfo {title} {Beurling
+  primes with large oscillation},\ }\href
+  {https://doi.org/10.1007/s00208-005-0638-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Math. Ann.}\ }\textbf {\bibinfo {volume} {334}},\ \bibinfo {pages}
+  {1} (\bibinfo {year} {2006})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Alp{\"o}ge}(2026)}]{alpoge2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Alp{\"o}ge}},\ }\href@noop {} {} (\bibinfo {year} {2026}),\ \bibinfo {note}
+  {announcement of a formal proof in Lean developed with Claude,
+  \url{https://alpo.ge/remark.pdf}}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Odlyzko}\ and\ \citenamefont
+  {te~Riele}(1985)}]{odlyzko1985}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Odlyzko}}\ and\ \bibinfo {author} {\bibfnamefont {H.~J.~J.}\ \bibnamefont
+  {te~Riele}},\ }\bibfield  {title} {\bibinfo {title} {Disproof of the
+  {M}ertens conjecture},\ }\href {https://doi.org/10.1515/crll.1985.357.138}
+  {\bibfield  {journal} {\bibinfo  {journal} {J. Reine Angew. Math.}\ }\textbf
+  {\bibinfo {volume} {357}},\ \bibinfo {pages} {138} (\bibinfo {year}
+  {1985})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Apostol}(1976)}]{apostol1976}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~M.}\ \bibnamefont
+  {Apostol}},\ }\href {https://doi.org/10.1007/978-1-4757-5579-4} {\emph
+  {\bibinfo {title} {Introduction to Analytic Number Theory}}}\ (\bibinfo
+  {publisher} {Springer},\ \bibinfo {address} {New York},\ \bibinfo {year}
+  {1976})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kalm{\'a}r}(1931)}]{kalmar1931}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Kalm{\'a}r}},\ }\bibfield  {title} {\bibinfo {title} {A ``factorisatio
+  numerorum'' probl{\'e}m{\'a}j{\'a}r{\'o}l},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Mat. Fiz. Lapok}\ }\textbf {\bibinfo {volume}
+  {38}},\ \bibinfo {pages} {1} (\bibinfo {year} {1931})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chen}(1990)}]{chennx1990}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.-x.}\ \bibnamefont
+  {Chen}},\ }\bibfield  {title} {\bibinfo {title} {Modified {M}{\"o}bius
+  inverse formula and its applications in physics},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.64.1193} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {64}},\ \bibinfo
+  {pages} {1193} (\bibinfo {year} {1990})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Spector}(1990)}]{spector1990}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Spector}},\ }\bibfield  {title} {\bibinfo {title} {Supersymmetry and the
+  {M}{\"o}bius inversion function},\ }\href
+  {https://doi.org/10.1007/BF02096755} {\bibfield  {journal} {\bibinfo
+  {journal} {Commun. Math. Phys.}\ }\textbf {\bibinfo {volume} {127}},\
+  \bibinfo {pages} {239} (\bibinfo {year} {1990})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Julia}(1990)}]{julia1990}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Julia}},\ }\bibfield  {title} {\bibinfo {title} {Statistical theory of
+  numbers},\ }in\ \href@noop {} {\emph {\bibinfo {booktitle} {Number Theory and
+  Physics}}},\ \bibinfo {series} {Springer Proc. Phys.}, Vol.~\bibinfo {volume}
+  {47}\ (\bibinfo  {publisher} {Springer},\ \bibinfo {address} {Berlin},\
+  \bibinfo {year} {1990})\ pp.\ \bibinfo {pages} {276--293}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Huxley}\ and\ \citenamefont
+  {Nowak}(1996)}]{huxley1996}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~N.}\ \bibnamefont
+  {Huxley}}\ and\ \bibinfo {author} {\bibfnamefont {W.~G.}\ \bibnamefont
+  {Nowak}},\ }\bibfield  {title} {\bibinfo {title} {Primitive lattice points in
+  convex planar domains},\ }\href {https://doi.org/10.4064/aa-76-3-271-283}
+  {\bibfield  {journal} {\bibinfo  {journal} {Acta Arith.}\ }\textbf {\bibinfo
+  {volume} {76}},\ \bibinfo {pages} {271} (\bibinfo {year} {1996})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Baake}\ \emph {et~al.}(2000)\citenamefont {Baake},
+  \citenamefont {Moody},\ and\ \citenamefont {Pleasants}}]{baake2000}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Baake}}, \bibinfo {author} {\bibfnamefont {R.~V.}\ \bibnamefont {Moody}},\
+  and\ \bibinfo {author} {\bibfnamefont {P.~A.~B.}\ \bibnamefont {Pleasants}},\
+  }\bibfield  {title} {\bibinfo {title} {Diffraction from visible lattice
+  points and $k$th power free integers},\ }\href
+  {https://doi.org/10.1016/S0012-365X(99)00384-2} {\bibfield  {journal}
+  {\bibinfo  {journal} {Discrete Math.}\ }\textbf {\bibinfo {volume} {221}},\
+  \bibinfo {pages} {3} (\bibinfo {year} {2000})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gr{\"u}nbaum}(1960)}]{grunbaum1960}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Gr{\"u}nbaum}},\ }\bibfield  {title} {\bibinfo {title} {Partitions of
+  mass-distributions and of convex bodies by hyperplanes},\ }\href
+  {https://doi.org/10.2140/pjm.1960.10.1257} {\bibfield  {journal} {\bibinfo
+  {journal} {Pacific Journal of Mathematics}\ }\textbf {\bibinfo {volume}
+  {10}},\ \bibinfo {pages} {1257} (\bibinfo {year} {1960})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Meir}\ and\ \citenamefont {Moser}(1968)}]{meir1968}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Meir}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Moser}},\
+  }\bibfield  {title} {\bibinfo {title} {On packing of squares and cubes},\
+  }\href {https://doi.org/10.1016/S0021-9800(68)80047-X} {\bibfield  {journal}
+  {\bibinfo  {journal} {J. Comb. Theory}\ }\textbf {\bibinfo {volume} {5}},\
+  \bibinfo {pages} {126} (\bibinfo {year} {1968})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lapidus}(2008)}]{lapidus2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont
+  {Lapidus}},\ }\href@noop {} {\emph {\bibinfo {title} {In Search of the
+  {R}iemann Zeros: Strings, Fractal Membranes and Noncommutative Spacetimes}}}\
+  (\bibinfo  {publisher} {American Mathematical Society},\ \bibinfo {address}
+  {Providence},\ \bibinfo {year} {2008})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lapidus}\ and\ \citenamefont
+  {Maier}(1995)}]{lapidus1995}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont
+  {Lapidus}}\ and\ \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Maier}},\ }\bibfield  {title} {\bibinfo {title} {The {R}iemann hypothesis
+  and inverse spectral problems for fractal strings},\ }\href
+  {https://doi.org/10.1112/jlms/52.1.15} {\bibfield  {journal} {\bibinfo
+  {journal} {J. London Math. Soc.}\ }\textbf {\bibinfo {volume} {52}},\
+  \bibinfo {pages} {15} (\bibinfo {year} {1995})}\BibitemShut {NoStop}%
+\end{thebibliography}%

@@ -1,0 +1,24 @@
+--- sensitivity (rms |f-1/2|, volume / area)
+  no filter                                        n=2245  vol 0.1293  area 0.1160  vol MAD 0.1165
+  slope<.7 only                                    n= 980  vol 0.1153  area 0.1007  vol MAD 0.1090
+  volume filter only                               n=1979  vol 0.1250  area 0.1134  vol MAD 0.1138
+  both (used)                                      n= 964  vol 0.1150  area 0.1010  vol MAD 0.1085
+  slope<.4 and both                                n= 423  vol 0.1182  area 0.1050  vol MAD 0.1132
+  tight volume |gv-.076|<.1, slope<.7              n= 850  vol 0.1127  area 0.0997  vol MAD 0.1068
+  seen unchanged 4 h later                         n= 871  vol 0.1108  area 0.0986  vol MAD 0.1064
+  first half of film                               n= 355  vol 0.1116  area 0.0953  vol MAD 0.1085
+  second half                                      n= 609  vol 0.1169  area 0.1041  vol MAD 0.1085
+  steep region, volume filter                      n=1015  vol 0.1338  area 0.1241  vol MAD 0.1224
+  symmetric law? mean signed f irrelevant (daughter order): frac f<.4 or >.6: 0.35
+volume sigma 0.107 leading root (-1.2538587051332273+9.120788442426784j) formula Re -1.72  H (entropy) 0.670 vs ln2 0.693
+    harmonic 2 (-3.0709240173606362+16.786116425948222j)
+    harmonic 3 (-2.9577115103078886+26.064451242896173j)
+area sigma 0.095 leading root (-1.035061399637538+9.107196758073114j) formula Re -1.14  H (entropy) 0.675 vs ln2 0.693
+    harmonic 2 (-3.0730087359255673+18.307325080994975j)
+    harmonic 3 (-3.167074092408527+27.36981452414843j)
+side waves from area law: d=2 Re=-0.02, (needs >0.5); from volume law d=3 Re=0.25
+complete cycles 837  duration mean 22.3 h, CV 0.39 (films of 76-84 h: long cycles censored)
+growth noise over a cycle: sd(ln growth - tissue mean) gamma = 0.187 ; as equivalent split noise gamma/2 = 0.093
+size control: slope of ln V_division on ln V_birth = 0.31 (0 sizer, 1 timer, ~.5 adder), n=837  sd ln V_div 0.175
+sister pairs with both cycles seen: 328  sd of difference in duration/sqrt2 = 6.0 h; correlation 0.54
+combined effective noise sqrt(sigma^2+gamma^2/4) = 0.142

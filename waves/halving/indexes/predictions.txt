@@ -1,0 +1,16 @@
+b 20 kappa 2.962 omega 8.790  59.3/(b+3)=2.578
+b 40 kappa 1.494 omega 9.078  59.3/(b+3)=1.379
+b 60 kappa 0.995 omega 9.107  59.3/(b+3)=0.941
+b 80 kappa 0.746 omega 9.109  59.3/(b+3)=0.714
+b 120 kappa 0.496 omega 9.103  59.3/(b+3)=0.482
+b 160 kappa 0.372 omega 9.096  59.3/(b+3)=0.364
+b 320 kappa 0.186 omega 9.083  59.3/(b+3)=0.184
+b 640 kappa 0.093 omega 9.074  59.3/(b+3)=0.092
+URS b 160 m 0.45 kappa 0.629 omega 9.104
+URS b 160 m 0.4 kappa 1.413 omega 9.019
+URS b 160 m 0.35 kappa 2.678 omega 8.063
+URS b 160 m 0.3 kappa 3.158 omega 11.667
+URS b 320 m 0.45 kappa 0.417 omega 9.096
+URS b 320 m 0.4 kappa 1.163 omega 9.042
+URS b 320 m 0.35 kappa 2.444 omega 8.199
+URS b 320 m 0.3 kappa 2.736 omega 11.832

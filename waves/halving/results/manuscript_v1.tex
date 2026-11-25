@@ -1,0 +1,202 @@
+\documentclass[pre,twocolumn,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+
+\begin{document}
+
+\title{How much noise erases the memory of halving in recursive division}
+
+\author{Alexei Vazquez}
+\email{alexei@nodeslinks.com}
+\affiliation{Nodes \& Links Ltd, Salisbury House, Station Road, Cambridge, CB1 2LA, UK}
+
+\date{\today}
+
+\begin{abstract}
+A pattern made by repeated halving has a discrete scale: its features recur under a factor of two in area. Noise in the split blurs this scale. It is known that the number of cells in a random recursive division carries waves in the logarithm of the scale, and that they dominate the fluctuations only if the real part of a root of a characteristic equation exceeds $1/2$. We ask how much noise erases the waves when cells have shape, and which observable retains them longest. For boxes in $d$ dimensions cut across the longest side we find conserved sums of products of powers of the sides. They imply waves in the orientations of the cuts that lose coherence $d$ times more slowly than the wave in the number of cells. For split fractions with standard deviation $\sigma$ the critical noise is $\sigma_c=\sqrt d\,(\ln 2)^{3/2}/4\pi\simeq0.046\sqrt d$ for the orientations in $d$ dimensions, and $0.046$ for the number of cells in any dimension. Between the two values the number of cells shows only independent noise while the orientations show the halving. Simulations with several smooth split laws agree. The orientations are also more robust to noise in the size at which cells divide. Area-weighted selection, in contrast, hides the waves at the sizes studied. The orientation of the cuts is therefore the observable in which to look for halving in a divided pattern.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+
+In recursive division a cell is cut in two, the daughters are cut in two, and so on. The process describes fragmentation~\cite{krapivsky1994}, search trees~\cite{chern2001,devroye2000}, random tessellations~\cite{cowan2010}, and mechanical metamaterials built by adding one ligament at a time~\cite{both2026,vazquez2026sr,vazquez2026div}. If every cut is an exact halving, all cells have areas that are powers of two, and the number of cells is a periodic function of the logarithm of the scale, up to a trivial growth. If the cut is placed at random, this discrete scale is lost. It is known that for random splits the number of cells carries waves in the logarithm of the scale, and that the waves dominate its fluctuations only if a characteristic exponent exceeds $1/2$~\cite{dean2002,chern2001,janson2008}.
+
+Two questions follow. How much noise in the split erases the trace of halving, in terms of a quantity that can be measured? And is the number of cells the best place to look for it, when cells have shape as well as size?
+
+We approach both questions with the sides of the cells in place of their areas. The new results are, to our knowledge, the following.
+(1) For boxes cut across the longest side, products of powers of the sides have conserved sums. They imply waves in the orientations of the cuts, which are absent from the number of cells (Sec.~\ref{sec:side}).
+(2) The critical noise is $\sigma_c\simeq0.046\sqrt d$ for the orientations in $d$ dimensions and $0.046$ for the number of cells, for smooth split laws (Sec.~\ref{sec:noise}).
+(3) Noise in the size at which cells divide attenuates the wave in the orientations less than the wave in the number of cells (Sec.~\ref{sec:selection}).
+(4) Cuts through the centroid of polygons are below the critical noise (Sec.~\ref{sec:centroid}).
+
+Section~\ref{sec:known} collects the known results. Figure~\ref{fig:snap} shows divisions below, between and above the two critical values in the plane.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/fig1.pdf}
+\caption{Recursive division of a rectangle across the longest side, stopped when every cell has area below $1/x$, with $x=360$, for split fractions of law $\mathrm{Beta}(a,a)$ and standard deviation $\sigma$. Darker cells are smaller. The panels are in the three regimes of large $x$: (a) the wave dominates the number of cells and the orientations, (b) the orientations only, (c) neither.}
+\label{fig:snap}
+\end{figure*}
+
+%======================================================================
+\section{Known results}\label{sec:known}
+
+Every cell of area $A\ge1/x$ is cut into areas $UA$ and $(1-U)A$, starting from unit area. The order of the cuts is immaterial, so this is also largest-first selection. The fraction $U$ is random, independent for each cut, symmetric about $1/2$, and independent of the shape of the cell, so that the areas follow the same process in any dimension~\cite{cowan2010}. Let $N(x)$ be the number of cuts and
+\begin{equation}
+f(s)=1-2\E[U^s],\qquad h(s)=f'(s).
+\label{eq:f}
+\end{equation}
+The mean of $N$ is
+\begin{equation}
+\E N(x)=\frac{x}{h(1)}-1+\sum_\rho\frac{x^\rho}{\rho\,h(\rho)},
+\label{eq:explicit}
+\end{equation}
+where the sum runs over the roots $\rho\ne1$ of $f$. Each conjugate pair gives a wave of frequency $\im\rho$ in $\ln x$ and amplitude $x^{\re\rho}$. For $U=1/2$ the roots are $1+i\omega k$ with integer $k$ and
+\begin{equation}
+\omega=\frac{2\pi}{\ln2}.
+\label{eq:omega}
+\end{equation}
+For random $U$ the variance of $N$ obeys~\cite{dean2002,chern2001,janson2008}
+\begin{equation}
+\mathrm{Var}\,N(x)\sim x^{\max(1,2\re\rho)}
+\label{eq:threshold}
+\end{equation}
+up to periodic functions of $\ln x$ and a logarithm at $\re\rho=1/2$, where $\rho$ now denotes the root of largest real part. For $\re\rho<1/2$ the fluctuations are those of independent contributions. For $\re\rho>1/2$ they are dominated by the wave. For $\mathrm{Beta}(a,a)$ splits the threshold is $a\simeq59.5$, consistent with a known change in median-of-$(2t+1)$ quicksort~\cite{chern2001}. For fixed ratios $r$ and $1-r$ there are roots with $\re\rho$ arbitrarily close to $1$~\cite{lapidus2013}. A cut through a uniform point of a convex cell has uniform $U$ and no waves~\cite{cowan2010}. A cut through the centroid of a convex planar cell leaves at least $4/9$ of the area on each side~\cite{grunbaum1960}.
+
+%======================================================================
+\section{Waves in the orientations}\label{sec:side}
+
+\subsection{Conserved sums}
+
+Consider a box with sides $\ell_1,\dots,\ell_d$ and $A=\prod_i\ell_i$. A cut across side $i$ replaces $\ell_i$ by $U\ell_i$ and $(1-U)\ell_i$ in the two daughters. Let $p_1,\dots,p_d$ be roots of $f$, where $p=1$ is included. A cut across side $i$ multiplies the expected sum over the daughters of $\prod_j\ell_j^{p_j}$ by $2\E[U^{p_i}]=1$. Hence
+\begin{equation}
+Q_{p_1\dots p_d}=\sum_{\mathrm{cells}}\prod_{j=1}^{d}\ell_j^{p_j}
+\label{eq:conserved}
+\end{equation}
+is conserved on average, for any rule that selects the cell and the side from the present sides. The total area is the case $p_j=1$ for all $j$.
+
+Let the cut be made across the longest side. Aspect ratios then stay of order one, apart from rare extreme splits, and each side of a cell with $A\sim1/x$ is of order $x^{-1/d}$. The product in Eq.~(\ref{eq:conserved}) is $A^{s}g$, where $g$ depends on the aspect ratios only and $s=\sum_jp_j/d$. Equivalently, $g$ is an eigenfunction with eigenvalue $1$ of the operator that transports functions of the aspect ratios through one cut with weight $2U^s$. Sums over cells of functions of the aspect ratios that overlap with $g$ contain waves $x^s$. With one $p_j=\rho$ and the others equal to $1$,
+\begin{equation}
+\rho_{\mathrm{side}}=\frac{\rho+d-1}{d},
+\label{eq:side}
+\end{equation}
+with frequency $\omega/d$ at small noise. Each cut acts on one side out of $d$, so these waves lose coherence $d$ times more slowly per cut than the wave of the areas.
+
+\subsection{Threshold}
+
+The functions $g$ with $p_j=\rho$ for different $j$ are permuted by relabelling the axes. A natural observable is the orientational sum
+\begin{equation}
+D(x)=\sum_{\mathrm{cuts}}e^{2\pi ik/d},
+\label{eq:D}
+\end{equation}
+where $k\in\{1,\dots,d\}$ is the axis of the cut. For $d=2$ it is, up to sign, the difference between the numbers of cuts in the two directions. The argument that gives Eq.~(\ref{eq:threshold}), repeated with the aspect ratios as an internal state, gives
+\begin{equation}
+\mathrm{Var}\,D(x)\sim x^{\max(1,2\re\rho_{\mathrm{side}})} .
+\label{eq:varD}
+\end{equation}
+The threshold $\re\rho_{\mathrm{side}}=1/2$ is at $\re\rho=1-d/2$. The count $N$ depends on areas only and does not couple to these waves.
+
+The conservation of $Q$ is exact. The step to Eq.~(\ref{eq:varD}) is a scaling argument and not a proof. For $d=2$ we computed the spectrum of the transport operator for $\mathrm{Beta}(a,a)$ splits, discretized in $\ln(\ell_1/\ell_2)$. Its leading oscillating roots, in the sectors even and odd under exchange of the sides, agree with Eq.~(\ref{eq:side}) to four digits for all $a$ examined.
+
+%======================================================================
+\section{Critical noise}\label{sec:noise}
+
+\subsection{Small-noise formula}
+
+Let $\sigma$ be the standard deviation of $U$. Write $U=(1+\delta)/2$, with $\E\delta^2=4\sigma^2$, and $s=1+i\omega+\eta$. To second order in $\delta$ the equation $2\E[U^s]=1$ becomes
+\begin{equation}
+-\eta\ln2+2\sigma^2 s(s-1)=0 .
+\label{eq:expand}
+\end{equation}
+Its real part, with $\re[s(s-1)]\simeq-\omega^2$, gives
+\begin{equation}
+1-\re\rho=\frac{2\sigma^2\omega^2}{\ln2}=\frac{8\pi^2\sigma^2}{(\ln2)^3} .
+\label{eq:decay}
+\end{equation}
+The $k$th harmonic, $\im\rho\simeq k\omega$, decays $k^2$ times faster and is subdominant. By Eq.~(\ref{eq:side}), $1-\re\rho_{\mathrm{side}}$ is $d$ times smaller than Eq.~(\ref{eq:decay}). The condition that the leading real part is $1/2$ gives
+\begin{equation}
+\sigma_c=\frac{(\ln2)^{3/2}}{4\pi}\sqrt d\simeq0.046\sqrt d
+\label{eq:sigmac}
+\end{equation}
+for the orientations in $d$ dimensions, and the value for $d=1$ for the number of cells in any dimension. Only the variance of the split enters.
+
+Table~\ref{tab:laws} and Fig.~\ref{fig:noise}(a) compare Eq.~(\ref{eq:sigmac}) with the exact roots for four split laws. The agreement is within about $10\%$, and it is best for laws close to Gaussian. Equation~(\ref{eq:sigmac}) does not hold for laws whose higher harmonics do not decay. A two-point law, $U=1/2\pm\sigma$ with equal probability, is a fixed ratio with a random side, and by the known result for fixed ratios it has waves with $\re\rho$ arbitrarily close to $1$.
+
+\begin{table}
+\caption{Critical noise from the exact roots of $f$ and from Eq.~(\ref{eq:sigmac}).}
+\label{tab:laws}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Split law & Number of cells & Orientations, & Orientations, \\
+ & & $d=2$ & $d=3$ \\
+\colrule
+Eq.~(\ref{eq:sigmac}) & 0.046 & 0.065 & 0.080\\
+normal & 0.046 & 0.065 & 0.079\\
+Beta & 0.046 & 0.064 & 0.078\\
+triangular & 0.045 & 0.062 & 0.075\\
+uniform & 0.044 & 0.060 & 0.071\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Simulations}
+
+We grew divisions up to $x=2^{18}$ from a box of unequal sides, with Beta splits in $d=2$ and $d=3$, and with normal and uniform splits in $d=2$. The variances of $N$ and $D$ were averaged over each period of the orientation wave, and the exponents were fitted over the last three periods. Figure~\ref{fig:noise}(b) shows the result. The exponent of $N$ departs from $1$ below the known threshold. The exponent of $D$ departs at larger noise, and at larger noise in $d=3$ than in $d=2$. At $\sigma=0.055$ the two observables of the same division belong to different regimes for all three laws in $d=2$. There the ratio $\mathrm{Var}\,D/x$ grows by a factor between $2$ and $3.5$ from $x\simeq2\times10^3$ to $x\simeq10^5$, while $\mathrm{Var}\,N/x$ is constant.
+
+At the thresholds the fitted exponents lie above the lines, as expected from the logarithm in Eq.~(\ref{eq:threshold}). Finite-$x$ deviations remain elsewhere. For $d=3$ the exponents of $D$ lie below the lines by at most $0.04$, and for $d=2$ they lie above them by a similar amount at the smallest noise. In the second case the growth rate of the wave in $\E D$, measured up to $x=2^{20}$, decreases toward $\re\rho_{\mathrm{side}}$ and differs from it by $0.003$ in the last period.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/fig2.pdf}
+\caption{Critical noise. (a) Real part of the leading root against the standard deviation $\sigma$ of the split fraction, for the number of cells and for the orientations, from the exact roots for two split laws and from Eq.~(\ref{eq:decay}). Circles: Eq.~(\ref{eq:sigmac}). (b) Exponent of the variance of $N$ and $D$ in simulations. Filled symbols: Beta law. Open symbols and crosses: normal and uniform laws, with the colours of the same observables. Lines: $\max(1,2\re\rho)$ and $\max(1,2\re\rho_{\mathrm{side}})$ for the Beta law.}
+\label{fig:noise}
+\end{figure*}
+
+%======================================================================
+\section{Noise in the size at division}\label{sec:selection}
+
+In a physical divider the size at which a cell divides is also noisy. Let each cell be cut when $x$ reaches $\xi/A$, with $\xi$ independent for each cell and $\ln\xi$ normal of standard deviation $\tau$, provided that its mother has been cut. This blurs the phase of a wave of frequency $\im s$ by $\tau$ in $\ln x$. The amplitude of the wave is multiplied by $e^{-(\im s)^2\tau^2/2}$ and its contribution to the variance by
+\begin{equation}
+e^{-(\im s)^2\tau^2},
+\label{eq:atten}
+\end{equation}
+while its exponent does not change. For the orientations $\im s\simeq\omega/d$, so that the tolerable $\tau$ is $d$ times larger than for the number of cells. The conditions for detection at finite $x$ in both kinds of noise thus favour the orientations.
+
+Figure~\ref{fig:other}(a) compares Eq.~(\ref{eq:atten}) with simulations in $d=2$ at small split noise. The reduction follows the prediction until the variance reaches the independent noise. At $\tau=0.2$ the variance of $N$ falls by a factor of $20$ and that of $D$ by a factor close to $2$. At $\tau=0.4$ the exponent of $N$ over the simulated range is indistinguishable from $1$, whereas that of $D$ remains above $1.7$. The threshold of $\sigma$ is an asymptotic property, and threshold noise sets the $x$ above which it can be observed.
+
+Area-weighted selection, the rule of scale-rich divisions, is the limit of a broad threshold. A cell of area $A$ is cut at rate $A$ in the time $x$. The total rate equals the total area, so the number of cuts is a Poisson process for every split law and dimension, without waves. For the orientations no exponent above $1$ was resolved up to $x=2^{18}$, except for a weak rise in the last period at one of the three values of $\sigma$ examined. Waves in $D$ under area-weighted selection are neither excluded nor established.
+
+%======================================================================
+\section{Cuts through the centroid}\label{sec:centroid}
+
+When a polygon is cut through its centroid the fraction depends on the shape, and the areas do not form an autonomous process. We simulated largest-first division of the square with three rules [Fig.~\ref{fig:other}(b)]. The uniform point, the known reference without waves, gives $\mathrm{Var}\,N\propto x$. Centroid cuts with a random angle have $\sigma=0.031$, below $\sigma_c$ for the number of cells, and show a wave of growth rate $0.804$. Equation~(\ref{eq:decay}) gives $0.768$, so correlations of shape along a lineage slow the loss of coherence. Centroid cuts across the long axis have $\sigma=0.022$. Their effective growth rate is between $0.92$ and $0.95$ and still drifts upward at the largest $x$, above the value $0.886$ of Eq.~(\ref{eq:decay}), so that we assign no asymptotic exponent. From an exact square this rule is plain halving, and the first cut was given a random angle.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/fig3.pdf}
+\caption{Selection and shape. (a) Variance of $N$ and $D$ in the last period of simulations, relative to its value without threshold noise, for $d=2$ and $\sigma=0.025$. Lines: Eq.~(\ref{eq:atten}). (b) Variance of the number of cuts divided by $x$, averaged over octaves, in largest-first division of polygons. The uniform point is the known reference without waves.}
+\label{fig:other}
+\end{figure*}
+
+%======================================================================
+\section{Discussion}
+
+It is known that the number of cells in a random division carries waves in the logarithm of the scale, which dominate the fluctuations above a threshold. We asked how much noise erases the trace of halving and where the trace lasts longest. Conserved sums over the sides of the cells show that the orientations of the cuts carry waves of their own, which lose coherence more slowly than the wave in the number of cells.
+
+A division cut across the longest side keeps a detectable trace of halving in the number of its cells if the split noise is below about $4.6\%$ of the mother cell, and in its orientations if the noise is below about $6.4\%$ in the plane and $7.8\%$ in space. The orientations tolerate more noise in the size at division as well. To test for halving in a divided pattern, the orientational imbalance of the cuts as a function of scale should be measured before the size distribution.
+
+The result has limits. It requires a smooth split law, cuts across the longest side, and selection by a size threshold, and many cells, since the wave exceeds the independent noise only for $x\gtrsim10^3$ at intermediate noise. Orientation noise, rearrangement of the cells after division, and area-weighted selection have not been included, or not resolved. We have no measurement of $\sigma$ in a real divider with which to compare. Obtaining one, together with a test of the orientations, is the natural next step. A proof of the limit law of $D$ and the exponent of the centroid rule across the long axis are open.
+
+The value $1/2$ is also the real part that the Riemann hypothesis assigns to the waves in the count of the primes. The coincidence is one of form. The threshold here follows from the variance of independent contributions, whereas the critical line of the primes follows from a functional equation, which the division does not have.
+
+\begin{acknowledgments}
+All code is available at \url{https://github.com/av2atgh/scalerich/tree/master/waves/halving}.
+The calculations were assisted by Claude Opus~5.5, an AI assistant developed by Anthropic. Nodes \& Links Ltd provided support in the form of salary for Alexei Vazquez but did not have any additional role in the conceptualization of the study, the analysis, the decision to publish or the preparation of the manuscript.
+\end{acknowledgments}
+
+\bibliography{references}
+
+\end{document}
