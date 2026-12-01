@@ -39,10 +39,11 @@ The new results are the following.
 \section{Known results}\label{sec:known}
 
 \emph{Packing.} In a square of side $\ell$ with lower left corner at the origin, the squares of sides $\ell/n$ with $2^k\le n<2^{k+1}$ stand side by side on shelf $k=1,2,\dots$, which has height $\ell2^{-k}$ and occupies $1-2^{1-k}\le y/\ell<1-2^{-k}$. Each shelf has length at most $5\ell/6$ and the heights of the shelves add up to $\ell$, so the squares fit without overlap, as in the problem of Meir and Moser~\cite{meir1968}. They cover a fraction $\zeta(2)-1$ of the area. The map
-\begin{equation}
-T_n(x,y)=(a_n+x/n,\;b_n+y/n),\quad a_n=\sum_{m=2^k}^{n-1}\frac1m,\quad b_n=1-2^{1-k},
+\begin{align}
+T_n(x,y)&=(a_n+x/n,\;b_n+y/n),\nonumber\\
+a_n&=\sum_{m=2^k}^{n-1}\frac1m,\qquad b_n=1-2^{1-k},
 \label{eq:maps}
-\end{equation}
+\end{align}
 places a copy of the unit square at side $1/n$, and the packing is the attractor of $\{T_n\}_{n\ge2}$. A square at depth $j$ is the image of the unit square under $T_{n_1}\circ\cdots\circ T_{n_j}$, of side $1/N$ with $N=n_1\cdots n_j$, so its address is an ordered factorization of $N$ into factors at least $2$.
 
 \emph{Counts.} One generation contributes $\sum_{n\ge2}n^{-s}=\zeta(s)-1$. The number of squares of side at least $1/x$ has the Dirichlet series $1/[2-\zeta(s)]$ and grows as $x^{\mathcal D}$, with $\zeta(\mathcal D)=2$~\cite{kalmar1931}. With weight $(-1)^j$ the series is $1/[1+\zeta(s)-1]=1/\zeta(s)$, so the signed count is $M(x)$. By Perron's formula~\cite{edwards1974}
