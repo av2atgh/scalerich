@@ -51,9 +51,74 @@ signed count equals μ up to 10⁶.
    construction's own terms are removed, consistent with RH to x = 10⁶ (known to far greater heights;
    no information about RH).
 
+## Peak weights from first principles (2026-12-01): `series.py`, `weights.py` -> results/weights.json
+
+**Continuation of the offset series** (`series.py`), valid for Re s > 0:
+- a_n = ψ(n) − ψ(2^k) splits into an O(1/n) part, an O(2^{-k}) part and log(n/2^k).
+- The last part gives −ζ′(s) − ln2 Σ_k ζ(s, 2^k), continued through the Euler–Maclaurin expansion of
+  Hurwitz ζ: explicit poles at 1 + 2πim/ln2 and 2πim/ln2.
+- B(s) = ζ(s) − 1 − 2Σ_k 2^{-k}S_k converges for Re s > 0.
+- Check against direct sums: s = 3 agrees to 10 digits; s = 2 and 1.5 differ by the truncation tails.
+
+**Residues.** D(x) ≈ Σ_ρ 2 Re[R_ρ x^ρ] with R_ρ = −Y(ρ)/(ρ ζ′(ρ) ζ(ρ+1)), where Y = A for Dx and B for Dy.
+Least-squares fit of F/√x on the first 12 γ_k, plus the construction's dyadic terms:
+- M (control): |R| and arg match the known 1/(ρζ′(ρ)) to ≤ 1% (γ₁–γ₈); the last zeros are noisier.
+- Dy: γ₁ 0.0191/0.0192, γ₄ 0.0204/0.0206 (strongest, as seen); phases within 0.03 rad up to γ₈.
+- Dx (dyadic x·periodic part fitted jointly): γ₁ 0.0500/0.0499 … γ₈ 0.0091/0.0090; phases within 0.01 rad.
+
+**The Riemann content of the physical dipole is fully predicted by the geometry**, through A(ρ) and B(ρ).
+
+## Scattering (2026-12-01): `moments.py 1e6` (14 s) -> results/moments.json
+
+The two-colour field φ = Σ_S sign(S)·1_S telescopes to the indicator of the even-depth visible phase.
+So the scattering amplitude is F(q) = ∫φ e^{−iq·r} = F₀ − i q·P + …: small-q scattering is the signed
+moments.
+
+**Infinite packing, analytic.**
+- area F₀ = 1/ζ(2) = 0.60793;
+- first moments P_x = −A(2)/(ζ(2)ζ(3)) + 1/(2ζ(3)) = 0.35109, P_y = 0.32194.
+- The partial sums at x = 10⁶ agree to 2·10⁻¹⁰ (area), 1·10⁻⁸ (P_x) and 1·10⁻¹⁰ (P_y).
+
+**Finite resolution 1/x (a manufactured packing): how the moments converge.**
+
+| quantity | tail × x^β, flat | frequencies |
+|---|---|---|
+| area | β = 3/2 (0.16–0.18) | γ₁…γ₈, same weights as M |
+| P_y | β = 3/2 (0.07–0.09) | γ₁…γ₈, Dy weights (γ₄ strongest) |
+| P_x | β = 1 (0.010–0.011) | 2π/ln2 = 9.06, 18.12 |
+| P_x minus 12 dyadic harmonics | β = 3/2 (0.09–0.11) | γ₁–γ₄, γ₆, γ₈ recovered (γ₅, γ₇ fall below the peak threshold) |
+
+**Physical reading.**
+- In small-q scattering of a packing made to resolution 1/x, the area and the vertical moment approach
+  their limits as x^{−3/2}·(Riemann log-periodic).
+- The horizontal moment approaches its limit as x^{−1}·(shelf log-periodic, period ln2 in ln x), so it
+  is anisotropic, with the Riemann term one half-power further down.
+- Large q is the incoherent fractal law q^{D−4} (waves: slope −2.22 vs −2.27); signs cancel in |F|²,
+  so the zeros do not show there.
+- The zeros are a finite-resolution, coherent (small-q) effect.
+
+## Prior art (2026-12-01, web search by subagent; details in this list, absence-of-evidence only)
+
+**Known:**
+- the count x^D with ζ(D) = 2 (Kalmár 1931; Hille 1936; Chor–Lemke–Mador 2000);
+- even − odd = M(x) (1/ζ = 1/(1 + (ζ−1)));
+- the (−1)^F reading of μ (Spector, CMP 127, 239 (1990), doi:10.1007/BF02096755; Julia's primon gas 1990);
+- complex dimensions (Lapidus–van Frankenhuijsen 2013, doi:10.1007/978-1-4614-2176-4);
+- RH as an inverse spectral problem for fractal strings (Lapidus–Maier, JLMS 52, 15 (1995));
+- the "Möbius string" Σμ(j)δ_{1/j} with geometric zeta 1/ζ (Herichi–Lapidus, arXiv:1305.3933), which is
+  1-D and signed, not a self-similar set;
+- flat 1/n packings (Meir–Moser 1968; Tao arXiv:2202.03594);
+- the Gauss-map transfer operator (Mayer, CMP 130, 311 (1990));
+- discrete scale invariance (Sornette, Phys. Rep. 297, 239 (1998)); diffractals (Berry 1979).
+
+**No hits found for:**
+- the recursive dyadic-shelf packing;
+- a self-similar 2-D packing whose two-colour count is M(x);
+- det(1 + L_s) = ∏ ζ(s+d)^{d+1};
+- C(s) = −A/(ζ(s)ζ(s+1)) and its continuation;
+- a geometric object whose scattering shows the zeros as log-periodic frequencies.
+
 ## Open
-- A(ρ), B(ρ) by continuation, to predict the peak weights in Dy and the detrended Dx (not done).
-- Scattering of the ± packing (form factor of each square → Mellin in q). The prediction to test is
-  the Dx/Dy anisotropy above.
-- Prior art: Lapidus–van Frankenhuijsen complex dimensions; check for signed/Möbius-weighted
-  self-similar sets before writing.
+- Write-up as a section of the waves manuscript or as a short note (decide).
+- Direction-resolved F(q) at intermediate q (between the moment and Porod regimes): not computed.
+- Citations marked UNVERIFIED by the subagent (Meir–Moser pages, Kalmár, Mayer DOI) need checking.
