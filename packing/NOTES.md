@@ -183,3 +183,15 @@ Either way the locking breaks:
   it is a smoothing kernel in Perron's formula, deterministic and known (smoothed explicit formulae). It
   suppresses the ringing of the sharp cut and the high zeros, and its width is a bias–resolution trade-off,
   not a resonance.
+
+## DSP resonator bank (2026-12-01): dsp/bank.py (107 s), dsp/chirp.py (2 s), dsp/figs.py -> note/fig3.pdf
+- Bank: H(ω) = Σ g_n h(ω/n), h = u²/(1 − u² + iu/Q), Q = 5 (relative displacement of a base-driven
+  oscillator), N = 10⁵, ω ∈ [20, 2000], stepped sine.
+- Prediction H ≈ −Σ ĥ(−ρ′)ω^{ρ′}/(zζ′(ρ′)).
+- **h is causal**: ĥ(−ρ) ≈ 10⁻¹⁰ for Im ρ > 0, so each zero appears only through ρ̄, as one sign of frequency
+  in ln ω. (My first fit compared the wrong sign; fixed.)
+- z = −1: amplitudes of zeros 1–3 within 1% (0.966/0.966, 0.338/0.337, 0.188/0.189); envelope rates ≈ 0.
+- z = −0.95: rate −0.064 predicted, −0.063 measured. z = −1.05: +0.061 predicted and measured.
+- Zeros 4–6 are noisier: rates off by up to 0.08 at zero 6.
+- Chirp, N = 50, κ = 0.005, ZOH state space, lock-in with a 25 s window: |Z − H̄| median 3.4% of rms|H|
+  (95%: 9.5%). The deviation falls slowly with κ (7.7%, 5.6%, 4.8%, 3.9% relative for κ = 0.01 … 0.00125).

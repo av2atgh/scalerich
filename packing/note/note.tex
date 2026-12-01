@@ -35,8 +35,8 @@ Counting the ordered factorizations of an integer with a sign that alternates wi
 (2) the signed Fredholm determinant $\prod_d\zeta(s+d)^{d+1}$, the same for every placement (Sec.~\ref{sec:operator});
 (3) the Dirichlet series of the signed position sums, the continuation of the placement series, and the predicted weights of the zeros, which agree with enumeration (Sec.~\ref{sec:positions});
 (4) the moments of the two-colour pattern at finite resolution: the Riemann zeros across the shelves, the period of the shelves along them (Sec.~\ref{sec:moments});
-(5) a classification of recursive divisions by their one-generation series, in which only arithmetic ratio sets produce zeta zeros, with a packing for the Dirichlet $L$-function of the character modulo $4$ (Sec.~\ref{sec:classes});
-(6) physical examples of (2) to (4) (Sec.~\ref{sec:examples}).
+(5) a classification of recursive divisions by their one-generation series, in which only arithmetic ratio sets produce zeta zeros, with a packing for the Dirichlet $L$-function of the character modulo $4$, and the locking of the oscillations at $\re s=1/2$, broken by any detuning of the sign at a rate set by $1/\zeta'(\rho)$ (Sec.~\ref{sec:classes});
+(6) physical examples of (2) to (5), including a simulated resonator bank in which the zeros are tones of an exponential sweep and their locking is broken by a gain error (Sec.~\ref{sec:examples}).
 Together they say that the oscillations of the primes are a signature of arithmetic self-similarity, robust in the physical response of the pattern, and that the Riemann hypothesis compares the balance of the arithmetic pattern with the balance of a random one (Sec.~\ref{sec:classes}).
 Section~\ref{sec:known} contains the known results and nothing new.
 
@@ -58,9 +58,11 @@ By Perron's formula, every summatory function of a Dirichlet series with a facto
 
 \emph{K5. Random and fixed splits.} A cell divided at area fractions $U$ and $1-U$, with every cell of area at least $1/x$ divided, has the one-generation series $2\,\mathbb E[U^s]$. The mean number of cells has the Mellin transform $1/\{s[1-2\,\mathbb E(U^s)]\}$, and its oscillations dominate the fluctuations only for roots with $\re s>1/2$~\cite{dean2002,chern2001}. The uniform law of $U$ arises in the iterative division of cells by random segments~\cite{cowan2010}. For finitely many fixed ratios the complex dimensions are the roots of a finite sum of powers, periodic in the imaginary direction when the ratios are powers of one number~\cite{lapidus2006}.
 
-\emph{K6. Related objects.} Squares of sides $1/n$, $n\ge2$, fit into a unit square~\cite{meir1968}. Transfer operators with infinitely many branches are known for the Gauss map, where the branches are M\"obius maps and the Fredholm determinant gives the Selberg zeta function~\cite{mayer1990}.
+\emph{K6. Related objects.} Squares of sides $1/n$, $n\ge2$, fit into a unit square~\cite{meir1968}. M\"obius inversion is used in physics to invert sums over dilations, such as the specific heat in terms of the phonon density of states~\cite{chennx1990}. Transfer operators with infinitely many branches are known for the Gauss map, where the branches are M\"obius maps and the Fredholm determinant gives the Selberg zeta function~\cite{mayer1990}.
 
 \emph{K7. Balance.} The Riemann hypothesis is equivalent to $M(x)=O(x^{1/2+\epsilon})$ for every $\epsilon>0$. Denjoy observed that this is the size that $M$ would have with probability one if the nonzero values of $\mu(n)$ were independent random signs~\cite[Sec.~12.3]{edwards1974}.
+
+\emph{K8. $a$-points.} For $a\neq0$ the roots of $\zeta(s)=a$ are not confined to the critical line, and almost all of them lie arbitrarily close to $\re s=1/2$~\cite{levinson1975}. The partial sums $\sum_{n\le N}n^{-s}$ have zeros with $\re s>1$ for all large $N$~\cite{montgomery1983}.
 
 %======================================================================
 \section{The packing}\label{sec:packing}
@@ -182,6 +184,13 @@ arithmetic & $1/n$, $\chi_4(n)$ & $L(s,\chi_4)-1$ & zeros of $L(s,\chi_4)$ \\
 
 \emph{Balance.} The exponent $1/2$ has different roles in the two outer classes. In the continuous class the signed count of one division is a sum of random signs, with standard deviation proportional to $x^{1/2}$. In the arithmetic class the signed count $M(x)$ is deterministic, and by K7 it is $O(x^{1/2+\epsilon})$ for every $\epsilon>0$ if and only if every zero has $\re\rho=1/2$. The Riemann hypothesis is therefore the statement that the $1/n$ pattern, whose colours are fixed by the integers, is balanced between its two colours to within the imbalance that a scale-rich division reaches by chance, up to factors $x^\epsilon$. This is the geometric form of the reading in K7, with the random comparison realized by a class of materials. It restates the hypothesis and does not test it.
 
+\emph{Locking and detuning.} In the variable $t=\ln x$ the zeros are oscillations with frequencies $\im\rho$ and a common growth rate $\re\rho=1/2$: the frequencies differ, the growth rates are locked. The locking requires the exact sign. With a weight $z$ per generation in place of $-1$, the exponents are the roots of $\zeta(s)=1+1/z$, the $a$-points of K8 with $a=1+1/z$. For $z=-0.95$ the first eight move to $0.44\le\re s\le0.48$, and for $z=-1.1$ to $0.54\le\re s\le0.62$, so the oscillations decay or grow relative to $x^{1/2}$ according to the sign of the detuning. Replacing a fraction $p$ of the one-generation series by the uniform-split series of K5 has the same effect: for $p=0.1$ the first eight move to $0.37\le\re s\le0.46$. To first order in $\delta=z+1$ a zero moves by
+\begin{equation}
+\Delta\rho=-\frac{\delta}{\zeta'(\rho)},
+\label{eq:detune}
+\end{equation}
+which reproduces the computed shifts. The factor $1/\zeta'(\rho)$ is also the weight of the zero in $M(x)$, Eq.~(\ref{eq:mertens}), so the zeros that are strongest in the signed count are the most sensitive to detuning. Higher zeros move less, as expected from K8. Randomness in the rule therefore does not add noise to the oscillations; it moves them off the line. No mechanism of stochastic resonance, in which noise helps a weak signal across a threshold, is present.
+
 The zeros thus enter only through ratio sets indexed by the integers. The scale-invariant random division of the scale-rich class has no complex exponents at all, and the quasiperiodic divisions have finitely many.
 
 %======================================================================
@@ -201,6 +210,18 @@ The following examples restate Secs.~\ref{sec:operator} to~\ref{sec:moments} for
 
 \emph{Rearrangement.} Squares shuffled within their shelves, or shelves stacked in another order, give a different plate with different offsets $a_n$, $b_n$. By Eqs.~(\ref{eq:det}) and~(\ref{eq:C}), the oscillations at the zeros remain in every property above, with other weights, and the placement contributes its own poles through $A$ and $B$.
 
+\emph{Resonator bank.} The tree is not needed to observe the signed count. A bank of resonators with natural frequencies $n\omega_0$, $n\le N$, and gains $\mu(n)$ has a summed response $H(\omega)=\sum_n\mu(n)h(\omega/n\omega_0)$, with $h$ the response of one resonator. Its Mellin transform contains $1/\zeta$, so $H/\sqrt\omega$ oscillates in $\ln\omega$ at the frequencies $\im\rho$. An exponential sweep $\omega=\omega_ae^{\kappa t}$ turns these oscillations into tones in time, with frequencies $\kappa\im\rho/2\pi$ and a common envelope: the locked state of Sec.~\ref{sec:classes} as a chord.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig3.pdf}
+\caption{Simulated resonator bank. (a) Lock-in output of an exponential chirp through a bank of $N=50$ resonators with gains $\mu(n)$ (line) and the steady-state response averaged over the same window (thick grey). (b) Fourier amplitude in $\ln\omega$ of $H/\sqrt\omega$ for $N=10^5$, $20\le\omega/\omega_0\le2\times10^3$. Dotted lines: $\im\rho$. (c) Envelope of the tone at $\im\rho_1$ for the cascade gains $c_n(z)$; dashed lines: rates $\re\rho'-1/2$ of the $a$-points.}
+\label{fig:bank}
+\end{figure*}
+
+We simulated such a bank. Each resonator is a base-driven oscillator read out by its relative displacement, $h(u)=u^2/(1-u^2+iu/Q)$ with $u=\omega/n\omega_0$ and $Q=5$. The Mellin transform $\hat h$ of $h$ gives $H(\omega)\simeq\sum_\rho\hat h(-\rho)\,\omega^{\rho}/\zeta'(\rho)$ over all zeros. Because $h$ is causal, $\hat h(-\rho)$ is exponentially small for $\im\rho>0$, and each zero appears through its conjugate alone, as one sign of frequency in $\ln\omega$. For $N=10^5$ the spectrum of $H/\sqrt\omega$ has its peaks at the zeros [Fig.~\ref{fig:bank}(b)], and the amplitudes of the first three agree with the prediction to about one percent. An exponential chirp through a bank of $N=50$ resonators, integrated in time and demodulated by a lock-in, reproduces the steady-state response to a few percent of its root-mean-square value [Fig.~\ref{fig:bank}(a)], so a slow sweep measures $H$. With the gains $c_n(z)$ of a cascade with gain $z$ per stage, the coefficients of $1/[1-z(\zeta-1)]$, the envelope of the lowest tone decays for $z=-0.95$ and grows for $z=-1.05$, at the rates $\re\rho'-1/2$ of the $a$-points [Fig.~\ref{fig:bank}(c)].
+
+\emph{Feedback loop.} A loop that adds the compressed copies $u(nt)$, $n\ge2$, of a signal and feeds them back with gain $z$ applies $(1-zL)^{-1}$, the resolvent of the transfer operator, because compressions compose as integers multiply. At $z=-1$ it performs M\"obius inversion. A gain error of the amplifier is the detuning of Eq.~(\ref{eq:detune}), and the lowest tone is the first to leave the common envelope. A loop with compressions up to $N$ only replaces $\zeta$ by a partial sum, whose zeros are not on the line (K8), so a finite loop is never exactly locked.
+
 \emph{Size of the effects.} At a resolution of one percent of the plate side, the deviation of the filling fraction is in the fourth decimal place, and it decreases as $x^{-3/2}$. The oscillations are therefore accessible to computation or to precise image analysis of manufactured plates rather than to weighing.
 
 %======================================================================
@@ -212,7 +233,7 @@ Self-similar patterns carry the oscillations of the primes only when their ratio
 
 The determinant $\prod_d\zeta(s+d)^{d+1}$ is the same for every placement. The positions enter through two series of the placement offsets, continued here to $\re s>0$, and the residues reproduce the weight of each zero in the signed position sums. The placement adds its own oscillations along the shelves. A plate cut to the pattern approaches its area, its vertical balance point and its vertical moment of inertia with the Riemann zeros, and its horizontal balance point with the period of the shelves.
 
-Among recursive divisions, the class of the ratio set decides the generating function: rational for random and fixed splits, a Dirichlet series with an Euler product for arithmetic ones, with $L$-functions obtained from characters. The ratios $1/n$ have the integers as input, so the zeros are inherited and not derived, and nothing here bears on the Riemann hypothesis. The operator exists only for $\re s>1$, and the continuation of Eq.~(\ref{eq:det}) is that of $\zeta$. Open problems are the direction-resolved scattering between the small-angle and the large-angle regimes, and a placement for which $A$ has no poles with $\re s>1/2$, so that both directions carry the zeros.
+The common growth rate of the zeros is a locked state of the exactly tuned rule. A detuned sign, or randomness in the splits, unlocks it, fastest for the zeros that are strongest in the count. Among recursive divisions, the class of the ratio set decides the generating function: rational for random and fixed splits, a Dirichlet series with an Euler product for arithmetic ones, with $L$-functions obtained from characters. The ratios $1/n$ have the integers as input, so the zeros are inherited and not derived, and nothing here bears on the Riemann hypothesis. The operator exists only for $\re s>1$, and the continuation of Eq.~(\ref{eq:det}) is that of $\zeta$. Open problems are the direction-resolved scattering between the small-angle and the large-angle regimes, and a placement for which $A$ has no poles with $\re s>1/2$, so that both directions carry the zeros.
 
 \begin{acknowledgments}
 All code is available at \url{https://github.com/av2atgh/scalerich/tree/master/packing}.
