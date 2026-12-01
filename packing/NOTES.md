@@ -119,6 +119,8 @@ moments.
 - a geometric object whose scattering shows the zeros as log-periodic frequencies.
 
 ## Open
-- Short note written 2026-12-01: note/note.tex (revtex PRE, 4 pp, pdflatex+bibtex), figures from note/figs.py (run from packing/). Not submitted.
+- Short note 2026-12-01, rewritten the same day: note/note.tex (revtex PRE, 5 pp). Known results are K1–K5 in Sec. II only; new = packing, determinant, positions, moments; Sec. VII = physical examples (weight, balance point, moment of inertia, charged plate, transparency, rearrangement, size of effects). Not submitted.
+- quadrupole.py (6 s): the vertical second moment's tail goes as x^{-3/2} with peaks at the zeros. Physical moments of every order are dominated by 1/ζ(s), because positions are O(1); the ζ(s+d) channels are only the self-shape corrections (corrects the earlier 'each order settles one step faster').
+- Effect size: area tail ≈ 0.17 x^{-3/2}, so at x = 100 it sits in the 4th decimal place (not the 3rd).
 - Direction-resolved F(q) at intermediate q (between the moment and Porod regimes): not computed.
 - Citations marked UNVERIFIED by the subagent (Meir–Moser pages, Kalmár, Mayer DOI) need checking.
