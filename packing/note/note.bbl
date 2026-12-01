@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{9}%
+\begin{thebibliography}{13}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -102,6 +102,16 @@
   {\bibinfo  {journal} {Ann. Fac. Sci. Toulouse Math.}\ }\textbf {\bibinfo
   {volume} {23}},\ \bibinfo {pages} {621} (\bibinfo {year} {2014})}\BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Lapidus}\ and\ \citenamefont {van
+  Frankenhuijsen}(2006)}]{lapidus2006}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont
+  {Lapidus}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {van
+  Frankenhuijsen}},\ }\href@noop {} {\emph {\bibinfo {title} {Fractal Geometry,
+  Complex Dimensions and Zeta Functions: Geometry and Spectra of Fractal
+  Strings}}},\ Springer Monogr. Math.\ (\bibinfo  {publisher} {Springer},\
+  \bibinfo {address} {New York},\ \bibinfo {year} {2006})\ \bibinfo {note}
+  {iSBN 978-0-387-33285-7}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kalm{\'a}r}(1931)}]{kalmar1931}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
@@ -109,6 +119,39 @@
   numerorum'' probl{\'e}m{\'a}j{\'a}r{\'o}l},\ }\href@noop {} {\bibfield
   {journal} {\bibinfo  {journal} {Mat. Fiz. Lapok}\ }\textbf {\bibinfo {volume}
   {38}},\ \bibinfo {pages} {1} (\bibinfo {year} {1931})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lapidus}\ and\ \citenamefont
+  {Pomerance}(1996)}]{lapidus1996}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont
+  {Lapidus}}\ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Pomerance}},\ }\bibfield  {title} {\bibinfo {title} {Counterexamples to the
+  modified {W}eyl--{B}erry conjecture on fractal drums},\ }\href
+  {https://doi.org/10.1017/S0305004100074053} {\bibfield  {journal} {\bibinfo
+  {journal} {Math. Proc. Cambridge Philos. Soc.}\ }\textbf {\bibinfo {volume}
+  {119}},\ \bibinfo {pages} {167} (\bibinfo {year} {1996})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Lapidus}\ and\ \citenamefont
+  {Pearse}(2010)}]{lapidus2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont
+  {Lapidus}}\ and\ \bibinfo {author} {\bibfnamefont {E.~P.~J.}\ \bibnamefont
+  {Pearse}},\ }\bibfield  {title} {\bibinfo {title} {Tube formulas and complex
+  dimensions of self-similar tilings},\ }\href
+  {https://doi.org/10.1007/s10440-010-9562-x} {\bibfield  {journal} {\bibinfo
+  {journal} {Acta Appl. Math.}\ }\textbf {\bibinfo {volume} {112}},\ \bibinfo
+  {pages} {91} (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lapidus}\ \emph {et~al.}(2011)\citenamefont
+  {Lapidus}, \citenamefont {Pearse},\ and\ \citenamefont
+  {Winter}}]{lapidus2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont
+  {Lapidus}}, \bibinfo {author} {\bibfnamefont {E.~P.~J.}\ \bibnamefont
+  {Pearse}},\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Winter}},\ }\bibfield  {title} {\bibinfo {title} {Pointwise tube formulas
+  for fractal sprays and self-similar tilings with arbitrary generators},\
+  }\href {https://doi.org/10.1016/j.aim.2011.03.004} {\bibfield  {journal}
+  {\bibinfo  {journal} {Adv. Math.}\ }\textbf {\bibinfo {volume} {227}},\
+  \bibinfo {pages} {1349} (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Meir}\ and\ \citenamefont {Moser}(1968)}]{meir1968}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont

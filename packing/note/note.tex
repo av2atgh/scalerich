@@ -24,14 +24,14 @@ Counting the ordered factorizations of an integer with a sign that alternates wi
 %======================================================================
 \section{Introduction}
 
-\emph{Known.} An ordered factorization of $N$ is a sequence of integers at least $2$ with product $N$. Counted with the sign $(-1)^j$, $j$ the number of factors, the ordered factorizations of $N$ sum to the M\"obius function $\mu(N)$. The summatory function $M(x)=\sum_{n\le x}\mu(n)$ oscillates as $x^\rho$ over the non-trivial zeros $\rho$ of the Riemann zeta function~\cite{edwards1974}. Self-similar sets have complex dimensions, which produce log-periodic oscillations of their counts~\cite{lapidus2013}, a signature of discrete scale invariance in physical systems~\cite{sornette1998}. Physical readings of $\mu$ as a sign go back to the primon gas~\cite{julia1990,spector1990}, and a signed one-dimensional fractal string with geometric zeta function $1/\zeta$ is known~\cite{herichi2014}.
+\emph{Known.} An ordered factorization of $N$ is a sequence of integers at least $2$ with product $N$. Counted with the sign $(-1)^j$, $j$ the number of factors, the ordered factorizations of $N$ sum to the M\"obius function $\mu(N)$. The summatory function $M(x)=\sum_{n\le x}\mu(n)$ oscillates as $x^\rho$ over the non-trivial zeros $\rho$ of the Riemann zeta function~\cite{edwards1974}. Self-similar sets have complex dimensions, which produce log-periodic oscillations of their counts~\cite{lapidus2013}, a signature of discrete scale invariance in physical systems~\cite{sornette1998}. Physical readings of $\mu$ as a sign go back to the primon gas~\cite{julia1990,spector1990}, a signed one-dimensional fractal string with geometric zeta function $1/\zeta$ is known~\cite{herichi2014}, and fractal sprays carry the theory to scaled copies of a shape in higher dimensions, with the positions of the copies left free~\cite{lapidus2006}.
 
 \emph{Question.} The identity concerns sizes: it counts the squares of a given side. A physical pattern responds with quantities that depend on where its parts are, such as a balance point, a moment of inertia, or the tilt of a diffracted beam. Do the Riemann zeros appear in those quantities, with which weights, and what does the placement add?
 
 \emph{Approach.} We introduce a self-similar packing of the plane whose squares are the ordered factorizations, and we study the transfer operator of its maps on polynomials in position, where size and position separate.
 
 \emph{Result.} The new results are, to our knowledge:
-(1) the packing, a planar realization of the signed identity (Sec.~\ref{sec:packing});
+(1) the packing, which realizes the generalized fractal spray of the M\"obius string on a square, a formal object, as an actual planar set (Sec.~\ref{sec:packing});
 (2) the signed Fredholm determinant $\prod_d\zeta(s+d)^{d+1}$, the same for every placement (Sec.~\ref{sec:operator});
 (3) the Dirichlet series of the signed position sums, the continuation of the placement series, and the predicted weights of the zeros, which agree with enumeration (Sec.~\ref{sec:positions});
 (4) the moments of the two-colour pattern at finite resolution: the Riemann zeros across the shelves, the period of the shelves along them (Sec.~\ref{sec:moments});
@@ -52,7 +52,7 @@ M(x)=\sum_\rho\frac{x^\rho}{\rho\,\zeta'(\rho)}-2+\cdots .
 \end{equation}
 By Perron's formula, every summatory function of a Dirichlet series with a factor $1/\zeta(s)$ has terms $x^\rho$ with residues at the zeros. In particular $\sum_{n\le x}\mu(n)n^{-2}\to1/\zeta(2)=6/\pi^2$ with corrections $x^{\rho-2}$.
 
-\emph{K4. Complex dimensions.} For a self-similar set with ratios $r_n$, the complex dimensions are the roots of $\sum_nr_n^s=1$~\cite{lapidus2013}.
+\emph{K4. Complex dimensions and sprays.} For a self-similar set with ratios $r_n$, the complex dimensions are the roots of $\sum_nr_n^s=1$~\cite{lapidus2006,lapidus2013}. A generalized fractal string is a local positive or complex measure $\eta$ on $(0,\infty)$, so signed weights are allowed, and its geometric zeta function is the Mellin transform of $\eta$~\cite[Def.~4.1]{lapidus2006}. A fractal spray is a disjoint union of open sets congruent to scaled copies $\ell_jB$ of a basic shape $B$~\cite{lapidus1996}; only the scales enter, and the positions of the copies are free~\cite[Sec.~1.4]{lapidus2006}. A generalized fractal spray scales $B$ by a generalized string $\eta$ in a formal sense~\cite[Sec.~4.3]{lapidus2006}. The M\"obius string $\eta=\sum_N\mu(N)\delta_N$ has geometric zeta function $1/\zeta$~\cite{herichi2014}. Tube formulas for fractal sprays and self-similar tilings depend on the scales and on the generators~\cite{lapidus2010,lapidus2011}.
 
 \emph{K5. Related objects.} Squares of sides $1/n$, $n\ge2$, fit into a unit square~\cite{meir1968}. Transfer operators with infinitely many branches are known for the Gauss map, where the branches are M\"obius maps and the Fredholm determinant gives the Selberg zeta function~\cite{mayer1990}.
 
@@ -74,6 +74,8 @@ a_n&=\sum_{m=2^k}^{n-1}\frac1m,\qquad b_n=1-2^{1-k},
 places a copy of the unit square at side $1/n$, and the packing is the attractor of $\{T_n\}_{n\ge2}$ [Fig.~\ref{fig:packing}(a)]. A square at depth $j$ is the image of the unit square under $T_{n_1}\circ\cdots\circ T_{n_j}$, with side $1/N$, $N=n_1\cdots n_j$. Its address $(n_1,\dots,n_j)$ is an ordered factorization of $N$, and every ordered factorization occurs once.
 
 By K1 and K2, the number of squares of side at least $1/x$ grows as $x^{\mathcal D}$, so $\mathcal D$ is the similarity dimension, and the number at even depth minus the number at odd depth is $M(x)$. Let the dark phase be the set of points whose deepest containing square has even depth. Its indicator is $\varphi=\sum_S(-1)^j\mathbf 1_S$, because the signed sum over the squares that contain a point telescopes to $1$ at even depth and to $0$ at odd depth. The dark area is therefore the signed sum of the areas, $\sum_N\mu(N)N^{-2}=6/\pi^2$.
+
+In the terms of K4, the sizes of the squares with their signs form the generalized fractal spray of the M\"obius string on the unit square. For a signed $\eta$ the spray is formal, because a set cannot contain a square with negative multiplicity. The nesting realizes it: a square at odd depth lies inside a square at even depth, and the telescoping of $\varphi$ turns the signed multiplicities into the indicator of an actual set. Everything that depends on sizes alone follows from K1 to K4. The positions, which the spray leaves free, are fixed here by Eq.~(\ref{eq:maps}), and they are the subject of the following sections.
 
 %======================================================================
 \section{The transfer operator}\label{sec:operator}
@@ -168,7 +170,7 @@ The following examples restate Secs.~\ref{sec:operator} to~\ref{sec:moments} for
 %======================================================================
 \section{Discussion}
 
-It is known that ordered factorizations counted with a sign alternating with their length sum to the M\"obius function, whose summatory function carries the Riemann zeros, and that self-similar sets have complex dimensions. We asked whether the zeros appear in properties that depend on positions, as the physical response of a two-colour pattern does. We introduced a planar packing whose squares are the ordered factorizations and studied the transfer operator of its maps on polynomials in position.
+It is known that ordered factorizations counted with a sign alternating with their length sum to the M\"obius function, whose summatory function carries the Riemann zeros, that self-similar sets have complex dimensions, and that fractal sprays extend the theory to scaled copies of a shape with the positions left free. We asked whether the zeros appear in properties that depend on positions, as the physical response of a two-colour pattern does. We introduced a planar packing whose squares are the ordered factorizations and studied the transfer operator of its maps on polynomials in position.
 
 The determinant $\prod_d\zeta(s+d)^{d+1}$ is the same for every placement. The positions enter through two series of the placement offsets, continued here to $\re s>0$, and the residues reproduce the weight of each zero in the signed position sums. The placement adds its own oscillations along the shelves. A plate cut to the pattern approaches its area, its vertical balance point and its vertical moment of inertia with the Riemann zeros, and its horizontal balance point with the period of the shelves.
 
