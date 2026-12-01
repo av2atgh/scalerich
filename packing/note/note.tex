@@ -65,6 +65,8 @@ By Perron's formula, every summatory function of a Dirichlet series with a facto
 
 \emph{K8. $a$-points.} For $a\neq0$ the roots of $\zeta(s)=a$ are not confined to the critical line, and almost all of them lie arbitrarily close to $\re s=1/2$~\cite{levinson1975}. The partial sums $\sum_{n\le N}n^{-s}$ have zeros with $\re s>1$ for all large $N$~\cite{montgomery1983}.
 
+\emph{K9. Recurrence.} If the ordinates $\im\rho>0$ are linearly independent over the rationals, $M(x)/\sqrt x$ is unbounded above and below~\cite{ingham1942}, and the bound $|M(x)|<\sqrt x$ fails~\cite{odlyzko1985}. In the Kuramoto model, oscillators with distributed natural frequencies lock their phases when the coupling exceeds a threshold, and the order parameter $r$ measures the coherence~\cite{acebron2005}.
+
 %======================================================================
 \section{The packing}\label{sec:packing}
 
@@ -196,6 +198,8 @@ The zeros thus enter only through ratio sets indexed by the integers. The scale-
 \label{eq:detune}
 \end{equation}
 which reproduces the computed shifts. The factor $1/\zeta'(\rho)$ is also the weight of the zero in $M(x)$, Eq.~(\ref{eq:mertens}), so the zeros that are strongest in the signed count are the most sensitive to detuning. Higher zeros move less, as expected from K8. Randomness in the rule therefore does not add noise to the oscillations; it moves them off the line. No mechanism of stochastic resonance, in which noise helps a weak signal across a threshold, is present.
+
+\emph{Kuramoto reading.} The oscillations of $M(x)/\sqrt x$ form a Kuramoto ensemble at zero coupling: the natural frequencies are $\im\rho$, the weights $a_\rho=1/|\rho\zeta'(\rho)|$ of Eq.~(\ref{eq:mertens}), and $M(x)/\sqrt x$ is their weighted mean field in $t=\ln x$. The ensemble is synchronized in amplitude, as above, but not in phase. Its order parameter $r(t)=|\sum_\rho a_\rho e^{i(t\im\rho+\phi_\rho)}|/\sum_\rho a_\rho$, with $\phi_\rho$ the phases of the residues, fluctuates about the incoherent value $(\sum a_\rho^2)^{1/2}/\sum a_\rho$, which is $0.23$ for the first sixty zeros. Its largest excursions grow slowly with the range of $t$, from $0.60$ for $t\le10^3$ to $0.68$ for $t\le10^5$, apart from the trivial alignment at $x=1$. By K9, linear independence of the frequencies brings the phases arbitrarily close to alignment, so the mean field is unbounded and $|M(x)|<\sqrt x$ fails: in Kuramoto terms, an uncoupled ensemble cohering by recurrence. Arithmetic supplies no coupling, and the detuning of Eq.~(\ref{eq:detune}) acts on the growth rates, not on the phases. Phase synchronization in the sense of Kuramoto, a collective frequency reached through coupling, is therefore absent.
 
 \emph{Resonator bank.} The tree is not needed to observe the signed count. A bank of resonators with natural frequencies $n\omega_0$, $n\le N$, and gains $\mu(n)$ has a summed response $H(\omega)=\sum_n\mu(n)h(\omega/n\omega_0)$, with $h$ the response of one resonator. Its Mellin transform contains $1/\zeta$, so $H/\sqrt\omega$ oscillates in $\ln\omega$ at the frequencies $\im\rho$. An exponential sweep $\omega=\omega_ae^{\kappa t}$ turns these oscillations into tones in time, with frequencies $\kappa\im\rho/2\pi$ and a common envelope: the synchronized state as a chord.
 

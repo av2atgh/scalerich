@@ -195,3 +195,15 @@ Either way the locking breaks:
 - Zeros 4–6 are noisier: rates off by up to 0.08 at zero 6.
 - Chirp, N = 50, κ = 0.005, ZOH state space, lock-in with a 25 s window: |Z − H̄| median 3.4% of rms|H|
   (95%: 9.5%). The deviation falls slowly with κ (7.7%, 5.6%, 4.8%, 3.9% relative for κ = 0.01 … 0.00125).
+
+## Kuramoto reading (2026-12-01): kuramoto_zeros.py (34 s) -> results/kuramoto_zeros.json
+- The zeros are a Kuramoto ensemble at zero coupling: frequencies γ, weights a = 1/|ρζ′(ρ)|, mean field M/√x.
+- They are synchronized in amplitude (common growth rate), not in phase.
+- Order parameter for 60 zeros:
+  - incoherent value (Σa²)^{1/2}/Σa = 0.23;
+  - largest excursion, excluding the trivial alignment near t = 0 (the residue phases are all ≈ −π/2):
+    0.597 (t ≤ 10³), 0.624 (≤ 10⁴), 0.675 (≤ 10⁵).
+- This is Kronecker recurrence: under linear independence M/√x is unbounded (Ingham 1942), and the Mertens
+  conjecture fails (Odlyzko–te Riele).
+- There is no coupling, hence no Kuramoto phase transition. Detuning moves growth rates, not phases.
+- Added to the note, Sec. VIII, with K9.

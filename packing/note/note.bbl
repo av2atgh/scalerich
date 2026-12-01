@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{19}%
+\begin{thebibliography}{22}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -221,4 +221,36 @@
   {Studies in Pure Mathematics}}}\ (\bibinfo  {publisher} {Birkh{\"a}user},\
   \bibinfo {address} {Basel},\ \bibinfo {year} {1983})\ pp.\ \bibinfo {pages}
   {497--506}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ingham}(1942)}]{ingham1942}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~E.}\ \bibnamefont
+  {Ingham}},\ }\bibfield  {title} {\bibinfo {title} {On two conjectures in the
+  theory of numbers},\ }\href {https://doi.org/10.2307/2371685} {\bibfield
+  {journal} {\bibinfo  {journal} {Amer. J. Math.}\ }\textbf {\bibinfo {volume}
+  {64}},\ \bibinfo {pages} {313} (\bibinfo {year} {1942})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Odlyzko}\ and\ \citenamefont
+  {te~Riele}(1985)}]{odlyzko1985}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Odlyzko}}\ and\ \bibinfo {author} {\bibfnamefont {H.~J.~J.}\ \bibnamefont
+  {te~Riele}},\ }\bibfield  {title} {\bibinfo {title} {Disproof of the
+  {M}ertens conjecture},\ }\href {https://doi.org/10.1515/crll.1985.357.138}
+  {\bibfield  {journal} {\bibinfo  {journal} {J. Reine Angew. Math.}\ }\textbf
+  {\bibinfo {volume} {357}},\ \bibinfo {pages} {138} (\bibinfo {year}
+  {1985})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Acebr{\'o}n}\ \emph {et~al.}(2005)\citenamefont
+  {Acebr{\'o}n}, \citenamefont {Bonilla}, \citenamefont {P{\'e}rez~Vicente},
+  \citenamefont {Ritort},\ and\ \citenamefont {Spigler}}]{acebron2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~A.}\ \bibnamefont
+  {Acebr{\'o}n}}, \bibinfo {author} {\bibfnamefont {L.~L.}\ \bibnamefont
+  {Bonilla}}, \bibinfo {author} {\bibfnamefont {C.~J.}\ \bibnamefont
+  {P{\'e}rez~Vicente}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Ritort}},\ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Spigler}},\ }\bibfield  {title} {\bibinfo {title} {The {K}uramoto model: A
+  simple paradigm for synchronization phenomena},\ }\href
+  {https://doi.org/10.1103/RevModPhys.77.137} {\bibfield  {journal} {\bibinfo
+  {journal} {Rev. Mod. Phys.}\ }\textbf {\bibinfo {volume} {77}},\ \bibinfo
+  {pages} {137} (\bibinfo {year} {2005})}\BibitemShut {NoStop}%
 \end{thebibliography}%
