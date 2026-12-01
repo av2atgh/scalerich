@@ -62,7 +62,7 @@ signed count equals μ up to 10⁶.
 
 **Residues.** D(x) ≈ Σ_ρ 2 Re[R_ρ x^ρ] with R_ρ = −Y(ρ)/(ρ ζ′(ρ) ζ(ρ+1)), where Y = A for Dx and B for Dy.
 Least-squares fit of F/√x on the first 12 γ_k, plus the construction's dyadic terms:
-- M (control): |R| and arg match the known 1/(ρζ′(ρ)) to ≤ 1% (γ₁–γ₈); the last zeros are noisier.
+- First eight zeros: median deviation of |R| below 1%, maximum 2.6% (M), 3.9% (Dy), 1.8% (Dx); phases within 0.024, 0.043 and 0.009 rad. M is the control (known 1/(ρζ′(ρ))). Zeros 9–12 are noisier.
 - Dy: γ₁ 0.0191/0.0192, γ₄ 0.0204/0.0206 (strongest, as seen); phases within 0.03 rad up to γ₈.
 - Dx (dyadic x·periodic part fitted jointly): γ₁ 0.0500/0.0499 … γ₈ 0.0091/0.0090; phases within 0.01 rad.
 
@@ -119,6 +119,6 @@ moments.
 - a geometric object whose scattering shows the zeros as log-periodic frequencies.
 
 ## Open
-- Write-up as a section of the waves manuscript or as a short note (decide).
+- Short note written 2026-12-01: note/note.tex (revtex PRE, 4 pp, pdflatex+bibtex), figures from note/figs.py (run from packing/). Not submitted.
 - Direction-resolved F(q) at intermediate q (between the moment and Porod regimes): not computed.
 - Citations marked UNVERIFIED by the subagent (Meir–Moser pages, Kalmár, Mayer DOI) need checking.

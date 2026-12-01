@@ -1,0 +1,156 @@
+\documentclass[pre,twocolumn,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+
+\begin{document}
+
+\title{The Riemann zeros in the positions of a self-similar packing of squares}
+
+\author{Alexei Vazquez}
+\email{alexei@nodeslinks.com}
+\affiliation{Nodes \& Links Ltd, Salisbury House, Station Road, Cambridge, CB1 2LA, UK}
+
+\date{\today}
+
+\begin{abstract}
+Self-similar fractals have complex dimensions, which appear as log-periodic oscillations of their counts and of the waves they scatter. A packing in which every square of side $\ell$ holds squares of sides $\ell/2,\ell/3,\dots$ has the roots of $\zeta(s)=2$ as complex dimensions. Counted with a sign that alternates with depth, it gives the Mertens function, whose oscillations are the Riemann zeros. That count and the dark area depend only on the sizes of the squares. We ask whether the zeros survive in properties that depend on where the squares are, as the physical response of the two-colour pattern does. The approach is the transfer operator of the self-similar maps, which is triangular on polynomials in position. Its signed Fredholm determinant is $\prod_{d\ge0}\zeta(s+d)^{d+1}$. The signed sums of the positions of the squares have Dirichlet series $-A(s)/[\zeta(s)\zeta(s+1)]$, where $A$ is an explicit series of the placement offsets, continued here to $\re s>0$. The residues predict the amplitude and phase of every zero in the positions, and they agree with direct enumeration to $10^6$, with a median deviation below one percent. The placement adds its own oscillations, with period $\ln 2$ in $\ln x$, which dominate one direction of the plane and not the other. In small-angle scattering of a pattern made to resolution $1/x$, the area and the vertical dipole approach their limits as $x^{-3/2}$ times the Riemann oscillations, whereas the horizontal dipole approaches its limit as $x^{-1}$ times the oscillations of the placement. The construction has the integers as input and carries no evidence on the Riemann hypothesis.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+
+A self-similar set is the union of scaled copies of itself. Its counts and measures have power laws whose exponents are complex, the complex dimensions~\cite{lapidus2013}. They produce log-periodic corrections, a signature of discrete scale invariance in physical systems~\cite{sornette1998}, and they enter the waves scattered by fractals~\cite{berry1979}. For the integers the analogous exponents are the zeros of the Riemann zeta function: the Mertens function $M(x)=\sum_{n\le x}\mu(n)$ oscillates as $x^\rho$ over the non-trivial zeros $\rho$~\cite{edwards1974}. Physical models in which $\mu$ is a sign go back to the primon gas~\cite{julia1990,spector1990}, and a signed fractal string with geometric zeta function $1/\zeta$, the M\"obius string, is known~\cite{herichi2014}.
+
+A packing in the plane realizes both. Every square of side $\ell$ holds squares of sides $\ell/2,\ell/3,\dots$ on shelves [Fig.~\ref{fig:packing}(a)]. The number of squares grows with exponent $\mathcal D\simeq1.729$, the root of $\zeta(\mathcal D)=2$. Counted with a sign that alternates with depth, the squares give $M(x)$ (Sec.~\ref{sec:known}). These are properties of the sizes of the squares. A physical pattern, made of two materials by the parity of depth, responds through properties that depend on positions: dipoles, scattering, the anisotropy of the placement. The question of this note is whether the zeros survive there, and with which weights.
+
+The approach is the transfer operator of the self-similar maps. It acts on polynomials in position, and its triangular structure separates the size from the position. The positions enter through two explicit series of the placement offsets, $A(s)$ and $B(s)$, which we continue analytically.
+
+The new results are the following.
+(1) The signed Fredholm determinant on polynomials is $\prod_d\zeta(s+d)^{d+1}$ (Sec.~\ref{sec:operator}).
+(2) The signed position sums have Dirichlet series $-A(s)/[\zeta(s)\zeta(s+1)]$ and its analogue with $B$. The residues predict the amplitude and phase of each zero, in agreement with enumeration (Sec.~\ref{sec:positions}).
+(3) The placement adds poles at $1+2\pi i m/\ln2$ in one direction only. Small-angle scattering of the pattern at finite resolution is therefore anisotropic: one direction converges with the Riemann zeros, the other with the period of the shelves (Sec.~\ref{sec:scattering}).
+
+%======================================================================
+\section{Known results}\label{sec:known}
+
+\emph{Packing.} In a square of side $\ell$ with lower left corner at the origin, the squares of sides $\ell/n$ with $2^k\le n<2^{k+1}$ stand side by side on shelf $k=1,2,\dots$, which has height $\ell2^{-k}$ and occupies $1-2^{1-k}\le y/\ell<1-2^{-k}$. Each shelf has length at most $5\ell/6$ and the heights of the shelves add up to $\ell$, so the squares fit without overlap, as in the problem of Meir and Moser~\cite{meir1968}. They cover a fraction $\zeta(2)-1$ of the area. The map
+\begin{equation}
+T_n(x,y)=(a_n+x/n,\;b_n+y/n),\quad a_n=\sum_{m=2^k}^{n-1}\frac1m,\quad b_n=1-2^{1-k},
+\label{eq:maps}
+\end{equation}
+places a copy of the unit square at side $1/n$, and the packing is the attractor of $\{T_n\}_{n\ge2}$. A square at depth $j$ is the image of the unit square under $T_{n_1}\circ\cdots\circ T_{n_j}$, of side $1/N$ with $N=n_1\cdots n_j$, so its address is an ordered factorization of $N$ into factors at least $2$.
+
+\emph{Counts.} One generation contributes $\sum_{n\ge2}n^{-s}=\zeta(s)-1$. The number of squares of side at least $1/x$ has the Dirichlet series $1/[2-\zeta(s)]$ and grows as $x^{\mathcal D}$, with $\zeta(\mathcal D)=2$~\cite{kalmar1931}. With weight $(-1)^j$ the series is $1/[1+\zeta(s)-1]=1/\zeta(s)$, so the signed count is $M(x)$. By Perron's formula~\cite{edwards1974}
+\begin{equation}
+M(x)=\sum_\rho\frac{x^\rho}{\rho\,\zeta'(\rho)}-2+\cdots,
+\label{eq:mertens}
+\end{equation}
+with the zeros summed in symmetric order, under the usual conditions on simple zeros. Weighting each square by its area gives $\sum_{n\le x}\mu(n)/n^2\to1/\zeta(2)=6/\pi^2$, the signed area.
+
+\emph{Complex dimensions.} The roots of $\zeta(s)=2$ are the complex dimensions of the packing in the sense of Ref.~\cite{lapidus2013}. The Riemann zeros are poles of the signed series only, as for the M\"obius string~\cite{herichi2014}. Transfer operators with infinitely many branches are known for the Gauss map, where the branches are M\"obius maps and the determinant gives the Selberg zeta function~\cite{mayer1990}.
+
+%======================================================================
+\section{The transfer operator}\label{sec:operator}
+
+Let $(L_sf)(x,y)=\sum_{n\ge2}n^{-s}f(T_n(x,y))$ for $\re s>1$. For a monomial of degree $d=i+j$,
+\begin{equation}
+x^iy^j\circ T_n=n^{-d}x^iy^j+(\text{degree}<d),
+\end{equation}
+for any offsets $a_n,b_n$. Hence $L_s$ is block triangular on polynomials, with the diagonal $\zeta(s+d)-1$ on the $d+1$ monomials of degree $d$, and
+\begin{align}
+\det(1-L_s)&=\prod_{d\ge0}[2-\zeta(s+d)]^{d+1},\nonumber\\
+\det(1+L_s)&=\prod_{d\ge0}\zeta(s+d)^{d+1}.
+\label{eq:det}
+\end{align}
+The unsigned determinant has the complex dimensions and their shifts by integers; the signed one has the Riemann zeros and their shifts. The factor with $d\ge1$ is the channel of observables weighted by $\ell^{d}$: the signed sum $\sum_{n\le x}\mu(n)/n$, for instance, oscillates at the same frequencies as $M(x)$ with envelope $x^{-1/2}$. The diagonal does not depend on the offsets, so positions enter only through the off-diagonal blocks.
+
+%======================================================================
+\section{Positions}\label{sec:positions}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{(a) The packing to sides $1/60$. Dark: even depth, light: odd depth. (b) Fourier amplitude in $\ln x$ of the signed sum of heights $D_y(x)/\sqrt x$, $2\times10^3\le x\le10^6$, in units of its maximum. Dotted lines: $\im\rho$ of the first eight zeros. (c) The same for the signed sum of abscissae after removal of the term $x\,\Pi(\log_2x)$ of the placement (black), and before (red; dashed lines: $2\pi m/\ln2$).}
+\label{fig:packing}
+\end{figure*}
+
+Let $c_x(N)$ be the sum of $(-1)^j$ times the abscissa of the lower left corner over the squares of side $1/N$, and $c_y(N)$ the same for the height. The first factor of an address contributes its offset, and the rest is scaled by $1/n_1$, so
+\begin{equation}
+c_x(N)=-\sum_{n|N,\,n\ge2}\left[a_n\,\mu(N/n)+\frac{c_x(N/n)}{n}\right].
+\end{equation}
+With $A(s)=\sum_{n\ge2}a_nn^{-s}$, the Dirichlet series $C_x(s)=\sum_Nc_x(N)N^{-s}$ is
+\begin{equation}
+C_x(s)=-\frac{A(s)}{\zeta(s)\,\zeta(s+1)},
+\label{eq:C}
+\end{equation}
+and $C_y$ is the same with $B(s)=\sum_{n\ge2}b_nn^{-s}$. Equation~(\ref{eq:C}) is the off-diagonal element of $(1+L_s)^{-1}$ between the constant and $x$.
+
+\emph{Continuation.} Write $a_n=\psi(n)-\psi(2^k)$, with $\psi$ the digamma function. The part $\psi(n)-\ln n=O(1/n)$ and the part $k\ln2-\psi(2^k)=O(2^{-k})$ give series that converge for $\re s>0$. The remainder $\ln(n/2^k)$ gives $-\zeta'(s)-\ln2\sum_{k\ge1}\zeta(s,2^k)$, with the Hurwitz function $\zeta(s,a)$. Its Euler--Maclaurin expansion in $a$ yields
+\begin{align}
+A(s)={}&G(s)+H(s)-\zeta'(s)-\ln2\Big[\frac{2^{1-s}}{(s-1)(1-2^{1-s})}\nonumber\\
+&+\frac{2^{-s}}{2(1-2^{-s})}+\sum_{k\ge1}R(s,2^k)\Big],
+\label{eq:A}
+\end{align}
+where $G(s)=\sum_{n\ge2}[\psi(n)-\ln n]n^{-s}$, $H(s)=\sum_{k\ge1}[k\ln2-\psi(2^k)]S_k(s)$, $S_k(s)=\zeta(s,2^k)-\zeta(s,2^{k+1})$ and $R(s,a)=\zeta(s,a)-a^{1-s}/(s-1)-a^{-s}/2$. Every sum in Eq.~(\ref{eq:A}) converges for $\re s>0$. The height offsets give directly
+\begin{equation}
+B(s)=\zeta(s)-1-2\sum_{k\ge1}2^{-k}S_k(s),\qquad\re s>0.
+\label{eq:B}
+\end{equation}
+The poles of $A$ at $s=1+2\pi im/\ln2$ come from $a_n$ being a function of $\log_2n$ to leading order. The pole at $m=0$ cancels against the pole of $\zeta(s)$ in Eq.~(\ref{eq:C}), and the others remain. In $B$ the corresponding poles lie on $\re s=0$, because $b_n\to1$ geometrically.
+
+\emph{Residues.} Let $D_x(x)=\sum_{N\le x}c_x(N)$ and $D_y(x)=\sum_{N\le x}c_y(N)$, the signed sums of the corner positions of the squares of side at least $1/x$. The residues of Eq.~(\ref{eq:C}) give
+\begin{align}
+D_y(x)&=\sum_\rho R_\rho\,x^\rho+O(1),\qquad R_\rho=-\frac{B(\rho)}{\rho\,\zeta'(\rho)\,\zeta(\rho+1)},
+\label{eq:Dy}\\
+D_x(x)&=x\,\Pi(\log_2x)+\sum_\rho R_\rho\,x^\rho+\cdots,
+\label{eq:Dx}
+\end{align}
+with $B$ replaced by $A$ in $R_\rho$ for $D_x$, and $\Pi$ a function of period $1$ with zero mean.
+
+\emph{Check.} We computed $c_x$ and $c_y$ by the recursion up to $N=10^6$, and checked the recursion against explicit enumeration of addresses for several $N$. The spectrum of $D_y/\sqrt x$ has its peaks at the zeros [Fig.~\ref{fig:packing}(b)]. That of $D_x/\sqrt x$ is dominated by the frequencies $2\pi m/\ln2$, and after a least-squares fit of $\Pi$ it shows the zeros [Fig.~\ref{fig:packing}(c)]. The relative heights differ from those of $M$: in $D_y$ the fourth zero is the strongest. We fitted the complex amplitudes of the first twelve zeros and compared them with $R_\rho$ evaluated from Eqs.~(\ref{eq:A}) and~(\ref{eq:B}). For the first eight zeros the median deviation of the moduli is below one percent and the largest is four percent, and the phases agree to within $0.05$ rad, for $M$, $D_y$ and $D_x$ alike [Fig.~\ref{fig:scattering}(a)]. The larger deviations occur at zeros with small amplitude and reflect the finite range of $x$. The weights of the zeros in the positions are thus fixed by the placement through $A(\rho)$ and $B(\rho)$.
+
+%======================================================================
+\section{Scattering}\label{sec:scattering}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig2.pdf}
+\caption{(a) Fitted against predicted $|R_\rho|$ for the first ten zeros, in $M$ ($R_\rho=1/[\rho\zeta'(\rho)]$), $D_y$ and $D_x$. Line: equality. (b) Fourier amplitude in $\ln x$ of the tails $[P(\infty)-P(x)]\,x^{3/2}$ of the area $P_0$ and the vertical dipole $P_y$, $10^3\le x\le10^6$. Dotted lines: $\im\rho$. (c) Tail of the horizontal dipole times $x$: periodic in $\ln x$ with period $\ln2$.}
+\label{fig:scattering}
+\end{figure*}
+
+Let the dark phase be the set of points whose deepest containing square has even depth. Its indicator is $\varphi=\sum(-1)^j\mathbf 1_S$ over all squares $S$, because the signed sum over the squares that contain a point telescopes to $1$ at even depth and to $0$ at odd depth. The amplitude scattered by the two-phase pattern at wavevector $\mathbf q$ is, up to the contrast, $F(\mathbf q)=\int\varphi\,e^{-i\mathbf q\cdot\mathbf r}d^2r=P_0-i\,\mathbf q\cdot\mathbf P+O(q^2)$. The area $P_0$ and the dipole $\mathbf P=(P_x,P_y)$ are signed sums over squares. A square of side $1/N$ with corner $\mathbf c$ contributes $N^{-2}\mathbf c+N^{-3}(1,1)/2$ to $\mathbf P$, so for the infinite packing
+\begin{equation}
+P_0=\frac1{\zeta(2)},\quad P_x=C_x(2)+\frac1{2\zeta(3)},\quad P_y=C_y(2)+\frac1{2\zeta(3)},
+\label{eq:moments}
+\end{equation}
+with $C_x(2)$ and $C_y(2)$ from Eq.~(\ref{eq:C}). The values follow from convergent series, and the partial sums at $N=10^6$ agree with them to $10^{-8}$ or better.
+
+A pattern made to resolution $1/x$ contains the squares of side at least $1/x$. The approach of its moments to Eq.~(\ref{eq:moments}) is governed by the poles of $C(s+2)$. The area and the vertical dipole have
+\begin{equation}
+P(\infty)-P(x)\propto\sum_\rho w_\rho\,x^{\rho-2},
+\end{equation}
+with weights $w_\rho$ that follow from the residues of Eqs.~(\ref{eq:mertens}) and~(\ref{eq:Dy}), so their tails decay as $x^{-3/2}$ and oscillate at the zeros [Fig.~\ref{fig:scattering}(b)]. The horizontal dipole has its slowest poles at $1+2\pi im/\ln2$, so its tail decays as $x^{-1}$ and is periodic in $\ln x$ with period $\ln2$ [Fig.~\ref{fig:scattering}(c)]. After removal of that term the zeros appear in it as well, with envelope $x^{-3/2}$. Small-angle scattering at finite resolution is therefore anisotropic. Along $y$ it carries the Riemann zeros, and along $x$ the period of the shelves, with the zeros a factor $x^{-1/2}$ below.
+
+At large $q$ the signs cancel in $|F|^2$, which is dominated by the incoherent sum over squares. The intensity then decays with the exponent $\mathcal D-4$ of the boundary, and the zeros do not appear. They belong to the coherent response at small $q$ and to its dependence on resolution.
+
+%======================================================================
+\section{Discussion}
+
+The sizes of the squares in a self-similar packing with ratios $1/n$ are known to carry the Riemann zeros when the squares are counted with a sign alternating with depth. We asked whether the zeros survive in properties that depend on positions, which is where a physical two-colour pattern responds. The transfer operator of the self-similar maps, triangular on polynomials in position, separates size from position. The positions enter through two series of the placement offsets, continued here to $\re s>0$.
+
+The zeros survive. Each signed position sum is a combination of their oscillations, with amplitudes and phases fixed by the placement, and the residue formula reproduces the enumeration to the accuracy of the fit. The placement adds its own discrete scale invariance, with period $\ln2$, in the direction along the shelves only. In scattering, the dependence of the area and the vertical dipole on resolution carries the zeros with envelope $x^{-3/2}$, and the horizontal dipole carries the shelves. A different placement changes $A$ and $B$, and with them the weights and the extra poles, but not the zeros or the diagonal of Eq.~(\ref{eq:det}).
+
+The ratios $1/n$ have the integers as input, so the zeros are inherited and not derived, and nothing here bears on the Riemann hypothesis. The operator exists only for $\re s>1$, and the continuation of Eq.~(\ref{eq:det}) is that of $\zeta$ itself. Open problems are the direction-resolved $F(\mathbf q)$ between the small-angle and the large-$q$ regimes, and a placement for which $A$ has no poles with $\re s>1/2$, so that both directions carry the zeros.
+
+\begin{acknowledgments}
+All code is available at \url{https://github.com/av2atgh/scalerich/tree/master/packing}.
+The calculations were assisted by Claude Opus~5.5, an AI assistant developed by Anthropic. Nodes \& Links Ltd provided support in the form of salary for Alexei Vazquez but did not have any additional role in the conceptualization of the study, the analysis, the decision to publish or the preparation of the manuscript.
+\end{acknowledgments}
+
+\bibliography{note}
+
+\end{document}
