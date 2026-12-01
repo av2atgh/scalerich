@@ -16,7 +16,7 @@
 \date{\today}
 
 \begin{abstract}
-Counting the ordered factorizations of an integer with a sign that alternates with the number of factors gives the M\"obius function, a classical identity whose summatory function oscillates at the Riemann zeros. Self-similar fractals have complex dimensions that appear as log-periodic oscillations of their counts. We introduce a planar packing that realizes the identity: every square of side $\ell$ holds squares of sides $\ell/2,\ell/3,\dots$ on dyadic shelves, so that each square is an ordered factorization. We ask whether the Riemann zeros appear in properties that depend on the positions of the squares, which are the properties a physical two-colour pattern responds with. The approach is the transfer operator of the self-similar maps. It is triangular on polynomials in position, and its signed Fredholm determinant is $\prod_{d\ge0}\zeta(s+d)^{d+1}$ for every placement. Positions enter through explicit series of the placement offsets, continued here to $\re s>0$. The residues predict amplitude and phase of each zero in the signed position sums, in agreement with enumeration to $10^6$. The placement adds oscillations of its own, with period $\ln2$ in the logarithm of the resolution, along the shelves only. A plate cut to the pattern at resolution $1/x$ therefore approaches its limiting area, vertical balance point and vertical moment of inertia with the Riemann zeros, and its horizontal balance point with the period of the shelves. The integers are the input of the construction, which carries no evidence on the Riemann hypothesis.
+Counting the ordered factorizations of an integer with a sign that alternates with the number of factors gives the M\"obius function, a classical identity whose summatory function oscillates at the Riemann zeros. Self-similar fractals have complex dimensions that appear as log-periodic oscillations of their counts. We introduce a planar packing that realizes the identity: every square of side $\ell$ holds squares of sides $\ell/2,\ell/3,\dots$ on dyadic shelves, so that each square is an ordered factorization. We ask whether the Riemann zeros appear in properties that depend on the positions of the squares, which are the properties a physical two-colour pattern responds with. The approach is the transfer operator of the self-similar maps. It is triangular on polynomials in position, and its signed Fredholm determinant is $\prod_{d\ge0}\zeta(s+d)^{d+1}$ for every placement. Positions enter through explicit series of the placement offsets, continued here to $\re s>0$. The residues predict amplitude and phase of each zero in the signed position sums, in agreement with enumeration to $10^6$. The placement adds oscillations of its own, with period $\ln2$ in the logarithm of the resolution, along the shelves only. Among recursive divisions, only arithmetic ratio sets produce zeta zeros: a character attached to the ratios gives the zeros of the corresponding $L$-function, whereas random splits, as in scale-rich metamaterials, and fixed splits give rational generating functions. A plate cut to the pattern at resolution $1/x$ therefore approaches its limiting area, vertical balance point and vertical moment of inertia with the Riemann zeros, and its horizontal balance point with the period of the shelves. The integers are the input of the construction, which carries no evidence on the Riemann hypothesis.
 \end{abstract}
 
 \maketitle
@@ -35,7 +35,8 @@ Counting the ordered factorizations of an integer with a sign that alternates wi
 (2) the signed Fredholm determinant $\prod_d\zeta(s+d)^{d+1}$, the same for every placement (Sec.~\ref{sec:operator});
 (3) the Dirichlet series of the signed position sums, the continuation of the placement series, and the predicted weights of the zeros, which agree with enumeration (Sec.~\ref{sec:positions});
 (4) the moments of the two-colour pattern at finite resolution: the Riemann zeros across the shelves, the period of the shelves along them (Sec.~\ref{sec:moments});
-(5) physical examples of (2) to (4) (Sec.~\ref{sec:examples}).
+(5) a classification of recursive divisions by their one-generation series, in which only arithmetic ratio sets produce zeta zeros, with a packing for the Dirichlet $L$-function of the character modulo $4$ (Sec.~\ref{sec:classes});
+(6) physical examples of (2) to (4) (Sec.~\ref{sec:examples}).
 Section~\ref{sec:known} contains the known results and nothing new.
 
 %======================================================================
@@ -54,7 +55,9 @@ By Perron's formula, every summatory function of a Dirichlet series with a facto
 
 \emph{K4. Complex dimensions and sprays.} For a self-similar set with ratios $r_n$, the complex dimensions are the roots of $\sum_nr_n^s=1$~\cite{lapidus2006,lapidus2013}. A generalized fractal string is a local positive or complex measure $\eta$ on $(0,\infty)$, so signed weights are allowed, and its geometric zeta function is the Mellin transform of $\eta$~\cite[Def.~4.1]{lapidus2006}. A fractal spray is a disjoint union of open sets congruent to scaled copies $\ell_jB$ of a basic shape $B$~\cite{lapidus1996}; only the scales enter, and the positions of the copies are free~\cite[Sec.~1.4]{lapidus2006}. A generalized fractal spray scales $B$ by a generalized string $\eta$ in a formal sense~\cite[Sec.~4.3]{lapidus2006}. The M\"obius string $\eta=\sum_N\mu(N)\delta_N$ has geometric zeta function $1/\zeta$~\cite{herichi2014}. Tube formulas for fractal sprays and self-similar tilings depend on the scales and on the generators~\cite{lapidus2010,lapidus2011}.
 
-\emph{K5. Related objects.} Squares of sides $1/n$, $n\ge2$, fit into a unit square~\cite{meir1968}. Transfer operators with infinitely many branches are known for the Gauss map, where the branches are M\"obius maps and the Fredholm determinant gives the Selberg zeta function~\cite{mayer1990}.
+\emph{K5. Random and fixed splits.} A cell divided at area fractions $U$ and $1-U$, with every cell of area at least $1/x$ divided, has the one-generation series $2\,\mathbb E[U^s]$. The mean number of cells has the Mellin transform $1/\{s[1-2\,\mathbb E(U^s)]\}$, and its oscillations dominate the fluctuations only for roots with $\re s>1/2$~\cite{dean2002,chern2001}. The uniform law of $U$ arises in the iterative division of cells by random segments~\cite{cowan2010}. For finitely many fixed ratios the complex dimensions are the roots of a finite sum of powers, periodic in the imaginary direction when the ratios are powers of one number~\cite{lapidus2006}.
+
+\emph{K6. Related objects.} Squares of sides $1/n$, $n\ge2$, fit into a unit square~\cite{meir1968}. Transfer operators with infinitely many branches are known for the Gauss map, where the branches are M\"obius maps and the Fredholm determinant gives the Selberg zeta function~\cite{mayer1990}.
 
 %======================================================================
 \section{The packing}\label{sec:packing}
@@ -149,6 +152,34 @@ with values from convergent series, matched by the partial sums at $N=10^6$ to $
 The positions of the squares are of order one at every depth, so the moments of every order are dominated by the factor $1/\zeta(s)$ of the signed count, with weights fixed by the placement. The faster channels $\zeta(s+d)$ of Eq.~(\ref{eq:det}) are the corrections from the shape of each square about its own corner.
 
 %======================================================================
+\section{Three classes of recursive division}\label{sec:classes}
+
+\begin{table*}
+\caption{Classes of recursive division by the one-generation series $f(s)$. Signed counts weight a cell by $(-1)$ to its generation; their generating function is $1/[1+f(s)]$. For random and fixed splits $s$ is conjugate to the area threshold, for the packings to the inverse side.}
+\label{tab:classes}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+class & ratios in one generation & $f(s)$ & signed count \\
+\hline
+continuous & random, uniform area fraction & $2/(s+1)$ & mean $1/3+(2/3)x^{-3}$; noise $\propto x^{1/2}$ \\
+discrete & fixed, $\theta^{-p}$ and $\theta^{-q}$ & $u^p+u^q$, $u=\theta^{-s}$ & finitely many rhythms, periodic in frequency \\
+arithmetic & $1/n$, $n\ge2$ & $\zeta(s)-1$ & $M(x)$: the Riemann zeros \\
+arithmetic & $1/n$ with weight $\chi_4(n)$ & $L(s,\chi_4)-1$ & $\sum_{n\le x}\mu(n)\chi_4(n)$: the zeros of $L(s,\chi_4)$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The construction of Sec.~\ref{sec:packing} applies to any set of ratios. With the ratios of one generation summarized in $f(s)$, the unsigned count of cells has the generating function $1/[1-f(s)]$ and the signed count $1/[1+f(s)]$. The function obtained depends on the ratio set alone, and three classes follow (Table~\ref{tab:classes}).
+
+\emph{Continuous.} For the uniform area fraction of K5, $f(s)=2/(s+1)$. The generating functions $(s+1)/(s-1)$ and $(s+1)/(s+3)$ are rational. The mean number of cells of area at least $1/x$, counted over all generations, is $2x-1$ exactly, and the mean signed count is $1/3+(2/3)x^{-3}$, without oscillations. A Monte Carlo average over $3\times10^3$ divisions agrees with both. The signed count of a single division fluctuates with a standard deviation proportional to $x^{1/2}$, as a sum of independent signs. The exponent $1/2$ is here a property of the noise, whereas in $M(x)$ it is the size of a deterministic sum with the zeros as its spectrum.
+
+\emph{Discrete.} For the fixed splits $r=\theta^{-p}$, $1-r=\theta^{-q}$, with $\theta^{-p}+\theta^{-q}=1$, the signed series $1/(1+u^p+u^q)$ is rational in $u=\theta^{-s}$. Its exponents are the roots of a polynomial, repeated with period $2\pi/\ln\theta$ in frequency. The golden split, $(p,q)=(2,1)$, has roots on $|u|=1$, and its signed count repeats the values $1,0,0$ at every factor $\theta$ in $x$, as confirmed by direct division. Other splits leave an imbalance between generations that grows as a power of $x$.
+
+\emph{Arithmetic.} The ratios $1/n$ give $1/\zeta$. A completely multiplicative weight $\chi(n)$ attached to every factor of an address, together with $(-1)^j$, gives $\sum_N\mu(N)\chi(N)N^{-s}=1/L(s,\chi)$. For the character $\chi_4$ modulo $4$ the even $n$ carry weight $0$ and the odd $n$ the sign of $n$ modulo $4$. We verified that the signed count equals $\mu(n)\chi_4(n)$ up to $10^6$. Its spectrum and that of the vertical dipole have their peaks at the zeros of $L(s,\chi_4)$ and not at those of $\zeta$. The residues computed as in Sec.~\ref{sec:positions}, with $B$ replaced by $\sum_n\chi_4(n)b_nn^{-s}$, reproduce the fitted amplitudes of the first eight zeros with a median deviation below one percent.
+
+The zeros thus enter only through ratio sets indexed by the integers. The scale-invariant random division of the scale-rich class has no complex exponents at all, and the quasiperiodic divisions have finitely many.
+
+%======================================================================
 \section{Physical examples}\label{sec:examples}
 
 The following examples restate Secs.~\ref{sec:operator} to~\ref{sec:moments} for objects that can be made. In each, the pattern is manufactured at a sequence of resolutions, with the smallest squares of side $1/x$ for increasing $x$, and a property is followed as $x$ grows.
@@ -174,7 +205,7 @@ It is known that ordered factorizations counted with a sign alternating with the
 
 The determinant $\prod_d\zeta(s+d)^{d+1}$ is the same for every placement. The positions enter through two series of the placement offsets, continued here to $\re s>0$, and the residues reproduce the weight of each zero in the signed position sums. The placement adds its own oscillations along the shelves. A plate cut to the pattern approaches its area, its vertical balance point and its vertical moment of inertia with the Riemann zeros, and its horizontal balance point with the period of the shelves.
 
-The ratios $1/n$ have the integers as input, so the zeros are inherited and not derived, and nothing here bears on the Riemann hypothesis. The operator exists only for $\re s>1$, and the continuation of Eq.~(\ref{eq:det}) is that of $\zeta$. Open problems are the direction-resolved scattering between the small-angle and the large-angle regimes, and a placement for which $A$ has no poles with $\re s>1/2$, so that both directions carry the zeros.
+Among recursive divisions, the class of the ratio set decides the generating function: rational for random and fixed splits, a Dirichlet series with an Euler product for arithmetic ones, with $L$-functions obtained from characters. The ratios $1/n$ have the integers as input, so the zeros are inherited and not derived, and nothing here bears on the Riemann hypothesis. The operator exists only for $\re s>1$, and the continuation of Eq.~(\ref{eq:det}) is that of $\zeta$. Open problems are the direction-resolved scattering between the small-angle and the large-angle regimes, and a placement for which $A$ has no poles with $\re s>1/2$, so that both directions carry the zeros.
 
 \begin{acknowledgments}
 All code is available at \url{https://github.com/av2atgh/scalerich/tree/master/packing}.
