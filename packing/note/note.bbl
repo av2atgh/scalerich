@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{16}%
+\begin{thebibliography}{19}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -188,6 +188,14 @@
   }\href {https://doi.org/10.1016/S0021-9800(68)80047-X} {\bibfield  {journal}
   {\bibinfo  {journal} {J. Comb. Theory}\ }\textbf {\bibinfo {volume} {5}},\
   \bibinfo {pages} {126} (\bibinfo {year} {1968})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chen}(1990)}]{chennx1990}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.-x.}\ \bibnamefont
+  {Chen}},\ }\bibfield  {title} {\bibinfo {title} {Modified {M}{\"o}bius
+  inverse formula and its applications in physics},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.64.1193} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {64}},\ \bibinfo
+  {pages} {1193} (\bibinfo {year} {1990})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Mayer}(1990)}]{mayer1990}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~H.}\ \bibnamefont
@@ -196,4 +204,21 @@
   {\bibfield  {journal} {\bibinfo  {journal} {Commun. Math. Phys.}\ }\textbf
   {\bibinfo {volume} {130}},\ \bibinfo {pages} {311} (\bibinfo {year}
   {1990})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Levinson}(1975)}]{levinson1975}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Levinson}},\ }\bibfield  {title} {\bibinfo {title} {Almost all roots of
+  $\zeta(s)=a$ are arbitrarily close to $\sigma=1/2$},\ }\href
+  {https://doi.org/10.1073/pnas.72.4.1322} {\bibfield  {journal} {\bibinfo
+  {journal} {Proc. Natl. Acad. Sci. USA}\ }\textbf {\bibinfo {volume} {72}},\
+  \bibinfo {pages} {1322} (\bibinfo {year} {1975})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Montgomery}(1983)}]{montgomery1983}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~L.}\ \bibnamefont
+  {Montgomery}},\ }\bibfield  {title} {\bibinfo {title} {Zeros of
+  approximations to the zeta function},\ }in\ \href
+  {https://doi.org/10.1007/978-3-0348-5438-2_42} {\emph {\bibinfo {booktitle}
+  {Studies in Pure Mathematics}}}\ (\bibinfo  {publisher} {Birkh{\"a}user},\
+  \bibinfo {address} {Basel},\ \bibinfo {year} {1983})\ pp.\ \bibinfo {pages}
+  {497--506}\BibitemShut {NoStop}%
 \end{thebibliography}%
