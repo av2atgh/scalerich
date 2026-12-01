@@ -124,3 +124,37 @@ moments.
 - Effect size: area tail ≈ 0.17 x^{-3/2}, so at x = 100 it sits in the 4th decimal place (not the 3rd).
 - Direction-resolved F(q) at intermediate q (between the moment and Porod regimes): not computed.
 - Citations marked UNVERIFIED by the subagent (Meir–Moser pages, Kalmár, Mayer DOI) need checking.
+
+## Other splitting rules (2026-12-01): `lchi.py` (5 s), `sr_recursion.py` (1 s) -> results/lchi.json, sr_recursion.json
+
+General rule: ratios r_i inside each cell, one-generation series f(s) = Σ r_i^s (or E[U^s + (1−U)^s] for random
+splits, with s conjugate to the area threshold). Unsigned count 1/(1 − f), signed count 1/(1 + f).
+
+**χ₄-signed packing** (weight (−1)^depth ∏χ₄(n_i); even n carry weight 0):
+- Signed count = μ(n)χ₄(n) exactly to 10⁶, so the generating function is 1/L(s, χ₄).
+- Spectra peak at the zeros of L(s, χ₄) (6.02, 10.24, 12.99, 16.34, …). 14.13 is not among the peaks.
+- Predicted residues for the first eight zeros: 1/(ρL′) for the count, −B_χ(ρ)/(ρL′(ρ)L(ρ+1)) for the
+  vertical dipole. Median deviation 0.7% / 0.5%, largest 3.8% / 2.5%, phases within 0.03 / 0.01 rad.
+- B_χ is continued with the shelf sums written as Hurwitz differences at shifts ±1/4 mod 4.
+
+**Scale-rich recursion, uniform splits** (Cowan; the SR model's area law): f = 2/(s+1).
+- Unsigned (s+1)/(s−1): mean count 2x − 1 (MC: exact to 0.1%).
+- Signed (s+1)/(s+3): mean 1/3 + (2/3)x^{-3}. MC with 3000 trees agrees within 1.5 standard errors at every x.
+- A rational function: **no complex exponents, no oscillations in the mean.**
+- The signed count of one realisation fluctuates with standard deviation ∝ x^{0.497}, a random walk of
+  size √x. This is the "1/2" as noise, whereas Mertens has √x size deterministically, with the zeros as
+  its spectrum.
+
+**Fixed Pisot splits** (classes/: r = θ^{-p}, 1−r = θ^{-q}): u = θ^{-s}, signed 1/(1 + u^p + u^q).
+
+| split | (Re s, frequency in ln x) of the signed count |
+|---|---|
+| golden (2,1) | (0, 4.352): exactly periodic, values 1, 0, 0 repeating in log_τ x (checked by direct division) |
+| (3,1) | (1, 8.219), from the root u = −θ^{-1}: the signed count grows like x, alternating; (−0.5, 3.362) |
+| plastic (3,2) | (0.680, 4.570), (−1.359, 11.172) |
+| (4,1) | (0.523, 8.091), (−0.523, 2.822) |
+
+- Every fixed split gives a rational function of u = θ^{-s}: finitely many exponents, repeating
+  periodically in frequency, and no zeta zeros.
+- The balance between even and odd generations can be perfect (golden), of size x^{0.68} or x^{0.52}
+  (plastic, (4,1)), or absent (3,1).
