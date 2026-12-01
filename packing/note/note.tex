@@ -157,22 +157,22 @@ The positions of the squares are of order one at every depth, so the moments of 
 %======================================================================
 \section{Three classes of recursive division}\label{sec:classes}
 
-\begin{table*}
-\caption{Classes of recursive division by the one-generation series $f(s)$. Signed counts weight a cell by $(-1)$ to its generation; their generating function is $1/[1+f(s)]$. For random and fixed splits $s$ is conjugate to the area threshold, for the packings to the inverse side.}
+The construction of Sec.~\ref{sec:packing} applies to any set of ratios. With the ratios of one generation summarized in $f(s)$, the unsigned count of cells has the generating function $1/[1-f(s)]$ and the signed count $1/[1+f(s)]$. The function obtained depends on the ratio set alone, and three classes follow (Table~\ref{tab:classes}).
+
+\begin{table}[h!]
+\caption{Classes of recursive division by the one-generation series $f(s)$; the signed count, $(-1)$ to the generation, has generating function $1/[1+f(s)]$. For random and fixed splits $s$ is conjugate to the area threshold, for the packings to the inverse side; $u=\theta^{-s}$.}
 \label{tab:classes}
 \begin{ruledtabular}
 \begin{tabular}{llll}
-class & ratios in one generation & $f(s)$ & signed count \\
+class & ratios & $f(s)$ & signed count \\
 \hline
-continuous & random, uniform area fraction & $2/(s+1)$ & mean $1/3+(2/3)x^{-3}$; noise $\propto x^{1/2}$ \\
-discrete & fixed, $\theta^{-p}$ and $\theta^{-q}$ & $u^p+u^q$, $u=\theta^{-s}$ & finitely many rhythms, periodic in frequency \\
-arithmetic & $1/n$, $n\ge2$ & $\zeta(s)-1$ & $M(x)$: the Riemann zeros \\
-arithmetic & $1/n$ with weight $\chi_4(n)$ & $L(s,\chi_4)-1$ & $\sum_{n\le x}\mu(n)\chi_4(n)$: the zeros of $L(s,\chi_4)$ \\
+continuous & random $U$ & $2/(s+1)$ & rational; noise $x^{1/2}$ \\
+discrete & $\theta^{-p},\theta^{-q}$ & $u^p+u^q$ & rational in $u$ \\
+arithmetic & $1/n$ & $\zeta(s)-1$ & zeros of $\zeta$ \\
+arithmetic & $1/n$, $\chi_4(n)$ & $L(s,\chi_4)-1$ & zeros of $L(s,\chi_4)$ \\
 \end{tabular}
 \end{ruledtabular}
-\end{table*}
-
-The construction of Sec.~\ref{sec:packing} applies to any set of ratios. With the ratios of one generation summarized in $f(s)$, the unsigned count of cells has the generating function $1/[1-f(s)]$ and the signed count $1/[1+f(s)]$. The function obtained depends on the ratio set alone, and three classes follow (Table~\ref{tab:classes}).
+\end{table}
 
 \emph{Continuous.} For the uniform area fraction of K5, $f(s)=2/(s+1)$. The generating functions $(s+1)/(s-1)$ and $(s+1)/(s+3)$ are rational. The mean number of cells of area at least $1/x$, counted over all generations, is $2x-1$ exactly, and the mean signed count is $1/3+(2/3)x^{-3}$, without oscillations. A Monte Carlo average over $3\times10^3$ divisions agrees with both. The signed count of a single division fluctuates with a standard deviation proportional to $x^{1/2}$, as a sum of independent signs. The exponent $1/2$ is here a property of the noise, whereas in $M(x)$ it is the size of a deterministic sum with the zeros as its spectrum.
 
