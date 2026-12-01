@@ -158,3 +158,28 @@ splits, with s conjugate to the area threshold). Unsigned count 1/(1 − f), sig
   periodically in frequency, and no zeta zeros.
 - The balance between even and odd generations can be perfect (golden), of size x^{0.68} or x^{0.52}
   (plastic, (4,1)), or absent (3,1).
+
+## Synchronization / stochastic resonance (2026-12-01): `detune.py` (0.4 s) -> results/detune.json
+
+**Locking reading.** In t = ln x the zeros are oscillators with frequencies γ and a common growth rate Re ρ = 1/2
+(amplitude locked). Detune the signed rule:
+- weight z per generation in place of −1: exponents are the roots of ζ(s) = 1 + 1/z, i.e. a-points of ζ, known
+  (Bohr–Landau; Levinson 1975);
+- or a fraction p of uniform random splits mixed into f.
+
+Either way the locking breaks:
+- z = −0.95: Re of zeros 1–8 = 0.44–0.48; p = 0.1: 0.37–0.46.
+- |z| > 1 moves them right, e.g. z = −1.1: 0.54–0.62, so they grow faster than √x.
+- First order, with δ = z + 1: Δρ = −δ/ζ′(ρ). The checked slopes −1.25 (zero 1) and −0.49 (zero 6) match
+  the numerics.
+- **The zeros loudest in M(x) (residue 1/(ρζ′(ρ))) are the most sensitive to detuning (1/ζ′(ρ)).**
+- Higher zeros are displaced less (zero 50: 0.489, zero 200: 0.485 at z = −0.95), consistent with a-points
+  clustering near 1/2.
+
+**Stochastic resonance: no.**
+- There is no threshold nonlinearity acting on a weak signal.
+- Randomness in the rule does not add noise on top of the zeros; it moves them off the line (p above).
+- The only "noise helps" analogue is dithering the resolution cut, i.e. a random cut-off per square. On average
+  it is a smoothing kernel in Perron's formula, deterministic and known (smoothed explicit formulae). It
+  suppresses the ringing of the sharp cut and the high zeros, and its width is a bias–resolution trade-off,
+  not a resonance.
