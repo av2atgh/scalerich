@@ -16,7 +16,7 @@ LAB = {'golden-avoid': r'$r=\tau^{-2}$, anti', 'regular': r'$r=1/2$', 'golden': 
        'golden-side': r'$r=\tau^{-2}$, random side', 'largest-uniform': r'$r\sim U(0,1)$', 'balanced': 'balanced', 'SR': 'SR'}
 # short legend names
 LEG = {'golden-avoid': 'golden, anti-aligned', '(5,1)': '(5,1)', '(5,1)-avoid': '(5,1), anti-aligned', '(3,2)': 'plastic (3,2)',
-       '(3,2)-avoid': 'plastic, anti-aligned', 'uniform': 'uniform split', 'golden': 'golden', 'golden-side': 'golden, random side',
+       '(3,2)-avoid': 'plastic, anti-aligned', 'uniform': 'uniform split', 'golden': 'golden', 'golden-side': 'golden,\nrandom side',
        'plastic51-avoid': '(5,1), anti-aligned', 'r=0.3': r'$r=0.3$', '(2,1)': 'golden (2,1)', '(3,1)': '(3,1)', '(4,1)': '(4,1)', 'regular': 'periodic', 'golden': 'golden', 'plastic': 'plastic', 'r0.3': r'$r=0.3$',
        'golden-side': 'golden, rnd side', 'largest-uniform': 'uniform split', 'balanced': 'balanced', 'SR': 'SR',
        'supergolden': 'Pisot (3,1)', 'theta4': 'Pisot (4,1)'}
@@ -113,7 +113,7 @@ h = [L(C['(2,1)']), L(C['(3,1)']), L(C['(4,1)']), L(C['(5,1)']), L(C['(3,2)']), 
      L(C['(5,4)']), L(C['(6,5)']), L(C['r0.3']), L(C['shuf'], '--'), L(C['side']), L(C['uniform'], ':'),
      L('k', marker='o', ms=3.5), L('k', '--', marker='D', ms=3.5, mfc='w')]
 l = ['golden (2,1)', '(3,1)', '(4,1)', '(5,1)', 'plastic (3,2)', '(4,3), (5,3)', '(5,2)', '(5,4)', '(6,5)',
-     '$r_0=0.3$', '$r_0=0.3$ gaps,\nshuffled', 'golden, random side', 'uniform split', 'aligned', 'anti-aligned']
+     '$r_0=0.3$', '$r_0=0.3$ gaps,\nshuffled', 'golden,\nrandom side', 'uniform split', 'aligned', 'anti-aligned']
 side_legend(fig, h, l)
 plt.savefig('fig2.pdf'); plt.close()
 
@@ -153,7 +153,7 @@ ax[2].set_xscale('log'); ax[2].set_yscale('log'); ax[2].set_xlabel(r'$x=\bar\rho
 ax[3].set_xscale('log'); ax[3].set_xlabel('$T$'); ax[3].set_ylabel(r'stretching share $s$, $\bar\rho=0.1$'); ax[3].set_ylim(0, 1.05)
 h = [L(C['(2,1)']), L(C['(5,1)']), L(C['(3,2)']), L(C['r0.3']), L(C['side']), L(C['uniform'], ':'),
      L('k', marker='o', ms=3.5), L('k', '--', marker='D', ms=3.5, mfc='w'), L('k', '-.')]
-l = ['golden (2,1)', '(5,1)', 'plastic (3,2)', '$r_0=0.3$', 'golden, random side', 'uniform split',
+l = ['golden (2,1)', '(5,1)', 'plastic (3,2)', '$r_0=0.3$', 'golden,\nrandom side', 'uniform split',
      'aligned', 'anti-aligned', 'rigid joints,\n' + r'$\bar\rho=0.1$ (b)']
 side_legend(fig, h, l)
 plt.savefig('fig3.pdf'); plt.close()
