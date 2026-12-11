@@ -119,3 +119,18 @@ r_alpha = ln a / ln(1-a) in {1, 3/2, 2, 3, 4}). r_alpha = p/q in our notation.
   six (N, phase) samples vs +-6% for (5,4) (Remark 2.6 error terms = spread of supertile density at one scale).
 - Remark 2.8 true only coarse-grained: g(r) spiky to r > 20; S(k) 2-4x below random stack for k > .03, 4-7x above for k < .01.
 - Transfer matrices: Born ok for m = .2, k >= .3; low k unresolved (L ~ 5e6; m = 10 renormalizes medium). lyap3.json = failed attempt.
+
+## EPL resubmission (2026-12-11) — `manuscript_epl/`
+PRL editorially rejected the Letter. `manuscript/` stays as the PRL record; the EPL version is in `manuscript_epl/`
+(OUP template oup-authoring-template, contemporary/large, vancouver.bst; EPL went to OUP for submissions after
+2026-09-29: 7 typeset pp incl. refs, abstract 120-160 words, alt text under captions, Data availability / Funding /
+Conflicts of interest sections, SM standalone PDF, submit at mc04.manuscriptcentral.com/epl).
+- 6 pp; abstract 159 words. Structure: Introduction / Known results / Division rules / Order / Alignment / Stiffness /
+  Beyond elasticity / Conclusions. Known results collected in one section (Cowan, Deshpande, Bolker-Crapo, Pisot
+  trinomials complete, Meyer diffraction, Oguz 2019 sigma^2 ~ L^{2 delta}, Smilansky BD and Remark 2.6).
+- Smilansky edits applied (Pisot list complete; BD only for 1/2 and Pisot except (5,1); smilansky2021 -> JMAA).
+- New: density fluctuations of the order class (Fig. 2(c),(d) from smilansky/results): slopes = 2 delta within .02
+  for six non-Pisot splits; 17 hyperuniform pairs for p <= 40 (recomputed); r0 = .3 anti-hyperuniform (L^1.5) and
+  not self-averaging (factor 8 over six samples vs 12% for (5,4)).
+- Figs redrawn at OUP widths (figs.py): Fig. 2 and 3 now 2x2; Fig. 3(d) = stretching share vs T at rho = .1.
+- Cover letter has an AI-use placeholder (EPL requires disclosure). Code URL needs classes/ pushed to GitHub.
