@@ -38,7 +38,7 @@ def lab(a, l):
     a.text(-0.13, 1.03, '(%s)' % l, transform=a.transAxes, fontsize=9, fontweight='bold', va='bottom', ha='left')
 def grid4(h):
     fig, ax = plt.subplots(2, 2, figsize=(TW, h))
-    plt.subplots_adjust(left=0.075, right=0.985, bottom=0.085, top=0.95, wspace=0.22, hspace=0.36)
+    plt.subplots_adjust(left=0.085, right=0.985, bottom=0.085, top=0.95, wspace=0.27, hspace=0.36)
     ax = ax.ravel()
     for a, l in zip(ax, 'abcd'): lab(a, l)
     return fig, ax
@@ -75,7 +75,7 @@ for j, nm in enumerate(('(4,3)', '(5,3)')):
 d = [o for o in od if o['case'] == 'r=0.3']
 ax[0].plot([o['N'] for o in d], [o['Imax'] for o in d], 'v--', ms=2.5, color='#2980b9', label=r'$r_0=0.3$')
 Nn = np.array([1e3, 3e4]); ax[0].plot(Nn, 0.3 / Nn, 'k-', lw=0.5)
-ax[0].text(2e3, 1.5e-5, r'$\propto N^{-1}$', fontsize=8)
+ax[0].text(2e3, 3e-5, r'$\propto N^{-1}$', fontsize=8, va='top')
 ax[0].set_xscale('log'); ax[0].set_yscale('log'); ax[0].set_xlabel('$N$'); ax[0].set_ylabel(r'$I_{\max}$, one dimension')
 ax[0].legend(loc='lower right', fontsize=6.5, handlelength=1.8, ncol=2, columnspacing=1.0)
 ax[0].set_ylim(1e-9, 3)
@@ -88,18 +88,18 @@ STY = {'golden': ('#c0392b', 'o-', 'golden, aligned'), 'golden-avoid': ('#d35400
 for nm, (c, st, lb) in STY.items():
     d = [o for o in b2 if o['rule'] == nm]
     if d: ax[1].plot([o['T'] for o in d], [o['Imax'] for o in d], st, ms=3, color=c, mfc=c if 'avoid' not in nm else 'w', label=lb)
-Tt = np.array([3e3, 3e4]); ax[1].plot(Tt, 1.0 / Tt, 'k-', lw=0.5); ax[1].text(4e3, 2.5e-5, r'$\propto T^{-1}$', fontsize=8)
+Tt = np.array([3e3, 3e4]); ax[1].plot(Tt, 1.0 / Tt, 'k-', lw=0.5); ax[1].text(4e3, 5e-5, r'$\propto T^{-1}$', fontsize=8, va='top')
 ax[1].set_xscale('log'); ax[1].set_yscale('log'); ax[1].set_xlabel('$T$'); ax[1].set_ylabel(r'$I_{\max}$, two dimensions')
 ax[1].set_ylim(1e-10, 3)
 ax[1].legend(loc='lower right', fontsize=6.5, handlelength=1.8, ncol=2, columnspacing=1.0)
 V = json.load(open(S + 'variance.json'))
 CV = [('(2,1)', '#c0392b', '-'), ('(4,1)', '#d4a017', '-'), ('(5,1)', '#16a085', '-'), ('(5,2)', '#2c3e50', '-'),
       ('(5,3)', '#7f8c8d', '-'), ('(6,5)', '#8e44ad', '-'), ('generic a=0.3', '#2980b9', '-'), ('generic a=0.3 shuffled', '0.6', '--')]
-LV = {'generic a=0.3': r'$r_0=0.3$', 'generic a=0.3 shuffled': r'$r_0=0.3$ gaps, shuffled'}
+LV = {'generic a=0.3': r'$r_0=0.3$', 'generic a=0.3 shuffled': '$r_0=0.3$ gaps,\nshuffled'}
 for nm, c, ls in CV:
     v = V[nm]; ax[2].loglog(v['L'], np.maximum(v['var'], 1e-3), ls, color=c, label=LV.get(nm, nm))
 ax[2].set_xlabel('window $L$ (mean spacings)'); ax[2].set_ylabel(r'number variance $\sigma^2(L)$')
-ax[2].set_ylim(1e-2, 3e6); ax[2].legend(loc='upper left', fontsize=7, handlelength=1.8, ncol=2)
+ax[2].set_ylim(1e-2, 1e10); ax[2].legend(loc='upper left', fontsize=7, handlelength=1.8, ncol=2)
 Rb = json.load(open(S + 'robust.json'))
 CR = {'generic a=0.3': '#2980b9', '(5,4)': '#8e44ad', '(2,1)': '#c0392b'}
 LR = {'generic a=0.3': r'$r_0=0.3$', '(5,4)': '(5,4)', '(2,1)': 'golden (2,1)'}
@@ -107,7 +107,7 @@ for key, v in Rb.items():
     nm = key.split('|')[0]
     ax[3].loglog(v['L'], np.maximum(v['var'], 1e-3), '-', color=CR[nm], lw=0.8, label=LR[nm] if key.endswith('|19|0.0') else None)
 ax[3].set_xlabel('window $L$ (mean spacings)'); ax[3].set_ylabel(r'$\sigma^2(L)$, six samples')
-ax[3].set_ylim(1e-2, 3e6); ax[3].legend(loc='upper left', fontsize=7, handlelength=1.8)
+ax[3].set_ylim(1e-2, 1e10); ax[3].legend(loc='upper left', fontsize=7, handlelength=1.8)
 plt.savefig('fig2.pdf'); plt.close()
 
 # ---- Fig 3: elasticity. (a) spanning lines, (b) pinned ceiling + rigid index, (c) share collapse, (d) share vs T
