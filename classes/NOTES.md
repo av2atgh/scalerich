@@ -9,8 +9,8 @@ of model? Answer: yes, through the split law (area fraction r of the low-side da
 - `shapes.py` (N_s vs T), `diffraction.py` (2D Bragg search), `axis_bragg.py`, `pisot.py`
   ((p,q) commensurate splits), `netq.py` (netstats features + crossing fraction chi),
   `mech.py` (framed periodic index, merged crossings, spanning lines m). Results in results/.
-- `manuscript/` — manuscript.tex (revtex prl, no sections, pdflatex + bibtex), figs.py -> fig1-3.pdf.
-  4 pp (2026-11-15 PRL format; abstract ~600 chars; refs abbreviated with DOIs verified via Crossref).
+- `manuscript/` — EPL Letter: manuscript.tex (OUP template, pdflatex + bibtex), figs.py -> fig1-3.pdf,
+  supplement.tex. Cover letters are git-ignored (local only).
 
 ## Results
 - largest-first + fixed r: areas r^a (1-r)^b in window [r_min A_max, A_max]. Commensurate
@@ -106,10 +106,8 @@ r_alpha = ln a / ln(1-a) in {1, 3/2, 2, 3, 4}). r_alpha = p/q in our notation.
   (|lam2| < lam1^((d-1)/d), recalled) could make some 2D members BD where the 1D analogue is not;
   qdiv tracks leaf shapes, so the substitution matrix is cheap. Gap labels for TBIC chains from the
   PF frequencies of each (p,q).
-- Letter edits: NOT applied (Letter submitted, locked until resubmission). Drafted in
-  smilansky_letter_edits.md + .patch: drop "for p <= 7" (cite tverberg1960, dubickas2014,
-  smilansky2025); one sentence after the Meyer argument (BD only for 1/2 and Pisot except (5,1));
-  smilansky2021 -> JMAA version. Keeps 5 pp; DOIs checked on Crossref.
+- Letter edits applied in the EPL version (2026-12-11): Pisot list complete (tverberg1960, dubickas2014,
+  smilansky2025); BD only for 1/2 and Pisot except (5,1); smilansky2021 -> JMAA version.
 
 ## Smilansky results as applied physics (2026-12-04; `smilansky/REPORT.md`, fig results/smilansky_physics.pdf)
 - 1D junction sets, unit density; control = same gaps shuffled. sigma^2(L) ~ L^{2 delta} for all commensurate
@@ -120,8 +118,8 @@ r_alpha = ln a / ln(1-a) in {1, 3/2, 2, 3, 4}). r_alpha = p/q in our notation.
 - Remark 2.8 true only coarse-grained: g(r) spiky to r > 20; S(k) 2-4x below random stack for k > .03, 4-7x above for k < .01.
 - Transfer matrices: Born ok for m = .2, k >= .3; low k unresolved (L ~ 5e6; m = 10 renormalizes medium). lyap3.json = failed attempt.
 
-## EPL resubmission (2026-12-11) — `manuscript_epl/`
-PRL editorially rejected the Letter. `manuscript/` stays as the PRL record; the EPL version is in `manuscript_epl/`
+## EPL resubmission (2026-12-11) — `manuscript/`
+PRL editorially rejected the Letter; the PRL version was deleted, and `manuscript/` holds the EPL version only
 (OUP template oup-authoring-template, contemporary/large, vancouver.bst; EPL went to OUP for submissions after
 2026-09-29: 7 typeset pp incl. refs, abstract 120-160 words, alt text under captions, Data availability / Funding /
 Conflicts of interest sections, SM standalone PDF, submit at mc04.manuscriptcentral.com/epl).
