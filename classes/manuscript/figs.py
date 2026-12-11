@@ -66,8 +66,16 @@ C = {'(2,1)': '#c0392b', '(3,1)': '#e67e22', '(4,1)': '#d4a017', '(5,1)': '#16a0
      'np': '0.6', '(5,2)': '#2c3e50', '(5,4)': '#e84393', '(6,5)': '#8b5a2b', 'r0.3': '#2980b9', 'shuf': '#85c1e9',
      'side': '#27ae60', 'uniform': 'k'}
 def L(c, ls='-', **k): return Line2D([], [], color=c, ls=ls, lw=1.2, **k)
-def side_legend(fig, h, l):
-    fig.legend(h, l, loc='center left', bbox_to_anchor=(0.765, 0.5), fontsize=7, handlelength=2.2, labelspacing=0.55)
+def side_legend(fig, h, l, pad=0.005, top=0.95):
+    """Legend in a right-hand column, top-aligned with the upper panels; panels widened so the legend
+    ends at the right edge (no empty margin)."""
+    x0 = 0.765
+    leg = fig.legend(h, l, loc='upper left', bbox_to_anchor=(x0, top), borderaxespad=0, borderpad=0,
+                     fontsize=7, handlelength=2.2, labelspacing=0.55)
+    fig.canvas.draw()
+    w = leg.get_window_extent().transformed(fig.transFigure.inverted()).width
+    gap = 1 - pad - (x0 + w)
+    fig.subplots_adjust(right=0.75 + gap); leg.set_bbox_to_anchor((x0 + gap, top))
 
 # ---- Fig 2: order. (a) 1D Bragg weight, (b) 2D Bragg weight, (c) number variance, (d) sample dependence
 fig, ax = grid4(4.6)
