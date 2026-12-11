@@ -38,7 +38,7 @@ def lab(a, l):
     a.text(-0.13, 1.03, '(%s)' % l, transform=a.transAxes, fontsize=9, fontweight='bold', va='bottom', ha='left')
 def grid4(h):
     fig, ax = plt.subplots(2, 2, figsize=(TW, h))
-    plt.subplots_adjust(left=0.085, right=0.985, bottom=0.085, top=0.95, wspace=0.27, hspace=0.36)
+    plt.subplots_adjust(left=0.085, right=0.75, bottom=0.085, top=0.95, wspace=0.34, hspace=0.36)
     ax = ax.ravel()
     for a, l in zip(ax, 'abcd'): lab(a, l)
     return fig, ax
@@ -61,92 +61,92 @@ for a, (tit, rule, nm) in zip(ax.ravel(), RULE1):
     a.set_title(tit, fontsize=8, pad=3, loc='left')
 plt.savefig('fig1.pdf'); plt.close()
 
+# ---- shared colours: one colour per split in every panel and figure
+C = {'(2,1)': '#c0392b', '(3,1)': '#e67e22', '(4,1)': '#d4a017', '(5,1)': '#16a085', '(3,2)': '#8e44ad',
+     'np': '0.6', '(5,2)': '#2c3e50', '(5,4)': '#e84393', '(6,5)': '#8b5a2b', 'r0.3': '#2980b9', 'shuf': '#85c1e9',
+     'side': '#27ae60', 'uniform': 'k'}
+def L(c, ls='-', **k): return Line2D([], [], color=c, ls=ls, lw=1.2, **k)
+def side_legend(fig, h, l):
+    fig.legend(h, l, loc='center left', bbox_to_anchor=(0.765, 0.5), fontsize=7, handlelength=2.2, labelspacing=0.55)
+
 # ---- Fig 2: order. (a) 1D Bragg weight, (b) 2D Bragg weight, (c) number variance, (d) sample dependence
 fig, ax = grid4(4.6)
 od = json.load(open(R + 'oned.json'))
-C1 = {'(2,1)': '#c0392b', '(3,1)': '#e67e22', '(4,1)': '#d4a017', '(5,1)': '#16a085', '(3,2)': '#8e44ad'}
-L1 = {'(2,1)': 'golden (2,1)', '(3,1)': '(3,1)', '(4,1)': '(4,1)', '(5,1)': '(5,1)', '(3,2)': 'plastic (3,2)'}
-for nm, c in C1.items():
+def p1(nm, c, st='o-'):
     d = [o for o in od if o['case'] == nm]
-    ax[0].plot([o['N'] for o in d], [o['Imax'] for o in d], 'o-', ms=3, color=c, label=L1[nm])
-for j, nm in enumerate(('(4,3)', '(5,3)')):
-    d = [o for o in od if o['case'] == nm]
-    ax[0].plot([o['N'] for o in d], [o['Imax'] for o in d], 's:', ms=2.5, color='0.55', label='not Pisot' if j == 0 else None)
-d = [o for o in od if o['case'] == 'r=0.3']
-ax[0].plot([o['N'] for o in d], [o['Imax'] for o in d], 'v--', ms=2.5, color='#2980b9', label=r'$r_0=0.3$')
+    ax[0].plot([o['N'] for o in d], [o['Imax'] for o in d], st, ms=3, color=c)
+for nm in ('(2,1)', '(3,1)', '(4,1)', '(5,1)', '(3,2)'): p1(nm, C[nm])
+for nm in ('(4,3)', '(5,3)'): p1(nm, C['np'], 's-')
+p1('r=0.3', C['r0.3'], 'v-')
 Nn = np.array([1e3, 3e4]); ax[0].plot(Nn, 0.3 / Nn, 'k-', lw=0.5)
 ax[0].text(2e3, 3e-5, r'$\propto N^{-1}$', fontsize=8, va='top')
 ax[0].set_xscale('log'); ax[0].set_yscale('log'); ax[0].set_xlabel('$N$'); ax[0].set_ylabel(r'$I_{\max}$, one dimension')
-ax[0].legend(loc='lower right', fontsize=6.5, handlelength=1.8, ncol=2, columnspacing=1.0)
-ax[0].set_ylim(1e-9, 3)
 b2 = json.load(open(R + 'bragg2.json'))
-STY = {'golden': ('#c0392b', 'o-', 'golden, aligned'), 'golden-avoid': ('#d35400', 'D-', 'golden, anti-aligned'),
-       'golden-side': ('#27ae60', 'o-', 'golden, random side'),
-       '(5,1)': ('#16a085', 'o-', '(5,1), aligned'), '(5,1)-avoid': ('#16a085', 'D--', '(5,1), anti-aligned'),
-       '(3,2)': ('#8e44ad', 'o-', 'plastic, aligned'), '(3,2)-avoid': ('#8e44ad', 'D--', 'plastic, anti-aligned'),
-       'r0.3': ('#2980b9', 'v--', r'$r_0=0.3$, aligned'), 'uniform': ('#7f8c8d', 's:', 'uniform split')}
-for nm, (c, st, lb) in STY.items():
+STY = {'golden': (C['(2,1)'], 'o-'), 'golden-avoid': (C['(2,1)'], 'D--'), 'golden-side': (C['side'], 'o-'),
+       '(5,1)': (C['(5,1)'], 'o-'), '(5,1)-avoid': (C['(5,1)'], 'D--'), '(3,2)': (C['(3,2)'], 'o-'),
+       '(3,2)-avoid': (C['(3,2)'], 'D--'), 'r0.3': (C['r0.3'], 'v-'), 'uniform': (C['uniform'], 's:')}
+for nm, (c, st) in STY.items():
     d = [o for o in b2 if o['rule'] == nm]
-    if d: ax[1].plot([o['T'] for o in d], [o['Imax'] for o in d], st, ms=3, color=c, mfc=c if 'avoid' not in nm else 'w', label=lb)
+    if d: ax[1].plot([o['T'] for o in d], [o['Imax'] for o in d], st, ms=3, color=c, mfc=c if 'avoid' not in nm else 'w')
 Tt = np.array([3e3, 3e4]); ax[1].plot(Tt, 1.0 / Tt, 'k-', lw=0.5); ax[1].text(4e3, 5e-5, r'$\propto T^{-1}$', fontsize=8, va='top')
 ax[1].set_xscale('log'); ax[1].set_yscale('log'); ax[1].set_xlabel('$T$'); ax[1].set_ylabel(r'$I_{\max}$, two dimensions')
-ax[1].set_ylim(1e-10, 3)
-ax[1].legend(loc='lower right', fontsize=6.5, handlelength=1.8, ncol=2, columnspacing=1.0)
 V = json.load(open(S + 'variance.json'))
-CV = [('(2,1)', '#c0392b', '-'), ('(4,1)', '#d4a017', '-'), ('(5,1)', '#16a085', '-'), ('(5,2)', '#2c3e50', '-'),
-      ('(5,3)', '#7f8c8d', '-'), ('(6,5)', '#8e44ad', '-'), ('generic a=0.3', '#2980b9', '-'), ('generic a=0.3 shuffled', '0.6', '--')]
-LV = {'generic a=0.3': r'$r_0=0.3$', 'generic a=0.3 shuffled': '$r_0=0.3$ gaps,\nshuffled'}
+CV = [('(2,1)', C['(2,1)'], '-'), ('(4,1)', C['(4,1)'], '-'), ('(5,1)', C['(5,1)'], '-'), ('(5,2)', C['(5,2)'], '-'),
+      ('(5,3)', C['np'], '-'), ('(6,5)', C['(6,5)'], '-'), ('generic a=0.3', C['r0.3'], '-'), ('generic a=0.3 shuffled', C['shuf'], '--')]
 for nm, c, ls in CV:
-    v = V[nm]; ax[2].loglog(v['L'], np.maximum(v['var'], 1e-3), ls, color=c, label=LV.get(nm, nm))
+    v = V[nm]; ax[2].loglog(v['L'], np.maximum(v['var'], 1e-3), ls, color=c)
 ax[2].set_xlabel('window $L$ (mean spacings)'); ax[2].set_ylabel(r'number variance $\sigma^2(L)$')
-ax[2].set_ylim(1e-2, 1e10); ax[2].legend(loc='upper left', fontsize=7, handlelength=1.8, ncol=2)
 Rb = json.load(open(S + 'robust.json'))
-CR = {'generic a=0.3': '#2980b9', '(5,4)': '#8e44ad', '(2,1)': '#c0392b'}
-LR = {'generic a=0.3': r'$r_0=0.3$', '(5,4)': '(5,4)', '(2,1)': 'golden (2,1)'}
+CR = {'generic a=0.3': C['r0.3'], '(5,4)': C['(5,4)'], '(2,1)': C['(2,1)']}
 for key, v in Rb.items():
-    nm = key.split('|')[0]
-    ax[3].loglog(v['L'], np.maximum(v['var'], 1e-3), '-', color=CR[nm], lw=0.8, label=LR[nm] if key.endswith('|19|0.0') else None)
+    ax[3].loglog(v['L'], np.maximum(v['var'], 1e-3), '-', color=CR[key.split('|')[0]], lw=0.8)
 ax[3].set_xlabel('window $L$ (mean spacings)'); ax[3].set_ylabel(r'$\sigma^2(L)$, six samples')
-ax[3].set_ylim(1e-2, 1e10); ax[3].legend(loc='upper left', fontsize=7, handlelength=1.8)
+h = [L(C['(2,1)']), L(C['(3,1)']), L(C['(4,1)']), L(C['(5,1)']), L(C['(3,2)']), L(C['np']), L(C['(5,2)']),
+     L(C['(5,4)']), L(C['(6,5)']), L(C['r0.3']), L(C['shuf'], '--'), L(C['side']), L(C['uniform'], ':'),
+     L('k', marker='o', ms=3.5), L('k', '--', marker='D', ms=3.5, mfc='w')]
+l = ['golden (2,1)', '(3,1)', '(4,1)', '(5,1)', 'plastic (3,2)', '(4,3), (5,3)', '(5,2)', '(5,4)', '(6,5)',
+     '$r_0=0.3$', '$r_0=0.3$ gaps,\nshuffled', 'golden, random side', 'uniform split', 'aligned', 'anti-aligned']
+side_legend(fig, h, l)
 plt.savefig('fig2.pdf'); plt.close()
 
 # ---- Fig 3: elasticity. (a) spanning lines, (b) pinned ceiling + rigid index, (c) share collapse, (d) share vs T
 fig, ax = grid4(4.6)
 ce = json.load(open(R + 'ceiling.json'))
-SC = {'golden': ('#c0392b', 'o-', 'golden, aligned'), 'r0.3': ('#2980b9', 'v--', r'$r_0=0.3$, aligned'),
-      'golden-side': ('#27ae60', 'o-', 'golden, random side'), 'golden-avoid': ('#d35400', 'D-', 'golden, anti-aligned'),
-      'plastic51-avoid': ('#16a085', 'D--', '(5,1), anti-aligned'), 'uniform': ('#7f8c8d', 's:', 'uniform split')}
-for nm, (c, st, lb) in SC.items():
+SC = {'golden': (C['(2,1)'], 'o-'), 'r0.3': (C['r0.3'], 'v-'), 'golden-side': (C['side'], 'o-'),
+      'golden-avoid': (C['(2,1)'], 'D--'), 'plastic51-avoid': (C['(5,1)'], 'D--'), 'uniform': (C['uniform'], 's:')}
+for nm, (c, st) in SC.items():
     Ts = sorted(set(o['T'] for o in ce if o['rule'] == nm))
     m = [np.mean([o['m'] for o in ce if o['rule'] == nm and o['T'] == T]) for T in Ts]
     nx = [np.mean([o['nmax_x'] for o in ce if o['rule'] == nm and o['T'] == T]) for T in Ts]
     mf = c if 'avoid' not in nm else 'w'
-    ax[0].plot(Ts, m, st, ms=3, color=c, mfc=mf, label=lb); ax[1].plot(Ts, nx, st, ms=3, color=c, mfc=mf)
+    ax[0].plot(Ts, m, st, ms=3, color=c, mfc=mf); ax[1].plot(Ts, nx, st, ms=3, color=c, mfc=mf)
 Tg = np.array([1e3, 1e6]); ax[0].plot(Tg, 1.6 * Tg ** 0.5, 'k-', lw=0.5); ax[0].text(1.5e4, 500, r'$T^{1/2}$', fontsize=8)
 ax[1].plot(Tg, 1.45 * Tg ** 0.25, 'k-', lw=0.5); ax[1].text(2e3, 22, r'$T^{1/4}$', fontsize=8)
 ax[0].set_xscale('log'); ax[0].set_yscale('log'); ax[0].set_xlabel('$T$'); ax[0].set_ylabel('spanning lines $m$')
-ax[0].set_ylim(0.5, 1e5); ax[0].legend(loc='upper left', fontsize=7, handlelength=1.8, ncol=2)
 ax[1].set_xscale('log'); ax[1].set_yscale('log'); ax[1].set_xlabel('$T$'); ax[1].set_ylabel(r'index $n_{\max,x}$, $n_x$')
-ax[1].plot([], [], 'k:', marker='s', ms=3.5, label=r'rigid joints, $\bar\rho=0.1$'); ax[1].legend(loc='upper left', fontsize=7)
 m3 = json.load(open(R + 'mech3.json'))
-M3 = {'golden': ('#c0392b', 'o', 'golden, aligned'), 'golden-avoid': ('#d35400', 'D', 'golden, anti-aligned'),
-      '(5,1)-avoid': ('#16a085', 'D', '(5,1), anti-aligned'), '(3,2)-avoid': ('#8e44ad', 'D', 'plastic, anti-aligned'),
-      'uniform': ('#7f8c8d', 's', 'uniform split')}
+M3 = {'golden': (C['(2,1)'], 'o'), 'golden-avoid': (C['(2,1)'], 'D'), '(5,1)-avoid': (C['(5,1)'], 'D'),
+      '(3,2)-avoid': (C['(3,2)'], 'D'), 'uniform': (C['uniform'], 's')}
 def m3get(nm, rho, key):
     Ts = sorted(set(o['T'] for o in m3 if o['rule'] == nm))
     return Ts, [np.mean([o[key] for o in m3 if o['rule'] == nm and o['T'] == T and o['rho_t'] == rho and o['model'] == 'EB']) for T in Ts]
 for nm in ('golden', 'golden-avoid', 'uniform'):
-    c, mk, _ = M3[nm]; Ts, nx = m3get(nm, 0.1, 'n_x')
-    ax[1].plot(Ts, nx, ':', marker='s', ms=3.5, color=c, mfc=c if 'avoid' not in nm else 'w')
-for nm, (c, mk, lb) in M3.items():
+    c, mk = M3[nm]; Ts, nx = m3get(nm, 0.1, 'n_x')
+    ax[1].plot(Ts, nx, '-.', marker=mk, ms=3, color=c, mfc=c if 'avoid' not in nm else 'w', lw=0.9)
+for nm, (c, mk) in M3.items():
+    mf = c if 'avoid' not in nm else 'w'
     for rho in (0.05, 0.1, 0.2):
         Ts, s = m3get(nm, rho, 'pin_ratio'); s = np.array(s); x = rho ** 2 * np.sqrt(Ts)
-        ax[2].plot(x, s / (1 - s), mk, ms=3, color=c, mfc=c if 'avoid' not in nm else 'w', ls='none')
+        ax[2].plot(x, s / (1 - s), mk, ms=3, color=c, mfc=mf, ls='none')
     Ts, s = m3get(nm, 0.1, 'pin_ratio')
-    ax[3].plot(Ts, s, mk + '-', ms=3, color=c, mfc=c if 'avoid' not in nm else 'w', label=lb)
+    ax[3].plot(Ts, s, mk + ('--' if 'avoid' in nm else ':' if nm == 'uniform' else '-'), ms=3, color=c, mfc=mf)
 xg = np.array([0.02, 6]); ax[2].plot(xg, 0.17 / xg, 'k-', lw=0.5); ax[2].text(0.03, 0.06, r'$\propto x^{-1}$', fontsize=8)
 ax[2].set_xscale('log'); ax[2].set_yscale('log'); ax[2].set_xlabel(r'$x=\bar\rho^{2}T^{1/2}$'); ax[2].set_ylabel(r'$s/(1-s)$', labelpad=1)
 ax[3].set_xscale('log'); ax[3].set_xlabel('$T$'); ax[3].set_ylabel(r'stretching share $s$, $\bar\rho=0.1$'); ax[3].set_ylim(0, 1.05)
-ax[3].legend(loc='upper right', fontsize=6.5, handlelength=1.8, ncol=2, columnspacing=1.0, bbox_to_anchor=(1.0, 0.93))
+h = [L(C['(2,1)']), L(C['(5,1)']), L(C['(3,2)']), L(C['r0.3']), L(C['side']), L(C['uniform'], ':'),
+     L('k', marker='o', ms=3.5), L('k', '--', marker='D', ms=3.5, mfc='w'), L('k', '-.')]
+l = ['golden (2,1)', '(5,1)', 'plastic (3,2)', '$r_0=0.3$', 'golden, random side', 'uniform split',
+     'aligned', 'anti-aligned', 'rigid joints,\n' + r'$\bar\rho=0.1$ (b)']
+side_legend(fig, h, l)
 plt.savefig('fig3.pdf'); plt.close()
 print('ok')
