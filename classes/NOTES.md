@@ -133,4 +133,4 @@ Conflicts of interest sections, SM standalone PDF, submit at mc04.manuscriptcent
   for six non-Pisot splits; 17 hyperuniform pairs for p <= 40 (recomputed); r0 = .3 anti-hyperuniform (L^1.5) and
   not self-averaging (factor 8 over six samples vs 12% for (5,4)).
 - Figs redrawn at OUP widths (figs.py): Fig. 2 and 3 now 2x2; Fig. 3(d) = stretching share vs T at rho = .1.
-- Cover letter has an AI-use placeholder (EPL requires disclosure). Code URL needs classes/ pushed to GitHub.
+- Cover letter: AI used for calculations and checking. No acknowledgment (citations suffice). Referees in submission_epl.md. smilansky2025 -> DCDS 61, 105565 (2027).
