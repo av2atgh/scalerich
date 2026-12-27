@@ -61,4 +61,5 @@ if __name__=='__main__':
         e=[np.hypot(np.ptp(o[:,i])/2,B[i]) for i in (0,1)]; pool=np.concatenate(al[1:4]); sl=[round(float(ml(pool[(pool>=l)&(pool<4*l)],l,4*l)),2) for l in (1,4,16)]
         out[f'{p}:{sg}']=[float(o[:,0].mean()),float(o[:,1].mean()),float(e[0]),float(e[1])]
         print(rule,f'd={d} L={L} p={p} p/s={p/sg:.3g}','tau %.2f(%.2f) Delta %.2f(%.2f)'%(o[:,0].mean(),e[0],o[:,1].mean(),e[1]),'cost',o[:,2].round(1),'<S2>/<S>',np.round(m).astype(int).tolist(),'slopes',sl,'filled %.2f'%np.mean(fl),round(time.time()-t0),'s',flush=True)
-    json.dump(out,open(f'results/limit_{rule}_d{d}_L{L}.json','w'))
+    import os
+    f=f'results/limit_{rule}_d{d}_L{L}.json'; old=json.load(open(f)) if os.path.exists(f) else {}; json.dump({**old,**out},open(f,'w'))   # merge, keep earlier (p,sigma)

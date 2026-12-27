@@ -147,3 +147,10 @@ CORRECTS the earlier 'threshold p/s=1.50 for scale-rich' (that was p=.45 at sigm
 
 ## FSS collapse of xi/L and U at T2 (fsscollapse.py; Fig. 7a,b)
 Joint fit, R>=32: log form kc .3508(1) B .70(28) chi2 46/16; power 1/nu .917(7) 48/16; pure Ising 98/17. R=8,16 deviate in xi/L. chi2/dof ~3: corrections remain.
+
+## Review of text, code and data (2026-12-27)
+Code: tests/test_avalanche.py (order()+jumps() = brute force, 2D+3D; no-back-flip assumption: 0 in 2D, <5e-6 of spins in 3D), test_mc.py (fss.mc = exact enumeration to .25%, statistical), test_collapse.py.
+COLLAPSE BIAS: synthetic jumps: tau 1.11 -> 1.18-1.22; 1.27 -> 1.29-1.35; 1.5 -> 1.48; Delta within .02. Slopes off by -.11..+.06. So 1.16 (2D) and 1.36 (3D) are upper estimates near tension values.
+Limit sigma->0, 2D: Delta .84(1) (L=4096) vs .75(1) at p/s=2; same seeded front gives .72-.75 at p/s=2, so not the geometry of the front. Text corrected ('same exponents' only for tau). Delta(2-tau)=.68, .52.
+limit_nd.py now merges its json (parallel runs overwrote each other). limit_side_d3_L128 rerun: 1.26(6)/.69(5).
+References: 51 DOIs match Crossref (volume, year). Puppin checked at source: 1.10(5). OPEN: Ryu 2007 values 1.32, 1.04.
