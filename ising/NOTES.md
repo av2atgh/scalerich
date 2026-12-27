@@ -168,3 +168,7 @@ Not tested: whether correlated walls differ from the same number of weak bonds p
 Weak share of jump boundaries, partition / scattered (chance .14 in 2D, .27 in 3D): 2D p/s=.3 .98/.38; 1 .98/.28; 2 .61/.17; 3 .39/.16. 3D .3 1.00/.43; 1 .96/.35; 2 .35/.27.
 Share of jumps < a/4 (count): 2D p/s=.3 .12/.83; 1 .06/.45; 2 .03/.08. 3D .04/.79; .05/.58; .05/.52.
 Boundary of cycle 1 found again in cycle 2 with NEW random fields: 2D .77/.20, .33/.09, .14/.04; 3D .80/.37, .60/.29, not separated at p/s=2.
+
+## Do repeated boundaries imply correlations in time? (spectra.py, spectra_check.py)
+No. Signal dm/dH in two cycles, 2D L=256 / 3D L=48: r = 0 within .01 when 10% or 100% of the random-field variance is renewed, all frequency bands, partition and scattered. Positive control: frozen field r=1. Renewing 1e-4 of the variance (1% of the amplitude) already leaves r .01-.21, while 83-99% of boundaries return; at 1e-2: boundaries .93/.75/.49 (partition, p/s=.3,1,2), .57/.44/.35 (scattered).
+Spectrum inside a cycle: weakly increasing with frequency (log slope .07-.7), similar in both; jumps are instantaneous here, so the high-frequency spectrum of an experiment (inside jumps) is NOT modelled.
