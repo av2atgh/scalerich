@@ -1,0 +1,21 @@
+# Recursive partitions with antiferromagnetic walls (p<0). Started 2026-12-27, from ../ising (p>0)
+Question: ferromagnetic cells, antiferromagnetic coupling across the walls (e.g. antiphase boundaries; to be checked in the literature). Order between cells? Barkhausen jumps?
+
+## Rigid-cell model (cells.py; valid for T well below T1)
+E = sum_walls w s_i s_j, w = wall length. Mean cell area 1, box RxR, x glued by one extra wall, open y. Needs pip install pymatching (throwaway venv).
+Every junction of a recursive partition joins 3 cells -> odd number of AF walls -> every junction frustrated. Ground state = minimum-length set of walls with odd parity at each junction (matching), exact.
+Periodic grid: bipartite, not frustrated; at zero field equivalent to |p| (argument, not simulated).
+Tests: = enumeration for 216 small systems, both boundary conditions; areas, wall lengths, parities.
+Pitfalls: np.resize repeats instead of padding; pymatching aborted in add_edge at sample R=6 seed 613441 - parallel/closed walls are now merged by hand and it runs, but that sample has none, so the cause is NOT identified.
+
+## Domain-wall energy at T=0 (stiffness.py, fit.py, run3.sh; R=4..96)
+R>=16, side-proportional rule:
+- AF walls: theta -.269(16), d_f 1.282(5). unsatisfied share of wall length .172.
+- same cells, random +-: theta -.264(17), d_f 1.296(6). share .143.
+- 2D Gaussian spin glass: theta -.2793(3), d_f 1.27319(9) (Khoshbakht & Weigel, arXiv:1710.01670). d_f still drifts down with size here.
+-> theta<0: no order between cells at T>0; consistent with the 2D spin-glass class, T_SG=0, without random signs.
+Random-axis rule (R=4..96, few samples above 32): dE 1.75(3), 1.70(6), 1.78(12) at R=16, 24, 32, no clean power law; that rule is not stationary (wall length per area grows).
+Prior art: Weigel & Johnston cond-mat/0701550, AF Ising on planar random graphs: T=0 spin-glass phase, quenched. So the T=0 glass is not new by itself.
+
+## Open
+Barkhausen jumps for p<0 (needs dynamics with back-flips); 3D (cells meet along edges; T_SG>0 possible; matching does not apply); finite T check on the spin model; literature on antiphase boundaries in magnetite.
