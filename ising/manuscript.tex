@@ -21,7 +21,7 @@ magnetised domains without net moment, and a ferromagnet. The two transitions ar
 The Barkhausen noise at zero temperature is controlled by a different parameter, the ratio of $p$ to the width $\sigma$ of the random fields, and has two regimes. Below a threshold of
 $p/\sigma$ the jumps are limited by disorder, and without coupling their sizes are the domain sizes. Above it the reversal proceeds by the depinning of a front. The front is not assumed: it emerges from the reversal of the domains. With a
 demagnetising field the jump sizes then follow a scaling form, in two and in three dimensions, with exponents
-consistent with those of a wall dominated by its tension and nearly the same for the four partition rules tested. The two regimes connect the two theories of the Barkhausen effect, disorder-induced avalanches and domain-wall depinning, within one model.
+consistent with those of a wall dominated by its tension and nearly the same for the four partition rules tested. The random fields can be made vanishingly small: the walls of the partition are sufficient disorder. The two regimes connect the two theories of the Barkhausen effect, disorder-induced avalanches and domain-wall depinning, within one model.
 \end{abstract}
 
 \maketitle
@@ -246,8 +246,11 @@ The threshold increases with $L$ [Fig.~\ref{fig:bark}(d)]. In three dimensions i
 $0.02$. In terms of the disorder this is $\sigma/p\simeq2.0$, near the critical width $2.16$ of the random-field Ising model with one spin per domain. In two dimensions the threshold goes from $0.99$ to $1.28$ and the extrapolation is not reliable: values between $1.35$ and $1.7$
 fit the data, and so does a logarithmic increase without limit. The same uncertainty affects the random-field Ising model at its presumed lower critical dimension~\cite{dahmen1996,spasojevic2011}.
 
-The threshold depends on the partition. In two dimensions at $L=1024$ it is $1.06(2)$ for the area-weighted, $1.05(2)$ for the random-axis and $1.03(5)$ for the uniform rule. It is
-$1.50(2)$ for the scale-rich rule. Random angles make the partition less prone to large jumps.
+For partitions with walls along the axes the threshold depends little on the rule. In two dimensions at $L=1024$ it is $1.06(2)$ for the area-weighted, $1.05(2)$ for the random-axis and $1.03(5)$ for the uniform rule, and pairs of $p$ and $\sigma$ with the same ratio give the same exponents.
+
+The scale-rich rule is different: $p$ is a second control parameter. At $p/\sigma=2$ the largest jump is $1\%$ of the sample for $p=0.3$ and $98\%$ for $p=0.45$. The reason is in the walls. A site next to a flat wall whose other side has reversed needs a field $3-p$, while a corner without reversed neighbours needs $2+2p$. The two are equal at $p=1/3$. For
+$p>1/3$ a field that reverses one domain also carries the reversal across flat walls. For $p<1/3$ it does not, and slanted walls rarely offer a corner in contact with the reversed side. With vanishing random fields the largest jump changes from less than $2\%$ to the whole sample at $p=1/3$, for $L=512$ to $2048$.
+With $\sigma=0.2$ the threshold is at $p=0.43$ for $L=2048$.
 
 \subsection{Demagnetising field}
 
@@ -277,7 +280,7 @@ The value of $\tau$ depends on how it is measured. The slope of $P$ in windows o
 a systematic error of about $0.1$, larger than the statistical one.
 
 \begin{table}[t]
-\caption{Exponents of Eq.~(\ref{eq:scaling}) for the partition rules in two dimensions, $p/\sigma=2$ and $L=2048$. In parentheses, errors on the last digits.}
+\caption{Exponents of Eq.~(\ref{eq:scaling}) for the partition rules in two dimensions, $p=0.6$, $\sigma=0.3$ and $L=2048$. In parentheses, errors on the last digits.}
 \label{tab:rules}
 \begin{ruledtabular}
 \begin{tabular}{lcc}
@@ -350,13 +353,34 @@ which is $2/3$ in two dimensions and $1/2$ in three for walls dominated by tensi
 systematic error of $\tau$ adds about $0.07$ to each value.
 
 \textit{Roughness.} The roughness was measured on a front that starts from one face of the sample and reverses only spins in contact with it. The front was recorded when it is most strongly pinned, that is, at the largest field needed in a given interval of advance. The height is the number of reversed spins in a
-column. The width grows as $L^{\zeta}$. In three dimensions we find $\zeta=0.88(1)$ at $p/\sigma=0.7$ and $1$ [Fig.~\ref{fig:depin}(d)], above the elastic value $0.753$. The value from successive pairs of sizes shows no systematic trend up to $L=384$. The pair of largest sizes gives between $0.78(6)$ and $0.89(8)$, depending on the interval of advance, so an approach to the elastic value at larger sizes is neither seen nor excluded. In two dimensions $\zeta$
+column. The width grows as $L^{\zeta}$. In three dimensions we find $\zeta=0.88(1)$ at $p/\sigma=0.7$ and $1$ [Fig.~\ref{fig:depin}(d)], above the elastic value $0.753$. The value from successive pairs of sizes shows no systematic trend up to $L=384$. The pair of largest sizes gives between $0.78(6)$ and $0.89(8)$, depending on the interval of advance, so an approach to the elastic value at larger sizes is neither seen nor excluded. With $\zeta=0.88$ Eq.~(\ref{eq:depin}) gives $\tau\simeq1.31$ and $\Delta\simeq0.72$, close to the measured exponents. In two dimensions $\zeta$
 is between $1.0$ and $1.2$ [Fig.~\ref{fig:depin}(c)], below the elastic value $1.26$. Simulations of a single wall in the two-dimensional random-field Ising model without partition give $\zeta=1.14(1)$~\cite{zhou2010}, and $\zeta=1$ is expected at the largest scales, where the wall advances in a percolation-like manner~\cite{drossel1998}.
 The spectrum of the front gives a smaller exponent, about $0.6$, as in the same model without partition~\cite{zhou2010,qin2012}. We attribute this difference to overhangs, which an elastic wall does not have. In both dimensions the front is therefore that of a random-field magnet. The elastic wall is an approximation to it.
 
 \textit{Shape.} We computed the box-counting dimension of the wall of the largest reversed cluster at half reversal. In two dimensions it is close to one at $p/\sigma=2$, a compact front, while at $p/\sigma\leq1$
 it increases with the box size and exceeds $1.3$. In three dimensions it is close to two for $p/\sigma\geq1$ and increases towards three below the threshold. The same change, from percolation-like to
 compact growth, occurs in random magnets without partitions as the disorder decreases~\cite{ji1992}.
+
+\textit{Vanishing random fields.} The walls are a source of disorder by themselves. To isolate it we took the limit $\sigma\to0$ at fixed $\delta/\sigma$, with a front that starts from one face. The random fields then only choose between corners that are otherwise equivalent. For the area-weighted partition the distribution of
+jumps becomes independent of $\sigma$, and the scaling form holds in two and in three dimensions (Table~\ref{tab:limit}). In two dimensions it is also the same for $p=0.15$ and $0.3$. The exponents are those of strong coupling. In the periodic array the same limit gives only flat jumps along the front and no power law. The recursive partition thus
+replaces the random fields as the origin of the Barkhausen noise. In the scale-rich partition this holds above $p=1/3$. Below it the front leaves most of the sample behind and the slope of $P$ is steeper, between $1.7$ and $1.9$.
+
+A choice between equivalent corners is needed. If $\sigma$ is also small compared with $\delta\langle a\rangle$ there is no power law. In the area-weighted partition the domains then reverse one by one for $p<1/2$, and the front is flat and advances by one row of spins for $p>1/2$.
+
+\begin{table}[t]
+\caption{Exponents in the limit of vanishing random fields, $\sigma\leq0.01$ and $p/\sigma\geq30$, for fronts that start from one face. In parentheses, errors on the last digits.}
+\label{tab:limit}
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+$d$ & partition & $p$ & $\tau$ & $\Delta$\\
+\hline
+2 & area-weighted, $L=4096$ & 0.3 & 1.19(2) & 0.84(1)\\
+2 & scale-rich, $L=2048$ & 0.6 & 1.10(3) & 0.82(9)\\
+3 & area-weighted, $L=256$ & 0.1 & 1.33(3) & 0.77(5)\\
+2, 3 & periodic array & 0.3, 0.1 & none & none\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \textit{Similarities and differences.} The two descriptions share the role of the demagnetising field, which stops the jumps and sets the cutoff, and above the threshold they share the exponents within errors. They differ in three points. First, depinning theory is critical when the demagnetising
 factor and the driving rate vanish, while here $p/\sigma$ must also exceed a threshold. Second, below the threshold no front crosses the sample in one jump, and the jumps carry information on the partition. Third, the elementary step is the reversal of a domain, so the partition sets the smallest
@@ -371,6 +395,8 @@ We obtained the phase diagram and the Barkhausen noise of magnetic materials wit
 The Barkhausen noise has two regimes, selected by the ratio $p/\sigma$ of the coupling across the walls to the disorder. Below a threshold the jumps are limited by disorder. Without coupling they give the distribution of domain sizes. Above the threshold the reversal
 is the depinning of a front that emerges from the dynamics. With a demagnetising field the jump sizes obey a scaling form, with exponents that depend on the dimension and little on the partition, consistent with walls dominated by tension. The two theories of the
 Barkhausen effect, disorder-induced avalanches and domain-wall depinning, thus describe two regimes of one model.
+
+The disorder does not need to come from random fields. In the limit of vanishing fields the recursive partition alone sustains the jumps with the same exponents at strong coupling, while a periodic partition does not.
 
 The regimes can be distinguished in experiments. Below the threshold the cutoff does not follow the demagnetising factor, and the jump sizes reflect the structure of the material. Above it the cutoff follows the demagnetising factor and the structure has little effect on the exponents.
 

@@ -137,3 +137,10 @@ Line degree law (gamma=3, scalerich paper) is not inherited by the jumps: slopes
 
 ## zeta in 3D with more samples (n = 260, 180, 74 at L=128, 256, 384)
 zeta .88(1) at p/s .7 and 1. Last pair 256-384: .78(6) in windows 2-3, .89(8) in window 4, .88(6) in window 1: the drop towards .753 is not robust.
+
+## Vanishing-field limit in 3D and with random angles (limit_nd.py, angle_p.py, angle_pc.py)
+3D side L=256 p=.1: tau 1.36 1.34 1.33 1.33(3), Delta .72 .79 .84 .77(5) at p/s 1 2 5 100. L=128: 1.30(4), .67(10); p=.1,.2 same statistics. Grid: none.
+2D side p=.3 p/s=30: L=1024 1.15(6)/.82(6), L=4096 1.19(2)/.84(1).
+'angle': p is a SECOND control parameter. p/s=100: p=.6 1.10(3)/.82(9); .45 1.26(5)/.66(4) (cost 1.7); .15,.3 no clean scaling (slopes 1.7-1.9, filled .35).
+Threshold at sigma->0: sharp step at p=1/3 (.331 -> 1%, .336 -> 100%), all L; = crossing of 3-p (flat wall) and 2+2p (nucleation). sigma=.1: .347 .363 .368 .380; sigma=.2: .364 .390 .401 .429 (L=256..2048).
+CORRECTS the earlier 'threshold p/s=1.50 for scale-rich' (that was p=.45 at sigma=.3).
