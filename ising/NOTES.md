@@ -74,3 +74,12 @@ T = 0, quasistatic field, Gaussian random field of std sigma, jump size S = spin
 Known context: RFIM / Barkhausen avalanches (Sethna-Dahmen, Durin-Zapperi reviews). Not found in a brief search: jump law tied to a
 partition rule. No demagnetising field in the model, so no self-organised steady-state noise.
 Open: is there a sharp threshold p_c/sigma for spanning avalanches, and exponents there?
+
+### Power-law jumps (bark_power.py, bark_demag.py; T=0, sigma=.3)
+- Inherited (p=0): partition where each new daughter is frozen (never divided again) with probability q gives n(a) ~ a^-(2-2q), q<1/2
+  (live moment factor per generation 2(1-q)/(s+1) = 1 at s = 1-2q). Measured jump exponents on [100,3000] sites:
+  1.784(15), 1.523(15), 1.268(20) for q = .1, .25, .4 (theory 1.8, 1.5, 1.2). The 'cell' rule is broad but curved, not a power law.
+- No demagnetising field, 65536 domains: p/sigma=.7 cutoff ~80 mean domains; p/sigma=1: tau ~1.2-1.5 from 3 to 1000 domains, few events (767),
+  finite-size limited; p/sigma=2: one system-spanning avalanche. Threshold between .7 and 2 not located.
+- EXTENSION, not in the user's model: demagnetising term +(k/2) N m^2 (H_eff = H - k m; kap = 2k/N per reversed spin). p/sigma=1: effective tau 1.2-1.4
+  over 3-300 mean domains at kap=1e-6; p/sigma=2: ~1.0; cutoff grows as kap falls. Exponent drifts with window and p/sigma: no universal value claimed.
