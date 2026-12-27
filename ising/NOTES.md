@@ -98,7 +98,7 @@ manuscript.tex: first draft 2026-12-27 (numbers in numbers.tex, refs from mkbib.
 
 ## Scaling collapse of the demagnetised jumps (2026-12-27; collapse_run.py, collapse.py, collapse_scan.py, fig_collapse.py)
 P = S^-tau f(S delta^Delta), shape-free fit, L=2048, l=8, sigma=.3, delta 3e-7..3e-5. SUPERSEDES the exponential-cutoff fits above (.8 at p/sigma=2 was an artefact).
-p/sigma=2: tau/Delta = 1.17/.74 side, 1.18/.76 cell, 1.18/.77 sr, 1.17/.72 angle -> partition-independent. Line tension 2D: 1.11/.75.
+p/sigma=2: tau/Delta = 1.17/.74 side, 1.18/.76 cell, 1.18/.77 sr, 1.17/.72 angle -> tau partition-independent; Delta spread .72-.77 exceeds the ~.01 errors. Line tension 2D: 1.11/.75.
 side vs p/sigma: tau 1.35, 1.21, 1.17, 1.12, 1.07 at 1, 1.5, 2, 2.5, 3; Delta .67-.74. L=1024 agrees with L=2048 at p/sigma=1.
 Theory: tau = 2 - mu/(d_w+zeta), Delta = (d_w+zeta)/(d_w+mu) (Durin-Zapperi 2000; dipolar 2D gives 4/3 as in Vazquez & Sotolongo-Costa 2000).
 Rule 'angle' = true scale-rich rule (random site, random angle): stationary (wall length/domain constant). p=0: ~2.2 jumps per domain at any sigma (.03-.3), slanted-wall
