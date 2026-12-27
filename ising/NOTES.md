@@ -47,3 +47,13 @@ Fig: `fig_two_transitions.pdf` (`figures.py`).
    candidate for a smeared or multi-step transition instead of a sharp T2.
 3. Field-driven hysteresis and wall pinning (closest to real domain walls).
 Real magnets also need dipolar energy/anisotropy to form equilibrium domains; this model has only pinned walls.
+
+## Correction (2026-12-27, user's remark on finite-size scaling): the 'sr' rule drifts with L at fixed ℓ
+FSS runs (scan.py, superspin.py) do iterate further as L grows, at fixed mean area ℓ^2. For 'grid' that is enough.
+For 'sr' (random cut axis) it is not: `shapes_drift.py` shows the area distribution is stationary but domains get
+thinner and wall length per domain / ℓ grows 3.05 -> 5.09 from 64 to 16384 domains (fitted slope 0.09; the moment
+equation gives T^((sqrt5 - 2)/2) = T^0.118 asymptotically). So the wall-bond density is not constant, and the 'sr' values
+kappa_c ~ 0.21-0.24 and T2 ~ 1.63-1.71 are PROVISIONAL: no size-independent kappa_c is established (it may drift to 0).
+Unaffected: grid results, zero-T argument, and magnify.py (fixed 64 domains, ℓ grows; tests the superspin mapping, not FSS).
+Fix: choose the cut axis by shape. 'side' (cut side w with prob w/(w+h)) and 'long' (cut the longer side)
+have constant wall length, aspect ratio and thin fraction over the same range. Rerun FSS with 'side' first.
