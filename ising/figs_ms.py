@@ -43,11 +43,18 @@ fig.tight_layout(); fig.savefig('fig2.pdf'); fig.savefig('/private/tmp/claude-50
 
 # ---------- Fig 3: finite-size scaling at T2
 fig,ax=plt.subplots(2,2,figsize=(W,6.2)); a,b,c,d=ax.ravel(); Rs=[R for R in cR if load('side',R)]
+KF,BF=json.load(open('results/fsscollapse.json'))['both_log_32'][0]; P=[[],[]]
 for R in Rs:
     A,x=load('side',R); o=np.array([observables(A[i],R) for i in range(len(x))]); e=np.std([[observables(A[i][np.random.default_rng(r).integers(0,A.shape[1],A.shape[1])],R)[:2] for i in range(len(x))] for r in range(100)],0)
-    a.errorbar(x,o[:,1],e[:,1],marker='o',color=cR[R],label=str(R)); b.errorbar(x,o[:,0],e[:,0],marker='o',color=cR[R],label=str(R))
+    u=(x-KF)*R*(1+BF*np.log(R))**-.5
+    for j_,ax_ in ((1,a),(0,b)):
+        ax_.errorbar(u,o[:,j_],e[:,j_],fmt='o',mfc='w' if R<32 else cR[R],color=cR[R],label=str(R),zorder=3)
+        if R>=32: P[1-j_]+=list(zip(u,np.log(o[:,1]) if j_==1 else o[:,0],e[:,1]/o[:,1] if j_==1 else e[:,0]))
+for ax_,q,g_ in ((a,np.array(P[0]),np.exp),(b,np.array(P[1]),lambda v:v)):
+    g=np.linspace(q[:,0].min(),q[:,0].max(),100); ax_.plot(g,g_(np.polyval(np.polyfit(q[:,0],q[:,1],3,w=1/q[:,2]),g)),color='.6',lw=1,zorder=1)
 a.set_yscale('log'); a.set_yticks([.5,1,1.5],['0.5','1.0','1.5']); a.minorticks_off(); a.axhline(.9050,color='k',lw=.8,ls=':'); b.axhline(.6107,color='k',lw=.8,ls=':')
-a.set_xlabel(r'$\kappa$'); a.set_ylabel(r'$\xi/L$'); b.set_xlabel(r'$\kappa$'); b.set_ylabel('Binder cumulant $U$'); a.legend(title=r'$L/\ell$',loc='upper left',ncol=2); lab(a,'a'); lab(b,'b')
+for ax_ in (a,b): ax_.set_xlabel(r'$(\kappa-\kappa_c)(L/\ell)\,[1+B\ln(L/\ell)]^{-1/2}$')
+a.set_ylabel(r'$\xi/L$'); b.set_ylabel('Binder cumulant $U$'); a.legend(title=r'$L/\ell$',loc='upper left',ncol=2); lab(a,'a'); lab(b,'b')
 S={'side':('recursive partition','#b2182b','o',KC),'rbim':('uncorrelated couplings','#2166ac','s',.5190),'full8':(r'spins, $\ell=8$','#1b7837','^',None)}
 res={}
 for kind,(name,col,m,x0) in S.items():

@@ -144,3 +144,6 @@ zeta .88(1) at p/s .7 and 1. Last pair 256-384: .78(6) in windows 2-3, .89(8) in
 'angle': p is a SECOND control parameter. p/s=100: p=.6 1.10(3)/.82(9); .45 1.26(5)/.66(4) (cost 1.7); .15,.3 no clean scaling (slopes 1.7-1.9, filled .35).
 Threshold at sigma->0: sharp step at p=1/3 (.331 -> 1%, .336 -> 100%), all L; = crossing of 3-p (flat wall) and 2+2p (nucleation). sigma=.1: .347 .363 .368 .380; sigma=.2: .364 .390 .401 .429 (L=256..2048).
 CORRECTS the earlier 'threshold p/s=1.50 for scale-rich' (that was p=.45 at sigma=.3).
+
+## FSS collapse of xi/L and U at T2 (fsscollapse.py; Fig. 7a,b)
+Joint fit, R>=32: log form kc .3508(1) B .70(28) chi2 46/16; power 1/nu .917(7) 48/16; pure Ising 98/17. R=8,16 deviate in xi/L. chi2/dof ~3: corrections remain.
