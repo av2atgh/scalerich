@@ -1,0 +1,6 @@
+2 2048 0.5 nucleated share of domains 0.0349(0.0002)
+2 2048 0.8 nucleated share of domains 0.0036(0.0001)
+2 2048 1.0 nucleated share of domains 0.0004(0.0000)
+2 2048 1.2 nucleated share of domains 0.0000(0.0000)
+2 2048 1.5 nucleated share of domains 0.0000(0.0000)
+2 2048 2.0 nucleated share of domains 0.0000(0.0000)

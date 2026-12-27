@@ -120,3 +120,9 @@ By rule at L=1024: side 1.06, sr 1.05, cell 1.03, angle 1.50 (explains the faile
 Collapse: 2D p/s=2 L=8192 tau 1.16(1) Delta .75; 3D p/s=1 L=384 1.36(1) .74; a=512 1.39(3) .76(2). Local slopes: 2D ~1.0, 3D 1.23-1.33 -> systematic ~.1 on tau.
 Theory (Rosso 2009, checked at source): 1.115/.75 and 1.2735/.69; direct simulation 1.08(2), 1.30(2). SUPERSEDES the 'two classes' reading: p/s=1 in 2D is below/near the threshold.
 Largest sizes have only 2-3 samples. Manuscript restructured (restructure.py, one-off): phase diagram + Barkhausen; T2 finite-size scaling moved to Appendix B.
+
+## Depinning tests and roughness (rough.py, rough_test.py, width.py, width_fit.py, nucl.py, fig_depin.py)
+Nucleated share of domains: <1e-3 for p/s>=1 (2D), >=.5 (3D). Delta(2-tau): 2D .30 -> .63 (theory 2/3), 3D .26 -> .52 (theory 1/2) with increasing p/s.
+zeta from width ~ L^zeta, seeded contact-only front, pinned configurations, windows .25-.45 L: 2D 1.04(2)/1.02(3)/1.20(3) (envelope), .98/.98/1.18 (mass) at p/s 1/1.5/2; 3D .92(2) .89(2) .89(2) at .5 .7 1.0;
+3D 1.5: 1.18(3) but pairs fall 1.44 1.15 .97 (flat front at small L, not asymptotic). Elastic: 1.26 / .753. RFIM wall in 2D: 1.14 global, .57 local (Zhou-Zheng), zeta=1 asymptotic (Drossel-Dahmen).
+Spectral zeta ~.6 in 2D (overhangs). Spectral estimator reads low in 3D (.62 for true .75): not used for 3D.

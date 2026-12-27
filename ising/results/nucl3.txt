@@ -1,0 +1,6 @@
+3 192 0.2 nucleated share of domains 0.0392(0.0004)
+3 192 0.35 nucleated share of domains 0.0049(0.0003)
+3 192 0.5 nucleated share of domains 0.0000(0.0000)
+3 192 0.7 nucleated share of domains 0.0000(0.0000)
+3 192 1.0 nucleated share of domains 0.0000(0.0000)
+3 192 1.5 nucleated share of domains 0.0000(0.0000)

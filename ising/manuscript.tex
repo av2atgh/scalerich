@@ -18,10 +18,10 @@
 Cracks, lamellae and grain boundaries divide magnetic materials into domains of many sizes, joined by weakened bonds. The magnetisation of a
 ferromagnet reverses in jumps, the Barkhausen effect, and the exponents of the jump sizes fall into a few universality classes. Which class applies to a divided ferromagnet is not known. We model the division by recursive partitions of a lattice and study the Ising model on them, with coupling $J$ inside the domains and $pJ$ across the walls. The phase diagram has a paramagnet, a phase of
 magnetised domains without net moment, and a ferromagnet. The two transitions are distinct in the limit of large domains of size $\ell$ at fixed $p\ell$, and the lower one is consistent with the two-dimensional Ising class.
-The Barkhausen noise at zero temperature is controlled by a different parameter, the ratio of $p$ to the width $\sigma$ of the random fields. Below a threshold of
-$p/\sigma$ the jumps are limited by disorder. Above it one jump reverses the sample unless a demagnetising field stops it, and the jump sizes then follow a scaling form.
-At strong coupling its exponents, in two and in three dimensions, are consistent with those of a wall
-driven through disorder and dominated by its tension. They are nearly the same for the four partition rules tested.
+The Barkhausen noise at zero temperature is controlled by a different parameter, the ratio of $p$ to the width $\sigma$ of the random fields, and has two regimes. Below a threshold of
+$p/\sigma$ the jumps are limited by disorder, and without coupling their sizes are the domain sizes. Above it the reversal proceeds by the depinning of a front. The front is not assumed: it emerges from the reversal of the domains. With a
+demagnetising field the jump sizes then follow a scaling form, in two and in three dimensions, with exponents
+consistent with those of a wall dominated by its tension and nearly the same for the four partition rules tested. The two regimes connect the two theories of the Barkhausen effect, disorder-induced avalanches and domain-wall depinning, within one model.
 \end{abstract}
 
 \maketitle
@@ -55,7 +55,7 @@ equilibrium domains produced by dipolar forces.
 
 The paper is organised as follows. Section~\ref{sec:known} collects the known results that we use. Section~\ref{sec:model} defines the model and the partitions. Section~\ref{sec:phase} presents the phase
 diagram and the universality class of the lower transition. Section~\ref{sec:bark} studies the Barkhausen noise: the jumps of uncoupled domains, the threshold for jumps that span the sample, the scaling with the demagnetising field, and the comparison with
-experiments in two and three dimensions. Section~\ref{sec:conc} concludes. The appendices give the thermodynamic limit of the partitions and the finite-size scaling analysis.
+experiments in two and three dimensions. Section~\ref{sec:depin} compares the results with the theory of domain-wall depinning. Section~\ref{sec:conc} concludes. The appendices give the thermodynamic limit of the partitions and the finite-size scaling analysis.
 
 %======================================================================
 \section{Known results used}
@@ -276,10 +276,6 @@ $p/\sigma=2$, and $\tau=1.36(1)$ and $\Delta=0.74(1)$ in three, for $p/\sigma=1$
 The value of $\tau$ depends on how it is measured. The slope of $P$ in windows of $S$ below the cutoff is smaller than the value of the collapse, about $1.0$ in two dimensions and between $1.2$ and $1.3$ in three for the same couplings. The difference is
 a systematic error of about $0.1$, larger than the statistical one.
 
-The front has a different shape on the two sides. We computed the box-counting dimension of the wall of the largest reversed cluster at half reversal. In two dimensions it is close to one at $p/\sigma=2$, a compact front, while at $p/\sigma\leq1$
-it increases with the box size and exceeds $1.3$. In three dimensions it is close to two for $p/\sigma\geq1$ and increases towards three below the threshold. The same change, from percolation-like to
-compact growth, occurs in random magnets without partitions as the disorder decreases~\cite{ji1992}.
-
 \begin{table}[t]
 \caption{Exponents of Eq.~(\ref{eq:scaling}) for the partition rules in two dimensions, $p/\sigma=2$ and $L=2048$. In parentheses, errors on the last digits.}
 \label{tab:rules}
@@ -329,16 +325,57 @@ Spontaneous jumps without net magnetisation are a possible signature of the inte
 \end{figure}
 
 %======================================================================
+\section{Relation to domain-wall depinning}
+\label{sec:depin}
+
+The theory of depinning starts from one wall, without overhangs, that moves through a disordered medium~\cite{cizeau1997,zapperi1998,durin2000}. The model has no such assumption. Here we test how far the depinning picture applies.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig7}
+\caption{Tests of the depinning picture for the area-weighted partition, $\langle a\rangle=64$ and $\sigma=0.3$. (a) Fraction of domains whose reversal starts without contact with a reversed site, without demagnetising field, for $L=2048$ ($d=2$) and $192$ ($d=3$). (b) Combination
+of exponents of Eq.~(\ref{eq:zetafree}), from the largest size at each $p/\sigma$. Dashed lines: prediction for walls dominated by tension. (c) Width of a front started from one face of the sample in two dimensions and (d) in three. Lines: slopes of the elastic wall
+(dashed) and of a self-similar front (dotted).}
+\label{fig:depin}
+\end{figure*}
+
+\textit{Origin of the reversal.} A domain can start to reverse on its own or by contact with a reversed neighbour. The fraction of the first kind decreases with $p/\sigma$ and is below $10^{-3}$ for $p/\sigma\geq1$ in two dimensions and $p/\sigma\geq0.5$ in three [Fig.~\ref{fig:depin}(a)]. Above the
+threshold the reversal is thus the motion of fronts.
+
+\textit{Relation between the exponents.} Eliminating the roughness from Eq.~(\ref{eq:depin}) gives
+\begin{equation}
+\Delta(2-\tau)=\frac{\mu}{d_w+\mu},
+\label{eq:zetafree}
+\end{equation}
+which is $2/3$ in two dimensions and $1/2$ in three for walls dominated by tension. The left side is far below these values under the threshold and approaches them as $p/\sigma$ increases [Fig.~\ref{fig:depin}(b)]. At the largest couplings it is $0.63$ and $0.52$. The
+systematic error of $\tau$ adds about $0.07$ to each value.
+
+\textit{Roughness.} The roughness was measured on a front that starts from one face of the sample and reverses only spins in contact with it. The front was recorded when it is most strongly pinned, that is, at the largest field needed in a given interval of advance. The height is the number of reversed spins in a
+column. The width grows as $L^{\zeta}$. In three dimensions we find $\zeta=0.89(2)$ at $p/\sigma=0.7$ and $1$ [Fig.~\ref{fig:depin}(d)], above the elastic value $0.753$. The two largest sizes give smaller values with errors of about $0.2$, so a slow approach to the elastic value is possible. In two dimensions $\zeta$
+is between $1.0$ and $1.2$ [Fig.~\ref{fig:depin}(c)], below the elastic value $1.26$. Simulations of a single wall in the two-dimensional random-field Ising model without partition give $\zeta=1.14(1)$~\cite{zhou2010}, and $\zeta=1$ is expected at the largest scales, where the wall advances in a percolation-like manner~\cite{drossel1998}.
+The spectrum of the front gives a smaller exponent, about $0.6$, as in the same model without partition~\cite{zhou2010,qin2012}. We attribute this difference to overhangs, which an elastic wall does not have. In both dimensions the front is therefore that of a random-field magnet. The elastic wall is an approximation to it.
+
+\textit{Shape.} We computed the box-counting dimension of the wall of the largest reversed cluster at half reversal. In two dimensions it is close to one at $p/\sigma=2$, a compact front, while at $p/\sigma\leq1$
+it increases with the box size and exceeds $1.3$. In three dimensions it is close to two for $p/\sigma\geq1$ and increases towards three below the threshold. The same change, from percolation-like to
+compact growth, occurs in random magnets without partitions as the disorder decreases~\cite{ji1992}.
+
+\textit{Similarities and differences.} The two descriptions share the role of the demagnetising field, which stops the jumps and sets the cutoff, and above the threshold they share the exponents within errors. They differ in three points. First, depinning theory is critical when the demagnetising
+factor and the driving rate vanish, while here $p/\sigma$ must also exceed a threshold. Second, below the threshold no front crosses the sample in one jump, and the jumps carry information on the partition. Third, the elementary step is the reversal of a domain, so the partition sets the smallest
+jumps and the threshold, and has a weak effect on the exponents.
+
+%======================================================================
 \section{Conclusions}
 \label{sec:conc}
 
-Weakly coupled ferromagnetic units are known to order in two steps and to reverse in jumps. We asked for the phase diagram and the Barkhausen noise of magnetic materials with recursive domain partitions.
+We obtained the phase diagram and the Barkhausen noise of magnetic materials with recursive domain partitions.
 
-A phase of magnetised domains without net moment lies between the paramagnet and the ferromagnet in the limit of large domains at fixed $p\ell$. Its lower boundary $T_2$ follows from the edge magnetisation and the constant $\kappa_c$ of the contact graph. At fixed domain size there is
-one transition and a crossover. The transition at $T_2$ is consistent with the two-dimensional Ising class with logarithmic corrections.
+The Barkhausen noise has two regimes, selected by the ratio $p/\sigma$ of the coupling across the walls to the disorder. Below a threshold the jumps are limited by disorder. Without coupling they give the distribution of domain sizes. Above the threshold the reversal
+is the depinning of a front that emerges from the dynamics. With a demagnetising field the jump sizes obey a scaling form, with exponents that depend on the dimension and little on the partition, consistent with walls dominated by tension. The two theories of the
+Barkhausen effect, disorder-induced avalanches and domain-wall depinning, thus describe two regimes of one model.
 
-The Barkhausen noise depends on $p/\sigma$. Without coupling it gives the distribution of domain areas. Below a threshold the jumps are limited by disorder. Above it, with a demagnetising field, they obey a scaling form
-with exponents that depend on the dimension and little on the partition, close to those of walls dominated by tension.
+The regimes can be distinguished in experiments. Below the threshold the cutoff does not follow the demagnetising factor, and the jump sizes reflect the structure of the material. Above it the cutoff follows the demagnetising factor and the structure has little effect on the exponents.
+
+The phase diagram has a phase of magnetised domains without net moment between the paramagnet and the ferromagnet, in the limit of large domains at fixed $p\ell$. Its lower boundary follows from the edge magnetisation and one constant of the partition, and is consistent with the two-dimensional Ising class with
+logarithmic corrections. It is controlled by $p\ell$ and not by $p/\sigma$, so equilibrium order and Barkhausen noise probe different properties of the walls.
 
 Three limitations apply. The model has no local dipolar interactions. In titanomagnetite the blocks interact through their stray fields~\cite{harrison2002}, so the
 correspondence with Eq.~(\ref{eq:H}) is in the geometry, not in the coupling. The phase diagram was obtained in two dimensions and for walls along the lattice axes. The exponent $\tau$ still decreases slowly with $p/\sigma$ at the largest coupling

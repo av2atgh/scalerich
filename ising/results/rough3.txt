@@ -1,0 +1,4 @@
+3 128 0.5 zeta ['q 2-4: 0.39(0.07)', 'q 1-8: 0.35(0.02)'] unreversed behind front 0.077 width/L 0.000 1 / 8 4 s
+3 128 0.7 zeta ['q 2-4: 0.27(0.07)', 'q 1-8: 0.46(0.03)'] unreversed behind front 0.030 width/L 0.000 1 / 8 7 s
+3 128 1.0 zeta ['q 2-4: 0.51(0.07)', 'q 1-8: 0.47(0.04)'] unreversed behind front 0.009 width/L 0.000 2 / 8 10 s
+3 128 1.5 zeta ['q 2-4: 0.53(0.05)', 'q 1-8: 0.62(0.04)'] unreversed behind front 0.001 width/L 0.000 7 / 8 13 s
