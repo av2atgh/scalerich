@@ -103,3 +103,5 @@ side vs p/sigma: tau 1.35, 1.21, 1.17, 1.12, 1.07 at 1, 1.5, 2, 2.5, 3; Delta .6
 Theory: tau = 2 - mu/(d_w+zeta), Delta = (d_w+zeta)/(d_w+mu) (Durin-Zapperi 2000; dipolar 2D gives 4/3 as in Vazquez & Sotolongo-Costa 2000).
 Rule 'angle' = true scale-rich rule (random site, random angle): stationary (wall length/domain constant). p=0: ~2.2 jumps per domain at any sigma (.03-.3), slanted-wall
 lattice geometry, so no one-to-one area law. p/sigma=1: no collapse. T2 / kappa_c NOT done for 'angle'.
+
+Fig. 2(b) specific heat resampled for l=32, 64 (cpeak.py; 12 and 5 samples): peaks 1.37 and 1.69, conclusion unchanged.
