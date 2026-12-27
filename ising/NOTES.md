@@ -153,4 +153,4 @@ Code: tests/test_avalanche.py (order()+jumps() = brute force, 2D+3D; no-back-fli
 COLLAPSE BIAS: synthetic jumps: tau 1.11 -> 1.18-1.22; 1.27 -> 1.29-1.35; 1.5 -> 1.48; Delta within .02. Slopes off by -.11..+.06. So 1.16 (2D) and 1.36 (3D) are upper estimates near tension values.
 Limit sigma->0, 2D: Delta .84(1) (L=4096) vs .75(1) at p/s=2; same seeded front gives .72-.75 at p/s=2, so not the geometry of the front. Text corrected ('same exponents' only for tau). Delta(2-tau)=.68, .52.
 limit_nd.py now merges its json (parallel runs overwrote each other). limit_side_d3_L128 rerun: 1.26(6)/.69(5).
-References: 51 DOIs match Crossref (volume, year). Puppin checked at source: 1.10(5). OPEN: Ryu 2007 values 1.32, 1.04.
+References: 51 DOIs match Crossref (volume, year). Puppin checked at source: 1.10(5). Ryu 2007 checked at source: tau 1.32(6), 1.28(5), 1.24(5), 1.15(5), 1.04(5) from 20 to 35 C, a continuous variation; they compare with 4/3 (dipolar) and 1 (tension).
