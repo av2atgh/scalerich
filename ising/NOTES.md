@@ -163,3 +163,8 @@ Not tested: whether correlated walls differ from the same number of weak bonds p
 ## Control: weak bonds without the partition (null_walls.py, p/sigma=100)
 2D L=4096 p=.3: side 1.21(2)/.84(1); scattered bonds 1.20(1)/.67; wall segments moved at random 1.52(1)/.67(6). 3D L=128 p=.1: side 1.26(6)/.69(5), scattered 1.26(6)/.73(1). 2D L=2048 p=.6 p/s=2: scattered 1.14(1)/.71(1).
 => the power law needs a non-periodic arrangement, NOT the partition. Partition: smallest jump (P flat below one domain; scattered goes down to a few spins), Delta in 2D, weak-coupling jumps. Segments 1.52 unexplained, one p only.
+
+## What separates the partition from scattered weak bonds (discriminate.py; unseeded, delta 1e-5 in 2D L=1024, 3e-5 in 3D L=96, 4 samples)
+Weak share of jump boundaries, partition / scattered (chance .14 in 2D, .27 in 3D): 2D p/s=.3 .98/.38; 1 .98/.28; 2 .61/.17; 3 .39/.16. 3D .3 1.00/.43; 1 .96/.35; 2 .35/.27.
+Share of jumps < a/4 (count): 2D p/s=.3 .12/.83; 1 .06/.45; 2 .03/.08. 3D .04/.79; .05/.58; .05/.52.
+Boundary of cycle 1 found again in cycle 2 with NEW random fields: 2D .77/.20, .33/.09, .14/.04; 3D .80/.37, .60/.29, not separated at p/s=2.
