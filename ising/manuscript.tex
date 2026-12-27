@@ -26,8 +26,9 @@ Finite-size scaling up to $256$ domains per side is consistent with the two-dime
 corrections, as expected from wall correlations that decay as the inverse square of the distance, the marginal case.
 At zero temperature and with random fields, uncoupled domains reverse one by one, so the distribution of jump sizes is the distribution of
 domain areas. Coupled domains reverse in avalanches controlled by the ratio of $p$ to the random-field width, not by $p\ell$.
-With a demagnetising field the avalanches follow an approximate power law, with an exponent in the range measured in
-two-dimensional films.
+With a demagnetising field the jump sizes at different fields collapse on one scaling function. When the coupling exceeds the disorder,
+the two scaling exponents are the same for four partition rules, including the scale-rich one, and are close to those of a
+two-dimensional sample with walls dominated by line tension.
 \end{abstract}
 
 \maketitle
@@ -60,7 +61,8 @@ The new results are the following. (i) The second transition is a limit: it requ
 temperature follows from the edge magnetisation and a geometric constant. (ii) The choice of the cut axis decides whether a
 partition has a thermodynamic limit at fixed domain area. (iii) The second transition is consistent with the
 Ising class with logarithmic corrections. (iv) Without coupling, the jump-size distribution is the domain-area distribution. (v) Coupling
-turns single reversals into avalanches controlled by a parameter different from the one that controls $T_2$.
+turns single reversals into avalanches controlled by a parameter different from the one that controls $T_2$. (vi) With a demagnetising field the
+jump sizes obey a scaling form whose exponents, at strong coupling, do not depend on the partition.
 
 %======================================================================
 \section{Known results used}
@@ -84,6 +86,15 @@ irrelevant, with the same logarithmic corrections~\cite{dudka2016}.
 \textit{Barkhausen exponents.} The jump sizes follow $P(S)\sim S^{-\tau}$ up to a cutoff set by the demagnetising
 field~\cite{cizeau1997,zapperi1998}. Experiments do not support one value of $\tau$. The measured values group by the dimension of the sample and by the
 interaction that dominates the motion of the wall, as listed in Table~\ref{tab:exp}.
+
+The cutoff scales as $S_0\sim k^{-\Delta}$, where $k$ is the demagnetising factor. The demagnetising field limits the jumps to a length $k^{-1/(\mu+d_w)}$, where $d_w$ is the dimension of the wall and
+$\mu$ is the range exponent of its elasticity, $\mu=2$ for line or surface tension and $\mu=1$ for dipolar forces~\cite{durin2000}. With $\zeta$ the roughness exponent,
+\begin{equation}
+\tau=2-\frac{\mu}{d_w+\zeta},\qquad \Delta=\frac{d_w+\zeta}{d_w+\mu}.
+\label{eq:depin}
+\end{equation}
+The cutoff is thus set by the demagnetising field and is not a finite-size effect~\cite{vazquez2000}. For line tension in two dimensions, $d_w=1$, $\mu=2$ and $\zeta=5/4$ give
+$\tau\simeq1.11$ and $\Delta=3/4$.
 
 \begin{table}[b]
 \caption{Measured exponent $\tau$ of the Barkhausen jump sizes and the values expected for walls dominated by
@@ -120,9 +131,10 @@ where $J_{ij}=J$ if $i$ and $j$ belong to the same domain and $J_{ij}=pJ$ otherw
 division. A domain is selected, a cut position is drawn uniformly, and the domain is divided by a straight cut that ends at its sides.
 After $N-1$ cuts there are $N$ rectangular domains of mean area $\langle a\rangle=\ell^2=L^2/N$. The box edges are also walls.
 
-Three rules are used. In the \textit{area-weighted} rule the domain contains a random site, so it is selected with probability
+Four partitions are used. In the \textit{area-weighted} rule the domain contains a random site, so it is selected with probability
 proportional to its area, and the side $w$ of a $w\times h$ domain is cut with probability $w/(w+h)$. In the \textit{uniform} rule every domain is
-selected with equal probability and the cut axis is random. The third partition is the periodic array of squares, used as a control.
+selected with equal probability and the cut axis is random. In the \textit{scale-rich} rule of Ref.~\cite{both2026} the cut passes through a random site at a random angle, so the domains are convex polygons. The
+fourth partition is the periodic array of squares, used as a control. The area-weighted rule is the version of the scale-rich rule with cuts along the lattice axes.
 
 \begin{figure*}[t]
 \includegraphics[width=0.85\textwidth]{fig1}
@@ -149,7 +161,8 @@ length, $M_{10}+M_{01}$, gives $k=(\sqrt5-1)/2$. The wall length per domain in u
 $N^{(\sqrt5-2)/2}\simeq N^{0.12}$. The domains become thinner without limit at fixed mean area, and no size-independent transition temperature
 is expected.
 
-With the side-proportional axis the wall length per domain is constant [Fig.~\ref{fig:model}(c)]. This rule is used from here on. The distribution of areas does not depend
+With the side-proportional axis the wall length per domain is constant [Fig.~\ref{fig:model}(c)]. This rule is used from here on, unless stated otherwise. The scale-rich rule is stationary as well: with random angles
+the wall length per domain is constant within $2\%$ when $N$ grows by a factor of $64$. The distribution of areas does not depend
 on the axis: a domain is cut at a rate proportional to its area and at a uniform fraction, which gives the exponential
 distribution $e^{-a/\langle a\rangle}/\langle a\rangle$.
 
@@ -268,13 +281,14 @@ spin flips for all $p<1$.
 lines: distribution of domain areas. (b) Area-weighted partition with increasing coupling. (c) Mean number of domains
 per jump against $p/\sigma$, for $256$ domains. (d) Density of jump sizes with a demagnetising field, $p/\sigma=1$, $65\,536$ domains, jumps
 that start at a reversed fraction between $1/4$ and $3/4$. The parameter $\delta=2k/L^2$ is the demagnetising field per reversed spin. Lines: slopes expected in two dimensions for walls
-dominated by line tension ($1.11$) and by dipolar forces ($1.33$).}
+dominated by line tension ($1.11$) and by dipolar forces ($1.33$). The scaling analysis is in Fig.~\ref{fig:collapse}.}
 \label{fig:bark}
 \end{figure*}
 
 \textit{Uncoupled domains.} For $p=0$ each domain reverses in one jump. The distribution of $S$ is the distribution of domain areas
 [Fig.~\ref{fig:bark}(a)]: a single value for periodic squares, close to an exponential for the area-weighted rule, and a broad distribution over
-more than three decades for the uniform rule. The noise reads the partition.
+more than three decades for the uniform rule. This one-to-one relation requires walls along the lattice axes. In the scale-rich partition a domain reverses in about
+two jumps on average, for any $\sigma$ between $0.03$ and $0.3$, because the steps of the slanted walls have different numbers of bonds and reverse at different fields.
 
 \textit{Coupled domains.} For $p>0$ the reversal of one domain lowers the threshold of its neighbours by $2p$, while the thresholds differ
 between domains by an amount of order $\sigma$. The number of domains per jump is therefore controlled by $p/\sigma$. Figure~\ref{fig:bark}(c) shows this collapse up to
@@ -288,14 +302,35 @@ In an experiment the poles at the sample surface create a field opposed to the m
 demagnetising factor. Each reversed spin then lowers the field by $\delta=2k/L^2$, and avalanches that would reverse the whole system
 stop. This is the mechanism that keeps a domain wall near its depinning transition~\cite{cizeau1997,zapperi1998}.
 
-At $p/\sigma=1$ the jumps follow an approximate power law over more than two decades above the domain size, and the cutoff grows as $\delta$ decreases
-[Fig.~\ref{fig:bark}(d)]. A fit of $S^{-\tau}e^{-S/S_0}$ to the jumps near the coercive field gives $\tau$ close to $1.1$ at the smaller $\delta$. Fits of a pure power law in windows below the cutoff give
-values between $1.2$ and $1.4$. The effective exponent also decreases with $p/\sigma$, to about $0.8$ at $p/\sigma=2$, and it is similar for the area-weighted and the uniform
-rules. We therefore do not assign a universal value.
+Figure~\ref{fig:bark}(d) shows the density of jump sizes for several $\delta$. The jumps follow a power law with a cutoff that grows as $\delta$ decreases. We test the scaling form
+\begin{equation}
+P(S,\delta)=S^{-\tau}f\!\left(S\,\delta^{\Delta}\right),
+\label{eq:scaling}
+\end{equation}
+with $S$ in units of $\langle a\rangle$. If it holds, $P\,\delta^{-\tau\Delta}$ against $S\,\delta^{\Delta}$ is one curve. The exponents were obtained by minimising the
+distance between the rescaled curves, without assuming the shape of $f$. The errors combine a bootstrap over partitions with the variation between fitting windows.
+
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{fig5}
+\caption{Scaling of the jump sizes with the demagnetising field, Eq.~(\ref{eq:scaling}), $L=2048$, $65\,536$ domains and $\sigma=0.3$. (a) Area-weighted partition at $p/\sigma=1$, the data of
+Fig.~\ref{fig:bark}(d) with more samples, (b) the same at $p/\sigma=2$, and (c) the scale-rich partition with random angles. (d) Exponents for the partition rules; symbols at the
+same $p/\sigma$ are shifted for clarity. Dashed lines: Eq.~(\ref{eq:depin}) for line tension in two dimensions.}
+\label{fig:collapse}
+\end{figure*}
+
+The curves collapse over two decades in $\delta$ [Fig.~\ref{fig:collapse}(a--c)]. At $p/\sigma=2$ the four rules, area-weighted with the two choices of axis, uniform and scale-rich, give
+the same exponents within errors, $\tau\simeq1.17$ and $\Delta\simeq0.75$ [Fig.~\ref{fig:collapse}(d)]. The geometry of the partition is thus irrelevant for the avalanches at strong coupling, although it fixes the
+jumps of the uncoupled domains. The value of $\Delta$ agrees with Eq.~(\ref{eq:depin}) for line tension, and $\tau$ is slightly above it.
+
+The exponent $\tau$ depends on the coupling. It decreases from about $1.35$ at $p/\sigma=1$ to about $1.1$ at $p/\sigma=3$, while $\Delta$ changes little. At $p/\sigma=1$ the two exponents are not related by Eq.~(\ref{eq:depin}), so the
+reversal is not the depinning of a single line. In random three-dimensional magnets the growth of a domain changes from percolation-like to
+self-affine and faceted as the disorder decreases~\cite{ji1992}. A similar crossover would explain the drift of $\tau$, but we have not measured the shape of the fronts. In the scale-rich partition at $p/\sigma=1$
+the cutoff hardly depends on $\delta$ and Eq.~(\ref{eq:scaling}) fails: the avalanches are limited by disorder.
 
 The comparison with experiments must be made in two dimensions. There, Table~\ref{tab:exp} contains two groups, $\tau\simeq1.33$ for
-dipolar walls and $\tau\simeq1.1$ for walls dominated by line tension. The model has no dipolar interaction beyond the uniform demagnetising field, so the second group is the
-relevant one. The simulations at $p/\sigma=1$ are compatible with it, but the systematic uncertainty covers both values.
+dipolar walls and $\tau\simeq1.1$ for walls dominated by line tension. The model has no dipolar interaction beyond the uniform demagnetising field, and at strong coupling both exponents agree
+with the second group. The value $\tau\simeq1.35$ at $p/\sigma=1$ is close to that of the first group, but its origin is different. A measured $\tau$ alone therefore does not identify the
+mechanism. The pair $(\tau,\Delta)$ is more selective.
 
 \subsection{Finite temperature}
 
@@ -309,7 +344,7 @@ distribution at zero field is thus weighted towards narrow domains and is not th
 Spontaneous jumps without net magnetisation are a possible signature of the intermediate phase.
 
 \begin{figure}[t]
-\includegraphics[width=\columnwidth]{fig5}
+\includegraphics[width=\columnwidth]{fig6}
 \caption{Rate of spontaneous reversals at zero field against the short side of the domain, for a temperature below $T_2$ ($1.2$) and between $T_2$ and $T_1$
 ($1.9$). Three area-weighted partitions with $\ell=16$, $p\ell=1$ and $256$ domains, started from the magnetised state.}
 \label{fig:rates}
@@ -325,11 +360,11 @@ Besides the paramagnetic-ferromagnetic transition, a second transition exists in
 ferromagnet, and its temperature follows from the edge magnetisation and the constant $\kappa_c$ of the contact graph. At fixed domain size there is
 one transition and a crossover. \CLASSCONC
 
-The jumps carry information on the partition. Uncoupled domains give the distribution of domain areas. Coupling produces avalanches controlled by $p/\sigma$. A
-demagnetising field gives an approximate power law whose exponent is compatible with the two-dimensional class dominated by line tension.
+The jumps carry information on the partition. Uncoupled domains give the distribution of domain areas. Coupling produces avalanches controlled by $p/\sigma$. With a
+demagnetising field the jump sizes obey a scaling form. At strong coupling its exponents do not depend on the partition, and are close to those of two-dimensional samples dominated by line tension.
 
 Three limitations apply. The model has no local dipolar interactions. In titanomagnetite the blocks interact through their stray fields~\cite{harrison2002}, so the
-correspondence with Eq.~(\ref{eq:H}) is in the geometry, not in the coupling. The avalanche exponent has not been extrapolated. The threshold of $p/\sigma$ for avalanches that span the
+correspondence with Eq.~(\ref{eq:H}) is in the geometry, not in the coupling. The transition at $T_2$ was studied for walls along the lattice axes, not for the scale-rich partition with random angles. The threshold of $p/\sigma$ for avalanches that span the
 system remains to be determined.
 
 \begin{acknowledgments}

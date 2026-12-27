@@ -1,0 +1,3 @@
+side wall bonds/domain/l, L=128..1024: [2.17  2.181 2.186 2.181] | <a2>/<a>2 1.85 | p=0 jumps S>=16: KS vs areas 0.051 3292 3038
+sr wall bonds/domain/l, L=128..1024: [2.56  2.678 2.747 2.798] | <a2>/<a>2 1.74 | p=0 jumps S>=16: KS vs areas 0.061 3313 3022
+angle wall bonds/domain/l, L=128..1024: [2.807 2.848 2.833 2.843] | <a2>/<a>2 1.98 | p=0 jumps S>=16: KS vs areas 0.295 4757 2946

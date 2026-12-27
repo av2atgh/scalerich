@@ -2,6 +2,7 @@
 
 H = - sum_<ij> J_ij s_i s_j,  J_ij = 1 inside a domain, p across a domain wall.
 Rules: 'sr'   random site + random axis, cut to the cell sides (cell picked ~ area)
+       'angle' random site + random angle (scale-rich rule of Both et al.)
        'cell' cell picked uniformly, uniform cut, random axis
        'side' random site, side w cut with probability w/(w+h)  (stationary shapes: use for FSS)
        'grid' periodic squares (control)
@@ -11,6 +12,7 @@ import numpy as np, numba as nb
 TC0 = 2/np.log(1+np.sqrt(2))
 
 def partition(L, T, rule='sr', seed=0, wmin=2):
+    if rule == 'angle': return partition_angle(L, T, seed)
     rng = np.random.default_rng(seed)
     lab = np.zeros((L, L), np.int32)
     if rule == 'grid':
@@ -36,6 +38,21 @@ def partition(L, T, rule='sr', seed=0, wmin=2):
             if y-y0 < wmin or y1-y < wmin: continue
             box[c] = (x0, x1, y0, y); box.append((x0, x1, y, y1)); lab[x0:x1, y:y1] = n
         fails = 0
+    return lab
+
+def partition_angle(L, T, seed=0, amin=4):
+    """Scale-rich rule of Both et al. on the lattice: random site, uniform random angle, straight cut to the cell sides."""
+    rng = np.random.default_rng(seed); lab = np.zeros((L, L), np.int32); box = [(0, L, 0, L)]
+    while len(box) < T:
+        x, y = rng.integers(0, L, 2); c = lab[x, y]; x0, x1, y0, y1 = box[c]; th = rng.random()*np.pi
+        sub = lab[x0:x1, y0:y1]; X = np.arange(x0, x1)[:, None]-x-rng.random(); Y = np.arange(y0, y1)[None, :]-y-rng.random()
+        m = sub == c; new = m & (X*np.cos(th)+Y*np.sin(th) > 0); k = new.sum()
+        if k < amin or m.sum()-k < amin: continue
+        n = len(box); sub[new] = n
+        for q, d in ((new, n), (m & ~new, c)):
+            i = np.where(q.any(1))[0]; j = np.where(q.any(0))[0]; b = (x0+i[0], x0+i[-1]+1, y0+j[0], y0+j[-1]+1)
+            if d == n: box.append(b)
+            else: box[c] = b
     return lab
 
 def contacts(lab):

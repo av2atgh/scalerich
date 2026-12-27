@@ -1,0 +1,28 @@
+side_1.0_2048 S/a>=1 deltas 3e-07-3e-05: tau=1.259(0.003) Delta=0.652(0.001) cost=9.75
+side_1.0_2048 S/a>=3 deltas 3e-07-3e-05: tau=1.336(0.005) Delta=0.673(0.005) cost=2.32
+side_1.0_2048 S/a>=10 deltas 3e-07-3e-05: tau=1.378(0.007) Delta=0.685(0.006) cost=1.12
+side_1.0_2048 S/a>=3 deltas 3e-07-1e-05: tau=1.331(0.007) Delta=0.659(0.012) cost=2.08
+side_1.0_2048 S/a>=3 deltas 1e-06-3e-05: tau=1.328(0.004) Delta=0.680(0.004) cost=2.25
+side_1.0_2048 S/a>=10 deltas 3e-07-1e-05: tau=1.383(0.010) Delta=0.666(0.011) cost=0.81
+   <S2>/<S>: [556. 267. 133.  59.  28.] local Delta [0.61 0.63 0.68 0.68]  <S> local [0.36 0.41 0.46 0.48]
+side_1.0_1024 S/a>=1 deltas 3e-07-3e-05: tau=1.262(0.006) Delta=0.625(0.015) cost=5.24
+side_1.0_1024 S/a>=3 deltas 3e-07-3e-05: tau=1.331(0.006) Delta=0.665(0.006) cost=1.29
+side_1.0_1024 S/a>=10 deltas 3e-07-3e-05: tau=1.352(0.007) Delta=0.671(0.005) cost=1.10
+side_1.0_1024 S/a>=3 deltas 3e-07-1e-05: tau=1.327(0.006) Delta=0.631(0.006) cost=1.01
+side_1.0_1024 S/a>=3 deltas 1e-06-3e-05: tau=1.327(0.006) Delta=0.677(0.005) cost=1.00
+side_1.0_1024 S/a>=10 deltas 3e-07-1e-05: tau=1.348(0.009) Delta=0.637(0.010) cost=0.82
+   <S2>/<S>: [540. 271. 131.  60.  28.] local Delta [0.57 0.66 0.65 0.69]  <S> local [0.36 0.43 0.45 0.49]
+cell_1.0_2048 S/a>=1 deltas 3e-07-3e-05: tau=1.314(0.006) Delta=0.618(0.012) cost=2.59
+cell_1.0_2048 S/a>=3 deltas 3e-07-3e-05: tau=1.363(0.007) Delta=0.641(0.014) cost=1.19
+cell_1.0_2048 S/a>=10 deltas 3e-07-3e-05: tau=1.405(0.014) Delta=0.672(0.020) cost=0.86
+cell_1.0_2048 S/a>=3 deltas 3e-07-1e-05: tau=1.357(0.009) Delta=0.621(0.018) cost=0.95
+cell_1.0_2048 S/a>=3 deltas 1e-06-3e-05: tau=1.362(0.007) Delta=0.649(0.018) cost=1.20
+cell_1.0_2048 S/a>=10 deltas 3e-07-1e-05: tau=1.396(0.014) Delta=0.639(0.024) cost=0.67
+   <S2>/<S>: [1123.  570.  262.  101.   44.] local Delta [0.56 0.71 0.79 0.75]  <S> local [0.36 0.4  0.43 0.46]
+side_2.0_2048 S/a>=1 deltas 3e-07-3e-05: tau=1.132(0.005) Delta=0.727(0.011) cost=1.94
+side_2.0_2048 S/a>=3 deltas 3e-07-3e-05: tau=1.169(0.005) Delta=0.741(0.008) cost=0.91
+side_2.0_2048 S/a>=10 deltas 3e-07-3e-05: tau=1.172(0.008) Delta=0.744(0.006) cost=0.83
+side_2.0_2048 S/a>=3 deltas 3e-07-1e-05: tau=1.161(0.006) Delta=0.726(0.005) cost=0.92
+side_2.0_2048 S/a>=3 deltas 1e-06-3e-05: tau=1.174(0.004) Delta=0.747(0.007) cost=0.94
+side_2.0_2048 S/a>=10 deltas 3e-07-1e-05: tau=1.164(0.009) Delta=0.731(0.006) cost=0.88
+   <S2>/<S>: [1084.  434.  193.   80.   35.] local Delta [0.76 0.74 0.74 0.74]  <S> local [0.64 0.6  0.62 0.62]

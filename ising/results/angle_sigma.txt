@@ -1,0 +1,4 @@
+sigma 0.03 jumps/domain 2.21 KS 0.416
+sigma 0.1 jumps/domain 2.22 KS 0.417
+sigma 0.2 jumps/domain 2.22 KS 0.417
+sigma 0.3 jumps/domain 2.25 KS 0.433
