@@ -154,3 +154,8 @@ COLLAPSE BIAS: synthetic jumps: tau 1.11 -> 1.18-1.22; 1.27 -> 1.29-1.35; 1.5 ->
 Limit sigma->0, 2D: Delta .84(1) (L=4096) vs .75(1) at p/s=2; same seeded front gives .72-.75 at p/s=2, so not the geometry of the front. Text corrected ('same exponents' only for tau). Delta(2-tau)=.68, .52.
 limit_nd.py now merges its json (parallel runs overwrote each other). limit_side_d3_L128 rerun: 1.26(6)/.69(5).
 References: 51 DOIs match Crossref (volume, year). Puppin checked at source: 1.10(5). Ryu 2007 checked at source: tau 1.32(6), 1.28(5), 1.24(5), 1.15(5), 1.04(5) from 20 to 35 C, a continuous variation; they compare with 4/3 (dipolar) and 1 (tension).
+
+## Prior art on Barkhausen noise without random fields (2026-12-27, both papers read)
+Vives & Planes PRB 50 3839 (1994): 2D, iid Gaussian bonds (some antiferromagnetic), sigma_c=.44, power law at critical disorder. PRB 63 134431 (2001): 3D, iid anisotropy axes, frustration, consistent with 3D RFIM class.
+Ours (user's framing): disorder = the structure that fragments the material; mesoscopic, correlated, not independent at each site; all bonds ferromagnetic; power law up to the demagnetising cutoff, no critical tuning. Grid with the same J,pJ: none.
+Not tested: whether correlated walls differ from the same number of weak bonds placed at random.

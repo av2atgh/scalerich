@@ -16,7 +16,7 @@
 
 \begin{abstract}
 Cracks, lamellae and grain boundaries divide magnetic materials into domains joined by weakened bonds. We ask what this division implies for the Barkhausen effect, the reversal of the magnetisation in jumps. We study an Ising model on lattices divided by
-recursive partitions, with coupling $J$ inside the domains and $pJ$ across the walls. The walls are sufficient disorder: with vanishing random fields a recursive partition sustains jumps with a power-law distribution of sizes, while a periodic one does not.
+recursive partitions, with coupling $J$ inside the domains and $pJ$ across the walls. The disorder is mesoscopic and comes from the structure that fragments the material. It is sufficient: with random fields that only break ties, a recursive partition sustains jumps with a power-law distribution of sizes, while a periodic one does not.
 With random fields of width $\sigma$ there are two regimes. At small $p/\sigma$ the jumps are limited by disorder, and without coupling their sizes are the domain sizes. At large $p/\sigma$ the reversal is the depinning of a front that emerges from the dynamics. The
 exponents, in two and in three dimensions, are then consistent with those of a wall dominated by its tension. One model thus contains the two theories of the Barkhausen effect, disorder-induced avalanches and domain-wall depinning.
 In equilibrium, large domains order in two steps, with a phase of magnetised domains without net moment between the paramagnet and the ferromagnet.
@@ -42,14 +42,14 @@ nanostructure~\cite{skomski2000}.
 
 When the applied field changes slowly, the magnetisation of a ferromagnet changes in jumps, the Barkhausen effect. The jump sizes follow a power law with a cutoff~\cite{sethna2001,durin2006}. Two mechanisms have been
 proposed. In the first, a domain wall moves through a disordered medium and the demagnetising field keeps it near the depinning transition~\cite{cizeau1997,zapperi1998,vazquez2000}. In the second,
-regions of the sample reverse and trigger their neighbours, as in the random-field Ising model, and power laws appear near a critical disorder~\cite{sethna1993,perkovic1999}. The experiments do not support a single exponent. In bulk samples two
+regions of the sample reverse and trigger their neighbours, as in the random-field Ising model, and power laws appear near a critical disorder~\cite{sethna1993,perkovic1999}. The same transition is found when the disorder is in the bonds~\cite{vives1994} or in the anisotropy axes~\cite{vives2001}. In these models the disorder is microscopic, drawn independently at every site or bond. The experiments do not support a single exponent. In bulk samples two
 universality classes were identified, according to whether dipolar forces or the surface tension of the wall dominate~\cite{durin2000}. Thin films have other exponents, as expected from the change of dimension, and again
-two groups~\cite{laurson2014,bohn2018,ryu2007}. It is not known to which class, if any, a ferromagnet with a fixed division into domains belongs.
+two groups~\cite{laurson2014,bohn2018}, with a continuous variation between them in one film~\cite{ryu2007}. It is not known to which class, if any, a ferromagnet with a fixed division into domains belongs.
 
 Here we ask two questions. What is the phase diagram of a magnetic material with a recursive domain partition? What is its Barkhausen noise, and what does it tell about the partition?
 We use an Ising model on a lattice divided by recursive cell division~\cite{cowan2010}, a family of partitions
 that includes regular, random and very heterogeneous members. The domains are fixed by the material, unlike the
-equilibrium domains produced by dipolar forces.
+equilibrium domains produced by dipolar forces. The disorder is then a property of the structure that fragments the material. It is mesoscopic, with the scale of the domains, and it is not independent from site to site: walls are straight, extend over many sites and end at other walls.
 
 The paper is organised as follows. Section~\ref{sec:known} collects the known results that we use. Section~\ref{sec:model} defines the model and the partitions. Section~\ref{sec:phase} presents the phase
 diagram and the universality class of the lower transition. Section~\ref{sec:bark} studies the Barkhausen noise: the jumps of uncoupled domains, the threshold for jumps that span the sample, the scaling with the demagnetising field, and the comparison with
@@ -76,7 +76,8 @@ irrelevant, with the same logarithmic corrections~\cite{dudka2016}.
 
 \textit{Random-field Ising model.} In the zero-temperature random-field Ising model driven by a field, a critical disorder separates a hysteresis loop with a jump
 of the size of the system from a loop with small jumps only~\cite{sethna1993,dahmen1996}. For Gaussian fields in units of the coupling the critical width is $2.16$ in three dimensions~\cite{perkovic1999}. Two is the
-lower critical dimension by a renormalisation-group argument~\cite{dahmen1996}, while simulations support a critical point in two dimensions~\cite{spasojevic2011}.
+lower critical dimension by a renormalisation-group argument~\cite{dahmen1996}, while simulations support a critical point in two dimensions~\cite{spasojevic2011}. Random fields are not required. Independent Gaussian bonds in two dimensions~\cite{vives1994} and independent random anisotropy axes in three~\cite{vives2001} also produce avalanches and a critical disorder. Both models contain
+antiferromagnetic bonds, and the exponents of the second are consistent with those of the random-field model.
 
 \textit{Barkhausen exponents.} The jump sizes follow $P(S)\sim S^{-\tau}$ up to a cutoff $S_0\sim k^{-\Delta}$ set by the demagnetising factor $k$~\cite{cizeau1997,zapperi1998,durin2000}. The cutoff is not a finite-size
 effect~\cite{vazquez2000}. The demagnetising field limits the jumps to a length $k^{-1/(\mu+d_w)}$, where $d_w=d-1$ is the dimension of the wall and
@@ -297,7 +298,7 @@ domains, and has a weak effect on the exponents.
 
 \subsection{Comparison with experiments}
 
-The comparison must be made at the same dimension (Table~\ref{tab:exp}). In each dimension the measurements form two groups, walls dominated by dipolar forces and walls dominated by tension. The model has no dipolar interaction beyond the
+The comparison must be made at the same dimension (Table~\ref{tab:exp}). In each dimension the measurements group around two values of $\tau$, for walls dominated by dipolar forces and for walls dominated by tension. The model has no dipolar interaction beyond the
 uniform demagnetising field, so the second group is the expected one.
 
 In three dimensions the expected values for tension are $\tau\simeq1.27$ and $\Delta\simeq0.69$, and the stressed amorphous alloys give $1.27(3)$ and $0.79(10)$~\cite{durin2000}. The collapse overestimates $\tau$ by an amount that accounts for most of the difference from our $1.36(1)$, and $\Delta$ is within the experimental error. In
@@ -361,7 +362,8 @@ compact growth, occurs in random magnets without partitions as the disorder decr
 
 \textit{Vanishing random fields.} The walls are a source of disorder by themselves. To isolate it we took the limit $\sigma\to0$ at fixed $\delta/\sigma$, with a front that starts from one face. The random fields then only choose between corners that are otherwise equivalent. For the area-weighted partition the distribution of
 jumps becomes independent of $\sigma$, and the scaling form holds in two and in three dimensions (Table~\ref{tab:limit}). In two dimensions it is also the same for $p=0.15$ and $0.3$. The exponent $\tau$ is that of strong coupling. In two dimensions $\Delta$ is larger than the $0.75(1)$ found at $p/\sigma=2$, and in three the two values agree within errors. The combination $\Delta(2-\tau)$ is $0.68$ in two dimensions and $0.52$ in three, in agreement with Eq.~(\ref{eq:zetafree}). In the periodic array the same limit gives only flat jumps along the front and no power law. The recursive partition thus
-replaces the random fields as the origin of the Barkhausen noise. In the scale-rich partition this holds above $p=1/3$. Below it the front leaves most of the sample behind and the slope of $P$ is steeper, between $1.7$ and $1.9$.
+replaces the random fields as the origin of the Barkhausen noise. The periodic array has the same two couplings, $J$ and $pJ$, so the origin is the arrangement of the walls and not the weak bonds. This differs from models with independent random bonds or axes~\cite{vives1994,vives2001}: all bonds are ferromagnetic, the disorder has the scale of the domains, and
+the power law extends up to the cutoff set by the demagnetising field without tuning the disorder to a critical value. In the scale-rich partition this holds above $p=1/3$. Below it the front leaves most of the sample behind and the slope of $P$ is steeper, between $1.7$ and $1.9$.
 
 A choice between equivalent corners is needed. If $\sigma$ is also small compared with $\delta\langle a\rangle$ there is no power law. In the area-weighted partition the domains then reverse one by one for $p<1/2$. For $p>1/2$ the front is flat and advances by one row of spins in two dimensions and by one layer in three.
 
@@ -394,7 +396,7 @@ The Barkhausen noise has two regimes, selected by the ratio $p/\sigma$ of the co
 is the depinning of a front that emerges from the dynamics. With a demagnetising field the jump sizes obey a scaling form, with exponents that depend on the dimension and little on the partition, consistent with walls dominated by tension. The two theories of the
 Barkhausen effect, disorder-induced avalanches and domain-wall depinning, thus describe two regimes of one model.
 
-The disorder does not need to come from random fields. In the limit of vanishing fields the recursive partition alone sustains the jumps, with the same $\tau$ as at strong coupling and the relation between exponents expected for tension, while a periodic partition does not.
+The disorder does not need to be microscopic. The structure that fragments the material is a mesoscopic and correlated disorder, and it is sufficient. When the random fields only choose between equivalent corners, the recursive partition sustains the jumps, with the same $\tau$ as at strong coupling and the relation between exponents expected for tension, while a periodic partition does not.
 
 The regimes can be distinguished in experiments. Below the threshold the cutoff does not follow the demagnetising factor, and the jump sizes reflect the structure of the material. Above it the cutoff follows the demagnetising factor and the structure has little effect on the exponents.
 
