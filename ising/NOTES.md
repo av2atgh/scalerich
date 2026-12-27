@@ -200,3 +200,13 @@ tests/test_annealer.py: problem read back from qubits = independent lattice dyna
 Offline sampler is CLASSICAL (field switched off before readout is included). Weak share of the boundary, partition vs scattered, p=.1 sigma=.3:
 T=0: 1.00 vs .55; 3% control error 1.00 vs .55; kT=.2J 3%: .85 vs .53 (slower sweep x~7: .94 vs .52); kT=.5J 3%: .85 vs .54; p=.2 T=0 3%: 1.00 vs .51. Layout ranges never overlap.
 Not tested: anything on a real chip; the --submit path needs an account. Not modelled: quantum dynamics.
+
+### annealer.py, second version (2026-12-27): controls
+PRB 114, 214425 (doi 10.1103/mcz4-xh6z): all couplings J=1 antiferromagnetic, no weak bonds; 2D runs uncalibrated; steps survive averaging (hardware pinning recurs); 2D maps at s=.7 (now our default s).
+Added: uniform lattice (scored on the walls the layout would have; expected = wall density .23), zero-field calibration of flux offsets (couplings off, response sign and size measured by a probe),
+2 places on the chip per layout (displaced and turned), statistics without the 2 outer rows, sweep fixed to +-3J whatever the chip's gain range, resume without paying twice.
+Offline, p=.1 sigma=.3 kT=.2J, chip with static bias and coupler errors, edge cut 2, partition/scattered/uniform:
+bias .15 cerr .03: .85/.52/.25 calibrated, .85/.52/.27 raw. bias .5 cerr .05: .85/.52/.25 calibrated, .83/.51/.23 raw. Edges and places change little (<=.02).
+So the contrast does not depend on the calibration in the classical stand-in. The uniform score cannot measure how strong the chip's pinning is, only whether it mimics the walls; dplace is the check on position.
+tests/test_annealer_submit.py runs --submit against a fake client (estimate, run, resume). Still untested on the real service.
+Default: 1380 problems x 100 reads + 22 calibration x 500. Application text said a few hundred problems: start with --layouts 2 or 3.
