@@ -1,0 +1,6 @@
+pure 16 kc: MF eigen 0.250  MF annealed <P>/<P2> 0.250  Bethe 0.347 | <k> 4.00 <k2>/<k> 4.00 kmax 4 <P> 4.00 <P2>/<P> 4.00 IPR*n 1.0 | T>T1: top eig l/sqrt(aa) 4.0 IPR*n 1 | corr(k,P) nan
+pure 32 kc: MF eigen 0.250  MF annealed <P>/<P2> 0.250  Bethe 0.347 | <k> 4.00 <k2>/<k> 4.00 kmax 4 <P> 4.00 <P2>/<P> 4.00 IPR*n 1.0 | T>T1: top eig l/sqrt(aa) 4.0 IPR*n 1 | corr(k,P) nan
+pure 64 kc: MF eigen 0.250  MF annealed <P>/<P2> 0.250  Bethe 0.347 | <k> 4.00 <k2>/<k> 4.00 kmax 4 <P> 4.00 <P2>/<P> 4.00 IPR*n 1.0 | T>T1: top eig l/sqrt(aa) 4.0 IPR*n 1 | corr(k,P) nan
+side 16 kc: MF eigen 0.128  MF annealed <P>/<P2> 0.176  Bethe 0.236 | <k> 5.89 <k2>/<k> 6.62 kmax 19 <P> 4.53 <P2>/<P> 5.70 IPR*n 49.6 | T>T1: top eig l/sqrt(aa) 15.3 IPR*n 81 | corr(k,P) 0.65
+side 32 kc: MF eigen 0.106  MF annealed <P>/<P2> 0.174  Bethe 0.220 | <k> 5.93 <k2>/<k> 6.64 kmax 21 <P> 4.57 <P2>/<P> 5.76 IPR*n 265.9 | T>T1: top eig l/sqrt(aa) 17.8 IPR*n 412 | corr(k,P) 0.63
+side 64 kc: MF eigen 0.076  MF annealed <P>/<P2> 0.170  Bethe 0.196 | <k> 5.93 <k2>/<k> 6.65 kmax 27 <P> 4.61 <P2>/<P> 5.89 IPR*n 1270.9 | T>T1: top eig l/sqrt(aa) 18.7 IPR*n 1494 | corr(k,P) 0.64

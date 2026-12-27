@@ -178,3 +178,6 @@ Spectrum inside a cycle: weakly increasing with frequency (log slope .07-.7), si
 ## Experiments read (2026-12-27)
 Papusoi 2015 (exchange between grains tuned 1.1->.26 erg/cm2, MFM domains shrink) and Urbach 1995 (part of the avalanches repeat in a strongly pinned alloy): cited. Im 2009 (CoCrPt, single-grain nucleation, tau 1->1.47, jumps random between cycles, attributed to heat not grain boundaries) and Kim 2003 (same area, jumps differ every cycle): read; Im not cited. Wu 2008 APL 93 152514 is a SIMULATION, do not cite as experiment.
 No experiment found that compares jump boundaries with the microstructure.
+
+## Mean field for T_2 (mf_network.py)
+kc^MF = <b>/<b^2>, b = perimeter/l (Leone et al. 2002 with weights). Grid .25 (exact .441), side .176 .174 .170 at L/l=16,32,64 (simulated .351). Quenched MF and Bethe thresholds drift down with size (localised on long walls). Above T_1 the MF ordering is an artefact for p<1.

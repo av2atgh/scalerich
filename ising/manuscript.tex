@@ -175,6 +175,14 @@ on their contact graph, which orders at a value $\kappa_c$ that depends on the p
 Since $m_1$ vanishes at $T_1$, $T_2<T_1$ for every finite $p\ell$. For periodic squares the contact graph is the square lattice and
 $\kappa_c=\ln(1+\sqrt2)/2\simeq0.441$. For the area-weighted partition we find $\kappa_c=\KC$ (Appendix~\ref{sec:class}).
 
+In large dimensions $\kappa_c$ is given by the mean-field theory of the Ising model on a network with arbitrary degree distribution~\cite{leone2002}. Here each contact has a weight, so the degree is replaced by the perimeter of the domain in units of $\ell$, $b_c=\sum_{c'}\ell_{cc'}/\ell$. A unit of wall leads to a domain of perimeter $b$ with probability proportional to $b$, hence
+\begin{equation}
+\langle\sigma_c\rangle=\tanh(\kappa b_cu),\quad u=\frac{\langle b\tanh(\kappa bu)\rangle}{\langle b\rangle},\quad \kappa_c^{\rm MF}=\frac{\langle b\rangle}{\langle b^2\rangle}.
+\label{eq:mf}
+\end{equation}
+A broad distribution of perimeters thus favours order. In two dimensions $\kappa_c^{\rm MF}=0.25$ for periodic squares and about $0.17$ for the area-weighted partition. The order of the two partitions is correct, but both values are about half of the exact or measured ones. In two and three dimensions the contact graph has short cycles, which are absent in mean-field
+theory. The value of $\kappa_c$, and the class of the transition, must then be obtained by simulation.
+
 Between $T_2$ and $T_1$ the domains are magnetised and the net moment is zero [Fig.~\ref{fig:model}(a)], as in a superparamagnet whose
 particles are the domains. Below $T_2$ the domains align [Fig.~\ref{fig:model}(b)].
 
