@@ -172,3 +172,5 @@ Boundary of cycle 1 found again in cycle 2 with NEW random fields: 2D .77/.20, .
 ## Do repeated boundaries imply correlations in time? (spectra.py, spectra_check.py)
 No. Signal dm/dH in two cycles, 2D L=256 / 3D L=48: r = 0 within .01 when 10% or 100% of the random-field variance is renewed, all frequency bands, partition and scattered. Positive control: frozen field r=1. Renewing 1e-4 of the variance (1% of the amplitude) already leaves r .01-.21, while 83-99% of boundaries return; at 1e-2: boundaries .93/.75/.49 (partition, p/s=.3,1,2), .57/.44/.35 (scattered).
 Spectrum inside a cycle: weakly increasing with frequency (log slope .07-.7), similar in both; jumps are instantaneous here, so the high-frequency spectrum of an experiment (inside jumps) is NOT modelled.
+
+## Fig. 7 of the paper (fig8.pdf; tell.py, fig_tell.py): how to detect the structure. In Sec. VI, after 'Role of the structure'. Boundary fraction reaches chance at p/s=3 (2D), ~2 (3D).
