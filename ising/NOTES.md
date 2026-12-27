@@ -181,3 +181,8 @@ No experiment found that compares jump boundaries with the microstructure.
 
 ## Mean field for T_2 (mf_network.py)
 kc^MF = <b>/<b^2>, b = perimeter/l (Leone et al. 2002 with weights). Grid .25 (exact .441), side .176 .174 .170 at L/l=16,32,64 (simulated .351). NOT USED (network has short cycles): quenched MF and Bethe thresholds drift down with size (localised on long walls). Above T_1 the MF ordering is an artefact for p<1.
+
+## Real-space RG on the tree of cuts (rg_tree.py; inquiry, not in the paper)
+Merge siblings, last cut first: t=tanh(kappa L_cut m1 m2). sqrt2 rectangles: K* = atanh(sqrt2-1) = exact K_c, a COINCIDENCE: the actual square grid gives .376 (exact .441).
+side: kc .258-.260 stable from L/l=16 to 256 (simulated .351); random axis: .17 -> .14-.15, no stable value (non-stationary partition). 1/nu ~ .65 (true ~1). Spread of ln K at kc shrinks .23 -> ~.1: disorder irrelevant in this approximation.
+Better than MF in value (.17), same ratio partition/grid (.69; MF .68; simulated .80). Verdict: qualitative only.
