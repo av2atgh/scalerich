@@ -34,3 +34,9 @@ p=-.3: 98-100% of flips in jumps touching one cell; unchanged for L=1024, delta 
 - Voogt et al. PRB 57, R8107 (1998): superparamagnetic behaviour of structural domains in ultrathin magnetite films.
 - Coupling sign depends on the boundary type (first principles, sciencedirect S1005030221007945).
 Not found: AF Ising on 3D Voronoi/partition cells; Barkhausen jumps with AF boundaries.
+
+Read 2026-12-27 (pdfs in ~/Downloads, text searched, not read end to end):
+- Zhang 2018: experiment only. "Theoretical investigations" = Vogel-Fulcher and power-law fits of the freezing temperature and stretched-exponential aging. No spin model, no geometry, no junctions. Glass attributed to random distribution of antiphase boundaries (conclusion).
+- Xian et al. 2026 (Fe3O4 nanoparticles): exchange bias to 850 K; frustration argued locally, spins canted at the boundary; no model; they say conventional spin-glass behaviour is unlikely in their sample.
+CONDITION for our mechanism: three mutually shifted domains must meet. With only two translation variants the domains are 2-colourable and AF walls are not frustrated. Variants (own counting, to check): B2->L21 two, A2->L21 four, spinel film on rock salt more.
+sg.py 2D: R=16 NOT equilibrated below T~.9 (g and xi differ between the last two time bins); no conclusion from it yet.
