@@ -180,4 +180,4 @@ Papusoi 2015 (exchange between grains tuned 1.1->.26 erg/cm2, MFM domains shrink
 No experiment found that compares jump boundaries with the microstructure.
 
 ## Mean field for T_2 (mf_network.py)
-kc^MF = <b>/<b^2>, b = perimeter/l (Leone et al. 2002 with weights). Grid .25 (exact .441), side .176 .174 .170 at L/l=16,32,64 (simulated .351). Quenched MF and Bethe thresholds drift down with size (localised on long walls). Above T_1 the MF ordering is an artefact for p<1.
+kc^MF = <b>/<b^2>, b = perimeter/l (Leone et al. 2002 with weights). Grid .25 (exact .441), side .176 .174 .170 at L/l=16,32,64 (simulated .351). NOT USED (network has short cycles): quenched MF and Bethe thresholds drift down with size (localised on long walls). Above T_1 the MF ordering is an artefact for p<1.
