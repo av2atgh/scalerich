@@ -105,3 +105,10 @@ Rule 'angle' = true scale-rich rule (random site, random angle): stationary (wal
 lattice geometry, so no one-to-one area law. p/sigma=1: no collapse. T2 / kappa_c NOT done for 'angle'.
 
 Fig. 2(b) specific heat resampled for l=32, 64 (cpeak.py; 12 and 5 samples): peaks 1.37 and 1.69, conclusion unchanged.
+
+## One drifting tau or two classes? (flow.py, front.py; results/flow.txt, front_?.txt)
+Local tau below the cutoff, windows S/a 1-4,4-16,16-64,64-256: p/s=1 side .93 1.16 1.25 1.30; cell 1.08 1.21 1.28 1.32; sr .97 1.21 1.32 1.49. p/s=1.5 side .84 1.00 1.02 1.10; p/s=2 side .75 .97 1.07 .89.
+Box dimension of the external wall at m=0 (b=8..256): .7: 1.11->1.49; 1: 1.07->1.26; 1.5: 1.02->1.24(6); 2: 1.01->1.07; 3: 1.0. angle 1: 1.18->1.47; angle 2: 1.02->1.08, last 1.29(12).
+-> two regimes (fractal / compact front). Threshold not located; 1.5 undecided. Local slope at p/s=2 (~1.0) is below the collapse value 1.17.
+CORRECTION: p/s=2.5 and 3 exponents withdrawn (0-12 jumps at delta 3e-7, local slopes .4-.8 at p/s=3 not a power law with tau 1.07).
+Conjecture (unchecked at source): tau=1+(d_e-1/nu)/D, Delta=D/(D+1/nu); line d_e=1,D=9/4,1/nu=3/4 gives 1.11/.75; 2D percolation with accessible perimeter d_e=4/3,D=91/48 gives 1.31/.72.

@@ -13,7 +13,7 @@ for x,tag,s,t in ((ax[0,0],'side_1.0_2048','a',r'area-weighted, $p/\sigma=1$'),(
 ax[0,0].legend(title=r'$\delta$',loc='lower left')
 x=ax[1,1]
 for r,m,c,n in (('side','o','#b2182b','area-weighted'),('cell','s','#2166ac','uniform'),('sr','D','#7f7f7f','random axis'),('angle','^','#1b7837','scale-rich')):
-    v=np.array([[float(k.split('_')[1]),*q] for k,q in Q.items() if k.startswith(r+'_') and k!='angle_1.0_2048']); j={'side':0,'cell':-.05,'sr':.05,'angle':.1}[r]
+    v=np.array([[float(k.split('_')[1]),*q] for k,q in Q.items() if k.startswith(r+'_') and k not in ('angle_1.0_2048','side_2.5_2048','side_3.0_2048')]); j={'side':0,'cell':-.05,'sr':.05,'angle':.1}[r]
     x.errorbar(v[:,0]+j,v[:,1],v[:,3],fmt=m,color=c,label=n); x.errorbar(v[:,0]+j,v[:,2],v[:,4],fmt=m,mfc='w',color=c)
 x.axhline(1.11,color='k',ls='--',lw=.8); x.axhline(.75,color='k',ls='--',lw=.8); x.set_xlabel(r'$p/\sigma$'); x.set_ylabel(r'$\tau$ (filled), $\Delta$ (open)'); x.legend(loc='center',bbox_to_anchor=(.55,.42),ncol=2); x.set_title('(d)',loc='left',fontweight='bold',fontsize=11)
 fig.tight_layout(); fig.savefig('fig5.pdf'); fig.savefig('/private/tmp/claude-501/s/564898408929/scratchpad/f5.png',dpi=85)
