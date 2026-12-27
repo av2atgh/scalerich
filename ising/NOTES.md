@@ -112,3 +112,11 @@ Box dimension of the external wall at m=0 (b=8..256): .7: 1.11->1.49; 1: 1.07->1
 -> two regimes (fractal / compact front). Threshold not located; 1.5 undecided. Local slope at p/s=2 (~1.0) is below the collapse value 1.17.
 CORRECTION: p/s=2.5 and 3 exponents withdrawn (0-12 jumps at delta 3e-7, local slopes .4-.8 at p/s=3 not a power law with tau 1.07).
 Conjecture (unchecked at source): tau=1+(d_e-1/nu)/D, Delta=D/(D+1/nu); line d_e=1,D=9/4,1/nu=3/4 gives 1.11/.75; 2D percolation with accessible perimeter d_e=4/3,D=91/48 gives 1.31/.72.
+
+## Threshold, larger L and 3D (bark_nd.py, run_nd.py, thr.py, thr_rules.py, exps.py, figs_bark.py; results/exps*.txt, thr.json)
+Threshold = largest jump at delta=0 covers half the sample. 2D L=512..8192: .992 1.073 1.159 1.226 1.28(3); limit not reliable (1.35-1.7 or log growth).
+3D L=64..384: .418 .441 .461 .475; c - A L^(-1/nu) with nu=1.41 gives .49 (nu 1-2: +-.02) -> sigma/p ~2.0, RFIM R_c=2.16. A log also fits.
+By rule at L=1024: side 1.06, sr 1.05, cell 1.03, angle 1.50 (explains the failed collapse of 'angle' at p/s=1).
+Collapse: 2D p/s=2 L=8192 tau 1.16(1) Delta .75; 3D p/s=1 L=384 1.36(1) .74; a=512 1.39(3) .76(2). Local slopes: 2D ~1.0, 3D 1.23-1.33 -> systematic ~.1 on tau.
+Theory (Rosso 2009, checked at source): 1.115/.75 and 1.2735/.69; direct simulation 1.08(2), 1.30(2). SUPERSEDES the 'two classes' reading: p/s=1 in 2D is below/near the threshold.
+Largest sizes have only 2-3 samples. Manuscript restructured (restructure.py, one-off): phase diagram + Barkhausen; T2 finite-size scaling moved to Appendix B.

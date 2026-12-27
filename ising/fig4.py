@@ -25,7 +25,7 @@ for kap,col in (('3e-07','#000000'),('1e-06','#6a51a3'),('3e-06','#9e9ac8'),('1e
     E.errorbar(c_[k],(h/np.diff(b_)/len(S))[k],(np.sqrt(h)/np.diff(b_)/len(S))[k],marker='o',color=col,label='$\\delta='+{'3e-07':'3\\times10^{-7}','1e-06':'10^{-6}','3e-06':'3\\times10^{-6}','1e-05':'10^{-5}'}[kap]+'$')
 g=np.array([2,600.]); E.plot(g,.5*g**-1.11,color='k',ls='--',lw=1,label=r'slope $-1.11$'); E.plot(g,.5*g**-1.33,color='k',ls=':',lw=1,label=r'slope $-1.33$')
 E.set_xscale('log'); E.set_yscale('log'); E.set_xlabel(r'jump size $S/\langle a\rangle$'); E.set_ylabel('probability density'); E.legend(loc='lower left'); lab(E,'d')
-fig.tight_layout(); fig.savefig('fig4.pdf'); fig.savefig('/private/tmp/claude-501/s/564898408929/scratchpad/f4.png',dpi=80)
+fig.tight_layout(); pass
 z=np.load('results/bark_H0.npz'); fig,E=plt.subplots(figsize=(3.4,2.8))
 for T,col in ((1.2,'#4292c6'),(1.9,'#d94801')):
     w=z['w']; k=z[f'k{T}']/z['nt']; ws=np.arange(2,30); m=[(w==u).sum() for u in ws]; y=np.array([k[w==u].mean() if (w==u).sum()>4 else np.nan for u in ws]); g=y>0; E.plot(ws[g],y[g],'o',color=col,label=f'$T={T}$')
