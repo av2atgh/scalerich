@@ -134,3 +134,6 @@ Grid control (p=.3): no power law, large facets only. So recursive walls + vanis
 Level order changes at p=1/3 (3-p vs 2+2p) and p=1/2: p-independence holds only for p<1/3.
 CHECK p/sigma as the only control parameter: p:sigma = .6:.3, .3:.15, .15:.075 -> tau 1.16 1.17 1.17, Delta .75 .72 .72; p/s=1.5: 1.23 1.23; p/s=1: 1.35 1.37. OK.
 Line degree law (gamma=3, scalerich paper) is not inherited by the jumps: slopes ~1.1, not 2-3.
+
+## zeta in 3D with more samples (n = 260, 180, 74 at L=128, 256, 384)
+zeta .88(1) at p/s .7 and 1. Last pair 256-384: .78(6) in windows 2-3, .89(8) in window 4, .88(6) in window 1: the drop towards .753 is not robust.
