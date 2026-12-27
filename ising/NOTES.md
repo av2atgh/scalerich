@@ -126,3 +126,11 @@ Nucleated share of domains: <1e-3 for p/s>=1 (2D), >=.5 (3D). Delta(2-tau): 2D .
 zeta from width ~ L^zeta, seeded contact-only front, pinned configurations, windows .25-.45 L: 2D 1.04(2)/1.02(3)/1.20(3) (envelope), .98/.98/1.18 (mass) at p/s 1/1.5/2; 3D .92(2) .89(2) .89(2) at .5 .7 1.0;
 3D 1.5: 1.18(3) but pairs fall 1.44 1.15 .97 (flat front at small L, not asymptotic). Elastic: 1.26 / .753. RFIM wall in 2D: 1.14 global, .57 local (Zhou-Zheng), zeta=1 asymptotic (Drossel-Dahmen).
 Spectral zeta ~.6 in 2D (overhangs). Spectral estimator reads low in 3D (.62 for true .75): not used for 3D.
+
+## Limit sigma -> 0: disorder from the walls only (nofield.py, nofield2.py, limit.py, limit_fit.py; 2D, area-weighted; user's question)
+sigma=0 strictly (ties broken at 1e-5, delta*a >> sigma): no power law. p<1/2: domains reverse one by one (jump = domain area). p>1/2: flat lattice facet, jump = one row of L spins (3D: one layer).
+Limit p/sigma -> inf at fixed delta/sigma, seeded contact-only front, L=2048, 5 samples: statistics independent of sigma for p/s >= 3 and identical for p=.15 and .3: tau 1.18(4), Delta .81(4). p=.45: 1.10(2), .84(10), not clean.
+Grid control (p=.3): no power law, large facets only. So recursive walls + vanishing tie-breaking field give depinning avalanches; the grid does not.
+Level order changes at p=1/3 (3-p vs 2+2p) and p=1/2: p-independence holds only for p<1/3.
+CHECK p/sigma as the only control parameter: p:sigma = .6:.3, .3:.15, .15:.075 -> tau 1.16 1.17 1.17, Delta .75 .72 .72; p/s=1.5: 1.23 1.23; p/s=1: 1.35 1.37. OK.
+Line degree law (gamma=3, scalerich paper) is not inherited by the jumps: slopes ~1.1, not 2-3.
