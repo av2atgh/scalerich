@@ -19,3 +19,18 @@ Prior art: Weigel & Johnston cond-mat/0701550, AF Ising on planar random graphs:
 
 ## Open
 Barkhausen jumps for p<0 (needs dynamics with back-flips); 3D (cells meet along edges; T_SG>0 possible; matching does not apply); finite T check on the spin model; literature on antiphase boundaries in magnetite.
+
+## Barkhausen jumps for p<0 (jumps.py, scan_jumps.py; T=0, flips may go back)
+Flip m->m+-1 feels the demagnetising field at m+-1/2; without the 1/2 a spin flips back and forth forever. Walls taken from ../ising walls() (seam included).
+Tests: p>0 = ../ising code; p<0 = brute force, 36 cases, back-flips included.
+Cell area 64, sigma .3, delta*N=1, reversed fraction .1-.9. Size in mean cells, flip-weighted: 2D partition p=.6: 1754, .3: 111, 0: 1.7, -.1: 1.7, -.3: 1.5, -.8: .84. Grid the same: 118 (.3), 1.0 (0), .89 (-.3), .50 (-.8).
+p=-.3: 98-100% of flips in jumps touching one cell; unchanged for L=1024, delta 20x smaller, sigma=.1, cell area 256, and 3D (99%; p=.3 there: 3400 cells). Back-flips <=1.3%.
+-> AF walls remove the power law; the jump law is the cell-size law, for the partition and for the grid. Jumps alone do not show the frustration.
+
+## Literature (abstracts and search results only unless stated)
+- Zhang et al., J. Alloys Compd. 749, 134 (2018), doi 10.1016/j.jallcom.2018.03.161: cluster spin glass ~27 K in Ni50Fe21Ga29 attributed to frustrated magnetic domains separated by antiphase boundaries, with some theory. CLOSEST; full text needed.
+- "Room-temperature exchange bias from antiphase boundary induced exchange frustration in single-phase Fe3O4" (2026), doi 10.1016/j.revmat.2026.100262: title only.
+- Moreno et al. arXiv:2001.01766: atomistic model of antiphase boundaries in magnetite; frustration/junctions not found in its text by keyword.
+- Voogt et al. PRB 57, R8107 (1998): superparamagnetic behaviour of structural domains in ultrathin magnetite films.
+- Coupling sign depends on the boundary type (first principles, sciencedirect S1005030221007945).
+Not found: AF Ising on 3D Voronoi/partition cells; Barkhausen jumps with AF boundaries.
