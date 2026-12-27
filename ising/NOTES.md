@@ -186,3 +186,9 @@ kc^MF = <b>/<b^2>, b = perimeter/l (Leone et al. 2002 with weights). Grid .25 (e
 Merge siblings, last cut first: t=tanh(kappa L_cut m1 m2). sqrt2 rectangles: K* = atanh(sqrt2-1) = exact K_c, a COINCIDENCE: the actual square grid gives .376 (exact .441).
 side: kc .258-.260 stable from L/l=16 to 256 (simulated .351); random axis: .17 -> .14-.15, no stable value (non-stationary partition). 1/nu ~ .65 (true ~1). Spread of ln K at kc shrinks .23 -> ~.1: disorder irrelevant in this approximation.
 Better than MF in value (.17), same ratio partition/grid (.69; MF .68; simulated .80). Verdict: qualitative only.
+
+## Programmable annealer as a test bed (inquiry, not in the paper; chip_check.py)
+Pelofske et al. Sci. Adv. 12, eaeb5192 (2026), doi 10.1126/sciadv.aeb5192: hysteresis on D-Wave, +-J square lattice 32x32 open edges, 15 mK, 2000 independent samples per field value, spin-resolved.
+They see "corrugations and crackling noise"; no jump-size statistics. One global gain g(t) scales ALL local fields, so a static random field is not separate from the drive: disorder enters as H(1+e_i).
+Our T=0 code with that disorder, 32x32, 64 cells, reversed fraction .1-.9, 400 instances: weak share of the up/down boundary 1.00 (partition) vs .33-.56 (scattered, same weak-bond density .24).
+Partly reversed snapshots are common only for p <= .2 (p=.1: 98-100%; p=.3: 18%; p=.45: 3%). NOT modelled: quantum/thermal flips, chip noise, relaxation in the final quench.
