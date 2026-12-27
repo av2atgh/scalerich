@@ -192,3 +192,11 @@ Pelofske et al. Sci. Adv. 12, eaeb5192 (2026), doi 10.1126/sciadv.aeb5192: hyste
 They see "corrugations and crackling noise"; no jump-size statistics. One global gain g(t) scales ALL local fields, so a static random field is not separate from the drive: disorder enters as H(1+e_i).
 Our T=0 code with that disorder, 32x32, 64 cells, reversed fraction .1-.9, 400 instances: weak share of the up/down boundary 1.00 (partition) vs .33-.56 (scattered, same weak-bond density .24).
 Partly reversed snapshots are common only for p <= .2 (p=.1: 98-100%; p=.3: 18%; p=.45: 3%). NOT modelled: quantum/thermal flips, chip noise, relaxation in the final quench.
+
+## annealer.py: the Fig. 7 test written for a D-Wave chip, tested offline only (inquiry, not in the paper)
+pip install dwave-system python-sat (Ocean 1.37 in a throwaway venv). One problem = layout x stopping field. Default 2x10 layouts, 23 fields in H=1.0-2.1 J (a first grid 1.4-2.7 step .07 missed the scattered reversal at H~1.1-1.2).
+32x32 grid placed one qubit per site: site restricted to nearby qubits + SAT, ~1 s on simulated Zephyr Z12 with 6% of qubits missing; also Pegasus P16. minorminer.subgraph (default settings) found none in 50 s.
+tests/test_annealer.py: problem read back from qubits = independent lattice dynamics 32/32 (20 partly reversed), J sign flip caught 32/32, energy, validation, D-Wave's MockDWaveSampler accepts it.
+Offline sampler is CLASSICAL (field switched off before readout is included). Weak share of the boundary, partition vs scattered, p=.1 sigma=.3:
+T=0: 1.00 vs .55; 3% control error 1.00 vs .55; kT=.2J 3%: .85 vs .53 (slower sweep x~7: .94 vs .52); kT=.5J 3%: .85 vs .54; p=.2 T=0 3%: 1.00 vs .51. Layout ranges never overlap.
+Not tested: anything on a real chip; the --submit path needs an account. Not modelled: quantum dynamics.
