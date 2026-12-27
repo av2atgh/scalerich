@@ -3,6 +3,7 @@
 H = - sum_<ij> J_ij s_i s_j,  J_ij = 1 inside a domain, p across a domain wall.
 Rules: 'sr'   random site + random axis, cut to the cell sides (cell picked ~ area)
        'cell' cell picked uniformly, uniform cut, random axis
+       'side' random site, side w cut with probability w/(w+h)  (stationary shapes: use for FSS)
        'grid' periodic squares (control)
 The box edge is itself a wall, so T = number of cells = 1 + number of cuts.
 """
@@ -20,13 +21,15 @@ def partition(L, T, rule='sr', seed=0, wmin=2):
     while len(box) < T:
         fails += 1
         if fails > 10**6: raise RuntimeError('cannot place cut')
-        if rule == 'sr':
+        if rule in ('sr', 'side'):
             x, y = rng.integers(0, L, 2); c = lab[x, y]; x0, x1, y0, y1 = box[c]
         else:
             c = rng.integers(len(box)); x0, x1, y0, y1 = box[c]
             x = rng.integers(x0, x1); y = rng.integers(y0, y1)
         n = len(box)
-        if rng.random() < .5:
+        # 'side': cut side w with probability w/(w+h), keeps domain shapes statistically stationary
+        pw = (x1-x0)/(x1-x0+y1-y0) if rule == 'side' else .5
+        if rng.random() < pw:
             if x-x0 < wmin or x1-x < wmin: continue
             box[c] = (x0, x, y0, y1); box.append((x, x1, y0, y1)); lab[x:x1, y0:y1] = n
         else:

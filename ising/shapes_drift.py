@@ -16,7 +16,8 @@ def run(T,rule,rng):
         box+= [(x0,x,y0,y1),(x,x1,y0,y1)] if ax==0 else [(x0,x1,y0,y),(x0,x1,y,y1)]
     b=np.array([q for q,z in zip(box,ch) if z is None]); W=b[:,1]-b[:,0]; H=b[:,3]-b[:,2]; s=T**.5
     return ((W+H).mean()*s, np.median(np.maximum(W,H)/np.minimum(W,H)), (np.minimum(W,H)*s<.1).mean(), ((W*H)**2).mean()*T*T)
-Ts=(64,256,1024,4096,16384)
-for rule in ('random','side','long'):
-    R=np.array([np.mean([run(T,rule,np.random.default_rng(i)) for i in range(max(3,min(60,40000//T)))],0) for T in Ts])
-    print(rule,'\n  domains          ',Ts,'\n  wall length/(l)  ',R[:,0].round(3),' log-log slope',np.polyfit(np.log(Ts[1:]),np.log(R[1:,0]),1)[0].round(3),'\n  median aspect    ',R[:,1].round(2),'\n  frac width<0.1 l ',R[:,2].round(3),'\n  <a^2>/<a>^2      ',R[:,3].round(2))
+if __name__=='__main__':
+    Ts=(64,256,1024,4096,16384)
+    for rule in ('random','side','long'):
+        R=np.array([np.mean([run(T,rule,np.random.default_rng(i)) for i in range(max(3,min(60,40000//T)))],0) for T in Ts])
+        print(rule,'\n  domains          ',Ts,'\n  wall length/(l)  ',R[:,0].round(3),' log-log slope',np.polyfit(np.log(Ts[1:]),np.log(R[1:,0]),1)[0].round(3),'\n  median aspect    ',R[:,1].round(2),'\n  frac width<0.1 l ',R[:,2].round(3),'\n  <a^2>/<a>^2      ',R[:,3].round(2))

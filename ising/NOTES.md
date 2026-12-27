@@ -57,3 +57,20 @@ kappa_c ~ 0.21-0.24 and T2 ~ 1.63-1.71 are PROVISIONAL: no size-independent kapp
 Unaffected: grid results, zero-T argument, and magnify.py (fixed 64 domains, ℓ grows; tests the superspin mapping, not FSS).
 Fix: choose the cut axis by shape. 'side' (cut side w with prob w/(w+h)) and 'long' (cut the longer side)
 have constant wall length, aspect ratio and thin fraction over the same range. Rerun FSS with 'side' first.
+
+## Barkhausen jumps (2026-12-27; barkhausen.py, bark_scan.py, bark_size.py, bark_T.py, bark_H0.py, fig4.py)
+T = 0, quasistatic field, Gaussian random field of std sigma, jump size S = spins reversed at one field value.
+- p = 0: one domain = one jump. S follows the domain-area distribution: KS distance .010 ('side'), .005 ('cell');
+  'grid' a single size. So the rule sets the law: near-exponential (area pick), broad (uniform pick), single (grid).
+- p > 0: a reversed domain triggers its neighbours; mean domains per jump 1, ~2.7 (p/sigma=.4), ~4 (.5), ~7 (.6), then
+  system spanning (finite-size limited). Depends on p/sigma for sigma = .2-.4 up to ~.5; sigma=.4 departs above.
+  Independent of l at fixed p/sigma (l = 16, 32, 64). Reason: reversal nucleates at a corner (field 2+2p, lowered by 2p per
+  reversed outer neighbour) and the spread of corner thresholds is ~ sigma.
+  => avalanches are set by p/sigma, the equilibrium T2 by p*l: different parameters.
+- T > 0, no random field, l=16, c=1 (one partition for the ramp, three for zero field):
+  ramp, T=1.2 (<T2) and 1.9 (T2<T<T1): domains wider than 8 switch ~once (1.00, 1.15). T=2.6: no bistable domains, 'switches' are fluctuations.
+  zero field: T2<T<T1 spontaneous jumps, rate falls ~exponentially with the domain SHORT SIDE, so the jump-size law is
+  weighted to narrow domains and is not the area distribution. T<T2: only domains a few sites wide switch.
+Known context: RFIM / Barkhausen avalanches (Sethna-Dahmen, Durin-Zapperi reviews). Not found in a brief search: jump law tied to a
+partition rule. No demagnetising field in the model, so no self-organised steady-state noise.
+Open: is there a sharp threshold p_c/sigma for spanning avalanches, and exponents there?
