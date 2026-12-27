@@ -174,3 +174,7 @@ No. Signal dm/dH in two cycles, 2D L=256 / 3D L=48: r = 0 within .01 when 10% or
 Spectrum inside a cycle: weakly increasing with frequency (log slope .07-.7), similar in both; jumps are instantaneous here, so the high-frequency spectrum of an experiment (inside jumps) is NOT modelled.
 
 ## Fig. 7 of the paper (fig8.pdf; tell.py, fig_tell.py; one panel since 2026-12-27, boundary fraction only): how to detect the structure. In Sec. VI, after 'Role of the structure'. Boundary fraction reaches chance at p/s=3 (2D), ~2 (3D).
+
+## Experiments read (2026-12-27)
+Papusoi 2015 (exchange between grains tuned 1.1->.26 erg/cm2, MFM domains shrink) and Urbach 1995 (part of the avalanches repeat in a strongly pinned alloy): cited. Im 2009 (CoCrPt, single-grain nucleation, tau 1->1.47, jumps random between cycles, attributed to heat not grain boundaries) and Kim 2003 (same area, jumps differ every cycle): read; Im not cited. Wu 2008 APL 93 152514 is a SIMULATION, do not cite as experiment.
+No experiment found that compares jump boundaries with the microstructure.
