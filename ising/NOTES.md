@@ -83,3 +83,15 @@ Open: is there a sharp threshold p_c/sigma for spanning avalanches, and exponent
   finite-size limited; p/sigma=2: one system-spanning avalanche. Threshold between .7 and 2 not located.
 - EXTENSION, not in the user's model: demagnetising term +(k/2) N m^2 (H_eff = H - k m; kap = 2k/N per reversed spin). p/sigma=1: effective tau 1.2-1.4
   over 3-300 mean domains at kap=1e-6; p/sigma=2: ~1.0; cutoff grows as kap falls. Exponent drifts with window and p/sigma: no universal value claimed.
+
+## T2 class, final numbers (2026-12-27; analyze.py, logfits.py; rule 'side', contact graph up to 256 per side)
+kappa_c = 0.351(1). Pair 128-256: U .620(4), xi/L .95(4), eta .243(5), 1/nu .934(35); 1/nu rises .844 -> .934 with size.
+Consistent with 2D Ising + logs; slope alone does not separate logs (chi2 2.5/3) from a power 1/nu = .91 (3.7/3); C ~ ln L rejected (14/3), lnln ok.
+Two-point interpolation at 256 gave spurious eta; couplings .350 and .351 added on the same samples.
+Full spins l=8, p*l=1: T=1.547(2), eta .257(8), 1/nu .95(8), U .628(4) (24 samples at the largest size, needs more).
+
+## Barkhausen with demagnetising field (bark_2d.py). User decision 2026-12-27: keep the field, keep the division rules unmodified (no 'halted' rule).
+tau (S^-tau exp(-S/S0)) near H_c at p/sigma=1: .82, 1.05, 1.10 for delta = 1e-5, 3e-6, 1e-6 ('side'); 1.04, 1.15, 1.22 ('cell'); ~.8 at p/sigma=2, <.6 at 3.
+Experiments: several exponents, not one. 3D 1.50 / 1.27; 2D 1.33 (dipolar) / ~1.1 (line tension). See Table I of manuscript.tex.
+
+manuscript.tex: first draft 2026-12-27 (numbers in numbers.tex, refs from mkbib.py + accent fixes by hand).

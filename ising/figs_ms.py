@@ -1,13 +1,10 @@
 """Figures of manuscript.tex (fig1-3.pdf). Needs results/*."""
 import numpy as np, json, os, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-from fss import *; from analyze import fits
+from fss import *; from analyze import fits, load
 from shapes_drift import run as shape
 plt.rcParams.update({'font.size':10,'axes.labelsize':10.5,'legend.fontsize':8.5,'xtick.labelsize':9,'ytick.labelsize':9,'legend.frameon':False,'font.family':'STIXGeneral','mathtext.fontset':'stix','lines.markersize':4})
-W=7.06; KC=.3503; blues={8:'#9ecae1',16:'#4292c6',32:'#2171b5',64:'#08306b'}; cR={8:'#fdd0a2',16:'#fdae6b',32:'#f16913',64:'#d94801',128:'#8c2d04',256:'#000000'}
+W=7.06; KC=json.load(open('results/kc.json'))['side']; blues={8:'#9ecae1',16:'#4292c6',32:'#2171b5',64:'#08306b'}; cR={8:'#fdd0a2',16:'#fdae6b',32:'#f16913',64:'#d94801',128:'#8c2d04',256:'#000000'}
 def lab(ax,s,t=''): ax.set_title(f'({s})',loc='left',fontweight='bold',fontsize=11); ax.set_title(t,fontsize=10)
-def load(kind,R):
-    z=[np.load(f) for f in (f'results/ss_{kind}_{R}.npz',f'results/ssx_{kind}_{R}.npz') if os.path.exists(f)]
-    return (np.concatenate([q['A'] for q in z],1),z[0]['x']) if z else None
 def boot(A,x,R,f,n=100): return np.std([f(fits(A,x,R,np.random.default_rng(r))) for r in range(n)],0)
 
 # ---------- Fig 1: model and stationarity
@@ -23,7 +20,6 @@ lab(a,'a','$T_2<T<T_1$'); lab(b,'b','$T<T_2$')
 Ts=[64,256,1024,4096,16384]
 for rule,name,col,m in (('random','random axis','#2166ac','s'),('side','side-proportional axis','#b2182b','o')):
     Y=[np.mean([shape(T,rule,np.random.default_rng(i))[0] for i in range(max(4,min(60,40000//T)))]) for T in Ts]; c.plot(Ts,Y,marker=m,color=col,label=name)
-    from io import StringIO
 V=json.load(open('results/wallcorr.json'))
 for rule,name,col,m in (('sr','random axis','#2166ac','s'),('side','side-proportional axis','#b2182b','o')):
     r=np.array(V['r']); v=np.array(V[rule])*r**2; d.plot(r/8,v,marker=m,color=col,label=name)
@@ -37,9 +33,9 @@ a.plot(y[k],T[k],color='#b2182b',lw=1.6,label=r'$T_2$, $\ell\to\infty$'); a.axhl
 for l,m in ((8,'o'),(16,'s')):
     z=json.load(open(f'results/phase_l{l}.json')); X=[float(u) for u in z]; a.errorbar(X,[z[u][0] for u in z],[z[u][1] for u in z],fmt=m,color=blues[l],label=f'$\\ell={l}$')
 a.set_xlim(0,4.6); a.set_ylim(0,2.6); a.set_xlabel(r'$p\ell$'); a.set_ylabel('$T/J$'); a.legend(loc='lower right')
-a.text(2.3,2.38,'paramagnet',ha='center'); a.text(.28,1.86,'ordered domains,\nno net moment',fontsize=9); a.text(2.1,1.05,'ferromagnet',ha='center'); lab(a,'a')
+a.text(2.3,2.38,'paramagnet',ha='center'); a.text(.05,1.97,'ordered domains,\nno net moment',fontsize=7.5); a.text(2.1,1.05,'ferromagnet',ha='center'); lab(a,'a')
 for l in (8,16,32,64):
-    for R,ls,mf in ((8,'--','w'),(16,'-',None)):
+    for R,ls,mf in ((8,'--','w'),)+(((16,'-',None),) if l<32 else ()):
         f=f'results/cpeak_l{l}_R{R}.npz'
         if os.path.exists(f): z=np.load(f); b.plot(z['T'],z['C'].mean(0),ls,marker='o',mfc=mf or blues[l],color=blues[l],label=f'$\\ell={l}$' if R==8 else None)
 b.axvline(TC0,color='k',lw=.8,ls=':'); b.set_xlabel('$T/J$'); b.set_ylabel('specific heat per spin'); b.legend(loc='upper left'); lab(b,'b')
@@ -50,7 +46,7 @@ fig,ax=plt.subplots(2,2,figsize=(W,6.2)); a,b,c,d=ax.ravel(); Rs=[R for R in cR 
 for R in Rs:
     A,x=load('side',R); o=np.array([observables(A[i],R) for i in range(len(x))]); e=np.std([[observables(A[i][np.random.default_rng(r).integers(0,A.shape[1],A.shape[1])],R)[:2] for i in range(len(x))] for r in range(100)],0)
     a.errorbar(x,o[:,1],e[:,1],marker='o',color=cR[R],label=str(R)); b.errorbar(x,o[:,0],e[:,0],marker='o',color=cR[R],label=str(R))
-a.set_yscale('log'); a.set_yticks([.5,1,1.5],['0.5','1','1.5']); a.minorticks_off(); a.axhline(.9050,color='k',lw=.8,ls=':'); b.axhline(.6107,color='k',lw=.8,ls=':')
+a.set_yscale('log'); a.set_yticks([.5,1,1.5],['0.5','1.0','1.5']); a.minorticks_off(); a.axhline(.9050,color='k',lw=.8,ls=':'); b.axhline(.6107,color='k',lw=.8,ls=':')
 a.set_xlabel(r'$\kappa$'); a.set_ylabel(r'$\xi/L$'); b.set_xlabel(r'$\kappa$'); b.set_ylabel('Binder cumulant $U$'); a.legend(title=r'$L/\ell$',loc='upper left',ncol=2); lab(a,'a'); lab(b,'b')
 S={'side':('recursive partition','#b2182b','o',KC),'rbim':('uncorrelated couplings','#2166ac','s',.5190),'full8':(r'spins, $\ell=8$','#1b7837','^',None)}
 res={}

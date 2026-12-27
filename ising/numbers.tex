@@ -1,0 +1,25 @@
+% values from results/analyze_final.log and results/logfits.txt
+\newcommand{\KC}{0.351(1)}
+\newcommand{\TABROWS}{
+8--16 & 0.3411(8) & 0.592(2) & 0.68(1) & 0.352(3) & 0.844(8)\\
+16--32 & 0.3495(7) & 0.604(2) & 0.80(1) & 0.280(3) & 0.856(10)\\
+32--64 & 0.3498(4) & 0.603(3) & 0.81(2) & 0.266(2) & 0.875(13)\\
+64--128 & 0.3506(2) & 0.607(3) & 0.85(2) & 0.261(2) & 0.909(15)\\
+128--256 & 0.3514(2) & 0.620(4) & 0.95(4) & 0.243(5) & 0.934(35)\\
+}
+\newcommand{\CLASSTEXT}{
+Table~\ref{tab:fss} lists the results. The exponent $\eta$ approaches $1/4$, and $U$ and $\xi/L$ approach the pure Ising values. The effective $1/\nu$ is below one and
+increases with size, to $0.93(4)$ at the largest pair. The same happens with uncorrelated couplings, where $1/\nu$ goes from $0.89(1)$ to $0.93(2)$ between $L/\ell=8$ and $64$, and where the class is known to be Ising with logarithms.
+
+The logarithmic corrections predict that the slope of $\xi/L$ at $\kappa_c$, divided by $L$, decreases as $[1+B\ln(L/\ell)]^{-1/2}$, with $B$ a constant. The data follow this form
+[Fig.~\ref{fig:fss}(c)]. They do not exclude a pure power law with $1/\nu\simeq0.91$: both fits are acceptable and depend on the value of $\kappa_c$. The specific heat grows up
+to the largest size, more slowly than $\ln L$ [Fig.~\ref{fig:fss}(d)]. A double logarithm describes it, and a slow saturation
+cannot be excluded either. The identification of the class therefore rests on $\eta$, $U$, $\xi/L$ and the drift of $1/\nu$ together, and on the theory for
+$a=2$~\cite{dudka2016}. A line of evidence against a new class with $\nu=2/a$ is the absence of a stable value of $\nu$ above one.
+
+The full spin model was tested at $\ell=8$ and $p\ell=1$, up to $L=512$. The transition is at $T=1.547(2)$. The largest pair of sizes gives $\eta=0.257(8)$ and
+$1/\nu=0.95(8)$, in agreement with the contact graph. Its Binder cumulant, $0.628(4)$, is above the Ising value; this pair has few partitions at the largest
+size, and the bootstrap may underestimate the error.
+}
+\newcommand{\CLASSCONC}{Finite-size scaling is consistent with the two-dimensional Ising class with logarithmic corrections. Wall
+correlations that decay as $r^{-2}$ place the area-weighted partition at the marginal case for correlated disorder.}
