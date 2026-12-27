@@ -40,3 +40,8 @@ Read 2026-12-27 (pdfs in ~/Downloads, text searched, not read end to end):
 - Xian et al. 2026 (Fe3O4 nanoparticles): exchange bias to 850 K; frustration argued locally, spins canted at the boundary; no model; they say conventional spin-glass behaviour is unlikely in their sample.
 CONDITION for our mechanism: three mutually shifted domains must meet. With only two translation variants the domains are 2-colourable and AF walls are not frustrated. Variants (own counting, to check): B2->L21 two, A2->L21 four, spinel film on rock salt more.
 sg.py 2D: R=16 NOT equilibrated below T~.9 (g and xi differ between the last two time bins); no conclusion from it yet.
+
+## 3D glass test (sg.py, crossings.py, collapse.py; tempering on cells, periodic; T in units |p|J m1^2 per unit mean contact area) - PRELIMINARY, more samples running
+Pairwise xi/R crossings, T>=1.2 runs: 4-6 2.06, 6-8 1.46, 8-10 2.17, 10-12 1.32 (found in 47% of bootstraps): scatter = too few samples (120/110/60 at R=8/10/12). R=12 not equilibrated below T~2.3.
+Joint fit, one scaling function: Tc 1.4-1.85, 1/nu .3-.6 depending on window and quantity (3D Edwards-Anderson from memory: 1/nu ~ .4). Tc=0 fits worse everywhere, strongly with R=4 included; with R>=6, T<=2.4 only chi2 23/16 against 14/15: not decisive.
+Random signs on the same cells: same curves within errors (R=4,6,8). 2D: crossing slides .52 -> .18, as it must (Tc=0).
