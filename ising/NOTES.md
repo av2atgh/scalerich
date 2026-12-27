@@ -159,3 +159,7 @@ References: 51 DOIs match Crossref (volume, year). Puppin checked at source: 1.1
 Vives & Planes PRB 50 3839 (1994): 2D, iid Gaussian bonds (some antiferromagnetic), sigma_c=.44, power law at critical disorder. PRB 63 134431 (2001): 3D, iid anisotropy axes, frustration, consistent with 3D RFIM class.
 Ours (user's framing): disorder = the structure that fragments the material; mesoscopic, correlated, not independent at each site; all bonds ferromagnetic; power law up to the demagnetising cutoff, no critical tuning. Grid with the same J,pJ: none.
 Not tested: whether correlated walls differ from the same number of weak bonds placed at random.
+
+## Control: weak bonds without the partition (null_walls.py, p/sigma=100)
+2D L=4096 p=.3: side 1.21(2)/.84(1); scattered bonds 1.20(1)/.67; wall segments moved at random 1.52(1)/.67(6). 3D L=128 p=.1: side 1.26(6)/.69(5), scattered 1.26(6)/.73(1). 2D L=2048 p=.6 p/s=2: scattered 1.14(1)/.71(1).
+=> the power law needs a non-periodic arrangement, NOT the partition. Partition: smallest jump (P flat below one domain; scattered goes down to a few spins), Delta in 2D, weak-coupling jumps. Segments 1.52 unexplained, one p only.
