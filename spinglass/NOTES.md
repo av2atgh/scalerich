@@ -45,3 +45,9 @@ sg.py 2D: R=16 NOT equilibrated below T~.9 (g and xi differ between the last two
 Pairwise xi/R crossings, T>=1.2 runs: 4-6 2.06, 6-8 1.46, 8-10 2.17, 10-12 1.32 (found in 47% of bootstraps): scatter = too few samples (120/110/60 at R=8/10/12). R=12 not equilibrated below T~2.3.
 Joint fit, one scaling function: Tc 1.4-1.85, 1/nu .3-.6 depending on window and quantity (3D Edwards-Anderson from memory: 1/nu ~ .4). Tc=0 fits worse everywhere, strongly with R=4 included; with R>=6, T<=2.4 only chi2 23/16 against 14/15: not decisive.
 Random signs on the same cells: same curves within errors (R=4,6,8). 2D: crossing slides .52 -> .18, as it must (Tc=0).
+
+### 3D, all runs in (samples 1500/500/420/220/120 at R=4/6/8/10/12) - supersedes the preliminary numbers
+xi/R crossings: 2.05 (4-6), 1.58 [1.47,1.75] (6-8), 1.71 [1.56,1.87] (8-10), 10-12 unusable (R=12 equilibrated only above T~2.3; found in 24%).
+Joint fit R>=6: xi/R Tc 1.58 [1.45,1.64], 1/nu .54 [.43,.62]; g Tc 1.59 [1.39,1.69]. Tc=0: chi2 47/16 against 0.9/15 (xi/R), 38/16 against 6/15 (g). R=4 has visible corrections (Tc 1.8 from xi/R, 1.45 from g).
+-> finite Tc ~1.6(1) favoured. chi2 values are indicative: temperatures of one sample are correlated. Tc=0 tested only as a power law (T R^(1/nu)), not an exponential xi(T).
+Needed for a paper: R=10,12 equilibrated at T<=1.6, >=500 samples each, more decades of time, random-sign control at the same sizes.
