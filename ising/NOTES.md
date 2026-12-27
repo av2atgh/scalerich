@@ -1,0 +1,49 @@
+# ising/ — Ising model on recursively partitioned lattices
+
+Started 2026-12-27. Question: does a ferromagnet with coupling J inside domains and pJ (0 < p < 1) across
+the walls of a recursive partition have a phase transition besides the paramagnetic-ferromagnetic one?
+Convention: H = - sum J_ij s_i s_j (minus sign = ferromagnet), periodic boundaries, J = 1.
+ℓ = sqrt(mean domain area); c = pℓ; Tc0 = 2.2692 (Onsager).
+
+## Answer so far
+1. Fixed ℓ, fixed p > 0: one thermodynamic transition expected (argument, not a full proof for the random case).
+   All bonds are ferromagnetic: no transition in a nonzero field (Lee-Yang), and at zero field the order
+   is percolation of one infinite FK cluster. The domains' own ordering is a rounded specific-heat peak that grows with
+   ℓ, not with system size.
+2. ℓ -> infinity at fixed c = pℓ: two transitions. Domains order internally at Tc0; the domains then act as
+   superspins with K_ij = c (ℓ_ij/ℓ) m1(T)^2 / T, m1 = exact free-edge magnetisation (McCoy-Wu), and align at
+   T2 < Tc0 given by c m1(T2)^2 / T2 = kappa_c. kappa_c is a property of the domain contact graph only.
+   In between: ferromagnetic domains, no net magnetisation (superparamagnet of domains).
+   pℓ -> 0: no global order at fixed T > 0; pℓ -> infinity: T2 -> Tc0.
+3. Zero-temperature dynamics (domains >= 2 sites wide): every up/down assignment of the domains is a strict single-flip
+   minimum for all p < 1 (corner spin: 2 inner bonds against 2p). The sign of the local field does not depend
+   on p in (0,1), so T = 0 single-flip dynamics is identical for all p < 1 and changes only at p = 1.
+
+## Evidence
+- Code checks (`check.py`): Onsager energy, edge magnetisation within 1%, local minima in 50 random patterns per rule.
+- Periodic squares, c = 1: predicted T2 = 1.683 (no free parameter). Binder crossings (64 vs 256 domains,
+  read by eye/interpolation) ~1.52, ~1.61, ~1.65 for ℓ = 8, 16, 32.
+- Specific heat (squares, ℓ = 16): peak 1.13 -> 1.15 when the system doubles; ~0.9 at ℓ = 8. No visible
+  feature at T2: magnetisation / susceptibility is the observable.
+- Random (SR) partition: kappa_c ~ 0.21-0.24 (200 samples, crossing drifts down with size) against 0.4407 for squares.
+  For c = 0.5 this gives T2 ~ 1.63-1.71. Direct crossings are far lower (~1.2 at ℓ = 32): thin domains
+  converge slowly. `magnify.py` settles it: same 12 partitions magnified, Binder gap to their own superspin
+  model at T = 1.6 is .24, .17, .055, .017 for ℓ = 8, 16, 32, 64.
+- Quench from random state (`quench.py`, 4 samples): identical frozen states for p = .1-.95.
+
+Fig: `fig_two_transitions.pdf` (`figures.py`).
+
+## Prior art (searches 2026-12-27; abstracts/snippets only, full texts not read)
+- Ordering in two steps is known: modular networks (arXiv:0903.4529); arrays of Ising boxes joined by channels
+  with an effective superlattice coupling (Abraham, Maciolek et al., arXiv:1405.5367, 1707.00458); rounded peak + lower
+  critical point in Ising strips (Au-Yang & Perk, arXiv:1806.00873).
+- Voronoi grains: Zheng, Gross & Li, Physica A 355, 355 (2005): exponents insensitive to the boundary fraction, Tc shifts.
+- Not found: Ising on recursive partitions. The possible novelty is what the partition rule does, not the two steps.
+
+## Next
+1. Universality class of the T2 transition. SR wall lengths P(ℓ) ~ ℓ^-3 suggest wall correlations ~ r^-2, i.e. a = d = 2:
+   exactly the Weinrib-Halperin borderline in 2D (scaling estimate, untested; cf. arXiv:1602.07229).
+2. Rule 'cell' (uniform pick of the cell, implemented, not run): typical domain size diverges, broad contact lengths;
+   candidate for a smeared or multi-step transition instead of a sharp T2.
+3. Field-driven hysteresis and wall pinning (closest to real domain walls).
+Real magnets also need dipolar energy/anisotropy to form equilibrium domains; this model has only pinned walls.
