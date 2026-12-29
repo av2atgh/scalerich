@@ -78,6 +78,15 @@ irrelevant, with the same logarithmic corrections~\cite{dudka2016}.
 \textit{Spin glass.} In two dimensions the Ising spin glass orders only at $T=0$. The energy of a domain wall scales with the size $L$ as $L^{\theta}$, with $\theta\simeq-0.279$ for Gaussian couplings~\cite{khoshbakht2018}, and $\nu=-1/\theta$. For couplings $\pm J$ of equal strength the energy of the wall does not decrease with $L$, although the glass is still confined to $T=0$~\cite{khoshbakht2018,weigel2007}. The antiferromagnet with equal couplings on random planar graphs, frustrated by
 the graph alone, belongs to this second case~\cite{weigel2007}.
 
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig1}
+\caption{Area-weighted partition and its stationarity. (a) Spin configuration between the two transitions: the domains are magnetised
+in both directions. (b) The same partition below $T_2$. Red lines are walls; $\ell=48$ and $p\ell=0.5$. (c) Wall length per
+domain as the partition is iterated at fixed $\ell$, for a random cut axis and for the side-proportional axis. (d) Variance of the
+wall-bond density $\rho_r$ in windows of side $r$, times $r^2$. A constant corresponds to uncorrelated walls.}
+\label{fig:model}
+\end{figure*}
+
 \textit{Fragmentation with freezing.} When a fragment stops dividing with a fixed probability $q$, the sizes $a$ follow a power law, $n(a)\sim a^{-2(1-q)}$ for cuts at a uniform fraction, and averages over one sample fluctuate at any size~\cite{krapivsky2000}. The same calculation gives the area that is still dividing, a fraction of order
 $a^{2q}$ when the fragments that divide have shrunk to a fraction $a$ of the sample. In fractal percolation squares are divided and removed at random. The remaining set is connected up to and including a critical point, and then breaks up discontinuously~\cite{chayes1988}. The connection at the critical point follows from scale invariance and was proved for other models~\cite{broman2010}. We are not aware of results on contacts in partitions by successive cuts.
 
@@ -136,22 +145,21 @@ where $J_{ij}=J$ if $i$ and $j$ belong to the same domain and $J_{ij}=pJ$ otherw
 division. A domain is selected, a cut position is drawn uniformly, and the domain is divided by a straight cut that ends at its sides.
 After $N-1$ cuts there are $N$ domains of mean area, or volume, $\langle a\rangle=\ell^d=L^d/N$. The box edges are also walls.
 
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig2}
+\caption{(a) Phase diagram for the area-weighted partition. Lines: limit $\ell\to\infty$, Onsager temperature $T_1$ and Eq.~(\ref{eq:T2}). Symbols:
+transition of the full spin model from the crossing of $\xi/L$ for $L/\ell=8$ and $16$. (b) Specific heat at $p\ell=0.5$
+for $L/\ell=8$ (open symbols, dashed) and $16$ (filled symbols, solid, $\ell\le16$). The dotted line marks $T_1$.}
+\label{fig:phase}
+\end{figure*}
+
 In the \textit{area-weighted} rule the domain contains a random site, so it is selected with probability
 proportional to its area, and the axis of the cut is chosen with probability proportional to the side that it divides. This is the main rule. It is the version of the \textit{scale-rich} rule of Ref.~\cite{both2026} with
 cuts along the lattice axes. In the scale-rich rule the cut passes through a random site at a random angle, so the domains are convex polygons. In the \textit{random-axis} rule the domain contains a random site and the
 two axes are equally likely. In the \textit{uniform} rule every domain is
 selected with equal probability and the axis is random. The periodic array of squares is used as a control.
 
-When $L$ grows the division is iterated further, so $\ell$ is constant. The area-weighted and scale-rich rules are then statistically the same at every $L$, while the random-axis rule is not (Appendix~\ref{sec:limit}).
-
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{fig1}
-\caption{Area-weighted partition and its stationarity. (a) Spin configuration between the two transitions: the domains are magnetised
-in both directions. (b) The same partition below $T_2$. Red lines are walls; $\ell=48$ and $p\ell=0.5$. (c) Wall length per
-domain as the partition is iterated at fixed $\ell$, for a random cut axis and for the side-proportional axis. (d) Variance of the
-wall-bond density $\rho_r$ in windows of side $r$, times $r^2$. A constant corresponds to uncorrelated walls.}
-\label{fig:model}
-\end{figure*}
+When $L$ grows the division is iterated further, so $\ell$ is constant. The area-weighted and scale-rich rules are then statistically the same at every $L$, while the random-axis rule is not [Fig.~\ref{fig:model}(c) and Appendix~\ref{sec:limit}].
 
 %======================================================================
 \section{Phase diagram}
@@ -182,6 +190,12 @@ on their contact graph, which orders at a value $\kappa_c$ that depends on the p
 Since $m_1$ vanishes at $T_1$, $T_2<T_1$ for every finite $p\ell$. For periodic squares the contact graph is the square lattice and
 $\kappa_c=\ln(1+\sqrt2)/2\simeq0.441$. For the area-weighted partition we find $\kappa_c=\KC$ (Appendix~\ref{sec:class}).
 
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig9}
+\caption{Antiferromagnetic coupling between domains, area-weighted partition. (a) Mean stiffness against size, for several values of $1/|\kappa|$, which is proportional to $T$. (b) The same data against the scaling variable of a transition at $T=0$, with $1/\nu=0.27$, for $1/|\kappa|<0.7$. At higher temperatures corrections to scaling are visible. Partitions per size: from $160$ at $L/\ell=64$ to $2825$ at $L/\ell=8$.}
+\label{fig:af}
+\end{figure*}
+
 In large dimensions $\kappa_c$ is given by the mean-field theory of the Ising model on a network with arbitrary degree distribution~\cite{leone2002}. Here each contact has a weight, so the degree is replaced by the perimeter of the domain in units of $\ell$, $b_c=\sum_{c'}\ell_{cc'}/\ell$. A unit of wall leads to a domain of perimeter $b$ with probability proportional to $b$, hence
 \begin{equation}
 \begin{split}
@@ -195,14 +209,6 @@ theory. The value of $\kappa_c$, and the class of the transition, must then be o
 
 Between $T_2$ and $T_1$ the domains are magnetised and the net moment is zero [Fig.~\ref{fig:model}(a)], as in a superparamagnet whose
 particles are the domains. Below $T_2$ the domains align [Fig.~\ref{fig:model}(b)].
-
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{fig2}
-\caption{(a) Phase diagram for the area-weighted partition. Lines: limit $\ell\to\infty$, Onsager temperature $T_1$ and Eq.~(\ref{eq:T2}). Symbols:
-transition of the full spin model from the crossing of $\xi/L$ for $L/\ell=8$ and $16$. (b) Specific heat at $p\ell=0.5$
-for $L/\ell=8$ (open symbols, dashed) and $16$ (filled symbols, solid, $\ell\le16$). The dotted line marks $T_1$.}
-\label{fig:phase}
-\end{figure*}
 
 \subsection{Simulations}
 
@@ -221,6 +227,13 @@ The walls act as disorder in the couplings between domains. Their density correl
 $T_2$ was analysed on the contact graph up to $L/\ell=256$ (Appendix~\ref{sec:class}). At the largest sizes $\eta=0.243(5)$, against $1/4$ for the Ising class, and $1/\nu=0.93(4)$, which increases with size towards one. A lattice of superspins
 with uncorrelated random couplings, for which the class is known, behaves in the same way. The transition at $T_2$ is thus consistent with the two-dimensional Ising class with logarithmic corrections.
 
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig10}
+\caption{Partitions with frozen domains. (a),(b) Examples with $L/\ell=32$. Frozen domains are shaded and live domains are white. (c) Probability that frozen domains connect the two ends of a cylinder. (d) Threshold $f_c$ for the fraction of live domains that must be blocked to connect the ends. Line: square root of $q_c-q$ plus a linear term, with $q_c=0.031$. Open symbol: end of the line. (e) $p>0$: temperature $1/\kappa^*$ at which the median of $\Delta F/T$ is one. (f) $p<0$: median stiffness at fixed temperature.
+In (c)--(f) samples with one domain around the cylinder are excluded.}
+\label{fig:frozen}
+\end{figure*}
+
 \subsection{Antiferromagnetic coupling between domains}
 \label{sec:af}
 
@@ -232,12 +245,6 @@ Appendix~\ref{sec:class}. Samples in which one domain closes around the cylinder
 
 For the area-weighted partition $\langle|\Delta F|\rangle$ decreases with $L$ at every temperature, including zero [Fig.~\ref{fig:af}(a)]. At $T=0$ it follows $(L/\ell)^{\theta}$ with $\theta=-0.26(2)$. This is close to the value for Gaussian couplings and not to the case of equal couplings, although all walls are antiferromagnetic. The strengths of the couplings are the lengths of the walls, which vary continuously. With $T_{\rm SG}=0$ the data at $T>0$ depend on $|\kappa|^{-1}(L/\ell)^{1/\nu}$ alone [Fig.~\ref{fig:af}(b)], with $1/\nu$ between $0.22$ and $0.29$ depending on the range fitted. This agrees with the expected $\nu=-1/\theta$. If $T_{\rm SG}$ is left free, together with the leading correction to scaling, the fit gives a
 value equal to zero within errors. The same partitions with walls of random sign behave in the same way. The area-weighted partition with $p<0$ is thus a spin glass without random couplings, with its transition at $T=0$. The lower phase boundary of Fig.~\ref{fig:phase}(a) has no counterpart for $p<0$.
-
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{fig9}
-\caption{Antiferromagnetic coupling between domains, area-weighted partition. (a) Mean stiffness against size, for several values of $1/|\kappa|$, which is proportional to $T$. (b) The same data against the scaling variable of a transition at $T=0$, with $1/\nu=0.27$, for $1/|\kappa|<0.7$. At higher temperatures corrections to scaling are visible. Partitions per size: from $160$ at $L/\ell=64$ to $2825$ at $L/\ell=8$.}
-\label{fig:af}
-\end{figure*}
 
 \subsection{Frozen domains: a geometric transition}
 \label{sec:frozen}
@@ -266,6 +273,14 @@ L_\times\sim\ell\,\exp\left[\frac{B_\times}{(q-q_c)^{1/2}}\right],
 with $B_\times$ a constant. The sizes measured for $0.045\leq q\leq0.1$ follow Eq.~(\ref{eq:lx}), and the fits give $q_c$ between $0.028(2)$ and $0.033(2)$ without using $f_c$. A power law describes the same sizes only with $q_c>0.04$, where $\Pi$ already increases with $L$ for every $f$. The exponential growth means that a sample slightly above $q_c$ appears disconnected
 unless it is very large.
 
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig4}
+\caption{Jumps at zero temperature without demagnetising field, $\sigma=0.3$. (a) Fraction of jumps of size $S$ or larger for uncoupled domains, $p=0$, in two dimensions. Dotted
+lines: distribution of domain areas. (b) Largest jump as a fraction of the sample for the area-weighted partition in two dimensions, $\ell=8$, and (c) in three, $\ell=4$. (d) Threshold,
+defined by the crossing of $1/2$, against the size.}
+\label{fig:bark}
+\end{figure*}
+
 \textit{Consequences for order.} Where the frozen domains are connected, the length of the walls that hold the sample together grows with $L$, and so does the coupling between the domains, for either sign of $p$. For $p>0$ let $1/\kappa^*$ be the temperature at which the median of $\Delta F/T$ is one. At $q=0.02$ it depends weakly on $L$, as at $q=0$, and the crossing of the medians of $L/\ell=16$ and $32$ gives $\kappa_c\simeq0.32$, slightly
 below the value of the area-weighted partition. Above $q_c$ it increases with $L$ without sign of saturation [Fig.~\ref{fig:frozen}(e)]. Then $\kappa_c\to0$, and Eq.~(\ref{eq:T2}) gives $T_2\to T_1$ at any $p\ell>0$: the phase of ordered domains without net moment disappears.
 
@@ -273,13 +288,6 @@ For $p<0$ the median of $|\Delta F|$ at fixed temperature decreases with $L$ at 
 we expect it to persist up to $T_1$. At $q=0.05$, just above $q_c$, the median still decreases at the sizes that we can reach, $L/\ell\leq32$, as expected from the large $L_\times$.
 
 Medians are needed here. Below $q_c$ a finite fraction of the samples is connected at any size, and these few samples dominate the mean.
-
-\begin{figure*}[p]
-\includegraphics[width=\textwidth]{fig10}
-\caption{Partitions with frozen domains. (a),(b) Examples with $L/\ell=32$. Frozen domains are shaded and live domains are white. (c) Probability that frozen domains connect the two ends of a cylinder. (d) Threshold $f_c$ for the fraction of live domains that must be blocked to connect the ends. Line: square root of $q_c-q$ plus a linear term, with $q_c=0.031$. Open symbol: end of the line. (e) $p>0$: temperature $1/\kappa^*$ at which the median of $\Delta F/T$ is one. (f) $p<0$: median stiffness at fixed temperature.
-In (c)--(f) samples with one domain around the cylinder are excluded.}
-\label{fig:frozen}
-\end{figure*}
 
 %======================================================================
 \section{Barkhausen noise}
@@ -302,11 +310,10 @@ more than three decades for the uniform rule. This one-to-one relation requires 
 two jumps on average, which we attribute to the steps of the slanted walls on the lattice.
 
 \begin{figure*}[t]
-\includegraphics[width=\textwidth]{fig4}
-\caption{Jumps at zero temperature without demagnetising field, $\sigma=0.3$. (a) Fraction of jumps of size $S$ or larger for uncoupled domains, $p=0$, in two dimensions. Dotted
-lines: distribution of domain areas. (b) Largest jump as a fraction of the sample for the area-weighted partition in two dimensions, $\ell=8$, and (c) in three, $\ell=4$. (d) Threshold,
-defined by the crossing of $1/2$, against the size.}
-\label{fig:bark}
+\includegraphics[width=\textwidth]{fig5}
+\caption{Jump sizes with a demagnetising field for the area-weighted partition, $\langle a\rangle=64$ and $\sigma=0.3$. (a) Rescaled distributions, Eq.~(\ref{eq:scaling}), in two dimensions, $L=4096$, and (b) in three, $L=256$. The legend
+is common to both. (c) Exponent $\tau$ and (d) exponent $\Delta$ against $p/\sigma$. Dashed lines: Eq.~(\ref{eq:depin}) for walls dominated by tension, in the colour of each dimension.}
+\label{fig:collapse}
 \end{figure*}
 
 \subsection{Threshold for jumps that span the sample}
@@ -340,13 +347,6 @@ P(S,\delta)=S^{-\tau}f\!\left(S\,\delta^{\Delta}\right),
 with $S$ in units of $\langle a\rangle$. If it holds, $P\,\delta^{-\tau\Delta}$ against $S\,\delta^{\Delta}$ is one curve. The exponents were obtained by minimising the
 distance between the rescaled curves, without assuming the shape of $f$. The errors combine a bootstrap over partitions with the variation between fitting windows.
 
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{fig5}
-\caption{Jump sizes with a demagnetising field for the area-weighted partition, $\langle a\rangle=64$ and $\sigma=0.3$. (a) Rescaled distributions, Eq.~(\ref{eq:scaling}), in two dimensions, $L=4096$, and (b) in three, $L=256$. The legend
-is common to both. (c) Exponent $\tau$ and (d) exponent $\Delta$ against $p/\sigma$. Dashed lines: Eq.~(\ref{eq:depin}) for walls dominated by tension, in the colour of each dimension.}
-\label{fig:collapse}
-\end{figure*}
-
 The distributions collapse above the threshold in both dimensions [Fig.~\ref{fig:collapse}(a,b)]. Below it Eq.~(\ref{eq:scaling}) fails progressively, because the cutoff is set by disorder and stops growing as $\delta$ decreases. Near the threshold $\tau$ is
 larger, and it decreases as the coupling grows [Fig.~\ref{fig:collapse}(c)]. The exponent $\Delta$ varies less [Fig.~\ref{fig:collapse}(d)].
 
@@ -374,6 +374,21 @@ scale-rich & 1.17(1) & 0.72(1)\\
 Table~\ref{tab:rules} compares the partitions at strong coupling. The four rules give the same $\tau$ within errors. The spread of $\Delta$ is small but larger than the fitting errors. The geometry fixes the threshold and the jumps of uncoupled
 domains, and has a weak effect on the exponents.
 
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig6}
+\caption{Rate of spontaneous reversals at zero field against the short side of the domain, for a temperature below $T_2$ ($1.2$) and between $T_2$ and $T_1$
+($1.9$). Three area-weighted partitions with $\ell=16$, $p\ell=1$ and $256$ domains, started from the magnetised state.}
+\label{fig:rates}
+\end{figure}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig7}
+\caption{Tests of the depinning picture for the area-weighted partition, $\langle a\rangle=64$ and $\sigma=0.3$. (a) Fraction of domains whose reversal starts without contact with a reversed site, without demagnetising field, for $L=2048$ ($d=2$) and $192$ ($d=3$). (b) Combination
+of exponents of Eq.~(\ref{eq:zetafree}), from the largest size at each $p/\sigma$. Dashed lines: prediction for walls dominated by tension. (c) Width of a front started from one face of the sample in two dimensions and (d) in three. Lines: slopes of the elastic wall
+(dashed) and of a self-similar front (dotted).}
+\label{fig:depin}
+\end{figure*}
+
 \subsection{Comparison with experiments}
 
 The comparison must be made at the same dimension (Table~\ref{tab:exp}). In each dimension the measurements group around two values of $\tau$, for walls dominated by dipolar forces and for walls dominated by tension. The model has no dipolar interaction beyond the
@@ -397,26 +412,11 @@ spontaneously, at a rate that falls roughly exponentially with the short side of
 distribution at zero field is thus weighted towards narrow domains and is not the distribution of areas.
 Spontaneous jumps without net magnetisation are a possible signature of the intermediate phase.
 
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{fig6}
-\caption{Rate of spontaneous reversals at zero field against the short side of the domain, for a temperature below $T_2$ ($1.2$) and between $T_2$ and $T_1$
-($1.9$). Three area-weighted partitions with $\ell=16$, $p\ell=1$ and $256$ domains, started from the magnetised state.}
-\label{fig:rates}
-\end{figure}
-
 %======================================================================
 \section{Relation to domain-wall depinning}
 \label{sec:depin}
 
 The theory of depinning starts from one wall, without overhangs, that moves through a disordered medium~\cite{cizeau1997,zapperi1998,durin2000}. The model has no such assumption. Here we test how far the depinning picture applies.
-
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{fig7}
-\caption{Tests of the depinning picture for the area-weighted partition, $\langle a\rangle=64$ and $\sigma=0.3$. (a) Fraction of domains whose reversal starts without contact with a reversed site, without demagnetising field, for $L=2048$ ($d=2$) and $192$ ($d=3$). (b) Combination
-of exponents of Eq.~(\ref{eq:zetafree}), from the largest size at each $p/\sigma$. Dashed lines: prediction for walls dominated by tension. (c) Width of a front started from one face of the sample in two dimensions and (d) in three. Lines: slopes of the elastic wall
-(dashed) and of a self-similar front (dotted).}
-\label{fig:depin}
-\end{figure*}
 
 \textit{Origin of the reversal.} A domain can start to reverse on its own or by contact with a reversed neighbour. The fraction of the first kind decreases with $p/\sigma$ and is below $10^{-3}$ for $p/\sigma\geq1$ in two dimensions and $p/\sigma\geq0.5$ in three [Fig.~\ref{fig:depin}(a)]. Above the
 threshold the reversal is thus the motion of fronts.
@@ -437,6 +437,12 @@ The spectrum of the front gives a smaller exponent, about $0.6$, as in the same 
 \textit{Shape.} We computed the box-counting dimension of the wall of the largest reversed cluster at half reversal. In two dimensions it is close to one at $p/\sigma=2$, a compact front, while at $p/\sigma\leq1$
 it increases with the box size and exceeds $1.3$. In three dimensions it is close to two for $p/\sigma\geq1$ and increases towards three below the threshold. The same change, from percolation-like to
 compact growth, occurs in random magnets without partitions as the disorder decreases~\cite{ji1992}.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig8}
+\caption{Fraction of the boundaries of the jumps that lies on weak bonds, for the area-weighted partition and for the same number of weak bonds at random positions. Dotted lines: density of weak bonds, the value expected by chance. $\langle a\rangle=64$, $\sigma=0.3$, $L=1024$ with $\delta=10^{-5}$ ($d=2$) and $L=96$ with $\delta=3\times10^{-5}$ ($d=3$).}
+\label{fig:tell}
+\end{figure}
 
 \textit{Vanishing random fields.} The walls are a source of disorder by themselves. To isolate it we took the limit $\sigma\to0$ at fixed $\delta/\sigma$, with a front that starts from one face. The random fields then only choose between corners that are otherwise equivalent. For the area-weighted partition the distribution of
 jumps becomes independent of $\sigma$, and the scaling form holds in two and in three dimensions (Table~\ref{tab:limit}). In two dimensions it is also the same for $p=0.15$ and $0.3$. The exponent $\tau$ is that of strong coupling. In two dimensions $\Delta$ is larger than the $0.75(1)$ found at $p/\sigma=2$, and in three the two values agree within errors. The combination $\Delta(2-\tau)$ is $0.68$ in two dimensions and $0.52$ in three, in agreement with Eq.~(\ref{eq:zetafree}). In the periodic array the same limit gives only flat jumps along the front and no power law. The recursive partition thus
@@ -467,12 +473,6 @@ $d$ & partition & $p$ & $\tau$ & $\Delta$\\
 \end{ruledtabular}
 \end{table}
 
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{fig8}
-\caption{Fraction of the boundaries of the jumps that lies on weak bonds, for the area-weighted partition and for the same number of weak bonds at random positions. Dotted lines: density of weak bonds, the value expected by chance. $\langle a\rangle=64$, $\sigma=0.3$, $L=1024$ with $\delta=10^{-5}$ ($d=2$) and $L=96$ with $\delta=3\times10^{-5}$ ($d=3$).}
-\label{fig:tell}
-\end{figure}
-
 \textit{How to detect the structure.} Since $\tau$ does not separate the partition from scattered weak bonds, another quantity is needed. We propose the position of the boundaries of the jumps relative to the weak bonds (Fig.~\ref{fig:tell}). In the partition almost all of the boundary lies on the walls up to $p/\sigma\simeq1$. With scattered bonds the fraction is much smaller and falls to
 the value expected by chance. The two cases meet at $p/\sigma\simeq3$ in two dimensions and near $2$ in three. The measurement requires images of the jumps, as obtained in films by magneto-optical methods~\cite{puppin2000,kim2003,ryu2007}, and an image of the microstructure of the same area.
 
@@ -486,6 +486,15 @@ factor and the driving rate vanish, while here $p/\sigma$ must also exceed a thr
 jumps and the threshold, and has a weak effect on the exponents.
 
 %======================================================================
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig3}
+\caption{Finite-size scaling of the Ising model on the contact graph of the area-weighted partition. (a) Correlation length and (b) Binder cumulant against the scaling variable of the Ising class with logarithmic corrections,
+$\kappa_c=0.3508$ and $B=0.70$. Filled symbols: sizes used in the fit; grey lines: common cubic polynomial. Dotted lines: pure Ising values on the torus. (c) Slope of $\xi/L$ at $\kappa_c$ divided by $L/\ell$. Lines: $A[1+B\ln(L/\ell)]^{-1/2}$. A pure
+Ising transition with $\nu=1$ and no logarithms gives a constant. (d) Specific heat at $\kappa_c$ on a logarithmic size axis. Squares: square lattice of superspins with
+uncorrelated couplings of coefficient of variation $0.7$.}
+\label{fig:fss}
+\end{figure*}
+
 \section{Conclusions}
 \label{sec:conc}
 
@@ -547,15 +556,6 @@ an anisotropy that is not included in the theory of Ref.~\cite{dudka2016}.
 
 \section{Finite-size scaling at $T_2$}
 \label{sec:class}
-
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{fig3}
-\caption{Finite-size scaling of the Ising model on the contact graph of the area-weighted partition. (a) Correlation length and (b) Binder cumulant against the scaling variable of the Ising class with logarithmic corrections,
-$\kappa_c=0.3508$ and $B=0.70$. Filled symbols: sizes used in the fit; grey lines: common cubic polynomial. Dotted lines: pure Ising values on the torus. (c) Slope of $\xi/L$ at $\kappa_c$ divided by $L/\ell$. Lines: $A[1+B\ln(L/\ell)]^{-1/2}$. A pure
-Ising transition with $\nu=1$ and no logarithms gives a constant. (d) Specific heat at $\kappa_c$ on a logarithmic size axis. Squares: square lattice of superspins with
-uncorrelated couplings of coefficient of variation $0.7$.}
-\label{fig:fss}
-\end{figure*}
 
 The class was determined on the contact graph, Eq.~(\ref{eq:kappa}), which gives access to $L/\ell=256$, or $65\,536$ domains. Each domain contributes to the
 magnetisation in proportion to its area. Exponents were obtained from pairs of sizes $L$ and $2L$ at the
