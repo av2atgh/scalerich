@@ -215,6 +215,23 @@
   {\bibfield  {journal} {\bibinfo  {journal} {Journal of Applied Physics}\
   }\textbf {\bibinfo {volume} {87}},\ \bibinfo {pages} {4756} (\bibinfo {year}
   {2000})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Margulies}\ \emph {et~al.}(1997)\citenamefont
+  {Margulies}, \citenamefont {Parker}, \citenamefont {Rudee}, \citenamefont
+  {Spada}, \citenamefont {Chapman}, \citenamefont {Aitchison},\ and\
+  \citenamefont {Berkowitz}}]{margulies1997}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~T.}\ \bibnamefont
+  {Margulies}}, \bibinfo {author} {\bibfnamefont {F.~T.}\ \bibnamefont
+  {Parker}}, \bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont {Rudee}},
+  \bibinfo {author} {\bibfnamefont {F.~E.}\ \bibnamefont {Spada}}, \bibinfo
+  {author} {\bibfnamefont {J.~N.}\ \bibnamefont {Chapman}}, \bibinfo {author}
+  {\bibfnamefont {P.~R.}\ \bibnamefont {Aitchison}},\ and\ \bibinfo {author}
+  {\bibfnamefont {A.~E.}\ \bibnamefont {Berkowitz}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Origin of the Anomalous Magnetic Behavior in Single
+  Crystal Fe$_3$O$_4$ Films}},\ }\href
+  {https://doi.org/10.1103/physrevlett.79.5162} {\bibfield  {journal} {\bibinfo
+   {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume} {79}},\
+  \bibinfo {pages} {5162} (\bibinfo {year} {1997})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Sethna}\ \emph {et~al.}(2001)\citenamefont {Sethna},
   \citenamefont {Dahmen},\ and\ \citenamefont {Myers}}]{sethna2001}%
   \BibitemOpen
@@ -653,23 +670,6 @@
   {https://doi.org/10.1103/physrevlett.58.86} {\bibfield  {journal} {\bibinfo
   {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume} {58}},\
   \bibinfo {pages} {86} (\bibinfo {year} {1987})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Margulies}\ \emph {et~al.}(1997)\citenamefont
-  {Margulies}, \citenamefont {Parker}, \citenamefont {Rudee}, \citenamefont
-  {Spada}, \citenamefont {Chapman}, \citenamefont {Aitchison},\ and\
-  \citenamefont {Berkowitz}}]{margulies1997}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~T.}\ \bibnamefont
-  {Margulies}}, \bibinfo {author} {\bibfnamefont {F.~T.}\ \bibnamefont
-  {Parker}}, \bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont {Rudee}},
-  \bibinfo {author} {\bibfnamefont {F.~E.}\ \bibnamefont {Spada}}, \bibinfo
-  {author} {\bibfnamefont {J.~N.}\ \bibnamefont {Chapman}}, \bibinfo {author}
-  {\bibfnamefont {P.~R.}\ \bibnamefont {Aitchison}},\ and\ \bibinfo {author}
-  {\bibfnamefont {A.~E.}\ \bibnamefont {Berkowitz}},\ }\bibfield  {title}
-  {\bibinfo {title} {{Origin of the Anomalous Magnetic Behavior in Single
-  Crystal Fe$_3$O$_4$ Films}},\ }\href
-  {https://doi.org/10.1103/physrevlett.79.5162} {\bibfield  {journal} {\bibinfo
-   {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume} {79}},\
-  \bibinfo {pages} {5162} (\bibinfo {year} {1997})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Zhou}\ and\ \citenamefont {Zheng}(2010)}]{zhou2010}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.~J.}\ \bibnamefont
