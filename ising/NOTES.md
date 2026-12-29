@@ -210,3 +210,22 @@ bias .15 cerr .03: .85/.52/.25 calibrated, .85/.52/.27 raw. bias .5 cerr .05: .8
 So the contrast does not depend on the calibration in the classical stand-in. The uniform score cannot measure how strong the chip's pinning is, only whether it mimics the walls; dplace is the check on position.
 tests/test_annealer_submit.py runs --submit against a fake client (estimate, run, resume). Still untested on the real service.
 Default: 1380 problems x 100 reads + 22 calibration x 500. Application text said a few hundred problems: start with --layouts 2 or 3.
+
+## Exact partition function along the tree of cuts (2026-12-29; treetm.py, treetm_run.py, treetm_fit.py, treetm_l.py, treetm_spins.py, treetm_spins_fit.py, tests/test_treetm.py)
+Zero field, 2D, free outer box. State of a box = matrix S of wall-end pairs on its perimeter (Pfaffian/matchgate); sisters joined along the cut, pivots >= 1. No thermal noise.
+Tests: 900 contact-graph cases and 20 full-spin 4x4 cases = enumeration; Onsager free energy to 1e-10 off K_c; square-lattice crossing 64-128 .44078 (exact .44069).
+Observable D = ln Z++/Z+- between fixed opposite edges. Crossings of the mean of tanh(D/2):
+- lattice partitions, 16 sites per mean side (as in the paper): .3525(3), .3511(3), .3513(2) for 32-64, 64-128, 128-256. Confirms .351(1).
+- continuum partitions: .3493(3), .3471(3), .3478(3): about 1% lower. Lattice spacing effect, see wall lengths and l=4 crossing below.
+- 1/nu at the largest pair .921(15) lat, .937(15) cont: does not separate logs from a power.
+- full spins l=8, p l=1: T2 = 1.5458(22) (mean r), 1.5446(26) (median D), pair 16-32; Monte Carlo 1.547(2).
+Output of treetm_l.py (l, L/l, wall length per domain; l=0 continuum) and l=4 crossing:
+4 32 inner wall length per domain / l 2.1582996826171876 0.0005405372427057205
+0 32 inner wall length per domain / l 2.262258906641968 0.003572653755428546
+4 64 inner wall length per domain / l 2.19044677734375 0.0005338599773804067
+16 32 inner wall length per domain / l 2.230692138671875 0.002629606505113927
+l=4 median D 32-64 0.3645484841951772 0.0004995794284259667
+l=4 mean r 32-64 0.3645999973467786 0.00035422427253230753
+
+Conclusion: crossing 32-64 = .3646(4), .3525(3), .3493(3) for spacing l/4, l/16, 0: shift ~ 1/l. kappa_c x (wall length per domain at L/l=32) = .787, .786, .790: the lattice loses wall length, that is the shift.
+So .351(1) is the value at l=16; continuum limit about .348(1).
