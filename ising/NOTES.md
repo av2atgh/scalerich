@@ -180,7 +180,7 @@ Papusoi 2015 (exchange between grains tuned 1.1->.26 erg/cm2, MFM domains shrink
 No experiment found that compares jump boundaries with the microstructure.
 
 ## Mean field for T_2 (mf_network.py)
-kc^MF = <b>/<b^2>, b = perimeter/l (Leone et al. 2002 with weights). Grid .25 (exact .441), side .176 .174 .170 at L/l=16,32,64 (simulated .351). NOT USED (network has short cycles): quenched MF and Bethe thresholds drift down with size (localised on long walls). Above T_1 the MF ordering is an artefact for p<1.
+kc^MF = <b>/<b^2>, b = perimeter/l (Leone et al. 2002 with weights). Grid .25 (exact .441), side .176 .174 .170 at L/l=16,32,64 (simulated .351). USED in the paper (Sec. on known results: .25 and about .17); the Bethe estimate is not (network has short cycles): quenched MF and Bethe thresholds drift down with size (localised on long walls). Above T_1 the MF ordering is an artefact for p<1.
 
 ## Real-space RG on the tree of cuts (rg_tree.py; inquiry, not in the paper)
 Merge siblings, last cut first: t=tanh(kappa L_cut m1 m2). sqrt2 rectangles: K* = atanh(sqrt2-1) = exact K_c, a COINCIDENCE: the actual square grid gives .376 (exact .441).
@@ -229,3 +229,10 @@ l=4 mean r 32-64 0.3645999973467786 0.00035422427253230753
 
 Conclusion: crossing 32-64 = .3646(4), .3525(3), .3493(3) for spacing l/4, l/16, 0: shift ~ 1/l. kappa_c x (wall length per domain at L/l=32) = .787, .786, .790: the lattice loses wall length, that is the shift.
 So .351(1) is the value at l=16; continuum limit about .348(1).
+
+## Code cleanup (2026-12-29)
+Figures of manuscript.tex: figs_ms.py (fig1-3), figs_bark.py (fig4, 5), fig_temperature.py (fig6, was fig4.py), fig_depin.py (fig7), fig_tell.py (fig8),
+`python figs_frozen.py .031 .228 1.49 .4` (fig9, 10; needs pymatching and ../spinglass/results). Tables: collapse_run.py + collapse_scan.py (rules), limit_*.py, null_walls.py (vanishing fields), figs_ms.py + analyze.py + logfits.py (T2).
+Deleted as superseded or outside the paper (in git history, last present in commit 39ef11e): fig_collapse.py (still wrote fig5.pdf over the paper's figure), figures.py, scan.py, superspin.py, magnify.py, quench.py, rg_tree.py, chip_check.py, bark_2d.py, bark_demag.py,
+the 'halted' rule, tau() and the main of bark_power.py, the main of barkhausen.py; in ../spinglass flow.py. Sections above that name them are the record of the results; their files in results/ were kept.
+tests/test_avalanche.py claimed to check the seeded fronts but did not; it now does (limit.py, limit_nd.py, rough.py against brute force, 2D and 3D).

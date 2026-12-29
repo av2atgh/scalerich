@@ -1,7 +1,6 @@
 """Barkhausen jumps, zero temperature: spins on a partition with a Gaussian random field (std sigma) and coupling p across walls,
-field raised quasistatically from saturation (H_ext frozen during an avalanche). Jump size S = spins reversed at one H_ext.
-barkhausen.py -> results/bark_T0.json"""
-import numpy as np, numba as nb, json, sys, time
+field raised quasistatically from saturation (H_ext frozen during an avalanche). Jump size S = spins reversed at one H_ext. Used by bark_scan.py and bark_size.py."""
+import numpy as np, numba as nb, json
 from model import *
 @nb.njit(cache=True)
 def sweep(L,Jr,Jd,h):
@@ -11,7 +10,6 @@ def sweep(L,Jr,Jd,h):
         x=i//L; y=i%L; f[i]=h[i]-(Jr[x,y]+Jr[x,(y-1)%L]+Jd[x,y]+Jd[(x-1)%L,y])
     # binary heap on -f with lazy updates
     cap=6*n; hk=np.empty(cap); hi=np.empty(cap,np.int32); m=0
-    def _dummy(): return 0
     S=[]; H=[]; st=np.empty(n,np.int32); q=0; Hx=-1e9
     for i in range(n):
         hk[m]=-f[i]; hi[m]=i; j=m; m+=1
@@ -52,12 +50,3 @@ def sample(L,N,rule,p,sigma,seed):
     key=lab.ravel().astype(np.int64)*(av.max()+1)+av; k,c=np.unique(key,return_counts=True); d=k//(av.max()+1); v=k%(av.max()+1)
     share=np.zeros(len(a)); np.maximum.at(share,d,c/a[d]); big=c>a[d]/2; dom=np.bincount(v[big],minlength=av.max()+1)
     return S,H,a,share,dom[1:]
-if __name__=='__main__':
-    t=time.time(); L=512; N=256
-    for rule in ('side','grid','cell'):
-        for sigma in (.3,):
-            for p in (0,.02,.05,.1,.15,.2,.3,.5,.8):
-                R=[sample(L,N,rule,p,sigma,s) for s in range(6)]
-                S=np.concatenate([r[0] for r in R]); a=np.concatenate([r[2] for r in R]); sh=np.concatenate([r[3] for r in R]); D=np.concatenate([r[4] for r in R]); J=S[D>0]
-                print(f'{rule} s={sigma} p={p}: domain-reversing jumps {len(J)}/{len(a)} domains; median share {np.median(sh):.3f}; domains/jump mean {D[D>0].mean():.2f} max {D.max()}; <S>/<a> {J.mean()/a.mean():.2f} <S2>/<S>2 {np.mean(J**2.)/np.mean(J)**2:.2f} (areas {np.mean(a**2.)/a.mean()**2:.2f}); H 10-90% {np.percentile(np.concatenate([r[1][r[4]>0] for r in R]),[10,90]).round(2)}',flush=True)
-    print(time.time()-t)

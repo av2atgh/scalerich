@@ -24,4 +24,4 @@ for x,d,P,s,refs in ((ax[1,0],2,(1.,1.5,2.),'c',((1.26,'--'),(1.,':'))),(ax[1,1]
     L0=np.array([L[1],L[-1]],float); y0=y[-1]*2.1
     for z,ls in refs: x.plot(L0,y0*(L0/L0[-1])**z,color='k',ls=ls,lw=1,label=f'slope {z:g}')
     x.set_xscale('log',base=2); x.set_yscale('log'); x.set_xlabel('$L$'); x.set_ylabel('width of the front'); x.legend(loc='lower right'); lab(x,s); x.set_title(f'$d={d}$',fontsize=10)
-fig.tight_layout(); fig.savefig('fig7.pdf'); fig.savefig('/private/tmp/claude-501/s/564898408929/scratchpad/f7.png',dpi=85)
+fig.tight_layout(); fig.savefig('fig7.pdf')

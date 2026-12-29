@@ -1,5 +1,5 @@
 """Local tau in windows of S, pooling only delta whose cutoff lies above the window (S delta^.72 < .008); joint ML with a common tau; bootstrap over samples."""
-import numpy as np, glob
+import numpy as np
 from scipy.optimize import minimize_scalar
 a=64; K=[3e-7,1e-6,3e-6,1e-5,3e-5]; W=[(1,4),(4,16),(16,64),(64,256)]
 def ml(x,lo,hi):

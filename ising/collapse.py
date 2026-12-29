@@ -1,5 +1,5 @@
 """Data collapse P(S,delta)=S^-tau f(S delta^Delta): fit of tau, Delta by minimal spread between rescaled curves; bootstrap over samples."""
-import numpy as np, sys
+import numpy as np
 from scipy.optimize import minimize
 K=[3e-7,1e-6,3e-6,1e-5,3e-5]; a=64
 def curves(z,ids,smin,ks):

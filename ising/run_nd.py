@@ -1,5 +1,5 @@
 """run_nd.py d L samples a p/s,p/s,... [first seed]: thresholds and jump sizes; results/nd_d{d}_L{L}_a{a}_{ps}.npz"""
-import sys, os, time
+import sys, time
 from bark_nd import *
 d, L, ns, a = map(int, sys.argv[1:5]); sg = .3; K = [0, 1e-7, 3e-7, 1e-6, 3e-6, 1e-5, 3e-5]; s0 = int(sys.argv[6]) if len(sys.argv) > 6 else 0; t0 = time.time()
 for ps in map(float, sys.argv[5].split(',')):

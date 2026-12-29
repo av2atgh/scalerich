@@ -1,7 +1,6 @@
 """phase.py l samples sweeps c1,c2,..  T_c of the full spin model (rule 'side', p=c/l) from R=8/16 crossings of xi/L."""
-import sys, json, time, os
+import sys, json, time
 from fss import *
-from analyze import fits, quot
 from scipy.optimize import brentq
 l,S,ns=map(int,sys.argv[1:4]); out={}
 def run(R,c,Ts,S,ns):

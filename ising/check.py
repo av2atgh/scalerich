@@ -10,7 +10,6 @@ for T in (2.0, TC0, 2.6):
     print(f'T={T:.4f} e={r[0]:.4f} Onsager={ex:.4f} U4={1-r[3]/3/r[2]**2:.4f} t={time.time()-t:.1f}s')
 # 2. edge magnetisation formula vs strip of free edges (p=0 along one line)
 L=128; lab=np.zeros((L,L),np.int32); I,J,W=bonds(lab); Jb=np.ones(len(I)); Jb[:L*L][W[:L*L]]=0
-import numba as nb
 for T in (1.6,2.0,2.15):
     s=np.ones(L*L,np.int8); acc=[]
     for k in range(4000):

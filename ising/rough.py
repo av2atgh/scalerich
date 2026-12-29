@@ -1,7 +1,7 @@
 """Roughness of a seeded front. rough.py d L samples p/s,p/s,...
 Face x=0 starts reversed; extremal dynamics restricted to spins in contact with the front. In each window of mean advance the front is recorded
 at the configuration that needs the largest field (the pinned one). Heights: outermost reversed site of each column. S(q)~q^-(dw+2 zeta)."""
-import sys, time, json
+import sys, time
 from bark_nd import *
 @nb.njit(cache=True)
 def grow(L,d,W,p,h,nwin,x0,x1):

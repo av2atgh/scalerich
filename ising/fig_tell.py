@@ -9,4 +9,4 @@ for d in '23':
         x.errorbar(u,v[:,0],v[:,1],marker=M[d],color=C[d],ls='-' if k=='side' else '--',mfc=C[d] if k=='side' else 'w',lw=1.1,label=f'{N[k]}, $d={d}$')
     x.axhline(list(z.values())[0][0][2],color=C[d],ls=':',lw=.9)
 x.set_xlabel(r'$p/\sigma$'); x.set_ylabel('jump boundary on weak bonds'); x.set_ylim(0,1.04); x.legend(loc='lower center',bbox_to_anchor=(.46,1.0),ncol=2,handlelength=1.8,columnspacing=1.2)
-fig.tight_layout(); fig.savefig('fig8.pdf'); fig.savefig('/private/tmp/claude-501/s/564898408929/scratchpad/f8.png',dpi=110)
+fig.tight_layout(); fig.savefig('fig8.pdf')

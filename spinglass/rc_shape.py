@@ -1,5 +1,5 @@
 """shape of f_c(q): r* + A d^(1/2) + B d (merging fixed points, analytic correction), d = q_c-q; against a line reaching f=0 or ending smoothly (polynomials in q, no singular end). scan over q_c"""
-import numpy as np, sys
+import numpy as np
 from rc_end_core import line
 g = np.random.default_rng(0)
 for lo in (64, 128):

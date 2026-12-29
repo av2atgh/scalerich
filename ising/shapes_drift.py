@@ -3,7 +3,6 @@ Half-perimeter per domain / sqrt(mean area) = wall length per domain in units of
 'random': random cut axis; 'side': cut side w with prob w/(w+h); 'long': cut the longer side. Cell picked by area."""
 import numpy as np
 def run(T,rule,rng):
-    n=2*T; w=np.ones(T); h=np.ones(T); k=1
     # area pick by random points: descend a binary tree of cuts
     ch=[None]; box=[(0.,1.,0.,1.)]
     for _ in range(T-1):

@@ -1,5 +1,5 @@
 """Offline checks of annealer.py: the submitted problem, read back, is the intended magnet."""
-import sys, os, numpy as np, itertools
+import sys, os, numpy as np
 sys.path.insert(0,os.path.join(os.path.dirname(__file__),'..'))
 import annealer as A
 nodes,edges,prop=A.fake_chip(); L=32; emb=A.embed(nodes,edges,'zephyr',[12,4],L)

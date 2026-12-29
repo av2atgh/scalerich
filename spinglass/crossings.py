@@ -1,5 +1,5 @@
 """xi/R and Binder ratio against T by size, with bootstrap over samples, and crossing temperatures of successive sizes. Equilibration: change between the last two logarithmic time bins."""
-import glob, sys, re, numpy as np
+import glob, sys, numpy as np
 HI=len(sys.argv)>1 and sys.argv[1]=='high'   # 'high': the runs around the crossing (seeds >=5000)
 def load(d,R,sg):
     Z=[np.load(f) for f in sorted(glob.glob(f'results/sg_d{d}_R{R}_{sg}_*.npz')) if (int(f.split('_')[-1][:-4])>=5000)==HI]; return (np.concatenate([z['O'] for z in Z]),Z[0]['T']) if Z else None

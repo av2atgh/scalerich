@@ -1,7 +1,7 @@
 """Glass test at T>0 on the cells of a recursive partition, d=2 or 3, periodic. E = sum over contacts A_ij e_ij s_i s_j, A = contact length (2D) or area (3D), mean cell volume 1.
 sign af: e=1; random: e=+-1 on the same cells. Two replicas with parallel tempering; overlap Binder ratio g and xi/R (second moment, cell centres).
 usage: sg.py d R sign samples log2(sweeps) Tmin Tmax nT seed0"""
-import sys, json, time, numpy as np, numba as nb
+import sys, time, numpy as np, numba as nb
 def cells(d,R,seed):
     g=np.random.default_rng(seed); st=[(np.zeros(d),np.full(d,float(R)),1.)]; out=[]
     while st:

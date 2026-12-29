@@ -1,5 +1,5 @@
 """contacts, live area exponent and duality of frozen_geom.py against cells.walls and a direct search for live loops"""
-import sys, numpy as np; sys.path.insert(0, '.')
+import sys; sys.path.insert(0, '.')
 from cells import walls
 from frozen_geom import *
 def loop(n, I, J, ok, B, R):

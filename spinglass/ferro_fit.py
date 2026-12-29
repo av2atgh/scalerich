@@ -1,5 +1,5 @@
 """crossings of the exact domain-wall free energy, p>0: median and mean of D(T), successive sizes; T of the crossing = 1/kappa_c(R,2R)"""
-import glob, re, numpy as np
+import glob, numpy as np
 g = np.random.default_rng(0); D = {}
 for f in glob.glob('results/ferro_*.npz'):
     r, R = f.split('_')[1:3]; z = np.load(f); D.setdefault(r, {}).setdefault(int(R), []).append(z['D']); T = z['T']

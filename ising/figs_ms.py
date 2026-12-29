@@ -25,7 +25,7 @@ for rule,name,col,m in (('sr','random axis','#2166ac','s'),('side','side-proport
     r=np.array(V['r']); v=np.array(V[rule])*r**2; d.plot(r/8,v,marker=m,color=col,label=name)
 c.set_xscale('log'); c.set_xlabel('number of domains $N$'); c.set_ylabel(r'wall length per domain / $\ell$'); c.legend(loc='upper left'); lab(c,'c')
 d.set_xscale('log'); d.set_xlabel(r'window size $r/\ell$'); d.set_ylabel(r'$r^2\,{\rm var}(\rho_r)$'); d.legend(loc='upper left'); lab(d,'d')
-fig.tight_layout(); fig.savefig('fig1.pdf'); fig.savefig('/private/tmp/claude-501/s/564898408929/scratchpad/f1.png',dpi=80)
+fig.tight_layout(); fig.savefig('fig1.pdf')
 
 # ---------- Fig 2: phase diagram and specific heat
 fig,(a,b)=plt.subplots(1,2,figsize=(W,3.3)); T=np.linspace(.3,TC0-1e-4,400); y=KC*T/m1sq(T); k=y<4.6
@@ -39,7 +39,7 @@ for l in (8,16,32,64):
         f=f'results/cpeak_l{l}_R{R}.npz'
         if os.path.exists(f): z=np.load(f); b.plot(z['T'],z['C'].mean(0),ls,marker='o',mfc=mf or blues[l],color=blues[l],label=f'$\\ell={l}$' if R==8 else None)
 b.axvline(TC0,color='k',lw=.8,ls=':'); b.set_xlabel('$T/J$'); b.set_ylabel('specific heat per spin'); b.legend(loc='upper left'); lab(b,'b')
-fig.tight_layout(); fig.savefig('fig2.pdf'); fig.savefig('/private/tmp/claude-501/s/564898408929/scratchpad/f2.png',dpi=80)
+fig.tight_layout(); fig.savefig('fig2.pdf')
 
 # ---------- Fig 3: finite-size scaling at T2
 fig,ax=plt.subplots(2,2,figsize=(W,6.2)); a,b,c,d=ax.ravel(); Rs=[R for R in cR if load('side',R)]
@@ -76,4 +76,4 @@ for kind,(name,col,m,x0) in S.items():
 json.dump(res,open('results/logs.json','w'))
 c.set_xscale('log',base=2); d.set_xscale('log',base=2)
 c.set_xlabel(r'$L/\ell$'); c.set_ylabel(r'$(\ell/L)\,\kappa\,\partial_\kappa(\xi/L)$ at $\kappa_c$'); d.set_xlabel(r'$L/\ell$'); d.set_ylabel('specific heat per superspin at $\\kappa_c$'); c.legend(); d.legend(); lab(c,'c'); lab(d,'d')
-fig.tight_layout(); fig.savefig('fig3.pdf'); fig.savefig('/private/tmp/claude-501/s/564898408929/scratchpad/f3.png',dpi=80)
+fig.tight_layout(); fig.savefig('fig3.pdf')

@@ -1,6 +1,6 @@
 """Barkhausen jumps at finite temperature (heat-bath dynamics, no random field). l=16, 256 domains, c=pl=1 (T2=1.61 at this l).
 A jump = a domain switching between |m_c| > .5 m0 of opposite signs. (i) field ramp -h..h  (ii) zero field, start saturated."""
-import numpy as np, numba as nb, sys, json
+import numpy as np, numba as nb, sys
 from model import *
 @nb.njit(cache=True)
 def dyn(L,Jr,Jd,cell,nc,area,T,H0,H1,nt,thr,seed):

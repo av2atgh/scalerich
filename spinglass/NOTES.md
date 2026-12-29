@@ -92,6 +92,6 @@ Open: q_c precise value, exponents, q=.05 undecided by the spins at R<=32 (media
 - End of the line at f* ~ .25(5): sqrt + linear term chi2 2.2/6 at q_c=.031 (rc_shape.py); pure sqrt fails over the whole line (64/6); a cubic polynomial fits as well (3.5/5), so the shape alone proves nothing.
 - Crossover size (crossover.py): ln R_x = c + b (q-q_c)^(-1/2), chi2 .9-1.6/2, q_c .0325(15), .0315(16), .028(2). A power law fits only with q_c .041-.044, excluded by the slopes (positive for all f at q >= .035).
 - p>0 (ferro.py, enumeration 216 cases 3e-14): 1/kappa* (median D = 1), R=8,16,32,64: q=0 2.56, 2.67, 2.81; .02 2.65, 2.90, 2.99; .1 3.3, 4.0, 4.8, 6.1; .2 4.1, 6.3, 10.8, 19. Crossing of medians 16-32 at q=.02: T 3.12 -> kappa_c .32.
-- First attempt, polynomial flow fit of P(R) (flow.py), is NOT reliable: q_c .013-.043 with the fit range.
+- First attempt, polynomial flow fit of P(R) (flow.py, deleted 2026-12-29, last in commit 39ef11e), is NOT reliable: q_c .013-.043 with the fit range.
 - Prior art: krapivsky2000 (freezing exponents, no self-averaging), chayes1988, broman2010 (discontinuity). No paper found on contacts in partitions by cuts (short search).
 Open: spins just above q_c (R_x too large), T_1 persistence argued not measured, 3D, whether the discontinuity is exact.
