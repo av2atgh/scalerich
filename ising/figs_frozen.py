@@ -17,7 +17,7 @@ for c, R in zip(cm, Rs):
     k = (T > (.16 if R <= 16 else .23)) & (T < .7); b.errorbar(T[k]*R**NU, D[R][0][k]/T[k], D[R][1][k]/T[k], fmt='o', color=c, label=str(R))
 b.set_xscale('log'); b.set_yscale('log'); b.set_xticks([.3, .5, 1, 2], ['0.3', '0.5', '1', '2']); b.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); b.set_xlabel(r'$|\kappa|^{-1}(L/\ell)^{1/\nu}$'); b.set_ylabel(r'$|\kappa|\,\langle|\Delta F|\rangle$'); b.legend(title=r'$L/\ell$', loc='lower left', ncol=2); lab(b, 'b'); out(fig, 9)
 # ---- frozen domains
-fig, ax = plt.subplots(3, 2, figsize=(W, 9.1), height_ratios=[1.12, 1, 1]); ax = ax.ravel()
+fig, ax = plt.subplots(3, 2, figsize=(W, 7.9), height_ratios=[1.1, 1, 1]); ax = ax.ravel()
 for x, q, s, l in ((ax[0], .02, 3, 'a'), (ax[1], .2, 5, 'b')):
     k = s
     while True:                # an example near the average live area, without a domain larger than 15% of the sample
