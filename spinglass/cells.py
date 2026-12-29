@@ -50,10 +50,10 @@ def walls(box,R):
     return out
 class System:
     def __init__(s,R,seed,rule='side',sign='af'):
-        """sign 'af': all walls antiferromagnetic; 'random': each wall +- with probability 1/2 (spin-glass control on the same cells)"""
+        """sign 'af': all walls antiferromagnetic; 'random': each wall +- with probability 1/2 (spin-glass control on the same cells); 'ferro': all ferromagnetic"""
         s.R=R; s.box=partition(R,seed,rule); W=walls(s.box,R); s.n=len(s.box); s.i=np.array([w[0] for w in W]); s.j=np.array([w[1] for w in W]); s.w=np.array([w[2] for w in W])
         s.seam=np.array([w[3][0]==0==w[4][0] and w[3][1]!=w[4][1] for w in W])
-        g=np.random.default_rng(seed+10**6); s.sg=np.ones(len(W),int) if sign=='af' else g.choice([-1,1],len(W))
+        g=np.random.default_rng(seed+10**6); s.sg=np.ones(len(W),int) if sign=='af' else -np.ones(len(W),int) if sign=='ferro' else g.choice([-1,1],len(W))
         ix={'bot':0,'top':1}; k=lambda p:0 if p[1]==0 else 1 if p[1]==R else ix.setdefault(p,len(ix)); s.a=np.array([k(w[3]) for w in W]); s.b=np.array([k(w[4]) for w in W]); s.m=len(ix)
         s.par=np.bincount(np.r_[s.a,s.b],weights=np.r_[s.sg,s.sg]==1,minlength=s.m).astype(int)%2; s.deg=np.bincount(np.r_[s.a,s.b],minlength=s.m)
         best={}                                                                             # closed walls are never unsatisfied in a ground state; of parallel walls only the shortest can be

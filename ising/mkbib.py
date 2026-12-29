@@ -1,6 +1,6 @@
 """references.bib from Crossref records (key -> DOI)."""
 import json, urllib.request, re, time
-K=dict(leone2002='10.1140/epjb/e2002-00220-0',papusoi2015='10.1088/0022-3727/48/21/215005',urbach1995='10.1103/PhysRevLett.75.4694',vives1994='10.1103/PhysRevB.50.3839',vives2001='10.1103/PhysRevB.63.134431',harrison2002='10.1073/pnas.262514499',dunlop1990='10.1088/0034-4885/53/6/002',krasa2011='10.1111/j.1365-246X.2011.04956.x',worm1987='10.1016/0031-9201(87)90174-9',ge2025='10.1029/2025GL117107',
+K=dict(krapivsky2000='10.1103/PhysRevE.61.R993',chayes1988='10.1007/BF00319291',broman2010='10.1214/EJP.v15-805',weigel2007='10.1103/PhysRevB.76.054408',khoshbakht2018='10.1103/PhysRevB.97.064410',margulies1997='10.1103/PhysRevLett.79.5162',leone2002='10.1140/epjb/e2002-00220-0',papusoi2015='10.1088/0022-3727/48/21/215005',urbach1995='10.1103/PhysRevLett.75.4694',vives1994='10.1103/PhysRevB.50.3839',vives2001='10.1103/PhysRevB.63.134431',harrison2002='10.1073/pnas.262514499',dunlop1990='10.1088/0034-4885/53/6/002',krasa2011='10.1111/j.1365-246X.2011.04956.x',worm1987='10.1016/0031-9201(87)90174-9',ge2025='10.1029/2025GL117107',
 skomski2000='10.1063/1.373149',hernando1995='10.1103/PhysRevB.51.3281',bedanta2009='10.1088/0022-3727/42/1/013001',zheng2005='10.1016/j.physa.2005.03.022',both2026='10.1038/s41586-026-11191-2',cowan2010='10.1239/aap/1269611142',nagel2005='10.1239/aap/1134587744',
 krapivsky1994='10.1103/PhysRevE.50.3502',onsager1944='10.1103/PhysRev.65.117',mccoy1967='10.1103/PhysRev.162.436',lee1952='10.1103/PhysRev.87.410',fortuin1972='10.1016/0031-8914(72)90045-6',burton1989='10.1007/BF01217735',harris1974='10.1088/0022-3719/7/9/009',weinrib1983='10.1103/PhysRevB.27.413',
 dotsenko1983='10.1080/00018738300101541',shalaev1994='10.1016/0370-1573(94)90086-8',dudka2016='10.1103/PhysRevB.93.224422',bagamery2005='10.1103/PhysRevB.72.094202',reis1997='10.1103/PhysRevB.56.6013',dasgupta2009='10.1103/PhysRevE.80.025101',abraham2014='10.1103/PhysRevLett.113.077204',abraham2017='10.1103/PhysRevE.96.042154',
@@ -11,8 +11,9 @@ for k,d in K.items():
     t=re.sub('<[^>]+>','',m['title'][0]).replace('&amp;','\\&'); a=' and '.join(f"{x.get('family','')}, {x.get('given','')}" for x in m['author'])
     f=dict(author=a,title='{'+t+'}',journal=m['container-title'][0].replace('&amp;','\\&'),volume=m.get('volume'),pages=(m.get('page') or m.get('article-number') or '').replace('-','--'),year=str(m['issued']['date-parts'][0][0]),doi=m['DOI'])
     out.append('@article{%s,\n'%k+',\n'.join(f'  {x} = {{{y}}}' for x,y in f.items() if y)+'\n}\n'); print(k,'|',a[:50],'|',t[:60],'|',f['journal'][:30],f['volume'],f['pages'],f['year'])
-out.append('@misc{vazquez2026code,\n  author = {Vazquez, Alexei},\n  title = {{Ising model on recursive partitions: code and data}},\n  howpublished = {\\url{https://github.com/av2atgh/scalerich/tree/master/ising}},\n  year = {2026}\n}\n')
+out.append('@misc{vazquez2026code,\n  author = {Vazquez, Alexei},\n  title = {{Ising model on recursive partitions: code and data}},\n  howpublished = {\\url{https://github.com/av2atgh/scalerich}},\n  year = {2026}\n}\n')
 s='\n'.join(out)
 for a,b in (('P01002--P01002','P01002'),('Weiss, Viola','Wei{\\ss}, Viola'),('Farkas Á.','Farkas {\\\'A}.'),('Blote, H W J','Bl{\\"o}te, H W J'),('Reis, F. D. A. Aarão','{Aar{\\~a}o Reis}, F. D. A.')): s=s.replace(a,b)
+s=re.sub(r'Crystal\s*Fe\s*3\s*O\s*4\s*Films','Crystal Fe$_3$O$_4$ Films',s)
 s=re.sub(r'CoCrPt–SiO\s*X?\s*thin','CoCrPt--SiO$_x$ thin',re.sub(r'[ \t]*\n[ \t]{8,}',' ',s))
 open('references.bib','w').write(s)

@@ -85,3 +85,13 @@ P = prob. frozen cells connect bottom to top (1-P = live loop); b = bottleneck w
 - Exact T>0 (growth_frozen*.txt, R=8,16,32, 490-5000 samples), median dF at T=2: q=.02 .124,.015,.001; q=.05 .225,.118,.058; q=.2 2.1,4.1,8.2. T=4, 8 same directions. NaN = rounding (low T, large R).
 Reading: threshold of geometric origin. q<q_c typical sample has no order at T>0; q>q_c locked at any fixed T tested (up to 8). Below q_c a finite fraction of samples stays locked (no self-averaging).
 Open: q_c precise value, exponents, q=.05 undecided by the spins at R<=32 (median rises at T=0, falls at T>0), equality of the spin and geometric thresholds.
+
+### Update 2026-12-29 (evening): full characterization; supersedes "q_c about .04" above. In ising/manuscript.tex Secs. IV E, F (figs 9, 10; ising/figs_frozen.py)
+- **q_c = .031(2)**. Two-parameter problem (frozen_rc.py; 513 cases vs direct search): live cells blocked at random with prob. f. Sizes cross at f_c(q): .504(1), .480, .454, .422, .407, .391, .369, .347, .317(6) for q = 0, .005, .01, .015, .0175, .02, .0225, .025, .0275. No crossing for q >= .035. q=0: triangulation, 1/2 expected.
+- q_c from the zero of the smallest slope dP/dlnR (rc_end.py): .0306-.0315 (R>=64), .029-.031 (R>=128).
+- End of the line at f* ~ .25(5): sqrt + linear term chi2 2.2/6 at q_c=.031 (rc_shape.py); pure sqrt fails over the whole line (64/6); a cubic polynomial fits as well (3.5/5), so the shape alone proves nothing.
+- Crossover size (crossover.py): ln R_x = c + b (q-q_c)^(-1/2), chi2 .9-1.6/2, q_c .0325(15), .0315(16), .028(2). A power law fits only with q_c .041-.044, excluded by the slopes (positive for all f at q >= .035).
+- p>0 (ferro.py, enumeration 216 cases 3e-14): 1/kappa* (median D = 1), R=8,16,32,64: q=0 2.56, 2.67, 2.81; .02 2.65, 2.90, 2.99; .1 3.3, 4.0, 4.8, 6.1; .2 4.1, 6.3, 10.8, 19. Crossing of medians 16-32 at q=.02: T 3.12 -> kappa_c .32.
+- First attempt, polynomial flow fit of P(R) (flow.py), is NOT reliable: q_c .013-.043 with the fit range.
+- Prior art: krapivsky2000 (freezing exponents, no self-averaging), chayes1988, broman2010 (discontinuity). No paper found on contacts in partitions by cuts (short search).
+Open: spins just above q_c (R_x too large), T_1 persistence argued not measured, 3D, whether the discontinuity is exact.

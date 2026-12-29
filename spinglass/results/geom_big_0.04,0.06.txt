@@ -1,0 +1,14 @@
+q 0.04  (live area ~ R^-0.16)
+  R    64 n  18467 span 0.077 P_frozen 0.172(0.003) b median    1.51 quartiles    1.39    1.82 | live area 0.530 cells 2361 skipped 0
+  R   128 n   8954 span 0.081 P_frozen 0.192(0.004) b median    1.55 quartiles    1.44    1.90 | live area 0.475 cells 8457 skipped 0
+  R   256 n   2332 span 0.064 P_frozen 0.232(0.009) b median    1.61 quartiles    1.49    2.10 | live area 0.425 cells 30256 skipped 0
+  R   512 n    608 span 0.063 P_frozen 0.237(0.017) b median    1.64 quartiles    1.53    2.03 | live area 0.388 cells 110423 skipped 0
+  R  1024 n    162 span 0.041 P_frozen 0.284(0.035) b median    1.71 quartiles    1.59    3.72 | live area 0.339 cells 386326 skipped 0
+  R  2048 n     41 span 0.068 P_frozen 0.415(0.077) b median    1.96 quartiles    1.64    7.82 | live area 0.296 cells 1351556 skipped 0
+q 0.06  (live area ~ R^-0.24)
+  R    64 n  17770 span 0.112 P_frozen 0.400(0.004) b median    1.89 quartiles    1.59    3.24 | live area 0.385 cells 1793 skipped 0
+  R   128 n  11336 span 0.113 P_frozen 0.509(0.005) b median    2.14 quartiles    1.74    4.89 | live area 0.326 cells 6068 skipped 0
+  R   256 n   3516 span 0.100 P_frozen 0.640(0.008) b median    2.58 quartiles    1.92    9.42 | live area 0.278 cells 20683 skipped 0
+  R   512 n    958 span 0.111 P_frozen 0.796(0.013) b median    3.59 quartiles    2.23   20.33 | live area 0.233 cells 69516 skipped 0
+  R  1024 n    257 span 0.117 P_frozen 0.942(0.015) b median    6.73 quartiles    2.72   36.63 | live area 0.200 cells 238569 skipped 0
+  R  2048 n     71 span 0.078 P_frozen 1.000(0.000) b median   12.12 quartiles    4.50   76.38 | live area 0.170 cells 809652 skipped 0

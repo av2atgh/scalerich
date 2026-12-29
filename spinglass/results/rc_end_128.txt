@@ -1,0 +1,20 @@
+q 0.0000 s_min -0.0984(0.0058) at r 0.48(0.00)  r_c 0.506(0.002) no crossing in 0.00 of bootstraps
+q 0.0100 s_min -0.0999(0.0088) at r 0.42(0.00)  r_c 0.454(0.002) no crossing in 0.00 of bootstraps
+q 0.0200 s_min -0.0603(0.0143) at r 0.36(0.01)  r_c 0.387(0.003) no crossing in 0.00 of bootstraps
+q 0.0300 s_min +0.0062(0.0080) at r 0.24(0.08)  r_c nan(0.045) no crossing in 0.71 of bootstraps
+q 0.0325 s_min +0.0086(0.0102) at r 0.21(0.06)  r_c nan(0.030) no crossing in 0.74 of bootstraps
+q 0.0350 s_min +0.0238(0.0076) at r 0.11(0.03)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0375 s_min +0.0294(0.0098) at r 0.06(0.02)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0400 s_min +0.0366(0.0076) at r 0.03(0.02)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0425 s_min +0.0494(0.0096) at r 0.03(0.01)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0450 s_min +0.0899(0.0131) at r 0.03(0.03)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0500 s_min +0.1204(0.0065) at r 0.25(0.11)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0600 s_min +0.1219(0.0024) at r 0.17(0.00)  r_c nan(nan) no crossing in 1.00 of bootstraps
+s_min=0: degree 1, q<0.040: q_c 0.0304(0.0013) chi2 2.8/4
+s_min=0: degree 1, q<0.045: q_c 0.0305(0.0011) chi2 6.4/6
+s_min=0: degree 1, q<0.050: q_c 0.0311(0.0007) chi2 13.3/7
+s_min=0: degree 2, q<0.040: q_c 0.0294(0.0030) chi2 0.5/3
+s_min=0: degree 2, q<0.045: q_c 0.0304(0.0011) chi2 6.3/5
+s_min=0: degree 2, q<0.050: q_c 0.0313(0.0009) chi2 9.3/6
+r_c = r* + A sqrt(q_c-q), q>=0: q_c 0.0321(0.1252) r* 0.199(1.448) A 1.71 chi2 0.0/0
+r_c = r* + A sqrt(q_c-q), q>=0.005: q_c 0.0340(0.0022) r* 0.173(0.014) A 1.81 chi2 0.0/-1

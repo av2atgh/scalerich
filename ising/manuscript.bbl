@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{59}%
+\begin{thebibliography}{65}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -493,6 +493,61 @@
   }\href {https://doi.org/10.1103/physrevb.93.224422} {\bibfield  {journal}
   {\bibinfo  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {93}},\
   \bibinfo {pages} {224422} (\bibinfo {year} {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Khoshbakht}\ and\ \citenamefont
+  {Weigel}(2018)}]{khoshbakht2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Khoshbakht}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Weigel}},\ }\bibfield  {title} {\bibinfo {title} {{Domain-wall excitations
+  in the two-dimensional Ising spin glass}},\ }\href
+  {https://doi.org/10.1103/physrevb.97.064410} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {97}},\ \bibinfo
+  {pages} {064410} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Weigel}\ and\ \citenamefont
+  {Johnston}(2007)}]{weigel2007}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Weigel}}\ and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Johnston}},\ }\bibfield  {title} {\bibinfo {title} {{Frustration effects in
+  antiferromagnets on planar random graphs}},\ }\href
+  {https://doi.org/10.1103/physrevb.76.054408} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {76}},\ \bibinfo
+  {pages} {054408} (\bibinfo {year} {2007})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Krapivsky}\ \emph {et~al.}(2000)\citenamefont
+  {Krapivsky}, \citenamefont {Grosse},\ and\ \citenamefont
+  {Ben-Naim}}]{krapivsky2000}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~L.}\ \bibnamefont
+  {Krapivsky}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Grosse}},\
+  and\ \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Ben-Naim}},\
+  }\bibfield  {title} {\bibinfo {title} {{Scale invariance and lack of
+  self-averaging in fragmentation}},\ }\href
+  {https://doi.org/10.1103/physreve.61.r993} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review E}\ }\textbf {\bibinfo {volume} {61}},\ \bibinfo
+  {pages} {R993} (\bibinfo {year} {2000})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chayes}\ \emph {et~al.}(1988)\citenamefont {Chayes},
+  \citenamefont {Chayes},\ and\ \citenamefont {Durrett}}]{chayes1988}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~T.}\ \bibnamefont
+  {Chayes}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Chayes}},\
+  and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Durrett}},\
+  }\bibfield  {title} {\bibinfo {title} {{Connectivity properties of
+  Mandelbrot's percolation process}},\ }\href
+  {https://doi.org/10.1007/bf00319291} {\bibfield  {journal} {\bibinfo
+  {journal} {Probability Theory and Related Fields}\ }\textbf {\bibinfo
+  {volume} {77}},\ \bibinfo {pages} {307} (\bibinfo {year} {1988})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Broman}\ and\ \citenamefont
+  {Camia}(2010)}]{broman2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Broman}}\ and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Camia}},\
+  }\bibfield  {title} {\bibinfo {title} {{Universal Behavior of Connectivity
+  Properties in Fractal Percolation Models}},\ }\href
+  {https://doi.org/10.1214/ejp.v15-805} {\bibfield  {journal} {\bibinfo
+  {journal} {Electronic Journal of Probability}\ }\textbf {\bibinfo {volume}
+  {15}},\ \bibinfo {pages} {1394} (\bibinfo {year} {2010})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Dahmen}\ and\ \citenamefont
   {Sethna}(1996)}]{dahmen1996}%
   \BibitemOpen
@@ -598,6 +653,23 @@
   {https://doi.org/10.1103/physrevlett.58.86} {\bibfield  {journal} {\bibinfo
   {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume} {58}},\
   \bibinfo {pages} {86} (\bibinfo {year} {1987})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Margulies}\ \emph {et~al.}(1997)\citenamefont
+  {Margulies}, \citenamefont {Parker}, \citenamefont {Rudee}, \citenamefont
+  {Spada}, \citenamefont {Chapman}, \citenamefont {Aitchison},\ and\
+  \citenamefont {Berkowitz}}]{margulies1997}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~T.}\ \bibnamefont
+  {Margulies}}, \bibinfo {author} {\bibfnamefont {F.~T.}\ \bibnamefont
+  {Parker}}, \bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont {Rudee}},
+  \bibinfo {author} {\bibfnamefont {F.~E.}\ \bibnamefont {Spada}}, \bibinfo
+  {author} {\bibfnamefont {J.~N.}\ \bibnamefont {Chapman}}, \bibinfo {author}
+  {\bibfnamefont {P.~R.}\ \bibnamefont {Aitchison}},\ and\ \bibinfo {author}
+  {\bibfnamefont {A.~E.}\ \bibnamefont {Berkowitz}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Origin of the Anomalous Magnetic Behavior in Single
+  Crystal Fe$_3$O$_4$ Films}},\ }\href
+  {https://doi.org/10.1103/physrevlett.79.5162} {\bibfield  {journal} {\bibinfo
+   {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume} {79}},\
+  \bibinfo {pages} {5162} (\bibinfo {year} {1997})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Zhou}\ and\ \citenamefont {Zheng}(2010)}]{zhou2010}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.~J.}\ \bibnamefont
@@ -681,8 +753,8 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
   {Vazquez}},\ }\href@noop {} {\bibinfo {title} {{Ising model on recursive
   partitions: code and data}}},\ \bibinfo {howpublished}
-  {\url{https://github.com/av2atgh/scalerich/tree/master/ising}} (\bibinfo
-  {year} {2026})\BibitemShut {NoStop}%
+  {\url{https://github.com/av2atgh/scalerich}} (\bibinfo {year}
+  {2026})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Krapivsky}\ and\ \citenamefont
   {Ben-Naim}(1994)}]{krapivsky1994}%
   \BibitemOpen
@@ -695,14 +767,14 @@
   {pages} {3502} (\bibinfo {year} {1994})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Galluccio}\ \emph {et~al.}(2000)\citenamefont
   {Galluccio}, \citenamefont {Loebl},\ and\ \citenamefont
-  {Vondr{\'a}k}}]{galluccio2000}%
+  {Vondrák}}]{galluccio2000}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
   {Galluccio}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Loebl}},\
-  and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Vondr{\'a}k}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Vondrák}},\
   }\bibfield  {title} {\bibinfo {title} {{New Algorithm for the Ising Problem:
   Partition Function for Finite Lattice Graphs}},\ }\href
-  {https://doi.org/10.1103/PhysRevLett.84.5924} {\bibfield  {journal} {\bibinfo
+  {https://doi.org/10.1103/physrevlett.84.5924} {\bibfield  {journal} {\bibinfo
    {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume} {84}},\
   \bibinfo {pages} {5924} (\bibinfo {year} {2000})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Thomas}\ and\ \citenamefont
@@ -712,7 +784,7 @@
   {Thomas}}\ and\ \bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
   {Middleton}},\ }\bibfield  {title} {\bibinfo {title} {{Exact algorithm for
   sampling the two-dimensional Ising spin glass}},\ }\href
-  {https://doi.org/10.1103/PhysRevE.80.046708} {\bibfield  {journal} {\bibinfo
+  {https://doi.org/10.1103/physreve.80.046708} {\bibfield  {journal} {\bibinfo
   {journal} {Physical Review E}\ }\textbf {\bibinfo {volume} {80}},\ \bibinfo
   {pages} {046708} (\bibinfo {year} {2009})}\BibitemShut {NoStop}%
 \end{thebibliography}%

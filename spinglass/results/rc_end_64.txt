@@ -1,0 +1,26 @@
+q 0.0000 s_min -0.1380(0.0034) at r 0.48(0.00)  r_c 0.504(0.001) no crossing in 0.00 of bootstraps
+q 0.0050 s_min -0.1237(0.0043) at r 0.45(0.00)  r_c 0.480(0.001) no crossing in 0.00 of bootstraps
+q 0.0100 s_min -0.1078(0.0049) at r 0.42(0.00)  r_c 0.454(0.001) no crossing in 0.00 of bootstraps
+q 0.0150 s_min -0.0793(0.0060) at r 0.39(0.00)  r_c 0.422(0.001) no crossing in 0.00 of bootstraps
+q 0.0175 s_min -0.0632(0.0061) at r 0.37(0.00)  r_c 0.407(0.002) no crossing in 0.00 of bootstraps
+q 0.0200 s_min -0.0621(0.0073) at r 0.35(0.00)  r_c 0.391(0.002) no crossing in 0.00 of bootstraps
+q 0.0225 s_min -0.0405(0.0063) at r 0.33(0.00)  r_c 0.369(0.003) no crossing in 0.00 of bootstraps
+q 0.0250 s_min -0.0272(0.0070) at r 0.30(0.02)  r_c 0.347(0.004) no crossing in 0.00 of bootstraps
+q 0.0275 s_min -0.0193(0.0058) at r 0.29(0.01)  r_c 0.317(0.006) no crossing in 0.00 of bootstraps
+q 0.0300 s_min +0.0014(0.0040) at r 0.24(0.01)  r_c nan(0.011) no crossing in 0.62 of bootstraps
+q 0.0325 s_min +0.0042(0.0045) at r 0.19(0.01)  r_c nan(0.015) no crossing in 0.82 of bootstraps
+q 0.0350 s_min +0.0179(0.0038) at r 0.13(0.02)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0375 s_min +0.0298(0.0048) at r 0.04(0.04)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0400 s_min +0.0366(0.0036) at r 0.03(0.01)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0425 s_min +0.0482(0.0049) at r 0.03(0.00)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0450 s_min +0.0603(0.0068) at r 0.03(0.00)  r_c nan(nan) no crossing in 1.00 of bootstraps
+q 0.0500 s_min +0.1029(0.0059) at r 0.03(0.11)  r_c nan(0.016) no crossing in 0.72 of bootstraps
+q 0.0600 s_min +0.1048(0.0020) at r 0.24(0.00)  r_c nan(nan) no crossing in 1.00 of bootstraps
+s_min=0: degree 1, q<0.040: q_c 0.0313(0.0004) chi2 6.6/7
+s_min=0: degree 1, q<0.045: q_c 0.0313(0.0003) chi2 6.9/9
+s_min=0: degree 1, q<0.050: q_c 0.0313(0.0004) chi2 14.2/10
+s_min=0: degree 2, q<0.040: q_c 0.0306(0.0005) chi2 3.2/6
+s_min=0: degree 2, q<0.045: q_c 0.0308(0.0004) chi2 4.2/8
+s_min=0: degree 2, q<0.050: q_c 0.0315(0.0004) chi2 13.4/9
+r_c = r* + A sqrt(q_c-q), q>=0: q_c 0.0263(0.0002) r* 0.287(0.003) A 1.33 chi2 63.9/6
+r_c = r* + A sqrt(q_c-q), q>=0.005: q_c 0.0261(0.0002) r* 0.293(0.003) A 1.27 chi2 48.5/5
