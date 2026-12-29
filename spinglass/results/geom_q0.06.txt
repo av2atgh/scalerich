@@ -1,0 +1,6 @@
+q 0.06  (live area ~ R^-0.24)
+  R    32 n  17862 span 0.107 P_frozen 0.314(0.003) b median    1.70 quartiles    1.47    2.50 | live area 0.454 cells 528 skipped 0
+  R    64 n  12053 span 0.113 P_frozen 0.405(0.004) b median    1.89 quartiles    1.60    3.27 | live area 0.385 cells 1791 skipped 0
+  R   128 n   3473 span 0.111 P_frozen 0.507(0.008) b median    2.13 quartiles    1.73    4.69 | live area 0.326 cells 6068 skipped 0
+  R   256 n    935 span 0.104 P_frozen 0.640(0.016) b median    2.55 quartiles    1.91   10.15 | live area 0.273 cells 20331 skipped 0
+  R   512 n    283 span 0.081 P_frozen 0.792(0.024) b median    3.48 quartiles    2.22   22.13 | live area 0.235 cells 69964 skipped 0

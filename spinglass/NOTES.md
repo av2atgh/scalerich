@@ -76,3 +76,12 @@ Fixed T>0 (growth.py, R=8,16,32, few samples 30-260; exact.py extended to these 
 - cell: grows at T=1 (2.9(2), 3.2(4), 4.6(8)), T=4 (1.3(1), 1.8(4), 2.4(6)). frozen .1: grows at T=2 (1.8(2), 3.2(5), 5.8(10)), T=4, 8. -> large domains lock together at T>0.
 Reading: glassy (frustrated) frozen order at T>0 is possible in 2D for rules with broad areas, but driven by walls that lengthen with R; no size-independent T_SG shown (cell: expected to rise with R; frozen: expected order at any T<T1; both arguments, not measured). Not a cooperative transition of identical-scale moments.
 Not checked: more samples, larger R at T>0, whether small q has a threshold, random signs on these rules, random angles.
+
+## Threshold in q for the frozen rule (frozen_geom.py, theta.py, growth.py; 2026-12-29)
+Counting: live area ~ R^(-4q), live-cell number ~ R^(2-4q): frozen cells cover everything for any q>0, but only beyond R ~ e^(1/4q). Question = does the live remainder contain closed loops around the cylinder (cf. Mandelbrot fractal percolation)?
+P = prob. frozen cells connect bottom to top (1-P = live loop); b = bottleneck wall length of the best path. Spanning removed. Contacts = cells.walls and duality checked in 600 cases, 0 failures.
+- Geometry, R up to 512-1024: q=.02 P flat .055, .03 flat .10, .04 rises slowly .154->.27(3), .05 .19->.45(5), .06 .31->.79, q>=.08 -> 1. b (median) bounded at q=.02,.03 (1.3, 1.4), ~R for q>=.1. q_c about .04, bracket .03-.06.
+- T=0 (results/theta_fit_frozen.txt), theta of the MEDIAN dE: q=.02 -.07(4), .05 +.12(4), .1 +.59(9) (R>=24), .2 +.91(3). The mean misleads at small q: a fraction P of samples has a cell of size ~R, so it tends to theta=1 for any q>0.
+- Exact T>0 (growth_frozen*.txt, R=8,16,32, 490-5000 samples), median dF at T=2: q=.02 .124,.015,.001; q=.05 .225,.118,.058; q=.2 2.1,4.1,8.2. T=4, 8 same directions. NaN = rounding (low T, large R).
+Reading: threshold of geometric origin. q<q_c typical sample has no order at T>0; q>q_c locked at any fixed T tested (up to 8). Below q_c a finite fraction of samples stays locked (no self-averaging).
+Open: q_c precise value, exponents, q=.05 undecided by the spins at R<=32 (median rises at T=0, falls at T>0), equality of the spin and geometric thresholds.
