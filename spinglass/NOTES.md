@@ -1,4 +1,5 @@
 # Recursive partitions with antiferromagnetic walls (p<0). Started 2026-12-27, from ../ising (p>0)
+**STOPPED 2026-12-29 by the user. Kept as a record; open lists below are not to be pursued.**
 Question: ferromagnetic cells, antiferromagnetic coupling across the walls (e.g. antiphase boundaries; to be checked in the literature). Order between cells? Barkhausen jumps?
 
 ## Rigid-cell model (cells.py; valid for T well below T1)
