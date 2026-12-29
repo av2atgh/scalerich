@@ -5,6 +5,7 @@ Geometry: box R x R (mean cell area 1), left and right sides glued along one ext
 import numpy as np, pymatching
 def partition(R,seed,rule='side'):
     """leaves (x0,x1,y0,y1); cuts at rate = area; 'side': cut across a side with probability proportional to it; 'random': axis at random"""
+    if rule[:4]=='cell' or rule[:6]=='frozen': return partition2(R,seed,rule)
     g=np.random.default_rng(seed); st=[(0.,float(R),0.,float(R),1.)]; out=[]
     while st:
         x0,x1,y0,y1,t=st.pop(); w,h=x1-x0,y1-y0; t-=g.exponential(1/(w*h))
@@ -12,6 +13,23 @@ def partition(R,seed,rule='side'):
         u=g.random()
         if g.random()<(w/(w+h) if rule=='side' else .5): c=x0+u*w; st+=[(x0,c,y0,y1,t),(c,x1,y0,y1,t)]
         else: c=y0+u*h; st+=[(x0,x1,y0,c,t),(x0,x1,c,y1,t)]
+    return np.array(out)
+def partition2(R,seed,rule):
+    """'cell': next cell to cut picked at random whatever its area, R^2 cells (broad areas); 'cellrandom': same, axis at random;
+    'frozen<q>': as 'side', but each daughter is frozen (never cut again) with probability q: areas ~ a^-(2-2q) above the live scale 1"""
+    g=np.random.default_rng(seed); st=[(0.,float(R),0.,float(R))]
+    def cut(c,axr):
+        x0,x1,y0,y1=c; w,h=x1-x0,y1-y0; u=g.random()
+        if g.random()<(.5 if axr else w/(w+h)): z=x0+u*w; return (x0,z,y0,y1),(z,x1,y0,y1)
+        z=y0+u*h; return (x0,x1,y0,z),(x0,x1,z,y1)
+    if rule[:4]=='cell':
+        while len(st)<R*R: i=g.integers(len(st)); st[i],b=cut(st[i],rule=='cellrandom'); st.append(b)
+        return np.array(st)
+    q=float(rule[6:]); st=[(st[0],1.)]; out=[]
+    while st:
+        c,t=st.pop(); t-=g.exponential(1/((c[1]-c[0])*(c[3]-c[2])))
+        if t<0: out.append(c); continue
+        for d in cut(c,False): (out.append(d) if g.random()<q else st.append((d,t)))
     return np.array(out)
 def walls(box,R):
     """wall segments between two cells: (i, j, length, end a, end b); ends are junction coordinates, x=R identified with x=0"""

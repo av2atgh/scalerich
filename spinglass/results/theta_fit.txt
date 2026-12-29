@@ -1,0 +1,114 @@
+
+cell_af
+  R    8 n  32140 span 0.099 | dE all   3.758 | no span: mean 3.414(0.016) median 2.761 | cells/R^2 1.000 wall/R^2 1.280
+  R   12 n  13075 span 0.062 | dE all   4.178 | no span: mean 3.823(0.030) median 2.905 | cells/R^2 1.000 wall/R^2 1.152
+  R   16 n   6431 span 0.046 | dE all   4.651 | no span: mean 4.326(0.051) median 3.229 | cells/R^2 1.000 wall/R^2 1.062
+  R   24 n   1980 span 0.025 | dE all   5.036 | no span: mean 4.671(0.107) median 3.251 | cells/R^2 1.000 wall/R^2 0.942
+  R   32 n    760 span 0.018 | dE all   5.570 | no span: mean 5.301(0.222) median 3.666 | cells/R^2 1.000 wall/R^2 0.856
+  R   48 n    471 span 0.015 | dE all   5.967 | no span: mean 5.750(0.302) median 4.096 | cells/R^2 1.000 wall/R^2 0.765
+  R   64 n    144 span 0.000 | dE all   5.905 | no span: mean 5.905(0.521) median 4.058 | cells/R^2 1.000 wall/R^2 0.703
+  mean   R>= 8: theta +0.304(0.011) chi2 8.3/5
+  mean   R>=16: theta +0.246(0.032) chi2 1.8/3
+  mean   R>=24: theta +0.283(0.065) chi2 1.3/2
+  mean   R>=32: theta +0.172(0.122) chi2 0.1/1
+  median R>= 8: theta +0.196(0.014) chi2 12.2/5
+  median R>=16: theta +0.184(0.028) chi2 4.7/3
+  median R>=24: theta +0.272(0.062) chi2 1.8/2
+  median R>=32: theta +0.177(0.104) chi2 0.7/1
+
+cellrandom_af
+  R    8 n  33392 span 0.284 | dE all   4.290 | no span: mean 3.627(0.019) median 2.948 | cells/R^2 1.000 wall/R^2 2.134
+  R   12 n  13582 span 0.260 | dE all   4.820 | no span: mean 3.952(0.034) median 3.021 | cells/R^2 1.000 wall/R^2 2.172
+  R   16 n   6700 span 0.243 | dE all   5.285 | no span: mean 4.301(0.055) median 3.239 | cells/R^2 1.000 wall/R^2 2.199
+  R   24 n   2078 span 0.208 | dE all   5.986 | no span: mean 4.833(0.116) median 3.384 | cells/R^2 1.000 wall/R^2 2.192
+  R   32 n    771 span 0.200 | dE all   6.284 | no span: mean 5.063(0.209) median 3.602 | cells/R^2 1.000 wall/R^2 2.211
+  R   48 n    438 span 0.224 | dE all   7.903 | no span: mean 5.731(0.361) median 3.709 | cells/R^2 1.000 wall/R^2 2.256
+  R   64 n    115 span 0.217 | dE all   7.135 | no span: mean 5.881(0.650) median 4.681 | cells/R^2 1.000 wall/R^2 2.308
+  mean   R>= 8: theta +0.244(0.012) chi2 2.5/5
+  mean   R>=16: theta +0.254(0.039) chi2 0.5/3
+  mean   R>=24: theta +0.219(0.079) chi2 0.3/2
+  mean   R>=32: theta +0.251(0.139) chi2 0.2/1
+  median R>= 8: theta +0.128(0.016) chi2 5.2/5
+  median R>=16: theta +0.150(0.053) chi2 1.0/3
+  median R>=24: theta +0.213(0.103) chi2 0.7/2
+  median R>=32: theta +0.231(0.184) chi2 0.8/1
+
+frozen0.1_af
+  R   16 n  14400 span 0.176 | dE all   5.996 | no span: mean 4.158(0.050) median 2.345 | cells/R^2 0.441 wall/R^2 1.179
+  R   32 n   3923 span 0.173 | dE all  10.578 | no span: mean 6.603(0.178) median 3.137 | cells/R^2 0.333 wall/R^2 0.936
+  R   64 n    641 span 0.173 | dE all  19.726 | no span: mean 11.883(0.889) median 4.542 | cells/R^2 0.254 wall/R^2 0.737
+  R  128 n     50 span 0.160 | dE all  41.447 | no span: mean 22.225(6.147) median 8.708 | cells/R^2 0.198 wall/R^2 0.582
+  R  256 n      2 span 0.000 | dE all  43.756 | no span: mean 43.756(29.478) median 43.756 | cells/R^2 0.184 wall/R^2 0.546
+  mean   R>= 8: theta +0.700(0.033) chi2 2.2/2
+  mean   R>=16: theta +0.704(0.035) chi2 2.2/2
+  mean   R>=24: theta +0.853(0.094) chi2 0.0/1
+  mean   R>=32: theta +0.855(0.094) chi2 0.0/1
+  median R>= 8: theta +0.459(0.031) chi2 3.3/2
+  median R>=16: theta +0.457(0.029) chi2 3.6/2
+  median R>=24: theta +0.593(0.092) chi2 1.1/1
+  median R>=32: theta +0.580(0.084) chi2 1.0/1
+
+frozen0.25_af
+  R   16 n  38970 span 0.312 | dE all  13.042 | no span: mean 10.409(0.056) median 7.328 | cells/R^2 0.137 wall/R^2 0.526
+  R   32 n  18370 span 0.317 | dE all  25.574 | no span: mean 19.948(0.164) median 13.519 | cells/R^2 0.069 wall/R^2 0.317
+  R   64 n   8131 span 0.300 | dE all  49.984 | no span: mean 39.326(0.488) median 26.035 | cells/R^2 0.035 wall/R^2 0.187
+  R  128 n   3359 span 0.313 | dE all 103.952 | no span: mean 80.618(1.538) median 54.721 | cells/R^2 0.017 wall/R^2 0.104
+  R  256 n   1136 span 0.319 | dE all 205.639 | no span: mean 160.112(5.487) median 104.025 | cells/R^2 0.009 wall/R^2 0.061
+  R  512 n    352 span 0.327 | dE all 418.163 | no span: mean 324.095(19.354) median 218.965 | cells/R^2 0.004 wall/R^2 0.034
+  mean   R>= 8: theta +0.976(0.006) chi2 13.8/4
+  mean   R>=16: theta +0.974(0.006) chi2 12.5/4
+  mean   R>=24: theta +1.002(0.010) chi2 1.5/3
+  mean   R>=32: theta +1.002(0.010) chi2 1.5/3
+  median R>= 8: theta +0.940(0.010) chi2 14.5/4
+  median R>=16: theta +0.939(0.010) chi2 13.3/4
+  median R>=24: theta +0.994(0.018) chi2 3.4/3
+  median R>=32: theta +0.995(0.018) chi2 3.2/3
+
+frozen0.4_af
+  R   32 n  40744 span 0.399 | dE all  37.449 | no span: mean 33.117(0.135) median 31.063 | cells/R^2 0.017 wall/R^2 0.156
+  R   64 n  32749 span 0.395 | dE all  74.621 | no span: mean 65.947(0.300) median 61.435 | cells/R^2 0.006 wall/R^2 0.081
+  R  128 n  23350 span 0.397 | dE all 150.061 | no span: mean 133.202(0.711) median 126.528 | cells/R^2 0.002 wall/R^2 0.041
+  R  256 n  16886 span 0.398 | dE all 300.840 | no span: mean 264.542(1.685) median 250.041 | cells/R^2 0.001 wall/R^2 0.021
+  R  512 n  11574 span 0.393 | dE all 594.922 | no span: mean 525.265(4.009) median 493.963 | cells/R^2 0.000 wall/R^2 0.011
+  mean   R>= 8: theta +0.999(0.002) chi2 3.1/3
+  mean   R>=16: theta +0.999(0.003) chi2 2.9/3
+  mean   R>=24: theta +0.999(0.003) chi2 2.7/3
+  mean   R>=32: theta +0.999(0.003) chi2 3.0/3
+  median R>= 8: theta +1.003(0.005) chi2 5.5/3
+  median R>=16: theta +1.003(0.005) chi2 5.8/3
+  median R>=24: theta +1.002(0.005) chi2 5.1/3
+  median R>=32: theta +1.003(0.005) chi2 5.4/3
+
+random_af
+  R    8 n  34304 span 0.283 | dE all   1.870 | no span: mean 1.684(0.009) median 1.339 | cells/R^2 1.015 wall/R^2 3.056
+  R   12 n  14526 span 0.263 | dE all   1.784 | no span: mean 1.608(0.013) median 1.287 | cells/R^2 1.006 wall/R^2 3.404
+  R   16 n   7392 span 0.236 | dE all   1.724 | no span: mean 1.529(0.017) median 1.211 | cells/R^2 1.004 wall/R^2 3.668
+  R   24 n   2315 span 0.206 | dE all   1.717 | no span: mean 1.515(0.029) median 1.174 | cells/R^2 1.000 wall/R^2 4.053
+  R   32 n    753 span 0.182 | dE all   1.769 | no span: mean 1.659(0.060) median 1.271 | cells/R^2 1.000 wall/R^2 4.320
+  R   48 n    830 span 0.195 | dE all   1.915 | no span: mean 1.685(0.053) median 1.358 | cells/R^2 1.001 wall/R^2 4.790
+  R   64 n    174 span 0.155 | dE all   1.614 | no span: mean 1.398(0.105) median 0.916 | cells/R^2 1.001 wall/R^2 5.053
+  mean   R>= 8: theta -0.073(0.010) chi2 47.0/5
+  mean   R>=16: theta +0.053(0.024) chi2 11.1/3
+  mean   R>=24: theta +0.087(0.045) chi2 10.0/2
+  mean   R>=32: theta -0.089(0.102) chi2 3.8/1
+  median R>= 8: theta -0.052(0.014) chi2 35.0/5
+  median R>=16: theta +0.067(0.030) chi2 11.6/3
+  median R>=24: theta +0.149(0.062) chi2 10.0/2
+  median R>=32: theta -0.043(0.174) chi2 7.5/1
+
+side_af
+  R    8 n  27847 span 0.061 | dE all   1.357 | no span: mean 1.332(0.007) median 1.090 | cells/R^2 1.015 wall/R^2 2.204
+  R   12 n  12006 span 0.029 | dE all   1.243 | no span: mean 1.230(0.009) median 1.008 | cells/R^2 1.006 wall/R^2 2.244
+  R   16 n   6560 span 0.019 | dE all   1.144 | no span: mean 1.134(0.011) median 0.935 | cells/R^2 1.004 wall/R^2 2.265
+  R   24 n   2635 span 0.008 | dE all   1.019 | no span: mean 1.010(0.016) median 0.809 | cells/R^2 1.000 wall/R^2 2.282
+  R   32 n   1328 span 0.005 | dE all   0.917 | no span: mean 0.910(0.021) median 0.728 | cells/R^2 1.000 wall/R^2 2.293
+  R   48 n   1788 span 0.001 | dE all   0.843 | no span: mean 0.843(0.016) median 0.669 | cells/R^2 1.001 wall/R^2 2.305
+  R   64 n    568 span 0.000 | dE all   0.830 | no span: mean 0.830(0.028) median 0.665 | cells/R^2 1.000 wall/R^2 2.310
+  mean   R>= 8: theta -0.249(0.007) chi2 12.2/5
+  mean   R>=16: theta -0.261(0.017) chi2 6.1/3
+  mean   R>=24: theta -0.233(0.029) chi2 3.7/2
+  mean   R>=32: theta -0.151(0.052) chi2 0.6/1
+  median R>= 8: theta -0.264(0.012) chi2 9.9/5
+  median R>=16: theta -0.300(0.026) chi2 3.8/3
+  median R>=24: theta -0.240(0.047) chi2 1.6/2
+  median R>=32: theta -0.160(0.095) chi2 0.4/1

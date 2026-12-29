@@ -1,5 +1,5 @@
 # Recursive partitions with antiferromagnetic walls (p<0). Started 2026-12-27, from ../ising (p>0)
-**STOPPED 2026-12-29 by the user. Kept as a record; open lists below are not to be pursued.**
+**2026-12-29: stopped, then reopened by the user the same day for one question only: the 2D glass transition near T=0 (section at the end). Jumps and 3D stay closed.**
 Question: ferromagnetic cells, antiferromagnetic coupling across the walls (e.g. antiphase boundaries; to be checked in the literature). Order between cells? Barkhausen jumps?
 
 ## Rigid-cell model (cells.py; valid for T well below T1)
@@ -52,3 +52,27 @@ xi/R crossings: 2.05 (4-6), 1.58 [1.47,1.75] (6-8), 1.71 [1.56,1.87] (8-10), 10-
 Joint fit R>=6: xi/R Tc 1.58 [1.45,1.64], 1/nu .54 [.43,.62]; g Tc 1.59 [1.39,1.69]. Tc=0: chi2 47/16 against 0.9/15 (xi/R), 38/16 against 6/15 (g). R=4 has visible corrections (Tc 1.8 from xi/R, 1.45 from g).
 -> finite Tc ~1.6(1) favoured. chi2 values are indicative: temperatures of one sample are correlated. Tc=0 tested only as a power law (T R^(1/nu)), not an exponential xi(T).
 Needed for a paper: R=10,12 equilibrated at T<=1.6, >=500 samples each, more decades of time, random-sign control at the same sizes.
+
+## 2D at T>0, exact (2026-12-29; exact.py, ddjoin.c, exact_run.py, exact_fit.py, tests/test_exact.py)
+Tree-of-cuts partition function (../ising/treetm.py) on the cylinder of cells.py, walls counted relative to the exact ground state of each boundary condition, 32-digit arithmetic (C).
+dF = F_P - F_AP. T in |p| J m1^2 per unit wall length. = enumeration in 548 cases (AF and random signs, T >= .1) to 2.5e-9.
+Rounding error, from solving each system upside down: negligible at T>=.17 for R<=32 and T>=.24 for R=64 (R=64, T=.17: 20% of runs off by >1e-3; T=.12: not usable). Relative to 'all equal' instead of the ground state the entries overflow already at R=32.
+Results (3000..160 samples, R=8..64, T=.17..1.36; samples with a cell around the cylinder removed: it touches itself across the seam, trivial energy; results/exact_fit_*.txt):
+- <|dF|> falls with R at every T: T=.24: 1.258 -> .616, T=.96: .679 -> .014 for R=8 -> 64.
+- dF/T = f(u R^(1/nu)), u = T exp(cT): T_SG free gives +.008(33) (T<1.4, R>=16), -.02(5) (R>=12); 1/nu .245(10), c -.37(2), chi2 50/31 (R>=12).
+- Without the correction c: T_SG = +.05..+.13, 1/nu .32-.43, depends on the window, worse chi2 (93/31): artefact of corrections to scaling, and incompatible with theta<0.
+- 1/nu over windows .22-.285 (T_SG=0): agrees with -theta = .269(16) (T=0) and .2793 (2D Gaussian glass). Not sharper than the T=0 value.
+- Random signs, same cells, R=8,16,32 only: 1/nu .20-.26, same behaviour, small sizes.
+-> side-proportional rule: T_SG=0, xi ~ T^-nu with nu ~ 3.7.
+
+## Other partition rules at T=0 (theta.py, theta_fit.py; cells.partition2)
+Question: is there a rule with theta >= 0 (glass at T>0 possible)? New rules = enumeration in 635 cases.
+Ground states, spanning samples removed (results/theta_fit.txt), theta from the mean, R>=16; y = growth exponent of the area-weighted domain size L_a / of the length-weighted wall length L_w (scale.py, R=16..64):
+- side -.261(17), y 0/0. | random axis: flat, +.05(2), bad chi2 (11/3), y 0/.62. | cell .25(3), y .64/.30. | cellrandom .25(4), y .64/.65.
+- frozen q=.1 +.70(4) (median .46), y .95/.36; q=.25 and .4: 1.00(1), y ~1/.8-.95 = a few domains of size ~R, trivial scale invariance.
+- Every rule with theta>=0 has a wall or domain scale that grows with R. dE/L_a falls or is constant for cell and frozen rules.
+Fixed T>0 (growth.py, R=8,16,32, few samples 30-260; exact.py extended to these rules, = enumeration 538 cases):
+- random axis: mean dF falls at T>=1 (T=1: 1.09(8), .82(10), .54(14); T=2: .37, .14, .07) -> no order.
+- cell: grows at T=1 (2.9(2), 3.2(4), 4.6(8)), T=4 (1.3(1), 1.8(4), 2.4(6)). frozen .1: grows at T=2 (1.8(2), 3.2(5), 5.8(10)), T=4, 8. -> large domains lock together at T>0.
+Reading: glassy (frustrated) frozen order at T>0 is possible in 2D for rules with broad areas, but driven by walls that lengthen with R; no size-independent T_SG shown (cell: expected to rise with R; frozen: expected order at any T<T1; both arguments, not measured). Not a cooperative transition of identical-scale moments.
+Not checked: more samples, larger R at T>0, whether small q has a threshold, random signs on these rules, random angles.
