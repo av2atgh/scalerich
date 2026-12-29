@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{56}%
+\begin{thebibliography}{57}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -667,6 +667,18 @@
   {https://doi.org/10.1103/physreve.50.3502} {\bibfield  {journal} {\bibinfo
   {journal} {Physical Review E}\ }\textbf {\bibinfo {volume} {50}},\ \bibinfo
   {pages} {3502} (\bibinfo {year} {1994})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Galluccio}\ \emph {et~al.}(2000)\citenamefont
+  {Galluccio}, \citenamefont {Loebl},\ and\ \citenamefont
+  {Vondr{\'a}k}}]{galluccio2000}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Galluccio}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Loebl}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Vondr{\'a}k}},\
+  }\bibfield  {title} {\bibinfo {title} {{New Algorithm for the Ising Problem:
+  Partition Function for Finite Lattice Graphs}},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.84.5924} {\bibfield  {journal} {\bibinfo
+   {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume} {84}},\
+  \bibinfo {pages} {5924} (\bibinfo {year} {2000})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Thomas}\ and\ \citenamefont
   {Middleton}(2009)}]{thomas2009}%
   \BibitemOpen
