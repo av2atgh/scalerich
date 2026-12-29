@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{57}%
+\begin{thebibliography}{59}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -650,6 +650,32 @@
   {https://doi.org/10.1103/physrevlett.75.4694} {\bibfield  {journal} {\bibinfo
    {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume} {75}},\
   \bibinfo {pages} {4694} (\bibinfo {year} {1995})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Basith}\ \emph {et~al.}(2012)\citenamefont {Basith},
+  \citenamefont {McVitie}, \citenamefont {McGrouther},\ and\ \citenamefont
+  {Chapman}}]{basith2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~A.}\ \bibnamefont
+  {Basith}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {McVitie}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {McGrouther}},\ and\
+  \bibinfo {author} {\bibfnamefont {J.~N.}\ \bibnamefont {Chapman}},\
+  }\bibfield  {title} {\bibinfo {title} {{Reproducible domain wall pinning by
+  linear non-topographic features in a ferromagnetic nanowire}},\ }\href
+  {https://doi.org/10.1063/1.4724210} {\bibfield  {journal} {\bibinfo
+  {journal} {Applied Physics Letters}\ }\textbf {\bibinfo {volume} {100}},\
+  \bibinfo {pages} {232402} (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Pelofske}\ \emph {et~al.}(2026)\citenamefont
+  {Pelofske}, \citenamefont {Barrows}, \citenamefont {Sathe},\ and\
+  \citenamefont {Nisoli}}]{pelofske2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Pelofske}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Barrows}},
+  \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Sathe}},\ and\ \bibinfo
+  {author} {\bibfnamefont {C.}~\bibnamefont {Nisoli}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Magnetic hysteresis experiments performed on quantum
+  annealers}},\ }\href {https://doi.org/10.1126/sciadv.aeb5192} {\bibfield
+  {journal} {\bibinfo  {journal} {Science Advances}\ }\textbf {\bibinfo
+  {volume} {12}},\ \bibinfo {pages} {eaeb5192} (\bibinfo {year}
+  {2026})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Vazquez}(2026)}]{vazquez2026code}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
